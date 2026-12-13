@@ -7,15 +7,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
 body{background:#0B1F3A;color:#111;font-size:14px}
-/* SEARCH TOWER BACKGROUND - Depicts iFind functionality */
-.bg-tower{background:
-radial-gradient(circle at 20% 20%, rgba(0,194,255,.25) 0 60px, transparent 61px),
-radial-gradient(circle at 80% 30%, rgba(0,194,255,.20) 0 80px, transparent 81px),
-radial-gradient(circle at 50% 80%, rgba(0,194,255,.18) 0 100px, transparent 101px),
-linear-gradient(180deg,#0B1F3A,#0B1F3A 60%,#0A2A4A);
-color:#fff}
-.tower{font-size:58px;line-height:1}
-.waves{font-size:22px;letter-spacing:2px;color:#00C2FF}
+.bg-tower{background:linear-gradient(180deg,#0B1F3A,#0A2A4A);color:#fff}
 .top{background:#0B1F3A;color:#fff;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
 .page{display:none;padding:12px;padding-bottom:80px}.page.show{display:block}
 .card{background:#fff;border:1px solid #E5E5E5;border-radius:12px;padding:11px;margin:8px 0;color:#111}
@@ -44,25 +36,21 @@ input,select,textarea{width:100%;border:1px solid #DDD;padding:11px;border-radiu
 <button onclick="toggleMenu()">✕ Close</button>
 <p class="small" style="color:#ffffff88;text-align:left">Admin outside - Different link</p>
 </div>
-
 <div class="top"><button onclick="toggleMenu()" style="background:none;border:0;color:#fff;font-size:20px">☰</button><b>📍 iFind</b><span id="topKeys">0 KEYS</span><button onclick="go('sos')" style="background:#E53935;color:#fff;border:0;padding:7px 11px;border-radius:20px;font-weight:800">SOS</button></div>
-
-<!-- WELCOME - PERSONAL / AGENT + SEARCH TOWER BACKGROUND -->
 <div id="p-welcome" class="page show bg-tower" style="text-align:center;padding-top:14px;min-height:100vh">
-<div class="tower">🗼</div>
-<div class="waves">📶 📡 🛰️ 📍</div>
-<p style="font-size:12px;color:#00C2FF;margin:4px 0">GPS • WiFi • Bluetooth • SIM Tower • SMS</p>
-<h1 style="font-size:36px;color:#fff">📍 iFind</h1>
-<p style="color:#cfeeff">Find Your Phone. Find Your People.<br>Search Tower is Watching.</p>
-<div style="font-size:34px;margin:10px 0">🗼 <span style="font-size:20px">📍</span> 🗼 <span style="font-size:20px">📍</span> 🗼</div>
-<p style="font-size:11px;color:#8fb8d8">Towers search • Signals find • Location pinpoint</p>
+<div style="font-size:44px">📱 <span style="color:#00C2FF">)))</span> 💻 <span style="color:#00C2FF">(((</span> 📱</div>
+<div style="font-size:30px;margin:6px 0">📡</div>
+<div style="font-size:18px;color:#00C2FF">))) Waves Exchanging (((</div>
+<div style="font-size:38px;margin:8px 0">💻 <span style="color:#00C2FF">)))</span> 🗼 <span style="color:#00C2FF">(((</span> 📱</div>
+<p style="font-size:12px;color:#cfeeff">Devices connecting • Waves exchanging • Location finding</p>
+<h1 style="font-size:36px;color:#fff;margin-top:10px">📍 iFind</h1>
+<p style="color:#cfeeff">Find Your Phone. Find Your People.</p>
+<div style="font-size:28px;margin:10px 0">📱 ↔️ 💻 ↔️ 📱 ↔️ 🗼</div>
 <div class="card" style="text-align:left"><b>Who are you?</b><br><span class="small" style="text-align:left">Select to log in</span></div>
 <button class="btn" onclick="loginAs('PERSONAL')">👤 Personal → Log In</button>
 <button class="btn2" onclick="loginAs('AGENT')">🕵️ Agent → Log In</button>
 <p class="small" style="color:#cfeeff">Personal = Ordinary user<br>Agent = Agent Dashboard + All Personal Features + Agent Features</p>
-<div style="font-size:28px;margin-top:12px">📍 🎯 📡 🛰️ 🗼</div>
 </div>
-
 <div id="p-home" class="page">
 <h3 id="homeTitle">Home - Personal</h3>
 <div class="card" style="background:#0B1F3A;color:#fff"><b>📍 CURRENT LOCATION</b><h2>Wuse 2, Abuja, NG</h2><p style="font-size:12px">Lat 9.0765 • Lon 7.3986 • Pinpoint</p><p style="font-size:12px">🚶 Walking • 4 km/h • 🔋 78% • MTN • 🗼 Tower: Wuse 2 Tower</p></div>
@@ -71,7 +59,6 @@ input,select,textarea{width:100%;border:1px solid #DDD;padding:11px;border-radiu
 <div id="agentExtra" style="display:none"><div class="card" style="background:#FFF3CD"><b>🕵️ AGENT ONLY</b><br>Track Lost Phone • Register Phone • Sell Keys • History</div><div class="grid2"><button onclick="go('agenttrack')">🔍 Track Lost Phone</button><button onclick="go('agentreg')">📱 Register Phone</button><button onclick="go('agentsell')">🔑 Sell Keys</button><button onclick="go('agenthist')">📜 History</button></div></div>
 <div class="card"><b>🛡️ SAFETY</b><br>SOS • SIM Alert • Ring/Lock • Geofence • Battery • Timeline • Last Seen</div>
 </div>
-
 <div id="p-errand" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>📩 Errand</h3>
 <div class="card"><b>1. What to send?</b><br>
 <label class="small" style="text-align:left">🎥 Record Live Video</label><input type="file" accept="video/*" capture="user">
@@ -82,13 +69,11 @@ input,select,textarea{width:100%;border:1px solid #DDD;padding:11px;border-radiu
 <div class="card"><b>2. When?</b><br><input type="datetime-local"></div>
 <div class="card"><b>3. Who?</b><br><input placeholder="Recipient Unique Code"><input placeholder="Recipient Phone"></div>
 <button class="btn" onclick="alert('Errand scheduled')">Send Errand →</button></div>
-
 <div id="p-wallet" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>🔑 Key Bag</h3>
 <div class="card"><div class="keybox"><div class="key bronze">🔑</div><div><b>Bronze Key</b><br>Basic - 1 Tracking<br><span class="small" style="text-align:left">Value: To be assigned</span></div></div><button class="btn2" onclick="alert('Bronze - Buy')">Get Bronze</button></div>
 <div class="card"><div class="keybox"><div class="key silver">🔑</div><div><b>Silver Key</b><br>Medium - Tracking + Errand + Geofence<br><span class="small" style="text-align:left">Value: To be assigned</span></div></div><button class="btn2" onclick="alert('Silver - Buy')">Get Silver</button></div>
 <div class="card"><div class="keybox"><div class="key gold">🔑</div><div><b>Gold Key</b><br>Premium - All + SOS + Agent<br><span class="small" style="text-align:left">Value: To be assigned</span></div></div><button class="btn2" onclick="alert('Gold - Buy')">Get Gold</button></div>
 </div>
-
 <div id="p-agenttrack" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>🔍 Agent - Track Lost Phone</h3><div class="card">Need: Name + Number + Code + Code Name + PIN. PIN never saved. 1 KEY per tracking.</div><input placeholder="Owner Full Name"><input placeholder="Lost Number +234"><input placeholder="Unique Code IF-..."><input placeholder="Code Name"><input placeholder="Device / IMEI - Optional"><input placeholder="6-Digit PIN - Owner types" type="password"><button class="btn" onclick="alert('PIN checked live - Location shows - PIN deleted')">Activate →</button></div>
 <div id="p-agentreg" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>📱 Agent - Register Phone</h3><input placeholder="Owner Name"><input placeholder="Phone Number"><input placeholder="Device Type"><button class="btn" onclick="alert('Phone registered')">Register →</button></div>
 <div id="p-agentsell" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>🔑 Agent - Sell Keys</h3><div class="card">Admin sets Agent price. Agent adds profit.</div><button class="btn" onclick="alert('Sell Keys')">Sell →</button></div>
@@ -102,7 +87,6 @@ input,select,textarea{width:100%;border:1px solid #DDD;padding:11px;border-radiu
 <div id="p-trackme" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>👀 Track Me</h3><div class="card">Permit at will. OFF at will.<br><br>Mama - ON <button onclick="alert('OFF')">OFF</button></div></div>
 <div id="p-chat" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>💬 Chat</h3><div class="card">Text, Voice, Files, Video. Any distance.</div></div>
 <div id="p-sos" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>🆘 SOS</h3><div class="card">1 click sends location + voice.<button class="btn" style="background:#E53935;color:#fff" onclick="alert('SOS SENT')">SEND SOS NOW</button></div></div>
-
 <script>
 let hist=['welcome'];
 function go(id){hist.push(id);document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));var e=document.getElementById('p-'+id);if(e)e.classList.add('show');window.scrollTo(0,0)}
@@ -115,4 +99,4 @@ function copyAff(){navigator.clipboard.writeText('https://okwarakalu.github.io/i
 function logout(){if(confirm('Log out?')){go('welcome')}}
 </script>
 </body>
-                                     </html>
+  </html>
