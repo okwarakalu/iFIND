@@ -17,13 +17,13 @@ body{background:#050D1A;color:#0F172A;font-size:14px}
 .card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 8px 24px rgba(2,6,23,.06)}
 .card-dark{background:linear-gradient(135deg,#0A2547,#0A4A8A);color:#fff;border:0}
 input,select,textarea{width:100%;border:1px solid #CBD5E1;padding:13px;border-radius:10px;margin:6px 0;font-size:14px;background:#F8FAFC}
-.btn{width:100%;background:linear-gradient(90deg,#00C2FF,#0A7CFF);color:#fff;border:0;padding:15px;border-radius:12px;font-weight:800;margin-top:8px;font-size:15px;letter-spacing:.3px;box-shadow:0 8px 20px rgba(0,124,255,.35)}
+.btn{width:100%;background:linear-gradient(90deg,#00C2FF,#0A7CFF);color:#fff;border:0;padding:15px;border-radius:12px;font-weight:800;margin-top:8px;font-size:15px;box-shadow:0 8px 20px rgba(0,124,255,.35)}
 .btn-dark{width:100%;background:#0A2547;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:800;margin-top:8px}
 .btn2{width:100%;background:#fff;border:1px solid #0A7CFF;color:#0A7CFF;padding:13px;border-radius:12px;margin-top:8px;font-weight:700}
 .small{font-size:12px;color:#64748B;line-height:1.6}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid2 button{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:14px;font-size:13px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid2 button{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:14px;font-size:13px;font-weight:700}
 .backBtn{background:none;border:0;font-size:14px;font-weight:800;color:#0A2547}
-.menu{position:fixed;top:0;left:-280px;width:270px;height:100%;background:#050D1A;color:#fff;padding:18px;transition:.3s;z-index:100;box-shadow:20px 0 40px rgba(0,0,0,.3)}.menu.open{left:0}
+.menu{position:fixed;top:0;left:-280px;width:270px;height:100%;background:#050D1A;color:#fff;padding:18px;transition:.3s;z-index:100}.menu.open{left:0}
 .menu button{width:100%;text-align:left;background:none;border:0;color:#E2E8F0;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;font-weight:600}
 .pill{display:inline-block;padding:5px 10px;border-radius:20px;background:#E0F2FE;color:#0A2547;font-size:11px;font-weight:800;margin:2px}
 .key-premium{border-radius:14px;padding:16px;color:#fff;display:flex;justify-content:space-between;align-items:center}
@@ -33,7 +33,6 @@ input,select,textarea{width:100%;border:1px solid #CBD5E1;padding:13px;border-ra
 <body>
 <div class="menu" id="sideMenu"><h3 onclick="toggleMenu()" style="cursor:pointer">Menu — Tap to Close</h3><button onclick="go('home');toggleMenu()">Home</button><button onclick="go('feedback');toggleMenu()">Feedback</button><button onclick="go('contact');toggleMenu()">Contact Us</button><button onclick="go('wallet');toggleMenu()">Key Bag</button><button onclick="go('affiliate');toggleMenu()">My Affiliate Link</button><button onclick="logout();toggleMenu()" style="color:#FCA5A5">Log Out</button><button onclick="toggleMenu()">Close</button></div>
 <div class="top" id="topBar" style="display:none"><button onclick="toggleMenu()" style="background:none;border:0;color:#fff;font-size:20px">☰</button><b style="letter-spacing:1px">iFind</b><div><button onclick="go('notify')" style="background:none;border:0;color:#fff;font-size:20px">🔔 <span style="font-size:11px;background:#E53935;padding:2px 6px;border-radius:10px">2</span></button><button onclick="go('sos')" style="background:#E53935;color:#fff;border:0;padding:7px 12px;border-radius:20px;font-weight:800;margin-left:6px">SOS</button></div></div>
-
 <div id="p-welcome" class="page show" style="padding:0">
 <div class="hero"><div class="hero-grid"></div><div style="position:relative;z-index:2"><div style="font-size:11px;letter-spacing:3px;color:#7DD3FC">ENTERPRISE LOCATION INTELLIGENCE</div><div class="radar"><span style="font-size:11px;z-index:2">LIVE</span></div><h1 style="font-size:38px;letter-spacing:1px">iFind</h1><p style="color:#CBD5E1">Find Your Phone. Find Your People.</p><p class="small" style="color:#94A3B8">Smart Fusion Algorithm — GPS + WiFi + Bluetooth + Tower + SMS</p><p class="small" style="color:#E2E8F0">Install → Auto-Sync → Auto-Align → Ready. No manual registration.</p></div></div>
 <div style="padding:16px"><div class="card"><b>Smart Algorithm</b><p class="small">Auto-Sync Engine aligns with phone in seconds.<br>Signal Fusion picks best location signal automatically.<br>Movement Engine calculates speed, distance, direction.</p><span class="pill">SMART</span> <span class="pill">SECURE</span> <span class="pill">PERMISSION ONLY</span></div>
@@ -43,26 +42,22 @@ input,select,textarea{width:100%;border:1px solid #CBD5E1;padding:13px;border-ra
 <div id="formAgent" style="display:none" class="card"><b>Agent Login</b><input id="aId" placeholder="Agent ID Number"><input id="aPass" type="password" placeholder="Password"><button class="btn" onclick="doLogin('AGENT')">Log In as Agent</button></div>
 <button class="btn2" onclick="alert('Source Verified: iFind Official — https://okwarakalu.github.io/iFIND/')">Source — Verified Official</button>
 </div></div>
-
 <div id="p-home" class="page"><h3 id="homeTitle">Home — Personal</h3>
 <div class="card card-dark"><div style="font-size:11px;letter-spacing:2px;color:#7DD3FC">LIVE LOCATION • SMART FUSION</div><h2 style="margin:8px 0">Wuse 2, Abuja, NG</h2><p style="font-size:12px;color:#CBD5E1">Lat 9.0765 • Lon 7.3986 • Accuracy 8m • GPS</p><p style="font-size:12px">Walking • 4 km/h • Direction North • ETA 12 min • Battery 78% • Tower Wuse 2</p><span class="pill" style="background:#00C2FF;color:#fff">SMART TRACKING ACTIVE</span></div>
 <div class="card"><b>DEVICE INTELLIGENCE</b><br>Tecno Spark 10 • Activated • Auto-Synced<br><span class="small">Code IF-4821-9073 • Name KALU-PHONE • PIN •••••• • PIN never saved</span></div>
 <div class="grid2"><button onclick="go('livefeed')">Live Feed</button><button onclick="go('myloc')">My Location</button><button onclick="go('trackme')">Track Me</button><button onclick="go('errand')">Errand</button><button onclick="go('chat')">Chat</button><button onclick="go('wallet')">Key Bag</button></div>
 <div id="agentExtra" style="display:none"><div class="card" style="background:#FFFBEB"><b>AGENT CONSOLE</b><br>Enterprise Agent Tools</div><div class="grid2"><button onclick="go('agenttrack')">Track Lost Phone</button><button onclick="go('agentreg')">Register Phone</button><button onclick="go('agentsell')">Sell Keys</button><button onclick="go('agenthist')">History</button></div></div>
 <div class="card"><b>SECURITY SUITE</b><br><span class="pill">SOS</span> <span class="pill">SIM Alert</span> <span class="pill">Ring / Lock</span> <span class="pill">Geofence</span> <span class="pill">Battery</span> <span class="pill">Timeline</span> <span class="pill">Last Seen</span></div></div>
-
 <div id="p-errand" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>Errand — Smart Delivery</h3>
 <div class="card"><b>Content</b><br><label class="small">Record Live Video</label><input type="file" accept="video/*" capture="user"><label class="small">Upload Video</label><input type="file" accept="video/*"><label class="small">Record / Upload Audio</label><input type="file" accept="audio/*"><label class="small">Text</label><textarea rows="3" placeholder="Type text..."></textarea><label class="small">File</label><input type="file"></div>
 <div class="card"><b>Schedule</b><input type="datetime-local"><span class="small">Smart delivery — Exact time, even offline.</span></div>
 <div class="card"><b>Recipient</b><input placeholder="Recipient Unique Code"><input placeholder="Recipient Phone"></div>
 <button class="btn" onclick="alert('Errand scheduled — Smart delivery active')">Send Errand</button></div>
-
 <div id="p-wallet" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>Key Bag — Enterprise</h3>
 <div class="card"><div class="key-premium bronze-bg"><div><b>BRONZE KEY</b><br><span style="font-size:12px;opacity:.9">Basic — 1 Tracking</span><br><span style="font-size:11px">Value: To be assigned</span></div><div style="font-size:28px">◆</div></div><button class="btn2" onclick="alert('Bronze - Buy')">Get Bronze</button></div>
 <div class="card"><div class="key-premium silver-bg"><div><b>SILVER KEY</b><br><span style="font-size:12px;opacity:.9">Medium — Tracking + Errand + Geofence</span><br><span style="font-size:11px">Value: To be assigned</span></div><div style="font-size:28px">◆</div></div><button class="btn2" onclick="alert('Silver - Buy')">Get Silver</button></div>
 <div class="card"><div class="key-premium gold-bg"><div><b>GOLD KEY</b><br><span style="font-size:12px;opacity:.9">Premium — All + SOS + Agent</span><br><span style="font-size:11px">Value: To be assigned</span></div><div style="font-size:28px">◆</div></div><button class="btn2" onclick="alert('Gold - Buy')">Get Gold</button></div>
 </div>
-
 <div id="p-agenttrack" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>Agent — Track Lost Phone</h3><div class="card">Smart verification: Name + Number + Code + Code Name + PIN. PIN checked live, auto-deleted. 1 KEY deducted only if tracking succeeds.</div><input placeholder="Owner Full Name"><input placeholder="Lost Number +234"><input placeholder="Unique Code IF-..."><input placeholder="Code Name"><input placeholder="Device / IMEI - Optional"><input placeholder="6-Digit PIN - Owner types" type="password"><button class="btn" onclick="alert('Smart PIN Verified — Location Found — PIN Deleted — 1 KEY Deducted')">Activate Smart Tracking</button></div>
 <div id="p-agentreg" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>Agent — Register Phone</h3><input placeholder="Owner Name"><input placeholder="Phone Number"><input placeholder="Device Type"><button class="btn" onclick="alert('Phone registered — Auto-Sync active')">Register</button></div>
 <div id="p-agentsell" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>Agent — Sell Keys</h3><div class="card">Admin sets Agent price. Agent adds profit.</div><button class="btn" onclick="alert('Sell Keys')">Sell</button></div>
