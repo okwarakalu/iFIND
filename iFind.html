@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iFind</title><link rel="manifest" href="manifest.json"><style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}body{background:#fff;color:#111;font-size:14px}
+.top{background:#0B1F3A;color:#fff;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.page{display:none;padding:12px;padding-bottom:80px}.page.show{display:block}
+.card{background:#fff;border:1px solid #E5E5E5;border-radius:12px;padding:11px;margin:8px 0}
+input,select,textarea{width:100%;border:1px solid #DDD;padding:11px;border-radius:9px;margin:5px 0;font-size:14px}
+.btn{width:100%;background:#00C2FF;color:#000;border:0;padding:12px;border-radius:11px;font-weight:800;margin-top:7px}.btn2{width:100%;background:#fff;border:1px solid #00C2FF;padding:10px;border-radius:11px;margin-top:7px}
+.small{font-size:11px;color:#888;text-align:center;margin-top:5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}.grid2 button{background:#fff;border:1px solid #E5E5E5;border-radius:10px;padding:11px;font-size:13px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E5E5E5;display:none;padding:8px}.bottom.show{display:flex}.bottom button{flex:1;background:none;border:0;font-weight:800;color:#888}.bottom button.on{color:#00C2FF}
+.backBtn{background:none;border:0;font-size:16px;font-weight:800}.toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:9px 14px;border-radius:20px;font-size:13px;display:none;z-index:999}
+.menu{position:fixed;top:0;left:-260px;width:250px;height:100%;background:#0B1F3A;color:#fff;padding:14px;transition:.3s;z-index:100}.menu.open{left:0}.menu button{width:100%;text-align:left;background:none;border:0;color:#fff;padding:11px 0;border-bottom:1px solid #ffffff22;font-size:14px}
+</style></head><body>
+<div class="menu" id="sideMenu"><h3>📍 iFind Menu</h3><button onclick="go('home');toggleMenu()">🏠 Home</button><button onclick="go('feedback');toggleMenu()">💬 Feedback — Send to Admin</button><button onclick="go('notify');toggleMenu()">🔔 Notifications — Announcements</button><button onclick="go('contact');toggleMenu()">📧 Contact Us — Email iFind</button><button onclick="go('wallet');toggleMenu()">🔑 Key Wallet</button><button onclick="go('agent');toggleMenu()">🕵️ Agent Dashboard</button><button onclick="logout();toggleMenu()" style="color:#FF6B6B">🚪 Log Out</button><button onclick="toggleMenu()">✕ Close</button><p class="small" style="color:#ffffff88;text-align:left">Admin Control Room is OUTSIDE — Different link</p></div>
+<div class="top"><button onclick="toggleMenu()" style="background:none;border:0;color:#fff;font-size:20px">☰</button><b>📍 iFind</b><span id="topKeys">0 KEYS</span><button onclick="go('sos')" style="background:#E53935;color:#fff;border:0;padding:7px 11px;border-radius:20px;font-weight:800">SOS</button></div>
+<div id="toast" class="toast"></div>
+<div id="p-home" class="page show"><h3>Home — iFind</h3>
+<div class="card" style="background:#0B1F3A;color:#fff"><b>📍 CURRENT LOCATION</b><h2 id="homeLoc">Wuse 2, Abuja, NG</h2><p style="font-size:12px;opacity:.8">Lat 9.0765 • Lon 7.3986 • Pinpoint • Just now</p><p style="font-size:12px">🚶 Walking • Speed: 4 km/h</p><p style="font-size:12px">🔋 Battery 78% • SIM: MTN • Last Seen: Just now</p></div>
+<div class="card"><b>📱 YOUR DEVICE — One Install = One Device</b><br><span>Tecno Spark 10 • Activated ✓</span><br><span class="small" style="text-align:left">Unique Code: <b>IF-4821-9073</b> • Code Name: <b>KALU-PHONE</b> • PIN: <b>•••••• (Never Saved)</b></span></div>
+<div class="grid2"><button onclick="go('livefeed')">📡 Share Live Feed</button><button onclick="go('myloc')">📍 My Location + KEY</button><button onclick="go('trackme')">👀 Track Me</button><button onclick="go('errand')">📩 Errand</button><button onclick="go('chat')">💬 Chat</button><button onclick="go('wallet')">🔑 Key Wallet</button></div>
+<div class="card"><b>🛡️ SAFETY</b><br>✅ SOS • ✅ SIM Change Alert • ✅ Remote Ring/Lock • ✅ Geofence • ✅ Battery Low • ✅ Timeline • ✅ Last Seen</div>
+<button class="btn" onclick="installPWA()">📲 Install iFind — No Play Store</button><p class="small">Install from browser — Add to Home Screen — Works like app</p></div>
+
+<div id="p-feedback" class="page"><button class="backBtn" onclick="go('home')">← Back</button><h3>💬 Feedback</h3><textarea id="fbText" rows="4" placeholder="Type your feedback for iFind Admin..."></textarea><button class="btn" onclick="sendFeedback()">Send Feedback →</button><p class="small" id="fbMsg"></p></div>
+<div id="p-notify" class="page"><button class="backBtn" onclick="go('home')">← Back</button><h3>🔔 Notifications — From iFind</h3><div class="card"><b>📢 Announcement from iFind Admin</b><br>Welcome to iFind! Stay safe. Keep your PIN secret. Only give PIN to Agent when you are with Agent.<br><span class="small" style="text-align:left">Today • Admin</span></div><div class="card"><b>🔋 Battery Low Alert</b><br>Your phone battery 10% — Last location: Wuse 2<br><span class="small" style="text-align:left">Today 2:14pm</span></div></div>
+<div id="p-contact" class="page"><button class="backBtn" onclick="go('home')">← Back</button><h3>📧 Contact Us</h3><p>Click below to email iFind — State whatever you want.</p><input id="ctSub" placeholder="Subject"><textarea id="ctMsg" rows="4" placeholder="Type your message..."></textarea><button class="btn" onclick="contactUs()">Open Email to iFind →</button></div>
+<!-- END iFind PHASE 1 — Feedback + Notify + Contact + Logout in Top-Left Menu -->
+<script>
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));var e=document.getElementById('p-'+id);if(e)e.classList.add('show');window.scrollTo(0,0)}
+function toggleMenu(){document.getElementById('sideMenu').classList.toggle('open')}
+function sendFeedback(){var t=document.getElementById('fbText').value;if(!t)return alert('Type feedback first');document.getElementById('fbMsg').textContent='✅ Feedback sent to Admin. Thank you!';document.getElementById('fbText').value=''}
+function contactUs(){var s=document.getElementById('ctSub').value||'Message from iFind User';var m=document.getElementById('ctMsg').value||'Hello iFind';window.location.href='mailto:support@ifind.app?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(m)}
+function logout(){if(confirm('Log out of iFind?')){alert('Logged out. Your device stays registered. Log in again to continue.');go('home')}}
+function installPWA(){alert('To Install iFind (No Play Store):\n\nAndroid Chrome: Menu (⋮) → Add to Home Screen → Install\n\niPhone Safari: Share → Add to Home Screen\n\nIcon will appear like normal app.')}
+</script></body></html>
