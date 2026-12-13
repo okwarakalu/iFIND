@@ -6,21 +6,29 @@
 <title>iFind</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
-body{background:#fff;color:#111;font-size:14px}
+body{background:#0B1F3A;color:#111;font-size:14px}
+/* SEARCH TOWER BACKGROUND - Depicts iFind functionality */
+.bg-tower{background:
+radial-gradient(circle at 20% 20%, rgba(0,194,255,.25) 0 60px, transparent 61px),
+radial-gradient(circle at 80% 30%, rgba(0,194,255,.20) 0 80px, transparent 81px),
+radial-gradient(circle at 50% 80%, rgba(0,194,255,.18) 0 100px, transparent 101px),
+linear-gradient(180deg,#0B1F3A,#0B1F3A 60%,#0A2A4A);
+color:#fff}
+.tower{font-size:58px;line-height:1}
+.waves{font-size:22px;letter-spacing:2px;color:#00C2FF}
 .top{background:#0B1F3A;color:#fff;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
-.page{display:none;padding:12px;padding-bottom:80px}
-.page.show{display:block}
-.card{background:#fff;border:1px solid #E5E5E5;border-radius:12px;padding:11px;margin:8px 0}
+.page{display:none;padding:12px;padding-bottom:80px}.page.show{display:block}
+.card{background:#fff;border:1px solid #E5E5E5;border-radius:12px;padding:11px;margin:8px 0;color:#111}
 input,select,textarea{width:100%;border:1px solid #DDD;padding:11px;border-radius:9px;margin:5px 0;font-size:14px}
 .btn{width:100%;background:#00C2FF;color:#000;border:0;padding:12px;border-radius:11px;font-weight:800;margin-top:7px}
 .btn2{width:100%;background:#fff;border:1px solid #00C2FF;padding:10px;border-radius:11px;margin-top:7px}
 .small{font-size:11px;color:#888;text-align:center;margin-top:5px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.grid2 button{background:#fff;border:1px solid #E5E5E5;border-radius:10px;padding:11px;font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}.grid2 button{background:#fff;border:1px solid #E5E5E5;border-radius:10px;padding:11px;font-size:13px}
 .backBtn{background:none;border:0;font-size:16px;font-weight:800}
-.menu{position:fixed;top:0;left:-260px;width:250px;height:100%;background:#0B1F3A;color:#fff;padding:14px;transition:.3s;z-index:100}
-.menu.open{left:0}
+.menu{position:fixed;top:0;left:-260px;width:250px;height:100%;background:#0B1F3A;color:#fff;padding:14px;transition:.3s;z-index:100}.menu.open{left:0}
 .menu button{width:100%;text-align:left;background:none;border:0;color:#fff;padding:11px 0;border-bottom:1px solid #ffffff22;font-size:14px}
+.keybox{display:flex;align-items:center;gap:10px}.key{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.bronze{background:#CD7F32;color:#fff}.silver{background:#C0C0C0;color:#111}.gold{background:#FFD700;color:#111}
 </style>
 </head>
 <body>
@@ -31,61 +39,80 @@ input,select,textarea{width:100%;border:1px solid #DDD;padding:11px;border-radiu
 <button onclick="go('notify');toggleMenu()">🔔 Notifications</button>
 <button onclick="go('contact');toggleMenu()">📧 Contact Us</button>
 <button onclick="go('wallet');toggleMenu()">🔑 Key Bag</button>
-<button onclick="go('agent');toggleMenu()">🕵️ Agent</button>
 <button onclick="go('affiliate');toggleMenu()">🔗 My Affiliate Link</button>
 <button onclick="logout();toggleMenu()" style="color:#FF6B6B">🚪 Log Out</button>
 <button onclick="toggleMenu()">✕ Close</button>
 <p class="small" style="color:#ffffff88;text-align:left">Admin outside - Different link</p>
 </div>
 
-<div class="top">
-<button onclick="toggleMenu()" style="background:none;border:0;color:#fff;font-size:20px">☰</button>
-<b>📍 iFind</b><span>0 KEYS</span>
-<button onclick="go('sos')" style="background:#E53935;color:#fff;border:0;padding:7px 11px;border-radius:20px;font-weight:800">SOS</button>
+<div class="top"><button onclick="toggleMenu()" style="background:none;border:0;color:#fff;font-size:20px">☰</button><b>📍 iFind</b><span id="topKeys">0 KEYS</span><button onclick="go('sos')" style="background:#E53935;color:#fff;border:0;padding:7px 11px;border-radius:20px;font-weight:800">SOS</button></div>
+
+<!-- WELCOME - PERSONAL / AGENT + SEARCH TOWER BACKGROUND -->
+<div id="p-welcome" class="page show bg-tower" style="text-align:center;padding-top:14px;min-height:100vh">
+<div class="tower">🗼</div>
+<div class="waves">📶 📡 🛰️ 📍</div>
+<p style="font-size:12px;color:#00C2FF;margin:4px 0">GPS • WiFi • Bluetooth • SIM Tower • SMS</p>
+<h1 style="font-size:36px;color:#fff">📍 iFind</h1>
+<p style="color:#cfeeff">Find Your Phone. Find Your People.<br>Search Tower is Watching.</p>
+<div style="font-size:34px;margin:10px 0">🗼 <span style="font-size:20px">📍</span> 🗼 <span style="font-size:20px">📍</span> 🗼</div>
+<p style="font-size:11px;color:#8fb8d8">Towers search • Signals find • Location pinpoint</p>
+<div class="card" style="text-align:left"><b>Who are you?</b><br><span class="small" style="text-align:left">Select to log in</span></div>
+<button class="btn" onclick="loginAs('PERSONAL')">👤 Personal → Log In</button>
+<button class="btn2" onclick="loginAs('AGENT')">🕵️ Agent → Log In</button>
+<p class="small" style="color:#cfeeff">Personal = Ordinary user<br>Agent = Agent Dashboard + All Personal Features + Agent Features</p>
+<div style="font-size:28px;margin-top:12px">📍 🎯 📡 🛰️ 🗼</div>
 </div>
 
-<div id="p-home" class="page show">
-<h3>Home</h3>
-<div class="card" style="background:#0B1F3A;color:#fff"><b>📍 CURRENT LOCATION</b><h2>Wuse 2, Abuja, NG</h2><p style="font-size:12px">Lat 9.0765 • Lon 7.3986 • Pinpoint</p><p style="font-size:12px">🚶 Walking • 4 km/h • 🔋 78% • MTN</p></div>
+<div id="p-home" class="page">
+<h3 id="homeTitle">Home - Personal</h3>
+<div class="card" style="background:#0B1F3A;color:#fff"><b>📍 CURRENT LOCATION</b><h2>Wuse 2, Abuja, NG</h2><p style="font-size:12px">Lat 9.0765 • Lon 7.3986 • Pinpoint</p><p style="font-size:12px">🚶 Walking • 4 km/h • 🔋 78% • MTN • 🗼 Tower: Wuse 2 Tower</p></div>
 <div class="card"><b>📱 YOUR DEVICE</b><br>Tecno Spark 10 • Activated ✓<br><span class="small" style="text-align:left">Code: IF-4821-9073 • Name: KALU-PHONE • PIN: ••••••</span></div>
 <div class="grid2"><button onclick="go('livefeed')">📡 Live Feed</button><button onclick="go('myloc')">📍 My Location</button><button onclick="go('trackme')">👀 Track Me</button><button onclick="go('errand')">📩 Errand</button><button onclick="go('chat')">💬 Chat</button><button onclick="go('wallet')">🔑 Key Bag</button></div>
+<div id="agentExtra" style="display:none"><div class="card" style="background:#FFF3CD"><b>🕵️ AGENT ONLY</b><br>Track Lost Phone • Register Phone • Sell Keys • History</div><div class="grid2"><button onclick="go('agenttrack')">🔍 Track Lost Phone</button><button onclick="go('agentreg')">📱 Register Phone</button><button onclick="go('agentsell')">🔑 Sell Keys</button><button onclick="go('agenthist')">📜 History</button></div></div>
 <div class="card"><b>🛡️ SAFETY</b><br>SOS • SIM Alert • Ring/Lock • Geofence • Battery • Timeline • Last Seen</div>
-<button class="btn" onclick="installPWA()">📲 Install iFind - No Play Store</button>
 </div>
 
-<div id="p-feedback" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>💬 Feedback</h3><textarea id="fbText" rows="4" placeholder="Type feedback..."></textarea><button class="btn" onclick="sendFeedback()">Send →</button><p class="small" id="fbMsg"></p></div>
-<div id="p-notify" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>🔔 Notifications</h3><div class="card"><b>📢 Admin</b><br>Welcome to iFind. Keep PIN secret.</div><div class="card"><b>🔋 Battery Low</b><br>10% - Last: Wuse 2</div></div>
-<div id="p-contact" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>📧 Contact Us</h3><input id="ctSub" placeholder="Subject"><textarea id="ctMsg" rows="4" placeholder="Type message..."></textarea><button class="btn" onclick="contactUs()">Email iFind →</button></div>
+<div id="p-errand" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>📩 Errand</h3>
+<div class="card"><b>1. What to send?</b><br>
+<label class="small" style="text-align:left">🎥 Record Live Video</label><input type="file" accept="video/*" capture="user">
+<label class="small" style="text-align:left">📁 Upload Video from Gallery</label><input type="file" accept="video/*">
+<label class="small" style="text-align:left">🎤 Record / Upload Audio</label><input type="file" accept="audio/*">
+<label class="small" style="text-align:left">✍️ Type Text</label><textarea rows="3" placeholder="Type text..."></textarea>
+<label class="small" style="text-align:left">📎 Upload File</label><input type="file"></div>
+<div class="card"><b>2. When?</b><br><input type="datetime-local"></div>
+<div class="card"><b>3. Who?</b><br><input placeholder="Recipient Unique Code"><input placeholder="Recipient Phone"></div>
+<button class="btn" onclick="alert('Errand scheduled')">Send Errand →</button></div>
 
 <div id="p-wallet" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>🔑 Key Bag</h3>
-<div class="card"><b>🥉 Bronze Key</b><br>Basic - 1 Tracking<br><span class="small" style="text-align:left">Value: To be assigned</span><button class="btn2" onclick="alert('Bronze - Buy')">Get Bronze</button></div>
-<div class="card"><b>🥈 Silver Key</b><br>Medium - Tracking + Errand + Geofence<br><span class="small" style="text-align:left">Value: To be assigned</span><button class="btn2" onclick="alert('Silver - Buy')">Get Silver</button></div>
-<div class="card"><b>🥇 Gold Key</b><br>Premium - All Features + SOS + Agent<br><span class="small" style="text-align:left">Value: To be assigned</span><button class="btn2" onclick="alert('Gold - Buy')">Get Gold</button></div>
+<div class="card"><div class="keybox"><div class="key bronze">🔑</div><div><b>Bronze Key</b><br>Basic - 1 Tracking<br><span class="small" style="text-align:left">Value: To be assigned</span></div></div><button class="btn2" onclick="alert('Bronze - Buy')">Get Bronze</button></div>
+<div class="card"><div class="keybox"><div class="key silver">🔑</div><div><b>Silver Key</b><br>Medium - Tracking + Errand + Geofence<br><span class="small" style="text-align:left">Value: To be assigned</span></div></div><button class="btn2" onclick="alert('Silver - Buy')">Get Silver</button></div>
+<div class="card"><div class="keybox"><div class="key gold">🔑</div><div><b>Gold Key</b><br>Premium - All + SOS + Agent<br><span class="small" style="text-align:left">Value: To be assigned</span></div></div><button class="btn2" onclick="alert('Gold - Buy')">Get Gold</button></div>
 </div>
 
-<div id="p-agent" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>🕵️ Agent</h3><div class="card">Track lost phone.<br>Need: Name + Number + Code + Code Name + PIN.<br>PIN never saved. 1 KEY per tracking.</div>
-<input placeholder="Owner Full Name"><input placeholder="Lost Number +234"><input placeholder="Unique Code IF-..."><input placeholder="Code Name"><input placeholder="Device / IMEI - Optional"><input placeholder="6-Digit PIN - Owner types" type="password"><button class="btn" onclick="alert('PIN checked live - If correct, location shows - PIN deleted')">Activate Tracking →</button></div>
-
-<div id="p-affiliate" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>🔗 My Affiliate Link</h3><div class="card">Share link. New user registers via link → Your Key Bag gets KEYS.<br><br><b>https://okwarakalu.github.io/iFIND/?ref=KALU-PHONE</b><br><button class="btn" onclick="copyAff()">Copy Link</button><p class="small" id="affMsg"></p></div></div>
-
-<div id="p-livefeed" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>📡 Live Feed</h3><div class="card">Private only. Code holders only.<button class="btn2" onclick="alert('Live Feed ON')">Turn ON</button></div></div>
-<div id="p-myloc" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>📍 My Location</h3><div class="card">Confirm now OR set future. E.g. Nasarawa → Apo, Abuja. Alert on arrival.<button class="btn" onclick="alert('Location set')">Set Location →</button></div></div>
-<div id="p-trackme" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>👀 Track Me</h3><div class="card">Permit at will. OFF at will.<br><br>Mama - ON <button onclick="alert('OFF')">OFF</button><br><br>Agent - ON <button onclick="alert('OFF')">OFF</button></div></div>
-<div id="p-errand" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>📩 Errand</h3><div class="card">Video / Audio / Text / File + Time + Code. Delivers exact time, even offline.<button class="btn" onclick="alert('Errand scheduled')">Schedule →</button></div></div>
-<div id="p-chat" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>💬 Chat</h3><div class="card">Text, Voice, Files, Video. Any distance, iFind installed.</div></div>
-<div id="p-sos" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>🆘 SOS</h3><div class="card">1 click sends location + voice to Track Me list.<button class="btn" style="background:#E53935;color:#fff" onclick="alert('SOS SENT')">SEND SOS NOW</button></div></div>
+<div id="p-agenttrack" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>🔍 Agent - Track Lost Phone</h3><div class="card">Need: Name + Number + Code + Code Name + PIN. PIN never saved. 1 KEY per tracking.</div><input placeholder="Owner Full Name"><input placeholder="Lost Number +234"><input placeholder="Unique Code IF-..."><input placeholder="Code Name"><input placeholder="Device / IMEI - Optional"><input placeholder="6-Digit PIN - Owner types" type="password"><button class="btn" onclick="alert('PIN checked live - Location shows - PIN deleted')">Activate →</button></div>
+<div id="p-agentreg" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>📱 Agent - Register Phone</h3><input placeholder="Owner Name"><input placeholder="Phone Number"><input placeholder="Device Type"><button class="btn" onclick="alert('Phone registered')">Register →</button></div>
+<div id="p-agentsell" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>🔑 Agent - Sell Keys</h3><div class="card">Admin sets Agent price. Agent adds profit.</div><button class="btn" onclick="alert('Sell Keys')">Sell →</button></div>
+<div id="p-agenthist" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>📜 Agent - History</h3><div class="card">Today - Tracked KALU-PHONE - Wuse 2 - 1 KEY deducted - PIN NOT saved ✓</div></div>
+<div id="p-feedback" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>💬 Feedback</h3><textarea id="fbText" rows="4" placeholder="Type feedback..."></textarea><button class="btn" onclick="sendFeedback()">Send →</button><p class="small" id="fbMsg"></p></div>
+<div id="p-notify" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>🔔 Notifications</h3><div class="card"><b>📢 Admin</b><br>Welcome to iFind. Keep PIN secret.</div></div>
+<div id="p-contact" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>📧 Contact Us</h3><input id="ctSub" placeholder="Subject"><textarea id="ctMsg" rows="4" placeholder="Type message..."></textarea><button class="btn" onclick="contactUs()">Email iFind →</button></div>
+<div id="p-affiliate" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>🔗 My Affiliate Link</h3><div class="card">Share link. New user registers → Key Bag gets KEYS.<br><br><b>https://okwarakalu.github.io/iFIND/?ref=KALU-PHONE</b><br><button class="btn" onclick="copyAff()">Copy Link</button><p class="small" id="affMsg"></p></div></div>
+<div id="p-livefeed" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>📡 Live Feed</h3><div class="card">Private only.<button class="btn2" onclick="alert('Live Feed ON')">Turn ON</button></div></div>
+<div id="p-myloc" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>📍 My Location</h3><div class="card">Confirm now OR set future. Alert on arrival.<button class="btn" onclick="alert('Location set')">Set →</button></div></div>
+<div id="p-trackme" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>👀 Track Me</h3><div class="card">Permit at will. OFF at will.<br><br>Mama - ON <button onclick="alert('OFF')">OFF</button></div></div>
+<div id="p-chat" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>💬 Chat</h3><div class="card">Text, Voice, Files, Video. Any distance.</div></div>
+<div id="p-sos" class="page"><button class="backBtn" onclick="back()">← Back</button><h3>🆘 SOS</h3><div class="card">1 click sends location + voice.<button class="btn" style="background:#E53935;color:#fff" onclick="alert('SOS SENT')">SEND SOS NOW</button></div></div>
 
 <script>
-let hist=['home'];
-function go(id){hist.push(id);document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));var e=document.getElementById('p-'+id);if(e)e.classList.add('show');window.scrollTo(0,0);history.pushState({page:id},'','?p='+id)}
+let hist=['welcome'];
+function go(id){hist.push(id);document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));var e=document.getElementById('p-'+id);if(e)e.classList.add('show');window.scrollTo(0,0)}
 function back(){if(hist.length>1){hist.pop();let prev=hist[hist.length-1];document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById('p-'+prev).classList.add('show')}else{go('home')}}
-window.onpopstate=function(e){back()};
 function toggleMenu(){document.getElementById('sideMenu').classList.toggle('open')}
+function loginAs(t){document.getElementById('homeTitle').textContent=t==='AGENT'?'Home - Agent Dashboard':'Home - Personal';document.getElementById('agentExtra').style.display=t==='AGENT'?'block':'none';document.getElementById('topKeys').textContent=t==='AGENT'?'AGENT':'0 KEYS';go('home');if(t==='AGENT')alert('Agent Login - Locked Dashboard')}
 function sendFeedback(){var t=document.getElementById('fbText').value;if(!t)return alert('Type feedback first');document.getElementById('fbMsg').textContent='✅ Sent to Admin.';document.getElementById('fbText').value=''}
 function contactUs(){var s=document.getElementById('ctSub').value||'Message';var m=document.getElementById('ctMsg').value||'Hello iFind';window.location.href='mailto:support@ifind.app?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(m)}
 function copyAff(){navigator.clipboard.writeText('https://okwarakalu.github.io/iFIND/?ref=KALU-PHONE');document.getElementById('affMsg').textContent='✅ Link copied.'}
-function logout(){if(confirm('Log out?')){alert('Logged out. Device stays registered.');go('home')}}
-function installPWA(){alert('Android Chrome: Menu -> Add to Home Screen -> Install\n\niPhone Safari: Share -> Add to Home Screen')}
+function logout(){if(confirm('Log out?')){go('welcome')}}
 </script>
 </body>
-                                                                                                                                                         </html>
+                                     </html>
