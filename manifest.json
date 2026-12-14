@@ -1,1 +1,30 @@
-
+{
+  "name": "iFind - Find Your Phone. Find Your People.",
+  "short_name": "iFind",
+  "description": "High Tech Tracking System - Find Your Phone. Find Your People.",
+  "start_url": "/iFIND/index.html",
+  "display": "standalone",
+  "background_color": "#020A18",
+  "theme_color": "#007AFF",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
