@@ -1,1 +1,104 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iFind — Super Admin Control Room</title>
+<meta name="theme-color" content="#007AFF">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#020A18;font-family:Inter, Arial, sans-serif;color:#fff}
+  .app{max-width:430px;margin:0 auto;min-height:100vh;background:#020A18;padding-bottom:24px}
+  .topline{height:3px;background:linear-gradient(90deg,#D4AF37,#FFD700,#D4AF37)}
+  .header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid rgba(212,175,55,.4);background:#071A3A}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+  .brand b{font-size:20px}.brand small{display:block;font-size:9px;letter-spacing:1.5px;color:#FFD700;font-weight:700}
+  .card{margin:14px 20px 0;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:12px;padding:16px}
+  .card h3{font-size:13px;letter-spacing:1px;color:#FFD700}
+  .card p{font-size:12.5px;color:#A9BDD6;line-height:1.55;margin-top:6px}
+  label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}
+  input,select,textarea{width:100%;padding:13px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#071A3A;color:#fff;font-size:14px}
+  .btn{width:100%;padding:14px;border-radius:10px;border:0;background:#D4AF37;color:#000;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
+  .btnG{width:100%;padding:14px;border-radius:10px;border:0;background:#00A66A;color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
+  .btnR{width:100%;padding:14px;border-radius:10px;border:0;background:#D32F2F;color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
+  .btn2{width:100%;padding:13px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+  .tx{border:1px solid rgba(212,175,55,.4);background:rgba(212,175,55,.06);border-radius:10px;padding:12px;margin-top:10px}
+  .tx b{font-size:14px}.tx p{font-size:12.5px;color:#A9BDD6;line-height:1.5;margin-top:4px}
+  .stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+  .st{border:1px solid rgba(255,255,255,.15);background:#071A3A;border-radius:10px;padding:10px;text-align:center}.st b{font-size:16px}.st small{display:block;font-size:10px;color:#A9BDD6;margin-top:3px}
+  .chatbox{background:#071A3A;border-radius:10px;padding:12px;min-height:110px;margin-top:10px}
+  .msg{padding:9px 11px;border-radius:10px;margin:7px 0;font-size:13.5px;line-height:1.5;max-width:92%}
+  .me{background:#D4AF37;color:#000;margin-left:auto}.other{background:#1A2A4A}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:99;align-items:flex-end;justify-content:center}
+  .overlay.show{display:flex}
+  .popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #FFD700;border-radius:20px 20px 0 0;padding:22px 20px 26px;text-align:center}
+  .pop-logo{width:68px;height:68px;border-radius:16px;object-fit:cover;margin:0 auto;display:block}
+  .popup h2{font-size:20px;margin-top:12px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
+  .pop-btn{width:100%;padding:14px;border-radius:10px;border:0;background:#D4AF37;color:#000;font-size:15px;font-weight:800;cursor:pointer;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="app"><div class="topline"></div>
+<div class="header"><div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>SUPER ADMIN CONTROL ROOM</small></div></div></div>
+<div class="card" id="loginCard"><h3>SUPER ADMIN LOGIN</h3><p>Access Password: 124680 — Can be edited by Super Admin.</p><label>Super Admin Access Password</label><input type="password" id="superPass" placeholder="Enter 124680"><button class="btn" onclick="superLogin()">ENTER CONTROL ROOM →</button></div>
+<div id="mainSuper" style="display:none"><div class="card"><h3>SUPER ADMIN — FULL CONTROL</h3><p>You see everything Sub Admin does — Notified + Updated. You edit Prices + Values + Approved Account + Passwords. All records remain.</p>
+<p><b style="color:#fff">Pending: <span id="pendingCount2">2</span> | Approved: <span id="approvedCount2">0</span> | Sub Admin Actions: <span id="subActions">0</span></b></p></div>
+<div class="card"><h3>TRACKED PHONES — LIVE RECORD</h3><p>Both dashboards see tracked phones. Updated: Today / This Week / Total / Found / Not Found.</p>
+<div class="stat"><div class="st"><b>5</b><small>TODAY</small></div><div class="st"><b>18</b><small>THIS WEEK</small></div><div class="st"><b>142</b><small>TOTAL</small></div></div>
+<div class="stat"><div class="st"><b style="color:#22C07A">4</b><small>FOUND</small></div><div class="st"><b style="color:#FF5252">1</b><small>NOT FOUND</small></div><div class="st"><b>● LIVE</b><small>TRACKING NOW</small></div></div></div>
+<div class="card"><h3>EDIT — KEY PRICES + VALUES + TASKS</h3><p>Set how many trackings each key can perform. When value finishes, key disappears.</p>
+<label>Bronze — Price (₦) + Value (Trackings)</label><input id="prBronze" placeholder="e.g. 2000"><input id="valBronze" placeholder="e.g. 1 Tracking">
+<label>Silver — Price (₦) + Value</label><input id="prSilver" placeholder="e.g. 5000"><input id="valSilver" placeholder="e.g. 2 Trackings">
+<label>Gold — Price (₦) + Value</label><input id="prGold" placeholder="e.g. 10000"><input id="valGold" placeholder="e.g. 4 Trackings">
+<label>Diamond — Price (₦) + Value</label><input id="prDiamond" placeholder="e.g. 20000"><input id="valDiamond" placeholder="e.g. 6 Trackings">
+<label>Daily / Weekly / Monthly — Price + Tasks</label><input id="prDaily" placeholder="Daily — Price + Tasks"><input id="prWeekly" placeholder="Weekly — Price + Tasks"><input id="prMonthly" placeholder="Monthly — Price + Tasks">
+<button class="btn" onclick="savePrices()">💾 SAVE PRICES + VALUES → Applies to Key Shop</button></div>
+<div class="card"><h3>EDIT — iFIND APPROVED KEY AGENT ACCOUNT</h3><p>What users copy in Key Shop to pay.</p>
+<label>Account Name</label><input id="accName" placeholder="e.g. iFIND Approved Key Agent">
+<label>Account Number</label><input id="accNum" placeholder="e.g. 0000000000">
+<label>Bank</label><input id="accBank" placeholder="e.g. Bank Name">
+<button class="btn" onclick="saveAccount()">💾 SAVE APPROVED ACCOUNT → Applies to Key Shop</button></div>
+<div class="card"><h3>EDIT — CONTROL ROOM PASSWORDS</h3><p>Super Admin can edit both passwords.</p>
+<label>Sub Admin Password (Current: 123456)</label><input id="newSubPass" placeholder="Enter new Sub Admin password">
+<label>Super Admin Password (Current: 124680)</label><input id="newSuperPass" placeholder="Enter new Super Admin password">
+<button class="btn" onclick="savePasswords()">💾 SAVE PASSWORDS</button></div><div class="card"><h3>ALL TRANSACTIONS — CONFIRM / REJECT</h3>
+<div class="tx"><b>Mary Okwara — GOLD KEY</b><p>Registered Name: Mary Okwara<br>Recharge PIN: 8842-9910<br>Type: User<br>Choice: GOLD KEY — 4 Trackings<br>Receipt: Uploaded ✓ — Remains<br>Status: <span id="st1">PENDING</span></p>
+<button class="btnG" onclick="confirmTx2('st1','Mary Okwara — GOLD KEY')">✓ CONFIRM — CREDIT KEY BAG</button>
+<button class="btnR" onclick="rejectTx2('st1')">✕ REJECT</button></div>
+<div class="tx"><b>John Agent — AG-1234 — DIAMOND KEY</b><p>Registered Name: John Agent<br>Agent ID: AG-1234<br>Recharge PIN: 2210-5531<br>Type: Agent<br>Choice: DIAMOND KEY — 6 Trackings<br>Receipt: Uploaded ✓ — Remains<br>Status: <span id="st2">PENDING</span></p>
+<button class="btnG" onclick="confirmTx2('st2','John Agent — DIAMOND KEY')">✓ CONFIRM — CREDIT KEY BAG</button>
+<button class="btnR" onclick="rejectTx2('st2')">✕ REJECT</button></div>
+</div>
+<div class="card"><h3>AGENTS — BAN / RESTORE — SUPER ADMIN ONLY</h3><p>Banned = Restricted, NOT deleted. Account cannot carry out functions. Restore = Works again.</p>
+<div class="tx" id="ag1"><b>John Agent — AG-1234</b><p>Status: <span id="ag1St" style="color:#22C07A">ACTIVE</span><br>Key Bag: 1 Diamond Key — 6 left</p><button class="btnR" onclick="banAgent('ag1St')">🚫 BAN AGENT — RESTRICT</button></div>
+<div class="tx" id="ag2"><b>Peter Agent — AG-5678</b><p>Status: <span id="ag2St" style="color:#FF5252">BANNED — Restricted</span><br>Cannot carry out functions. Not deleted.</p><button class="btnG" onclick="restoreAgent('ag2St')">✓ RESTORE AGENT</button></div></div>
+<div class="card"><h3>💬 FEEDBACK — USERS + AGENTS — SUPER ADMIN ONLY</h3><p>Feedback appears ONLY here. Sub Admin does NOT see feedback.</p>
+<div class="tx"><b>Mary Okwara — User</b><p>"iFind found my phone fast. Thank you!" — 10 mins ago</p></div>
+<div class="tx"><b>John Agent — AG-1234</b><p>"Please approve my Diamond Key, customers waiting." — 5 mins ago</p></div>
+<label>Reply to Feedback</label><input id="fbReply" placeholder="Type reply..."><button class="btn" onclick="replyFb()">SEND REPLY →</button></div>
+<div class="card"><h3>💬 CHAT PORTAL — SUPER ↔ SUB ADMIN</h3><p>Text + Files. Your reply reflects in Sub Admin Portal.</p>
+<div class="chatbox" id="chatBox2"><div class="msg other">Sub Admin: Done, confirmed. Registry updated.</div><div class="msg me">Super Admin: Good. Check Diamond Key for John.</div></div>
+<label>Send Message to Sub Admin</label><input id="chatInput2" placeholder="Type message to Sub Admin...">
+<input type="file" id="chatFile2" style="margin-top:8px">
+<button class="btn" onclick="sendChat2()">SEND MESSAGE →</button>
+<button class="btn2" onclick="sendFile2()">📁 SEND FILE TO SUB ADMIN</button></div>
+<div class="card"><h3>REGISTRY — REMAINS FOREVER</h3><div id="registry2"><p>— Registry remains here —</p></div></div></div></div>
+<script>
+  function showMsg(t,x){document.getElementById('msgTitle').textContent=t;document.getElementById('msgText').textContent=x;document.getElementById('msgPopup').classList.add('show')}
+  function closeMsg(){document.getElementById('msgPopup').classList.remove('show')}
+  function superLogin(){var p=document.getElementById('superPass').value;if(p!=='124680'){showMsg('Wrong Password','Enter Super Admin Access Password 124680.');return}document.getElementById('loginCard').style.display='none';document.getElementById('mainSuper').style.display='block';showMsg('Welcome Super Admin','Full Control Room active. You see all Sub Admin actions.');}
+  function savePrices(){showMsg('Prices + Values Saved','Bronze / Silver / Gold / Diamond + Daily / Weekly / Monthly saved. Key Shop updated. Key values — how many trackings each key performs — now active.');}
+  function saveAccount(){var n=document.getElementById('accName').value||'iFIND Approved Key Agent';var num=document.getElementById('accNum').value||'0000000000';var b=document.getElementById('accBank').value||'Bank';showMsg('Approved Account Saved','Account: '+n+' | '+num+' | '+b+' — Now shows in Key Shop for users to copy.');}
+  function savePasswords(){var s=document.getElementById('newSubPass').value;var sp=document.getElementById('newSuperPass').value;if(!s&&!sp){showMsg('Password Needed','Enter new Sub Admin password and/or new Super Admin password.');return}showMsg('Passwords Updated','Sub Admin + Super Admin passwords updated by Super Admin.');}
+  function confirmTx2(stId,name){document.getElementById(stId).textContent='CONFIRMED ✓ — KEY BAG CREDITED';document.getElementById(stId).style.color='#22C07A';var p=parseInt(document.getElementById('pendingCount2').textContent);document.getElementById('pendingCount2').textContent=Math.max(0,p-1);var a=parseInt(document.getElementById('approvedCount2').textContent);document.getElementById('approvedCount2').textContent=a+1;document.getElementById('registry2').innerHTML+='<div class="tx"><b>'+name+' — CONFIRMED by Super Admin</b><p>Key Bag credited. Receipt + Name + Recharge PIN remain. Time: '+new Date().toLocaleString()+'</p></div>';showMsg('Confirmed — Key Bag Credited',name+' — Key Bag credited. Sub Admin will also see this update. Registry remains.');}
+  function rejectTx2(stId){document.getElementById(stId).textContent='REJECTED ✕ — NO CREDIT';document.getElementById(stId).style.color='#FF5252';document.getElementById('registry2').innerHTML+='<div class="tx"><b>Rejected — Record Remains</b><p>Rejected at '+new Date().toLocaleString()+'. Receipt remains.</p></div>';showMsg('Rejected','No credit. Sub Admin notified. Record remains.');}
+  function banAgent(id){document.getElementById(id).textContent='BANNED — Restricted';document.getElementById(id).style.color='#FF5252';showMsg('Agent Banned','Agent restricted — NOT deleted. Account cannot carry out functions. You can Restore anytime.');}
+  function restoreAgent(id){document.getElementById(id).textContent='ACTIVE';document.getElementById(id).style.color='#22C07A';showMsg('Agent Restored','Agent restored. Can carry out functions again.');}
+  function replyFb(){var v=document.getElementById('fbReply').value.trim();if(!v){showMsg('Reply Needed','Type reply to feedback.');return}showMsg('Reply Sent','Reply sent to User / Agent. Feedback remains.');document.getElementById('fbReply').value='';}
+  function sendChat2(){var v=document.getElementById('chatInput2').value.trim();if(!v){showMsg('Message Needed','Type message to Sub Admin.');return}document.getElementById('chatBox2').innerHTML+='<div class="msg me">Super Admin: '+v+' — Sent to Sub Admin ✓</div>';document.getElementById('chatInput2').value='';showMsg('Message Sent','Message reflected in Sub Admin Portal.');}
+  function sendFile2(){if(!document.getElementById('chatFile2').files.length){showMsg('File Needed','Choose file to send to Sub Admin.');return}document.getElementById('chatBox2').innerHTML+='<div class="msg me">Super Admin: 📁 File sent to Sub Admin ✓ — '+document.getElementById('chatFile2').files[0].name+'</div>';showMsg('File Sent','File reflected in Sub Admin Portal.');}
+</script>
+</body>
+</html>
+<div class="overlay" id="msgPopup"><div class="popup"><img class="pop-logo" src="icon-192.png" alt="iFind"><h2 id="msgTitle">iFind</h2><p id="msgText">Message</p><button class="pop-btn" onclick="closeMsg()">CLOSE</button></div></div>
