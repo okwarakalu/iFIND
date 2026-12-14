@@ -4,126 +4,112 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>iFind — Control Room</title>
-<meta name="theme-color" content="#007AFF">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:#020A18;font-family:Inter, Arial, sans-serif;color:#fff}
-  .app{max-width:430px;margin:0 auto;min-height:100vh;background:#020A18;padding-bottom:24px}
-  .topline{height:3px;background:linear-gradient(90deg,#D4AF37,#FFD700,#D4AF37)}
-  .header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid rgba(212,175,55,.4);background:#071A3A}
-  .brand{display:flex;align-items:center;gap:11px}
-  .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover}
-  .brand b{font-size:20px}.brand small{display:block;font-size:9px;letter-spacing:1.5px;color:#FFD700;font-weight:700}
-  .card{margin:14px 20px 0;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:12px;padding:16px}
-  .card h3{font-size:13px;letter-spacing:1px;color:#FFD700}
-  .card p{font-size:12.5px;color:#A9BDD6;line-height:1.55;margin-top:6px}
+  .app{max-width:430px;margin:0 auto;min-height:100vh;background:#020A18;padding-bottom:20px}
+  .topline{height:3px;background:linear-gradient(90deg,#00DCFF,#007AFF,#00DCFF)}
+  .header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.35)}
+  .brand b{font-size:20px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#00DCFF;font-weight:800}
+  .back{color:#fff;text-decoration:none;font-size:12px;font-weight:700;border:1px solid rgba(0,220,255,.5);padding:7px 10px;border-radius:6px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px 0}
+  .tab{padding:14px;border-radius:8px;border:1px solid rgba(0,220,255,.4);background:rgba(0,220,255,.06);color:#fff;cursor:pointer;text-align:center}
+  .tab.active{border-color:#00DCFF;background:rgba(0,220,255,.18);box-shadow:0 0 14px rgba(0,220,255,.4)}
+  .tab b{display:block;font-size:14px}.tab small{font-size:11px;color:#A9BDD6}
+  .card{margin:14px 16px 0;border:1px solid rgba(0,220,255,.4);background:rgba(4,22,48,.85);border-radius:8px;padding:16px}
+  .card h3{font-size:12px;letter-spacing:1px;color:#00DCFF}.card p{font-size:12.5px;color:#A9BDD6;line-height:1.55;margin-top:6px}
   label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}
-  input,select,textarea{width:100%;padding:13px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#071A3A;color:#fff;font-size:14px}
-  .btn{width:100%;padding:14px;border-radius:10px;border:0;background:#D4AF37;color:#000;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
-  .btnG{width:100%;padding:14px;border-radius:10px;border:0;background:#00A66A;color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
-  .btnR{width:100%;padding:14px;border-radius:10px;border:0;background:#D32F2F;color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
-  .btn2{width:100%;padding:13px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
-  .tx{border:1px solid rgba(212,175,55,.4);background:rgba(212,175,55,.06);border-radius:10px;padding:12px;margin-top:10px}
-  .tx b{font-size:14px}.tx p{font-size:12.5px;color:#A9BDD6;line-height:1.5;margin-top:4px}
-  .receipt{width:100%;height:120px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#071A3A;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:#A9BDD6;margin-top:10px;padding:10px}
-  .photo{width:100%;height:130px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#071A3A;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:#A9BDD6;margin-top:10px;padding:10px}
-  .stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
-  .st{border:1px solid rgba(255,255,255,.15);background:#071A3A;border-radius:10px;padding:10px;text-align:center}.st b{font-size:16px}.st small{display:block;font-size:10px;color:#A9BDD6;margin-top:3px}
-  .chatbox{background:#071A3A;border-radius:10px;padding:12px;min-height:100px;margin-top:10px}
-  .msg{padding:9px 11px;border-radius:10px;margin:7px 0;font-size:13.5px;line-height:1.5;max-width:92%}
-  .me{background:#D4AF37;color:#000;margin-left:auto}.other{background:#1A2A4A}
-  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:99;align-items:flex-end;justify-content:center}
+  input{width:100%;padding:13px 12px;border-radius:6px;border:1px solid rgba(0,220,255,.4);background:#071A3A;color:#fff;font-size:15px;outline:none}
+  .btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:linear-gradient(180deg,#007AFF,#0047B3);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px}
+  .btnG{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:linear-gradient(180deg,#00A66A,#007A4A);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
+  .btnR{width:100%;padding:13px;border-radius:6px;border:1px solid #FF4444;background:rgba(255,68,68,.15);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+  .row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(0,220,255,.15);font-size:13.5px}
+  .row:last-child{border-bottom:0}.row span{color:#A9BDD6}.row b{text-align:right}
+  .hidden{display:none}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;align-items:flex-end;justify-content:center}
   .overlay.show{display:flex}
-  .popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #FFD700;border-radius:20px 20px 0 0;padding:22px 20px 26px;text-align:center}
-  .pop-logo{width:68px;height:68px;border-radius:16px;object-fit:cover;margin:0 auto;display:block}
-  .popup h2{font-size:20px;margin-top:12px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
-  .pop-btn{width:100%;padding:14px;border-radius:10px;border:0;background:#D4AF37;color:#000;font-size:15px;font-weight:800;cursor:pointer;margin-top:14px}
+  .popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #00DCFF;border-radius:16px 16px 0 0;padding:22px 16px 26px;text-align:center}
+  .popup h2{font-size:21px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
+  .pop-btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:#007AFF;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}
 </style>
 </head>
 <body>
-<div class="app"><div class="topline"></div>
-<div class="header"><div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>CONTROL ROOM</small></div></div></div>
-<div class="card" id="loginCard"><h3>LOGIN — CONTROL ROOM</h3><p>Enter your Name + Password to enter.</p>
-<label>Your Name</label><input id="loginName" placeholder="Type any name — e.g. Kalu">
-<label>Password</label><input type="password" id="loginPass" placeholder="Enter password">
-<button class="btn" onclick="doLogin()">ENTER →</button></div>
-<div id="mainArea" style="display:none">
-<div class="card"><h2 id="welcomeText">Welcome</h2><p>Full control. You see all actions + all records.</p></div><div class="card"><h3>DASHBOARD</h3><p><b style="color:#fff">Pending: <span id="pendingCount2">2</span> | Approved: <span id="approvedCount2">0</span> | Other Admin Actions: <span id="subActions">0</span></b></p></div>
-<div class="card"><h3>TRACKED PHONES — LIVE RECORD</h3>
-<div class="stat"><div class="st"><b>5</b><small>TODAY</small></div><div class="st"><b>18</b><small>THIS WEEK</small></div><div class="st"><b>142</b><small>TOTAL</small></div></div>
-<div class="stat"><div class="st"><b style="color:#22C07A">4</b><small>FOUND</small></div><div class="st"><b style="color:#FF5252">1</b><small>NOT FOUND</small></div><div class="st"><b>● LIVE</b><small>TRACKING NOW</small></div></div></div>
-<div class="card"><h3>EDIT — KEY PRICES + VALUES + TASKS</h3>
-<label>Bronze — Price + Value</label><input id="prBronze" placeholder="e.g. 2000"><input id="valBronze" placeholder="e.g. 1 Tracking">
-<label>Silver — Price + Value</label><input id="prSilver" placeholder="e.g. 5000"><input id="valSilver" placeholder="e.g. 2 Trackings">
-<label>Gold — Price + Value</label><input id="prGold" placeholder="e.g. 10000"><input id="valGold" placeholder="e.g. 4 Trackings">
-<label>Diamond — Price + Value</label><input id="prDiamond" placeholder="e.g. 20000"><input id="valDiamond" placeholder="e.g. 6 Trackings">
-<label>Daily / Weekly / Monthly — Price + Tasks</label><input id="prDaily" placeholder="Daily — Price + Tasks"><input id="prWeekly" placeholder="Weekly — Price + Tasks"><input id="prMonthly" placeholder="Monthly — Price + Tasks">
-<button class="btn" onclick="savePrices()">💾 SAVE PRICES + VALUES → Applies to Key Shop</button></div>
-<div class="card"><h3>EDIT — APPROVED KEY AGENT ACCOUNT</h3>
-<label>Account Name</label><input id="accName" placeholder="e.g. iFIND Approved Key Agent">
-<label>Account Number</label><input id="accNum" placeholder="e.g. 0000000000">
-<label>Bank</label><input id="accBank" placeholder="e.g. Bank Name">
-<button class="btn" onclick="saveAccount()">💾 SAVE APPROVED ACCOUNT → Applies to Key Shop</button></div>
-<div class="card"><h3>EDIT — CONTROL ROOM PASSWORDS</h3>
-<label>Other Control Room Password (Current: 123456)</label><input id="newSubPass" placeholder="Enter new password for other control room">
-<label>This Control Room Password (Current: 124680)</label><input id="newSuperPass" placeholder="Enter new password for this control room">
-<button class="btn" onclick="savePasswords()">💾 SAVE PASSWORDS</button></div><div class="card"><h3>ALL TRANSACTIONS — CONFIRM / REJECT</h3>
-<div class="tx"><b>Mary Okwara — GOLD KEY</b><p>Registered Name: Mary Okwara<br>Recharge PIN: 8842-9910<br>Type: User<br>Choice: GOLD KEY — 4 Trackings<br>Status: <span id="st1">PENDING</span></p>
-<div class="receipt">🧾 PAYMENT RECEIPT — VISIBLE<br>Mary Okwara — GOLD KEY<br>Tap to enlarge — Receipt remains stored</div>
-<label>Reason for Rejection (User will see this)</label><textarea id="rej1" rows="2" placeholder="Type reason for rejection"></textarea>
-<button class="btnG" onclick="confirmTx2('st1','Mary Okwara — GOLD KEY')">✓ CONFIRM — CREDIT KEY BAG</button>
-<button class="btnR" onclick="rejectTx2('st1','rej1')">✕ REJECT — SEND REASON</button></div>
-<div class="tx"><b>John Agent — AG-1234 — DIAMOND KEY</b><p>Registered Name: John Agent<br>Agent ID: AG-1234<br>Recharge PIN: 2210-5531<br>Type: Agent<br>Choice: DIAMOND KEY — 6 Trackings<br>Status: <span id="st2">PENDING</span></p>
-<div class="receipt">🧾 PAYMENT RECEIPT — VISIBLE<br>John Agent — DIAMOND KEY<br>Tap to enlarge</div>
-<label>Reason for Rejection (Agent will see this)</label><textarea id="rej2" rows="2" placeholder="Type reason for rejection"></textarea>
-<button class="btnG" onclick="confirmTx2('st2','John Agent — DIAMOND KEY')">✓ CONFIRM — CREDIT KEY BAG</button>
-<button class="btnR" onclick="rejectTx2('st2','rej2')">✕ REJECT — SEND REASON</button></div>
-</div>
-<div class="card"><h3>👥 ALL iFIND KEY AGENTS — REGISTERED + VERIFIED + APPROVED</h3><p>Tap agent to view all photos + documents. You can View + Save + Download.</p>
-<div class="tx" onclick="showAgent('John Agent','AG-1234','APPROVED')"><b>John Agent — AG-1234 — APPROVED ✓</b><p>Tap to view Selfie + Holding ID + Valid ID + 2 Referees</p><button class="btn2">👁 VIEW AGENT DETAILS →</button></div>
-<div class="tx" onclick="showAgent('Peter Agent','AG-5678','REGISTERED — WAITING APPROVAL')"><b>Peter Agent — AG-5678 — REGISTERED — WAITING</b><p>Registered just now — Photos + Documents already visible before approval</p><button class="btn2">👁 VIEW AGENT DETAILS →</button></div>
-<div id="agentDetail" style="display:none" class="tx"><b id="agTitle">Agent Details</b><p id="agInfo">Agent info</p>
-<div class="photo">📸 PHOTO 1 — SELFIE<br>Visible — Tap to enlarge</div><button class="btn" onclick="downloadDoc('Selfie')">⬇ DOWNLOAD SELFIE</button>
-<div class="photo">📸 PHOTO 2 — HOLDING ID<br>Visible — Tap to enlarge</div><button class="btn" onclick="downloadDoc('Holding ID')">⬇ DOWNLOAD HOLDING ID</button>
-<div class="photo">🪪 VALID ID — Snapshot<br>ID Number + Snapshot visible</div><button class="btn" onclick="downloadDoc('Valid ID')">⬇ DOWNLOAD VALID ID</button>
-<p><b style="color:#fff">2 REFEREES:</b><br>Referee 1 + Referee 2 — Full details visible<br><b>State of Origin + LGA + Address + Gender</b></p>
-<button class="btn" onclick="downloadDoc('Full Agent File')">⬇ DOWNLOAD FULL AGENT FILE — SAVE ALL</button></div>
-</div>
-<div class="card"><h3>AGENTS — BAN / RESTORE</h3><p>Banned = Restricted, NOT deleted. Ban reason shows on Agent notification.</p>
-<div class="tx"><b>John Agent — AG-1234</b><p>Status: <span id="ag1St" style="color:#22C07A">ACTIVE</span></p>
-<label>Reason for Ban (Agent will see this)</label><textarea id="ban1" rows="2" placeholder="Type reason for ban"></textarea>
-<button class="btnR" onclick="banAgent('ag1St','ban1')">🚫 BAN AGENT — RESTRICT + SEND REASON</button></div>
-<div class="tx"><b>Peter Agent — AG-5678</b><p>Status: <span id="ag2St" style="color:#FF5252">BANNED — Restricted</span><br>Reason: Fake receipt — Shown to Agent</p>
-<button class="btnG" onclick="restoreAgent('ag2St')">✓ RESTORE AGENT</button></div></div>
-<div class="card"><h3>💬 FEEDBACK — USERS + AGENTS — ONLY HERE</h3>
-<div class="tx"><b>Mary Okwara — User</b><p>"iFind found my phone fast. Thank you!"</p></div>
-<div class="tx"><b>John Agent — AG-1234</b><p>"Please approve my Diamond Key, customers waiting."</p></div>
-<label>Reply to Feedback</label><input id="fbReply" placeholder="Type reply..."><button class="btn" onclick="replyFb()">SEND REPLY →</button></div>
-<div class="card"><h3>💬 CHAT PORTAL</h3>
-<div class="chatbox" id="chatBox2"><div class="msg other">Done, confirmed. Registry updated.</div><div class="msg me">Good. Check Diamond Key for John.</div></div>
-<label>Send Message</label><input id="chatInput2" placeholder="Type message...">
-<input type="file" id="chatFile2" style="margin-top:8px">
-<button class="btn" onclick="sendChat2()">SEND MESSAGE →</button>
-<button class="btn2" onclick="sendFile2()">📁 SEND FILE</button></div>
-<div class="card"><h3>REGISTRY — REMAINS FOREVER</h3><div id="registry2"><p>— Registry remains here —</p></div></div>
-<div class="overlay" id="msgPopup"><div class="popup"><img class="pop-logo" src="icon-192.png" alt="iFind"><h2 id="msgTitle">iFind</h2><p id="msgText">Message</p><button class="pop-btn" onclick="closeMsg()">CLOSE</button></div></div></div></div>
+<div class="app">
+  <div class="topline"></div>
+  <div class="header"><div class="brand"><b>iFind</b><small>CONTROL ROOM</small></div><a class="back" href="index.html">Log Out</a></div>
+  <div class="tabs"><div class="tab active" id="tabSuper" onclick="showRoom('super')"><b>👑 SUPER ADMIN</b><small>Prices + Approvals</small></div><div class="tab" id="tabAgent" onclick="showRoom('agent')"><b>🕵️ AGENT CONTROL</b><small>My Customers + Earnings</small></div></div>
+  <div id="roomSuper">
+    <div class="card"><h3>💰 EDIT KEY PRICE + VALUE — SUPER ADMIN ONLY</h3><p>Change here → Key Shop updates instantly. No hard-code. This is the ONLY place prices live.</p><label>Bronze Key — Price (₦) *</label><input id="pBronze" value="5000"><label>Bronze Key — Value / Trackings *</label><input id="vBronze" value="1 tracking"><label>Silver Key — Price (₦) *</label><input id="pSilver" value="9000"><label>Silver Key — Value / Trackings *</label><input id="vSilver" value="2 trackings"><label>Gold Key — Price (₦) *</label><input id="pGold" value="15000"><label>Gold Key — Value / Trackings *</label><input id="vGold" value="4 trackings"><label>Diamond Key — Price (₦) *</label><input id="pDiamond" value="25000"><label>Diamond Key — Value / Trackings *</label><input id="vDiamond" value="Unlimited"><label>Agent Earnings % *</label><input id="pEarn" value="20" placeholder="e.g. 20 = 20%"><button class="btn" onclick="savePrices()">SAVE PRICES + VALUES → KEY SHOP UPDATED</button></div>
+    <div class="card"><h3>🧾 PENDING PAYMENTS — SUPER ADMIN — REVIEW / APPROVE / DECLINE</h3><p>New PAYMENT MADE from Key Shop appears here instantly with User Name + iRecharge + Receipt.</p><div id="pendingList"><p>Loading payments...</p></div><button class="btn" onclick="loadPayments()">🔄 REFRESH PENDING PAYMENTS</button></div>
+    <div class="card"><h3>📋 APPROVE AGENTS — PHOTOS + REFEREES</h3><p>Agent: John Agent — AG-1234 — Photos: Selfie ✓ Holding ID ✓ — Referee 1: Mary Okwara ✓ — Referee 2: Kalu Okwara ✓</p><button class="btnG" onclick="approveAgent()">✅ APPROVE AGENT AG-1234</button><button class="btnR" onclick="rejectAgent()">✕ REJECT AGENT</button></div>
+    <div class="card"><h3>📊 ALL USERS</h3><div class="row"><span>Total Users</span><b>128</b></div><div class="row"><span>Total Agents</span><b>12</b></div><div class="row"><span>Keys Sold Today</span><b>18</b></div><div class="row"><span>Total Earnings</span><b>₦ 240,000</b></div></div>
+  </div>  <div id="roomAgent" class="hidden">
+    <div class="card"><h3>🧾 PENDING PAYMENTS — AGENT CONTROL — REVIEW / APPROVE / DECLINE</h3><p>Same payments as Super Admin — You see them instantly too.</p><div id="pendingListAgent"><p>Loading payments...</p></div><button class="btn" onclick="loadPayments()">🔄 REFRESH PENDING PAYMENTS</button></div>
+    <div class="card"><h3>🕵️ AGENT CONTROL — JOHN AGENT AG-1234</h3><div class="row"><span>My Key Bank</span><b>10 Keys</b></div><div class="row"><span>My Customers</span><b>12</b></div><div class="row"><span>My Earnings</span><b>₦ 48,000</b></div><div class="row"><span>Earnings %</span><b>20% — Set by Super Admin</b></div></div>
+    <div class="card"><h3>👥 MY CUSTOMERS</h3><p>Mary Okwara — 171-482-907 — Gold Key<br>John Doe — 171-239-481 — Silver Key<br>Aisha Bello — 171-905-312 — Bronze Key</p><button class="btn" onclick="showMsg2('Customers','You have 12 customers. Tap a customer in Agent Home to track.')">VIEW CUSTOMERS →</button></div>
+    <div class="card"><h3>💰 REQUEST PAYOUT</h3><label>Amount (₦)</label><input id="payoutAmt" placeholder="e.g. 48000"><button class="btnG" onclick="requestPayout()">REQUEST PAYOUT →</button></div>
+  </div>
+  <div class="overlay" id="msgPopup"><div class="popup"><h2 id="msgTitle">iFind</h2><p id="msgText">Message</p><button class="pop-btn" onclick="closeMsg2()">CONTINUE →</button></div></div></div>
 <script>
-  var myName='';
-  function showMsg(t,x){document.getElementById('msgTitle').textContent=t;document.getElementById('msgText').textContent=x;document.getElementById('msgPopup').classList.add('show')}
-  function closeMsg(){document.getElementById('msgPopup').classList.remove('show')}
-  function doLogin(){var n=document.getElementById('loginName').value.trim();var p=document.getElementById('loginPass').value;if(!n){showMsg('Name Needed','Type your Name.');return}if(p!=='124680'){showMsg('Wrong Password','Enter correct password.');return}myName=n;document.getElementById('loginCard').style.display='none';document.getElementById('mainArea').style.display='block';document.getElementById('welcomeText').textContent='Welcome, '+myName;showMsg('Welcome, '+myName,'Control Room active, '+myName+'. You see all actions.');}
-  function savePrices(){showMsg('Prices + Values Saved','Bronze / Silver / Gold / Diamond + Daily / Weekly / Monthly saved. Key Shop updated.');}
-  function saveAccount(){var n=document.getElementById('accName').value||'iFIND Approved Key Agent';var num=document.getElementById('accNum').value||'0000000000';var b=document.getElementById('accBank').value||'Bank';showMsg('Approved Account Saved','Account: '+n+' | '+num+' | '+b);}
-  function savePasswords(){var s=document.getElementById('newSubPass').value;var sp=document.getElementById('newSuperPass').value;if(!s&&!sp){showMsg('Password Needed','Enter new password(s).');return}showMsg('Passwords Updated','Passwords updated by '+myName+'.');}
-  function confirmTx2(stId,name){document.getElementById(stId).textContent='CONFIRMED ✓ — KEY BAG CREDITED';document.getElementById(stId).style.color='#22C07A';var p=parseInt(document.getElementById('pendingCount2').textContent);document.getElementById('pendingCount2').textContent=Math.max(0,p-1);var a=parseInt(document.getElementById('approvedCount2').textContent);document.getElementById('approvedCount2').textContent=a+1;document.getElementById('registry2').innerHTML+='<div class="tx"><b>'+name+' — CONFIRMED by '+myName+'</b><p>Key Bag credited. Receipt remains. '+new Date().toLocaleString()+'</p></div>';showMsg('Confirmed',name+' — Key Bag credited by '+myName+'.');}
-  function rejectTx2(stId,rejId){var reason=document.getElementById(rejId).value.trim();if(!reason){showMsg('Reason Needed','Type reason for rejection. User / Agent will see this reason.');return}document.getElementById(stId).textContent='REJECTED ✕ — Reason sent';document.getElementById(stId).style.color='#FF5252';document.getElementById('registry2').innerHTML+='<div class="tx"><b>Rejected — Reason: '+reason+'</b><p>By '+myName+' at '+new Date().toLocaleString()+'</p></div>';showMsg('Rejected — Reason Sent','Reason: '+reason);}
-  function showAgent(name,id,status){document.getElementById('agentDetail').style.display='block';document.getElementById('agTitle').textContent=name+' — '+id+' — '+status;document.getElementById('agInfo').textContent='Full Name: '+name+' | Agent ID: '+id+' | Status: '+status+' | Selfie + Holding ID + Valid ID + 2 Referees visible. You can View + Save + Download.';showMsg('Agent Details',name+' — '+id+' — View + Download / Save allowed here.');}
-  function downloadDoc(doc){showMsg('Download Started','Downloading: '+doc+' — Saved to your device.');}
-  function banAgent(id,banId){var reason=document.getElementById(banId).value.trim();if(!reason){showMsg('Reason Needed','Type reason for ban. Agent will see this reason.');return}document.getElementById(id).textContent='BANNED — Restricted — Reason: '+reason;document.getElementById(id).style.color='#FF5252';showMsg('Agent Banned','Agent restricted — NOT deleted. Reason sent: '+reason);}
-  function restoreAgent(id){document.getElementById(id).textContent='ACTIVE';document.getElementById(id).style.color='#22C07A';showMsg('Agent Restored','Agent restored by '+myName+'.');}
-  function replyFb(){var v=document.getElementById('fbReply').value.trim();if(!v){showMsg('Reply Needed','Type reply.');return}showMsg('Reply Sent','Reply sent to User / Agent.');document.getElementById('fbReply').value='';}
-  function sendChat2(){var v=document.getElementById('chatInput2').value.trim();if(!v){showMsg('Message Needed','Type message.');return}document.getElementById('chatBox2').innerHTML+='<div class="msg me">'+myName+': '+v+'</div>';document.getElementById('chatInput2').value='';showMsg('Message Sent','Message reflected on the other side.');}
-  function sendFile2(){if(!document.getElementById('chatFile2').files.length){showMsg('File Needed','Choose file.');return}document.getElementById('chatBox2').innerHTML+='<div class="msg me">'+myName+': 📁 File sent ✓ — '+document.getElementById('chatFile2').files[0].name+'</div>';showMsg('File Sent','File reflected on the other side.');}
+  function showRoom(r){
+    document.getElementById('roomSuper').classList.toggle('hidden', r!=='super');
+    document.getElementById('roomAgent').classList.toggle('hidden', r!=='agent');
+    document.getElementById('tabSuper').classList.toggle('active', r==='super');
+    document.getElementById('tabAgent').classList.toggle('active', r==='agent');
+  }
+  function showMsg2(t,txt){document.getElementById('msgTitle').textContent=t;document.getElementById('msgText').textContent=txt;document.getElementById('msgPopup').classList.add('show');}
+  function closeMsg2(){document.getElementById('msgPopup').classList.remove('show');}
+  function savePrices(){
+    var data={
+      Bronze:{price:document.getElementById('pBronze').value.trim(), value:document.getElementById('vBronze').value.trim()},
+      Silver:{price:document.getElementById('pSilver').value.trim(), value:document.getElementById('vSilver').value.trim()},
+      Gold:{price:document.getElementById('pGold').value.trim(), value:document.getElementById('vGold').value.trim()},
+      Diamond:{price:document.getElementById('pDiamond').value.trim(), value:document.getElementById('vDiamond').value.trim()},
+      earn:document.getElementById('pEarn').value.trim()
+    };
+    localStorage.setItem('ifind_key_prices', JSON.stringify(data));
+    showMsg2('Prices + Values Saved ✓','Bronze ₦'+data.Bronze.price+' — '+data.Bronze.value+'\nSilver ₦'+data.Silver.price+' — '+data.Silver.value+'\nGold ₦'+data.Gold.price+' — '+data.Gold.value+'\nDiamond ₦'+data.Diamond.price+' — '+data.Diamond.value+'\nAgent Earnings: '+data.earn+'%\nKey Shop prices updated instantly.');
+  }
+  function loadAdminPrices(){
+    var d=JSON.parse(localStorage.getItem('ifind_key_prices')||'null');
+    if(!d) return;
+    document.getElementById('pBronze').value=d.Bronze.price; document.getElementById('vBronze').value=d.Bronze.value;
+    document.getElementById('pSilver').value=d.Silver.price; document.getElementById('vSilver').value=d.Silver.value;
+    document.getElementById('pGold').value=d.Gold.price; document.getElementById('vGold').value=d.Gold.value;
+    document.getElementById('pDiamond').value=d.Diamond.price; document.getElementById('vDiamond').value=d.Diamond.value;
+    document.getElementById('pEarn').value=d.earn;
+  }
+  function loadPayments(){
+    var pays=JSON.parse(localStorage.getItem('ifind_payments')||'[]');
+    var html='';
+    if(!pays.length){html='<p>No pending payments yet.</p>';}
+    else{
+      html=pays.map(function(p,i){
+        return '<div style="border:1px solid rgba(0,220,255,.4);border-radius:8px;padding:12px;margin-top:10px"><b>'+p.user+'</b> — '+p.recharge+'<br>Key: '+p.key+' — '+p.price+' — '+p.track+'<br>Pay To: '+p.agent+' — Bank: '+p.bank+' '+p.acc+'<br>Receipt: '+p.receipt+'<br>Status: '+p.status+'<br><button class="btnG" onclick="approvePay('+i+')">✅ APPROVE → KEY TO USER</button><button class="btnR" onclick="declinePay('+i+')">✕ DECLINE</button></div>';
+      }).join('');
+    }
+    var a=document.getElementById('pendingList'); if(a) a.innerHTML=html;
+    var b=document.getElementById('pendingListAgent'); if(b) b.innerHTML=html;
+  }
+  function approvePay(i){
+    var pays=JSON.parse(localStorage.getItem('ifind_payments')||'[]');
+    pays[i].status='APPROVED';
+    localStorage.setItem('ifind_payments', JSON.stringify(pays));
+    var bag=parseInt(localStorage.getItem('ifind_bag')||'4'); bag++; localStorage.setItem('ifind_bag', bag);
+    showMsg2('Approved ✓','Payment APPROVED for '+pays[i].user+' ('+pays[i].recharge+'). Key '+pays[i].key+' sent to User Key Bag. User Bag now: '+bag+' Left.');
+    loadPayments();
+  }
+  function declinePay(i){
+    var pays=JSON.parse(localStorage.getItem('ifind_payments')||'[]');
+    pays[i].status='DECLINED';
+    localStorage.setItem('ifind_payments', JSON.stringify(pays));
+    showMsg2('Declined','Payment DECLINED for '+pays[i].user+'. No Key sent. User must re-pay with correct receipt.');
+    loadPayments();
+  }
+  function approveAgent(){showMsg2('Agent Approved ✓','Agent AG-1234 — John Agent APPROVED. Agent can now login with AG-1234 and go to Agent Home.');}
+  function rejectAgent(){showMsg2('Agent Rejected','Agent AG-1234 rejected. Agent cannot login until resubmitted with correct Photos + 2 Referees.');}
+  function requestPayout(){var a=document.getElementById('payoutAmt').value.trim()||'48000';showMsg2('Payout Requested ✓','Payout of ₦'+a+' requested. Super Admin will approve.');}
+  window.addEventListener('load', function(){ loadAdminPrices(); loadPayments(); });
 </script>
 </body>
 </html>
