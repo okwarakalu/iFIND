@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iFind — Login</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#007AFF">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#020A18;font-family:Inter, Arial, sans-serif;color:#fff}
+  .app{max-width:430px;margin:0 auto;min-height:100vh;
+    background:linear-gradient(180deg, rgba(2,10,24,.88), rgba(2,10,24,.92)),
+    repeating-linear-gradient(0deg, rgba(0,122,255,.07) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, rgba(0,122,255,.07) 0 1px, transparent 1px 28px),
+    radial-gradient(500px 300px at 50% -50px, rgba(0,122,255,.35), transparent 70%), #020A18;
+    padding-bottom:24px}
+  .topline{height:3px;background:linear-gradient(90deg,#007AFF,#00D4FF,#007AFF)}
+  .header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid rgba(0,122,255,.25);background:rgba(4,22,48,.85)}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid rgba(0,122,255,.5)}
+  .brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#8AB4E8;font-weight:700}
+  .back{color:#fff;text-decoration:none;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.3);padding:7px 11px;border-radius:8px}  .hero{padding:24px 20px 0;text-align:center}
+  .hero-logo{width:90px;height:90px;margin:0 auto;border-radius:18px;object-fit:cover;border:2px solid rgba(0,122,255,.6);display:block}
+  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.2px;color:#6BB6FF;border:1px solid rgba(0,122,255,.5);background:rgba(0,122,255,.12);padding:8px 12px;border-radius:6px;margin-top:14px}
+  h1{font-size:28px;margin-top:12px}
+  .sub{color:#A9BDD6;font-size:13.5px;line-height:1.55;margin-top:8px}
+  .form{padding:18px 20px 0;display:grid;gap:12px}
+  .card{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:12px;padding:18px}
+  label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}label:first-child{margin-top:0}
+  input{width:100%;padding:14px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#071A3A;color:#fff;font-size:15px;outline:none}
+  input:focus{border-color:#007AFF}input::placeholder{color:#7D93B0}
+  .pass{position:relative}.pass button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#6BB6FF;font-weight:800;font-size:12px;cursor:pointer}
+  .btn{width:100%;padding:16px;border-radius:10px;border:0;background:#007AFF;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:6px}
+  .note{text-align:center;font-size:12.5px;color:#A9BDD6;margin-top:6px}.note a{color:#2EA5FF;font-weight:800;text-decoration:none}
+  .info{margin:14px 20px 0;border:1px solid rgba(0,192,122,.35);background:rgba(0,192,122,.06);border-radius:10px;padding:14px;font-size:12.5px;line-height:1.6;color:#B9CDEA}
+  .info b{color:#22C07A}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topline"></div>
+  <div class="header">
+    <div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>HIGH TECH TRACKING</small></div></div>
+    <a class="back" href="index.html">← Back</a>
+  </div>
+  <div class="hero">
+    <img class="hero-logo" src="icon-192.png" alt="iFind Logo">
+    <span class="badge">WELCOME BACK • SECURE LOGIN</span>
+    <h1>Login To iFind</h1>
+    <p class="sub">Enter Full Name + Password you used at registration.<br>Then you see Proof Screen before Activation.</p>
+  </div>  <div class="form">
+    <div class="card">
+      <label>Full Name (As Registered)</label>
+      <input id="loginName" placeholder="e.g. Mary Okwara">
+      <label>Password</label>
+      <div class="pass"><input type="password" id="loginPass" placeholder="Enter password"><button onclick="togglePass(event)">SHOW</button></div>
+      <label style="display:flex;align-items:center;gap:8px;margin-top:14px"><input type="checkbox" checked style="width:18px;height:18px"> <span>Keep me logged in</span></label>
+    </div>
+    <button class="btn" onclick="doLogin()">LOGIN →</button>
+    <div class="note">No account yet? <a href="register.html">REGISTER</a></div>
+    <div class="note"><a href="#" onclick="alert('Contact Admin / Agent to reset password.');return false;">Forgot Password?</a></div>
+  </div>
+  <div class="info">
+    <b>AFTER LOGIN — WHAT HAPPENS NEXT:</b><br>
+    1. Proof Screen — iFind shows your phone location + phone type + phone name for you to CONFIRM.<br>
+    2. Then you Activate by buying Key.<br>
+    3. Then Home: Key Shop + My Track List + Agent ID.
+  </div></div>
+<script>
+  function togglePass(e){
+    var el=document.getElementById('loginPass');
+    var btn=e.target;
+    if(el.type==='password'){el.type='text';btn.textContent='HIDE'}else{el.type='password';btn.textContent='SHOW'}
+  }
+  function doLogin(){
+    var n=document.getElementById('loginName').value.trim();
+    var p=document.getElementById('loginPass').value.trim();
+    if(!n){alert('Enter Full Name');return}
+    if(!p){alert('Enter Password');return}
+    alert('Welcome '+n+'.\nNext: Proof Screen — Confirm your phone.');
+    location.href='proof.html';
+  }
+</script>
+</body>
+</html>
