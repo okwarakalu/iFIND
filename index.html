@@ -9,17 +9,13 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:#020A18;font-family:Inter, Arial, sans-serif;color:#fff}
-  .app{max-width:430px;margin:0 auto;min-height:100vh;background:
-    radial-gradient(400px 200px at 50% 0, rgba(0,220,255,.18), transparent 70%),
-    repeating-linear-gradient(0deg, rgba(0,220,255,.06) 0 1px, transparent 1px 30px),
-    repeating-linear-gradient(90deg, rgba(0,220,255,.06) 0 1px, transparent 1px 30px),
-    #020A18;padding-bottom:20px}
+  .app{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(400px 200px at 50% 0, rgba(0,220,255,.18), transparent 70%),repeating-linear-gradient(0deg, rgba(0,220,255,.06) 0 1px, transparent 1px 30px),repeating-linear-gradient(90deg, rgba(0,220,255,.06) 0 1px, transparent 1px 30px),#020A18;padding-bottom:20px}
   .topline{height:3px;background:linear-gradient(90deg,#00DCFF,#007AFF,#00DCFF);box-shadow:0 0 12px #00DCFF}
   .header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.35);background:rgba(2,10,24,.95)}
   .brand{display:flex;align-items:center;gap:10px}
   .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid #00DCFF;box-shadow:0 0 10px rgba(0,220,255,.5)}
   .brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#00DCFF;font-weight:800}
-  .folderbtn{background:rgba(0,220,255,.12);border:1px solid #00DCFF;color:#fff;padding:8px 11px;border-radius:6px;font-weight:800;font-size:13px;cursor:pointer}  .hero{padding:18px 16px 0;text-align:center}
+  .hero{padding:18px 16px 0;text-align:center}
   .hero-logo{width:80px;height:80px;margin:0 auto;border-radius:14px;object-fit:cover;border:1px solid #00DCFF;box-shadow:0 0 14px rgba(0,220,255,.5);display:block}
   .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:#22C07A;border:1px solid rgba(34,192,122,.5);background:rgba(34,192,122,.08);padding:7px 10px;border-radius:6px;margin-top:12px}
   h1{font-size:26px;margin-top:10px}.sub{color:#A9BDD6;font-size:13px;line-height:1.55;margin-top:6px}
@@ -27,7 +23,7 @@
   .card h3{font-size:12px;letter-spacing:1px;color:#00DCFF}
   .card p{font-size:12.5px;color:#A9BDD6;line-height:1.55;margin-top:6px}
   label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}label:first-child{margin-top:0}
-  input,select{width:100%;padding:14px 12px;border-radius:6px;border:1px solid rgba(0,220,255,.4);background:#071A3A;color:#fff;font-size:15px;outline:none}
+  input{width:100%;padding:14px 12px;border-radius:6px;border:1px solid rgba(0,220,255,.4);background:#071A3A;color:#fff;font-size:15px;outline:none}
   input:focus{border-color:#00DCFF;box-shadow:0 0 10px rgba(0,220,255,.4)}input::placeholder{color:#7D93B0}
   .btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:linear-gradient(180deg,#007AFF,#0047B3);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px;box-shadow:0 0 14px rgba(0,220,255,.25)}
   .btnG{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:linear-gradient(180deg,#00A66A,#007A4A);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
@@ -43,14 +39,18 @@
   .popup h2{font-size:21px;margin-top:14px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
   .pop-btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:#007AFF;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}
   .pop-btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+  .portal{display:none;position:fixed;inset:0;background:#020A18;z-index:100;overflow-y:auto;padding-bottom:30px}
+  .portal.show{display:block}
+  .portal-top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.4);background:rgba(2,10,24,.98);position:sticky;top:0}
+  .back{cursor:pointer;background:rgba(0,220,255,.12);border:1px solid #00DCFF;padding:8px 12px;border-radius:6px;font-weight:800;font-size:13px}
+  .row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(0,220,255,.15);font-size:13.5px}
+  .row:last-child{border-bottom:0}.row span{color:#A9BDD6}.row b{text-align:right}
 </style>
-</head>
-<body>
+</head><body>
 <div class="app">
   <div class="topline"></div>
   <div class="header">
     <div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>HIGH TECH TRACKING</small></div></div>
-    <button class="folderbtn" onclick="copyInstallLink()">🔗 Share</button>
   </div>
   <div class="hero">
     <img class="hero-logo" src="icon-192.png" alt="iFind">
@@ -71,10 +71,10 @@
       <label>Agent ID * — Agent Only</label><input id="loginAgentId" placeholder="e.g. AG-1234 — Must be verified">
       <p style="font-size:12px;color:#FFC107">Agent login requires verified Agent ID. Personal login does NOT need Agent ID.</p>
     </div>
-    <button class="btnG" onclick="doLogin()">LOGIN → GO TO MY HOME</button>
+    <button class="btnG" onclick="doLogin()">LOGIN → PROOF SCREEN</button>
     <button class="btn2" onclick="location.href='register.html'">No account? REGISTER →</button>
-    <p style="text-align:center;margin-top:10px">Personal → home.html &nbsp;|&nbsp; Agent → agent-home.html</p>
-  </div>  <div class="card"><h3>📲 INSTALL iFIND</h3><p>Install iFind directly into your device. Tap INSTALL below.</p><button class="btn" onclick="installApp()">📲 INSTALL iFIND →</button><p style="text-align:center;margin-top:8px">Install Link: https://okwarakalu.github.io/iFIND/index.html</p></div>
+  </div>
+  <div class="card"><h3>📲 INSTALL iFIND</h3><p>Install iFind directly into your device. Tap INSTALL below.</p><button class="btn" onclick="installApp()">📲 INSTALL iFIND →</button></div>  <div class="portal" id="proofPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>✅ PROOF SCREEN — CONFIRM</b></div><div style="padding:16px"><div class="card"><h3>PROOF — IS THIS YOUR PHONE?</h3><p>iFind shows your location + phone type + phone name for you to CONFIRM before Activation.</p><div class="row"><span>Your Name</span><b id="proofName">—</b></div><div class="row"><span>Phone Type</span><b>Tecno Spark 10</b></div><div class="row"><span>Phone Name</span><b>Mary's Phone</b></div><div class="row"><span>Exact Location</span><b>No 14, Ademola Adetokunbo Street, Wuse 2, Abuja — House No 14</b></div><button class="btnG" onclick="confirmProof()">✅ YES — THIS IS MY PHONE → GO TO HOME</button><button class="btn2" onclick="goBack()">✕ NO — NOT MY PHONE</button></div></div></div>
   <div class="overlay" id="msgPopup">
     <div class="popup">
       <img class="pop-logo" src="icon-192.png" alt="iFind">
@@ -85,7 +85,7 @@
     </div>
   </div></div>
 <script>
-  var role='personal'; var nextPage=''; var deferredPrompt=null;
+  var role='personal'; var nextPage=''; var deferredPrompt=null; var pendingHome='home.html';
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;});
   function showMsg(title,text,go){
     document.getElementById('msgTitle').textContent=title;
@@ -110,24 +110,23 @@
     if(!phone){showMsg('Phone / Email Needed','Enter your Phone Number or Email.');return}
     if(!pass){showMsg('Password Needed','Enter your password.');return}
     if(role==='personal'){
-      showMsg('Welcome, '+name,'Personal login correct.\nGoing to Personal Home — Personal features only.','home.html');
+      pendingHome='home.html';
+      document.getElementById('proofName').textContent=name;
+      document.getElementById('proofPortal').classList.add('show');
     } else {
       var aid=document.getElementById('loginAgentId').value.trim();
       if(!aid){showMsg('Agent ID Needed','Agent login requires Agent ID, e.g. AG-1234. Personal login does NOT need Agent ID.');return}
-      if(aid.toUpperCase()!=='AG-1234'){
-        showMsg('✕ Agent ID NOT Verified','Agent ID '+aid.toUpperCase()+' is NOT a verified iFind Agent. Check your Agent ID or register as Personal User.');
-        return;
-      }
-      showMsg('Welcome, Agent '+name,'Agent ID AG-1234 VERIFIED ✓\nAgent Name: John Agent — Going to Agent Home — Agent features only.','agent-home.html');
+      if(aid.toUpperCase()!=='AG-1234'){showMsg('✕ Agent ID NOT Verified','Agent ID '+aid.toUpperCase()+' is NOT a verified iFind Agent. Contact Admin / Agent to verify.');return}
+      pendingHome='agent-home.html';
+      document.getElementById('proofName').textContent='Agent '+name+' — AG-1234';
+      document.getElementById('proofPortal').classList.add('show');
     }
   }
+  function goBack(){document.getElementById('proofPortal').classList.remove('show');}
+  function confirmProof(){showMsg('Proof Confirmed ✓','Proof confirmed. Going to your Home now.',pendingHome);}
   function installApp(){
     if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;});}
     else{showMsg('Install iFind','To install: Tap Share / Menu in your browser → Add to Home Screen → iFind installs directly into your device.');}
-  }
-  function copyInstallLink(){
-    navigator.clipboard.writeText('https://okwarakalu.github.io/iFIND/index.html');
-    showMsg('Install Link Copied','Link copied. Paste to someone. When they click it, Install Portal opens and iFind installs.');
   }
 </script>
 </body>
