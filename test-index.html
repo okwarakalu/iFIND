@@ -3,54 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFind — High Tech Tracking System</title>
+<title>iFind — Register</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:#020A18;font-family:Inter, Arial, sans-serif;color:#fff}
-  .app{
-    max-width:430px;margin:0 auto;min-height:100vh;position:relative;overflow:hidden;
-    background:
-      linear-gradient(180deg, rgba(2,10,24,.88), rgba(2,10,24,.92)),
-      repeating-linear-gradient(0deg, rgba(0,122,255,.07) 0 1px, transparent 1px 28px),
-      repeating-linear-gradient(90deg, rgba(0,122,255,.07) 0 1px, transparent 1px 28px),
-      radial-gradient(500px 300px at 50% -50px, rgba(0,122,255,.35), transparent 70%),
-      #020A18;
-    padding-bottom:22px;
-  }
-  /* High tech top line */
+  .app{max-width:430px;margin:0 auto;min-height:100vh;position:relative;
+    background:linear-gradient(180deg, rgba(2,10,24,.88), rgba(2,10,24,.92)),
+    repeating-linear-gradient(0deg, rgba(0,122,255,.07) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, rgba(0,122,255,.07) 0 1px, transparent 1px 28px),
+    radial-gradient(500px 300px at 50% -50px, rgba(0,122,255,.35), transparent 70%), #020A18;
+    padding-bottom:24px}
   .topline{height:3px;background:linear-gradient(90deg,#007AFF,#00D4FF,#007AFF)}
-  .header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid rgba(0,122,255,.25);background:rgba(4,22,48,.85)}
-  .brand{display:flex;align-items:center;gap:11px}
-  .mark{width:40px;height:40px;background:#007AFF;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;box-shadow:0 0 18px rgba(0,122,255,.55)}
-  .brand b{font-size:22px;letter-spacing:-.5px}
-  .brand small{display:block;font-size:9px;letter-spacing:2px;color:#8AB4E8;font-weight:700}
-  .status{font-size:11px;font-weight:800;color:#22C07A;border:1px solid rgba(34,192,122,.4);background:rgba(34,192,122,.10);padding:7px 10px;border-radius:999px}
-  .hero{padding:28px 20px 10px}
-  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#6BB6FF;border:1px solid rgba(0,122,255,.5);background:rgba(0,122,255,.12);padding:8px 12px;border-radius:6px}
-  h1{font-size:36px;line-height:1.12;font-weight:900;letter-spacing:-1px;margin-top:16px}
-  h1 span{color:#2EA5FF}
-  .sub{color:#A9BDD6;font-size:14.5px;line-height:1.6;margin-top:12px}
-  /* Tech stats - bordered boxes */
-  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:18px 20px 0}
-  .stat{border:1px solid rgba(0,122,255,.35);background:rgba(4,28,60,.75);padding:14px 8px;text-align:center;border-radius:10px}
-  .stat b{font-size:18px}
-  .stat small{display:block;font-size:10px;letter-spacing:1px;color:#8AB4E8;margin-top:4px;font-weight:700}
-  .green{color:#22C07A}
-  /* High tech cards - glass + blue edge */
-  .cards{padding:18px 20px 0;display:grid;gap:12px}
-  .card{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-left:4px solid #007AFF;border-radius:12px;padding:16px;display:flex;gap:13px;align-items:flex-start}
-  .card:nth-child(2){border-left-color:#00C07A}
-  .ic{width:44px;height:44px;flex-shrink:0;background:#0A2A5A;border:1px solid rgba(0,122,255,.4);border-radius:10px;display:flex;align-items:center;justify-content:center}
-  .card h3{font-size:15.5px}
-  .card p{font-size:13px;color:#A9BDD6;line-height:1.5;margin-top:4px}
-  .live{margin-left:auto;font-size:11px;font-weight:800;color:#22C07A;background:rgba(34,192,122,.12);padding:6px 9px;border-radius:999px;white-space:nowrap}
-  .conn{margin-left:auto;font-size:11px;font-weight:800;color:#6BB6FF;background:rgba(0,122,255,.15);padding:6px 9px;border-radius:999px;white-space:nowrap}
-  .btns{padding:20px;display:grid;gap:12px}
-  .btn{width:100%;padding:16px;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer;letter-spacing:.3px}
-  .btn-reg{background:#007AFF;color:#fff;border:0;box-shadow:0 10px 28px rgba(0,122,255,.35)}
-  .btn-log{background:transparent;color:#fff;border:1.5px solid #fff}
-  .foot{text-align:center;color:#7D93B0;font-size:11.5px;line-height:1.6;padding:0 20px}
-  .foot b{color:#A9BDD6}
+  .header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid rgba(0,122,255,.25);background:rgba(4,22,48,.85)}
+  .brand{display:flex;align-items:center;gap:10px}
+  .mark{width:36px;height:36px;background:#007AFF;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900}
+  .brand b{font-size:20px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#8AB4E8;font-weight:700}
+  .back{color:#fff;text-decoration:none;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.3);padding:7px 11px;border-radius:8px}
+  .hero{padding:22px 20px 0}
+  h1{font-size:28px;line-height:1.15}.sub{color:#A9BDD6;font-size:13.5px;line-height:1.55;margin-top:8px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 20px 0}
+  .tab{padding:14px;border-radius:10px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;text-align:center}
+  .tab b{display:block;font-size:15px}.tab small{font-size:11px;color:#A9BDD6}
+  .tab.active{border-color:#007AFF;background:rgba(0,122,255,.18);box-shadow:0 0 0 1px #007AFF}
+  .form{padding:16px 20px 0;display:grid;gap:12px}
+  .card{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:12px;padding:16px}
+  .card h3{font-size:13px;letter-spacing:1.2px;color:#6BB6FF;margin-bottom:12px}
+  label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}
+  label:first-child{margin-top:0}
+  input,select{width:100%;padding:13px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#071A3A;color:#fff;font-size:14.5px;outline:none}
+  input:focus,select:focus{border-color:#007AFF}
+  input::placeholder{color:#7D93B0}
+  .pass{position:relative}.pass button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#6BB6FF;font-weight:800;font-size:12px;cursor:pointer}
+  .upload{border:1.5px dashed rgba(0,122,255,.6);border-radius:10px;padding:16px;text-align:center;background:rgba(0,122,255,.06);cursor:pointer;display:block}
+  .upload b{font-size:14px}.upload p{font-size:12px;color:#A9BDD6;margin-top:4px}
+  .upload input{display:none}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ref{border:1px solid rgba(0,192,122,.35);background:rgba(0,192,122,.06);border-radius:12px;padding:14px}
+  .ref h4{font-size:13px;color:#22C07A;letter-spacing:.8px;margin-bottom:8px}
+  .btn{width:100%;padding:16px;border-radius:10px;border:0;background:#007AFF;color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 10px 28px rgba(0,122,255,.35);margin-top:6px}
+  .note{text-align:center;font-size:12.5px;color:#A9BDD6;margin-top:14px}.note a{color:#2EA5FF;font-weight:800;text-decoration:none}
+  .hidden{display:none}
 </style>
 </head>
 <body>
@@ -58,39 +50,87 @@
   <div class="topline"></div>
   <div class="header">
     <div class="brand"><div class="mark">◎</div><div><b>iFind</b><small>HIGH TECH TRACKING</small></div></div>
-    <div class="status">● SYSTEM ACTIVE</div>
+    <a class="back" href="test-index.html">← Back</a>
   </div>
-
-  <div class="hero">
-    <span class="badge">HIGH TECH • SECURE • REAL-TIME</span>
-    <h1>Find Your Phone.<br><span>Find Your People.</span></h1>
-    <p class="sub">Professional high-tech tracking system for phones, family and devices. Secure, private and organisational.</p>
-  </div>
-
-  <div class="stats">
-    <div class="stat"><b>100%</b><small>SYNC</small></div>
-    <div class="stat"><b class="green">● ACTIVE</b><small>NODE</small></div>
-    <div class="stat"><b>3</b><small>DEVICES</small></div>
-  </div>
-
-  <div class="cards">
+  <div class="hero"><h1>Create Account</h1><p class="sub">First pick your account type. Personal is simple. Agent needs full verification.</p></div>
+  <div class="tabs">
+    <div class="tab active" id="tabPersonal" onclick="showType('personal')"><b>PERSONAL</b><small>For phone owners</small></div>
+    <div class="tab" id="tabAgent" onclick="showType('agent')"><b>AGENT</b><small>For approved agents</small></div>
+  </div>  <!-- PERSONAL -->
+  <div class="form" id="formPersonal">
     <div class="card">
-      <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5v6c0 5 3.4 8.4 8 11 4.6-2.6 8-6 8-11V5l-8-3z" fill="#2EA5FF"/><circle cx="12" cy="11" r="3" fill="#fff"/></svg></div>
-      <div><h3>Secure Phone Location</h3><p>Real-time tracking • Encrypted location data.</p></div>
-      <span class="live">Live</span>
+      <h3>PERSONAL REGISTRATION</h3>
+      <label>Full Name</label><input id="pName" placeholder="e.g. Mary Okwara">
+      <label>Create Password</label><div class="pass"><input type="password" id="pPass1" placeholder="Create password"><button onclick="toggle('pPass1',this)">SHOW</button></div>
+      <label>Confirm Password</label><div class="pass"><input type="password" id="pPass2" placeholder="Confirm password"><button onclick="toggle('pPass2',this)">SHOW</button></div>
+    </div>
+    <button class="btn" onclick="submitPersonal()">CREATE PERSONAL ACCOUNT →</button>
+    <div class="note">Already have account? <a href="login.html">LOGIN</a></div>
+  </div>
+
+  <!-- AGENT -->
+  <div class="form hidden" id="formAgent">
+    <div class="card">
+      <h3>AGENT — BASIC DETAILS</h3>
+      <label>Full Name</label><input placeholder="Full name as on ID">
+      <label>Phone Number</label><input placeholder="e.g. 0803 123 4567">
+      <label>Create Password</label><div class="pass"><input type="password" id="aPass1" placeholder="Create password"><button onclick="toggle('aPass1',this)">SHOW</button></div>
+      <label>Confirm Password</label><div class="pass"><input type="password" id="aPass2" placeholder="Confirm password"><button onclick="toggle('aPass2',this)">SHOW</button></div>
+      <div class="grid2">
+        <div><label>Gender</label><select><option>Male</option><option>Female</option></select></div>
+        <div><label>State of Origin</label><input placeholder="State"></div>
+      </div>
+      <label>Local Government (LGA)</label><input placeholder="LGA">
+      <label>Current Residential Address</label><input placeholder="Full address">
     </div>
     <div class="card">
-      <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="8" cy="8" r="3.5" fill="#2EA5FF"/><circle cx="17" cy="9" r="2.8" fill="#2EA5FF"/><path d="M2 20c0-3 2.6-5 6-5s6 2 6 5H2z" fill="#2EA5FF"/><path d="M14 20c0-2.6 2-4.2 4.5-4.2S23 17.4 23 20h-9z" fill="#2EA5FF"/></svg></div>
-      <div><h3>People &amp; Devices</h3><p>Trusted contacts • Share location with permission.</p></div>
-      <span class="conn">3 Connected</span>
+      <h3>AGENT — PHOTOS + ID (REQUIRED)</h3>
+      <label>Photo 1 — Selfie (Face Only)</label>
+      <label class="upload"><b>TAP TO UPLOAD SELFIE</b><p>Face only, clear photo</p><input type="file" accept="image/*"></label>
+      <label>Photo 2 — Holding ID Card</label>
+      <label class="upload"><b>TAP TO UPLOAD HOLDING ID</b><p>Face visible + ID visible</p><input type="file" accept="image/*"></label>
+      <label>Valid ID Type</label>
+      <select><option>NIN</option><option>Voter Card</option><option>International Passport</option><option>Driving Licence</option></select>
+      <label>ID Number</label><input placeholder="ID number">
     </div>
-  </div>
-
-  <div class="btns">
-    <button class="btn btn-reg" onclick="location.href='register.html'">REGISTER</button>
-    <button class="btn btn-log" onclick="location.href='login.html'">LOGIN</button>
-  </div>
-  <div class="foot"><b>© 2026 iFind</b><br>High Tech • Secure • Private • Real-time Monitoring</div>
-</div>
+    <div class="card">
+      <h3>AGENT — 2 REFEREES (REQUIRED)</h3>
+      <div class="ref"><h4>REFEREE 1</h4>
+        <label>Full Name</label><input placeholder="Referee 1 full name">
+        <label>Valid ID Card</label><input placeholder="Referee 1 ID">
+        <label>Phone Number</label><input placeholder="Referee 1 phone">
+        <label>State of Origin</label><input placeholder="State">
+        <label>Current Residential Address</label><input placeholder="Address">
+      </div>
+      <div class="ref" style="margin-top:12px"><h4>REFEREE 2</h4>
+        <label>Full Name</label><input placeholder="Referee 2 full name">
+        <label>Valid ID Card</label><input placeholder="Referee 2 ID">
+        <label>Phone Number</label><input placeholder="Referee 2 phone">
+        <label>State of Origin</label><input placeholder="State">
+        <label>Current Residential Address</label><input placeholder="Address">
+      </div>
+    </div>
+    <button class="btn" onclick="alert('Agent registration submitted. Admin will review photos + referees.')">SUBMIT AGENT REGISTRATION →</button>
+    <div class="note">No 2 Photos + No 2 Referees = No Approval.<br>Already have account? <a href="login.html">LOGIN</a></div>
+  </div></div>
+<script>
+  function showType(t){
+    document.getElementById('formPersonal').classList.toggle('hidden', t!=='personal');
+    document.getElementById('formAgent').classList.toggle('hidden', t!=='agent');
+    document.getElementById('tabPersonal').classList.toggle('active', t==='personal');
+    document.getElementById('tabAgent').classList.toggle('active', t==='agent');
+  }
+  function toggle(id,btn){
+    var el=document.getElementById(id);
+    if(el.type==='password'){el.type='text';btn.textContent='HIDE'}else{el.type='password';btn.textContent='SHOW'}
+  }
+  function submitPersonal(){
+    var n=document.getElementById('pName').value.trim();
+    if(!n){alert('Enter Full Name');return}
+    if(document.getElementById('pPass1').value!==document.getElementById('pPass2').value){alert('Passwords do not match');return}
+    alert('Personal account created for '+n+'.\nNext: Proof Screen + Activation.');
+    location.href='login.html';
+  }
+</script>
 </body>
 </html>
