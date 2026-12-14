@@ -1,0 +1,14 @@
+{
+  "name": "iFind — Find Your Phone. Find Your People.",
+  "short_name": "iFind",
+  "description": "Enterprise Location Intelligence — GPS + WiFi + Bluetooth + Tower + SMS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050D1A",
+  "theme_color": "#050D1A",
+  "orientation": "portrait",
+  "icons": [
+    {"src": "https://cdn-icons-png.flaticon.com/512/235/235861.png","sizes": "192x192","type": "image/png","purpose": "any"},
+    {"src": "https://cdn-icons-png.flaticon.com/512/235/235861.png","sizes": "512x512","type": "image/png","purpose": "any"}
+  ]
+}
