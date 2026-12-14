@@ -43,6 +43,7 @@
   .info b{color:#22C07A}
   .upload{border:1.5px dashed rgba(0,122,255,.6);border-radius:10px;padding:14px;text-align:center;background:rgba(0,122,255,.06)}
   .upload small{color:#A9BDD6;font-size:12px;display:block;margin-top:6px}
+  .cam{border-color:rgba(0,192,122,.6);background:rgba(0,192,122,.06)}
   .ref{border:1px solid rgba(0,192,122,.35);background:rgba(0,192,122,.06);border-radius:12px;padding:14px;margin-top:12px}
   .ref h4{font-size:13px;color:#22C07A;letter-spacing:.8px}
   .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:99;align-items:flex-end;justify-content:center}
@@ -80,7 +81,7 @@
     </div>
     <div class="card" id="agentForm" style="display:none">
       <h3>AGENT ACCOUNT — FULL VERIFICATION REQUIRED</h3>
-      <p>No approval without 2 Photos + 2 Referees + Valid ID. All fields required.</p>
+      <p>No approval without Selfie + Holding ID + Valid ID + 2 Referees. All fields required.</p>
       <label>Full Name *</label><input id="aName" placeholder="e.g. John Agent">
       <label>Phone Number (WhatsApp) *</label><input id="aPhone" placeholder="e.g. +234 800 000 0000">
       <label>Password *</label><div class="pass"><input type="password" id="aPass" placeholder="Create password"><button onclick="togglePass('aPass',event)">SHOW</button></div>
@@ -89,17 +90,16 @@
       <label>State of Origin *</label><input id="aStateOrigin" placeholder="e.g. Anambra">
       <label>Local Government (LGA) *</label><input id="aLGA" placeholder="e.g. Awka South">
       <label>Current Residential Address *</label><textarea id="aAddress" rows="2" placeholder="e.g. No 12, Wuse 2, Abuja"></textarea>
-      <label>Photo 1 — Selfie (Face Only) *</label>
-      <div class="upload"><input type="file" id="aSelfie" accept="image/*"><small>Face only, clear photo. No cap / sunglasses.</small></div>
-      <label>Photo 2 — Holding ID Card *</label>
-      <div class="upload"><input type="file" id="aHolding" accept="image/*"><small>Face visible + ID visible in same photo.</small></div>
+      <label>Photo 1 — Selfie — FRONT CAMERA ONLY *</label>
+      <div class="upload cam"><input type="file" id="aSelfie" accept="image/*" capture="user"><small>📷 TAP = Opens FRONT CAMERA only. Take live selfie now. No gallery.</small></div>
+      <label>Photo 2 — Holding ID — UPLOAD *</label>
+      <div class="upload"><input type="file" id="aHolding" accept="image/*"><small>📁 TAP = Upload from Gallery / Files. Face + ID visible in photo.</small></div>
       <label>Type of Valid ID *</label>
       <select id="aIdType"><option value="">Select Valid ID</option><option>NIN</option><option>Voter Card</option><option>International Passport</option><option>Driving Licence</option></select>
       <label>ID Number *</label><input id="aIdNumber" placeholder="e.g. ID number">
-      <label>Upload Valid ID — Snapshot / Photo of ID *</label>
-      <div class="upload"><input type="file" id="aIdFile" accept="image/*"><small>Snapshot of NIN / Voter Card / Passport / Licence. Must be clear.</small></div>
+      <label>Upload Valid ID — UPLOAD / GALLERY *</label>
+      <div class="upload"><input type="file" id="aIdFile" accept="image/*"><small>📁 TAP = Upload from Gallery / Files. Snapshot of NIN / Voter Card / Passport / Licence.</small></div>
     </div>
-    <!-- 2 REFEREES — AGENT ONLY -->
     <div class="card" id="refereeForm" style="display:none">
       <h3>AGENT — 2 REFEREES (REQUIRED)</h3>
       <p>Both referees must be real people who know you. Admin may call them.</p>
@@ -128,7 +128,7 @@
     <button class="btn" onclick="doRegister()">CREATE ACCOUNT →</button>
     <div class="note">Already have account? <a href="login.html">LOGIN</a></div>
   </div>
-  <div class="info"><b>AFTER REGISTER:</b><br>Personal: Login → Proof → Activate.<br>Agent: Login → Proof → <b>Admin reviews 2 Photos + ID + 2 Referees</b> → Approval → Agent Dashboard.</div>
+  <div class="info"><b>AFTER REGISTER:</b><br>Personal: Login → Proof → Activate.<br>Agent: Login → Proof → <b>Admin reviews Selfie + Holding ID + ID + 2 Referees</b> → Approval → Agent Dashboard.</div>
   <div class="overlay" id="msgPopup">
     <div class="popup">
       <img class="pop-logo" src="icon-192.png" alt="iFind">
@@ -137,7 +137,7 @@
       <button class="pop-btn" id="msgBtn" onclick="closeMsg()">CONTINUE →</button>
       <button class="pop-btn2" onclick="closeMsg()">Close</button>
     </div>
- </div></div>
+  </div></div>
 <script>
   var accType='personal'; var nextPage='';
   function setType(t){
@@ -170,11 +170,11 @@
       if(!document.getElementById('aStateOrigin').value.trim()){showMsg('State of Origin Needed','Agent must enter State of Origin.');return}
       if(!document.getElementById('aLGA').value.trim()){showMsg('LGA Needed','Agent must enter Local Government.');return}
       if(!document.getElementById('aAddress').value.trim()){showMsg('Address Needed','Agent must enter Current Residential Address.');return}
-      if(!document.getElementById('aSelfie').files.length){showMsg('Selfie Needed','Agent must upload Photo 1 — Selfie (Face Only).');return}
-      if(!document.getElementById('aHolding').files.length){showMsg('Holding ID Needed','Agent must upload Photo 2 — Holding ID Card.');return}
+      if(!document.getElementById('aSelfie').files.length){showMsg('Selfie Needed','Agent must take Selfie with FRONT CAMERA.');return}
+      if(!document.getElementById('aHolding').files.length){showMsg('Holding ID Needed','Agent must Upload Photo 2 — Holding ID from Gallery.');return}
       if(!document.getElementById('aIdType').value){showMsg('Valid ID Needed','Agent must select Valid ID type: NIN / Voter Card / Passport / Licence.');return}
       if(!document.getElementById('aIdNumber').value.trim()){showMsg('ID Number Needed','Agent must enter ID Number.');return}
-      if(!document.getElementById('aIdFile').files.length){showMsg('ID Snapshot Needed','Agent must upload Snapshot / Photo of Valid ID.');return}
+      if(!document.getElementById('aIdFile').files.length){showMsg('ID Upload Needed','Agent must Upload Snapshot of Valid ID from Gallery.');return}
       var r1=['r1Name','r1Id','r1Phone','r1State','r1Addr'];
       for(var i=0;i<r1.length;i++){if(!document.getElementById(r1[i]).value.trim()){showMsg('Referee 1 Incomplete','Please fill ALL Referee 1 fields: Name + ID + Phone + State + Address.');return}}
       var r2=['r2Name','r2Id','r2Phone','r2State','r2Addr'];
@@ -186,7 +186,7 @@
     if(pass!==pass2){showMsg('Password Mismatch','Password and Confirm Password must match.');return}
     if(!document.getElementById('phoneName').value.trim()){showMsg('Phone Name Needed','Please enter Phone Name to track.');return}
     if(!document.getElementById('agree').checked){showMsg('Permission Needed','Please tick agreement to track only your own phone / with permission.');return}
-    if(accType==='agent'){showMsg('Agent Application Sent','Welcome '+name+'. 2 Photos + ID + 2 Referees received. Admin will review and approve you. Now Login.','login.html');}
+    if(accType==='agent'){showMsg('Agent Application Sent','Welcome '+name+'. Selfie + Holding ID + ID + 2 Referees received. Admin will review and approve you. Now Login.','login.html');}
     else{showMsg('Account Created — PERSONAL','Welcome '+name+'. Your personal account is created. Now Login to see Proof Screen.','login.html');}
   }
 </script>
