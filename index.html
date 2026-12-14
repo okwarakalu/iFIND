@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>iFind — Find Your Phone. Find Your People.</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#007AFF">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:#020A18;font-family:Inter, Arial, sans-serif;color:#fff}
@@ -14,15 +18,16 @@
     radial-gradient(500px 300px at 50% -50px, rgba(0,122,255,.35), transparent 70%), #020A18;
     padding-bottom:22px}
   .topline{height:3px;background:linear-gradient(90deg,#007AFF,#00D4FF,#007AFF)}
-  .header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid rgba(0,122,255,.25);background:rgba(4,22,48,.85)}
+  .header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid rgba(0,122,255,.25);background:rgba(4,22,48,.85)}
   .brand{display:flex;align-items:center;gap:11px}
-  .mark{width:40px;height:40px;background:#007AFF;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+  .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid rgba(0,122,255,.5)}
   .brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#8AB4E8;font-weight:700}
-  .status{font-size:11px;font-weight:800;color:#22C07A;border:1px solid rgba(34,192,122,.4);background:rgba(34,192,122,.10);padding:7px 10px;border-radius:999px}  .hero{padding:28px 20px 10px}
-  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#6BB6FF;border:1px solid rgba(0,122,255,.5);background:rgba(0,122,255,.12);padding:8px 12px;border-radius:6px}
-  h1{font-size:36px;line-height:1.12;font-weight:900;letter-spacing:-1px;margin-top:16px}
+  .status{font-size:11px;font-weight:800;color:#22C07A;border:1px solid rgba(34,192,122,.4);background:rgba(34,192,122,.10);padding:7px 10px;border-radius:999px}  .hero{padding:24px 20px 10px;text-align:center}
+  .hero-logo{width:150px;height:150px;margin:0 auto;border-radius:22px;object-fit:cover;border:2px solid rgba(0,122,255,.6);box-shadow:0 0 0 8px rgba(0,122,255,.10), 0 18px 40px rgba(0,122,255,.40)}
+  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#6BB6FF;border:1px solid rgba(0,122,255,.5);background:rgba(0,122,255,.12);padding:8px 12px;border-radius:6px;margin-top:16px}
+  h1{font-size:42px;line-height:1.1;font-weight:900;letter-spacing:-1px;margin-top:12px}
   h1 span{color:#2EA5FF}
-  .sub{color:#A9BDD6;font-size:14.5px;line-height:1.6;margin-top:12px}
+  .sub{color:#A9BDD6;font-size:14.5px;line-height:1.6;margin-top:10px}
   .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:18px 20px 0}
   .stat{border:1px solid rgba(0,122,255,.35);background:rgba(4,28,60,.75);padding:14px 8px;text-align:center;border-radius:10px}
   .stat b{font-size:18px}.stat small{display:block;font-size:10px;letter-spacing:1px;color:#8AB4E8;margin-top:4px;font-weight:700}
@@ -45,13 +50,15 @@
 <div class="app">
   <div class="topline"></div>
   <div class="header">
-    <div class="brand"><div class="mark">◎</div><div><b>iFind</b><small>HIGH TECH TRACKING</small></div></div>
+    <div class="brand"><img src="logo.png" alt="iFind Logo"><div><b>iFind</b><small>HIGH TECH TRACKING</small></div></div>
     <div class="status">● SYSTEM ACTIVE</div>
   </div>
   <div class="hero">
+    <img class="hero-logo" src="logo.png" alt="iFind - Tower + Wave + Phone to Phone">
     <span class="badge">HIGH TECH • SECURE • REAL-TIME</span>
-    <h1>Find Your Phone.<br><span>Find Your People.</span></h1>
-    <p class="sub">Professional high-tech tracking system for phones, family and devices. Secure, private and organisational.</p>
+    <h1>iFind</h1>
+    <p class="sub" style="font-size:17px;color:#fff;font-weight:700">Find Your Phone. Find Your People.</p>
+    <p class="sub">Professional high-tech tracking system for phones, family and devices. Tower + Wave + Phone to Phone. Secure, private and organisational.</p>
   </div>  <div class="stats">
     <div class="stat"><b>100%</b><small>SYNC</small></div>
     <div class="stat"><b class="green">● ACTIVE</b><small>NODE</small></div>
@@ -73,6 +80,16 @@
     <button class="btn btn-reg" onclick="location.href='register.html'">REGISTER</button>
     <button class="btn btn-log" onclick="location.href='login.html'">LOGIN</button>
   </div>
-  <div class="foot"><b>© 2026 iFind</b><br>High Tech • Secure • Private • Real-time Monitoring</div></div>
+  <div class="foot"><b>© 2026 iFind</b><br>High Tech • Secure • Private • Real-time Monitoring</div>
+  <div id="installBox" style="display:none;margin:16px 20px 0;border:1px solid #007AFF;background:rgba(0,122,255,.15);border-radius:10px;padding:14px;text-align:center">
+    <b>Install iFind on this phone</b><p style="font-size:12.5px;color:#A9BDD6;margin-top:4px">Tap Install to add iFind to your home screen.</p>
+    <button onclick="installApp()" style="margin-top:10px;background:#007AFF;color:#fff;border:0;padding:12px 22px;border-radius:8px;font-weight:800">INSTALL IFIND</button>
+                       </div></div>
+<script>
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+  let deferredPrompt=null;
+  window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('installBox').style.display='block'; });
+  function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); } else { alert('On Android Chrome: Tap Menu → Add to Home Screen → Install.\nOn iPhone Safari: Tap Share → Add to Home Screen.'); } }
+</script>
 </body>
 </html>
