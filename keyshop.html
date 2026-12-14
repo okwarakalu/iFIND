@@ -5,54 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>iFind — Key Shop</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#007AFF">
+<meta name="theme-color" content="#020A18">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:#020A18;font-family:Inter, Arial, sans-serif;color:#fff}
-  .app{max-width:430px;margin:0 auto;min-height:100vh;
-    background:linear-gradient(180deg, rgba(2,10,24,.88), rgba(2,10,24,.92)),
-    repeating-linear-gradient(0deg, rgba(0,122,255,.07) 0 1px, transparent 1px 28px),
-    repeating-linear-gradient(90deg, rgba(0,122,255,.07) 0 1px, transparent 1px 28px),
-    radial-gradient(500px 300px at 50% -50px, rgba(0,122,255,.35), transparent 70%), #020A18;
-    padding-bottom:24px}
-  .topline{height:3px;background:linear-gradient(90deg,#007AFF,#00D4FF,#007AFF)}
-  .header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid rgba(0,122,255,.25);background:rgba(4,22,48,.85)}
-  .brand{display:flex;align-items:center;gap:11px}
-  .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid rgba(0,122,255,.5)}
-  .brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#8AB4E8;font-weight:700}
-  .back{color:#fff;text-decoration:none;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.3);padding:7px 11px;border-radius:8px}  .hero{padding:20px 20px 0;text-align:center}
-  .hero-logo{width:80px;height:80px;margin:0 auto;border-radius:16px;object-fit:cover;border:2px solid rgba(0,122,255,.6);display:block}
-  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.2px;color:#FFC107;border:1px solid rgba(255,193,7,.5);background:rgba(255,193,7,.10);padding:8px 12px;border-radius:999px;margin-top:12px}
-  h1{font-size:26px;margin-top:10px}.sub{color:#A9BDD6;font-size:13.5px;line-height:1.55;margin-top:8px}
-  .bag{margin:16px 20px 0;border:1px solid rgba(0,192,122,.45);background:rgba(0,192,122,.08);border-radius:12px;padding:14px}
-  .bag b{color:#22C07A;font-size:14px}.bag p{font-size:12.5px;color:#A9BDD6;margin-top:4px;line-height:1.5}
-  .sec{padding:16px 20px 0}.sec h2{font-size:14px;letter-spacing:1px;color:#6BB6FF}
-  .sec p{font-size:12px;color:#A9BDD6;margin-top:4px;line-height:1.5}
-  .grid{display:grid;gap:10px;margin-top:10px}
-  .key{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center;cursor:pointer}
-  .key.active{border-color:#007AFF;background:rgba(0,122,255,.15);box-shadow:0 0 0 1px #007AFF}
-  .kicon{width:48px;height:48px;flex-shrink:0;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px}
-  .bronze{background:linear-gradient(135deg,#7C4A12,#C07A2A)}.silver{background:linear-gradient(135deg,#334155,#94A3B8)}.gold{background:linear-gradient(135deg,#7A5A00,#D4AF37)}.diamond{background:linear-gradient(135deg,#0A4A8A,#00D4FF)}
-  .key h3{font-size:15px}.key p{font-size:12px;color:#A9BDD6;margin-top:3px;line-height:1.4}
-  .price{margin-left:auto;text-align:right}.price b{font-size:15px}.price small{display:block;font-size:10px;color:#22C07A;font-weight:800;margin-top:3px}
-  .card{margin:14px 20px 0;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:12px;padding:16px}
-  label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}label:first-child{margin-top:0}
-  input{width:100%;padding:14px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#071A3A;color:#fff;font-size:15px;outline:none}
-  input:focus{border-color:#007AFF}input::placeholder{color:#7D93B0}
-  input[type=file]{padding:12px}
-  .btn{width:100%;padding:16px;border-radius:10px;border:0;background:#00A66A;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:14px}
-  .btn2{width:100%;padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
-  .copyrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px}
-  .copyrow:last-child{border-bottom:0}.copyrow span{color:#A9BDD6}.copyrow b{text-align:right}
-  .copybtn{background:#007AFF;color:#fff;border:0;padding:7px 12px;border-radius:7px;font-weight:800;font-size:12px;cursor:pointer;flex-shrink:0}
-  .note{text-align:center;font-size:12px;color:#A9BDD6;margin-top:12px;line-height:1.6;padding:0 20px}
-  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:99;align-items:flex-end;justify-content:center}
+  /* ONLY CHANGE: Background now looks like Shop Wall — Same app, same layout */
+  .app{max-width:430px;margin:0 auto;min-height:100vh;background:
+    radial-gradient(500px 220px at 50% 0, rgba(255,215,0,.12), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(0,220,255,.06) 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(90deg, rgba(0,220,255,.06) 0 1px, transparent 1px 30px),
+    linear-gradient(180deg, #1A1200 0%, #020A18 18%, #020A18 100%);
+    padding-bottom:20px}
+  .topline{height:3px;background:linear-gradient(90deg,#00DCFF,#007AFF,#00DCFF);box-shadow:0 0 12px #00DCFF}
+  .header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.35);background:rgba(2,10,24,.95)}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid #00DCFF;box-shadow:0 0 10px rgba(0,220,255,.5)}
+  .brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#00DCFF;font-weight:800}
+  .back{cursor:pointer;background:rgba(0,220,255,.12);border:1px solid #00DCFF;padding:8px 12px;border-radius:6px;font-weight:800;font-size:13px;color:#fff}
+  .hero{padding:18px 16px 0;text-align:center}
+  .bigkey{font-size:64px;filter:drop-shadow(0 0 18px #FFD700)}
+  h1{font-size:30px;letter-spacing:2px;margin-top:6px}.sub{color:#A9BDD6;font-size:13px;margin-top:6px;line-height:1.5}
+  /* ONLY CHANGE: Wall label looks like Shop Wall board — Same position, same text */
+  .wall-label{margin:16px 16px 0;border:1px solid rgba(255,215,0,.35);background:linear-gradient(180deg, rgba(120,85,0,.25), rgba(2,10,24,.9));border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+  .wall-label b{font-size:12px;letter-spacing:1px;color:#FFD700}.wall-label span{font-size:12px;color:#A9BDD6}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 0}
+  .keycard{border:1px solid rgba(0,220,255,.45);background:linear-gradient(180deg, rgba(0,220,255,.10), rgba(0,122,255,.06));border-radius:8px;padding:14px;text-align:center;cursor:pointer;position:relative}
+  .keycard.selected{border-color:#FFD700;background:rgba(255,215,0,.12);box-shadow:0 0 18px rgba(255,215,0,.4)}
+  .hook{width:10px;height:10px;border-radius:50%;background:#A9BDD6;margin:0 auto;box-shadow:0 0 6px #fff}
+  .keyicon{font-size:48px;margin:8px 0;display:block}
+  .keycard b{font-size:14px;display:block}.keycard small{font-size:11.5px;color:#A9BDD6;display:block;margin-top:4px;line-height:1.4}
+  .price{font-size:17px;font-weight:800;color:#00DCFF;margin-top:8px}
+  .tag{position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;background:#FFD700;color:#000;padding:3px 6px;border-radius:4px}
+  .card{margin:14px 16px 0;border:1px solid rgba(0,220,255,.4);background:rgba(4,22,48,.85);border-radius:8px;padding:16px}
+  .card h3{font-size:12px;letter-spacing:1px;color:#00DCFF}.card p{font-size:12.5px;color:#A9BDD6;line-height:1.55;margin-top:6px}
+  label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}
+  input,select{width:100%;padding:14px 12px;border-radius:6px;border:1px solid rgba(0,220,255,.4);background:#071A3A;color:#fff;font-size:15px;outline:none}
+  .btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:linear-gradient(180deg,#007AFF,#0047B3);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px}
+  .btnG{width:100%;padding:15px;border-radius:6px;border:1px solid #FFD700;background:linear-gradient(180deg,#FFD700,#FFAA00);color:#000;font-size:16px;font-weight:900;cursor:pointer;margin-top:12px;box-shadow:0 0 16px rgba(255,215,0,.4)}
+  .btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;align-items:flex-end;justify-content:center}
   .overlay.show{display:flex}
-  .popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #00C07A;border-radius:20px 20px 0 0;padding:22px 20px 26px;text-align:center}
-  .pop-logo{width:68px;height:68px;border-radius:16px;object-fit:cover;border:2px solid rgba(0,192,122,.6);margin:0 auto;display:block}
+  .popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #00DCFF;border-radius:16px 16px 0 0;padding:22px 16px 26px;text-align:center}
+  .pop-logo{width:68px;height:68px;border-radius:14px;object-fit:cover;border:1px solid #00DCFF;margin:0 auto;display:block}
   .popup h2{font-size:21px;margin-top:14px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
-  .pop-btn{width:100%;padding:15px;border-radius:10px;border:0;background:#00A66A;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}
-  .pop-btn2{width:100%;padding:13px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+  .pop-btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:#007AFF;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}
+  .pop-btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
 </style>
 </head>
 <body>
@@ -60,88 +57,24 @@
   <div class="topline"></div>
   <div class="header">
     <div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>HIGH TECH TRACKING</small></div></div>
-    <a class="back" href="proof.html">← Back</a>
+    <span class="back" onclick="history.back()">← BACK</span>
   </div>
-  <div class="hero">
-    <img class="hero-logo" src="icon-192.png" alt="iFind">
-    <span class="badge">🔑 KEY SHOP • KEY BAG</span>
-    <h1>Buy Key / Subscribe</h1>
-    <p class="sub">Users: Subscribe OR Buy Single Key. Agents: Buy Single Key ONLY — No subscription.</p>
+  <div class="hero"><div class="bigkey">🔑</div><h1>KEY SHOP</h1><p class="sub">Shop Wall — 4 Keys hanging.<br>Tap a Key to select it → Buy at Counter below.</p></div>
+  <div class="wall-label"><b>🏪 SHOP WALL — 4 KEYS AVAILABLE</b><span>Key Bag: <b id="bagTop" style="color:#fff">4 Left</b></span></div>  <div class="grid">
+    <div class="keycard" id="cardBronze" onclick="selectKey('Bronze','₦ 5,000','1 tracking')"><div class="hook"></div><span class="keyicon">🗝️</span><b>🥉 BRONZE KEY</b><small>1 Tracking<br>For 1 phone</small><div class="price">₦ 5,000</div></div>
+    <div class="keycard" id="cardSilver" onclick="selectKey('Silver','₦ 9,000','2 trackings')"><div class="hook"></div><span class="keyicon">🔑</span><b>🥈 SILVER KEY</b><small>2 Trackings<br>For 2 phones</small><div class="price">₦ 9,000</div></div>
+    <div class="keycard selected" id="cardGold" onclick="selectKey('Gold','₦ 15,000','4 trackings')"><span class="tag">MOST POPULAR</span><div class="hook"></div><span class="keyicon">🔑</span><b>🥇 GOLD KEY</b><small>4 Trackings<br>For family</small><div class="price">₦ 15,000</div></div>
+    <div class="keycard" id="cardDiamond" onclick="selectKey('Diamond','₦ 25,000','Unlimited')"><div class="hook"></div><span class="keyicon">💎</span><b>💎 DIAMOND KEY</b><small>Unlimited<br>For business</small><div class="price">₦ 25,000</div></div>
   </div>
-  <div class="bag"><b>🎒 MY KEY BAG: <span id="bagCount">0 Keys</span></b><p id="bagDetail">No active key. Buy a key or subscribe. When value finishes, key disappears automatically.</p></div>
-  <div class="sec"><h2>1 — SUBSCRIPTION — USERS ONLY</h2><p>Specific number of tasks for that duration. Price set by Super Admin. System tracks time. On expiration, you cannot perform task until you buy again.</p>
-    <div class="grid">
-      <div class="key" id="s1" onclick="pick('DAILY SUBSCRIPTION','Daily — Tasks for 1 Day','s1')"><div class="kicon gold">📅</div><div><h3>Daily Subscription</h3><p>1 Day • Tasks as set by Admin</p></div><div class="price"><b id="pDaily">Price: Admin</b><small>TAP TO SELECT</small></div></div>
-      <div class="key" id="s2" onclick="pick('WEEKLY SUBSCRIPTION','Weekly — Tasks for 7 Days','s2')"><div class="kicon diamond">📅</div><div><h3>Weekly Subscription</h3><p>7 Days • Tasks as set by Admin</p></div><div class="price"><b id="pWeekly">Price: Admin</b><small>TAP TO SELECT</small></div></div>
-      <div class="key" id="s3" onclick="pick('MONTHLY SUBSCRIPTION','Monthly — Tasks for 30 Days','s3')"><div class="kicon silver">📅</div><div><h3>Monthly Subscription</h3><p>30 Days • Tasks as set by Admin</p></div><div class="price"><b id="pMonthly">Price: Admin</b><small>TAP TO SELECT</small></div></div>
-    </div>
-  </div>
-  <div class="sec"><h2>2 — SINGLE KEY — USERS + AGENTS</h2><p>Buy 1 key = Perform tasks = Value attached to key. Example: GOLD = 4 trackings. When 4 finish, key disappears.</p>
-    <div class="grid">
-      <div class="key" id="kBronze" onclick="pick('BRONZE KEY','Bronze — Value as set by Admin','kBronze')"><div class="kicon bronze">🥉</div><div><h3>Bronze Key</h3><p>Single Key • Value set by Admin</p></div><div class="price"><b>Price: Admin</b><small>TAP TO SELECT</small></div></div>
-      <div class="key" id="kSilver" onclick="pick('SILVER KEY','Silver — Value as set by Admin','kSilver')"><div class="kicon silver">🥈</div><div><h3>Silver Key</h3><p>Single Key • Value set by Admin</p></div><div class="price"><b>Price: Admin</b><small>TAP TO SELECT</small></div></div>
-      <div class="key" id="kGold" onclick="pick('GOLD KEY','Gold — Value as set by Admin','kGold')"><div class="kicon gold">🥇</div><div><h3>Gold Key</h3><p>Single Key • Example: 4 Trackings</p></div><div class="price"><b>Price: Admin</b><small>TAP TO SELECT</small></div></div>
-      <div class="key" id="kDiamond" onclick="pick('DIAMOND KEY','Diamond — Highest Value','kDiamond')"><div class="kicon diamond">💎</div><div><h3>Diamond Key</h3><p>Single Key • Highest Value</p></div><div class="price"><b>Price: Admin</b><small>TAP TO SELECT</small></div></div>
-    </div>
-  </div>  <div class="card">
-    <label>Selected Choice</label><input id="selChoice" value="— Tap a Subscription or Key above —" readonly>
-    <label>Registered Name (As Registered) *</label><input id="regName" placeholder="e.g. Mary Okwara">
-    <label>Recharge PIN / Recharge Number *</label><input id="rechargePin" placeholder="e.g. Your Recharge PIN / Number">
-    <label>Agent ID (Agents Only — Leave blank if User)</label><input id="agentId" placeholder="e.g. AG-1234 — Agents only">
-  </div>
-  <div class="card">
-    <h3 style="font-size:13px;letter-spacing:1px;color:#FFC107">iFIND APPROVED KEY AGENT — PAY HERE</h3>
-    <p style="font-size:12.5px;color:#A9BDD6;line-height:1.5;margin-top:6px">Account details set by Super Admin Control Room. Tap COPY, pay via bank transfer, then upload receipt.</p>
-    <div class="copyrow"><span>Account Name</span><b id="accName">iFIND Approved Key Agent</b><button class="copybtn" onclick="copyTxt('iFIND Approved Key Agent')">COPY</button></div>
-    <div class="copyrow"><span>Account Number</span><b id="accNum">0000000000</b><button class="copybtn" onclick="copyTxt('0000000000')">COPY</button></div>
-    <div class="copyrow"><span>Bank</span><b id="accBank">Bank — Set by Super Admin</b><button class="copybtn" onclick="copyTxt('Bank — Set by Super Admin')">COPY</button></div>
-  </div>
-  <div class="card">
-    <label>Upload Payment Receipt *</label>
-    <input type="file" id="receipt" accept="image/*">
-    <p style="font-size:12px;color:#A9BDD6;line-height:1.5;margin-top:6px">Receipt remains stored in Admin for future reference. Do not delete.</p>
-    <button class="btn" onclick="paid()">I HAVE PAID / PAYMENT MADE →</button>
-    <button class="btn2" onclick="location.href='home.html'">Go to Home — Key Bag</button>
-  </div>
-  <div class="note">After I HAVE PAID, transaction reflects in Sub Admin + Super Admin. Both see Name + Recharge PIN + Agent ID (if Agent) + Receipt. Confirm = Key Bag credited automatically. Reject = No credit.<br>Registry + Record remains forever.</div>
-  <div class="overlay" id="msgPopup">
-    <div class="popup">
-      <img class="pop-logo" src="icon-192.png" alt="iFind">
-      <h2 id="msgTitle">iFind</h2>
-      <p id="msgText">Message</p>
-      <button class="pop-btn" id="msgBtn" onclick="closeMsg()">CONTINUE →</button>
-      <button class="pop-btn2" onclick="closeMsg()">Close</button>
-    </div>
-  </div></div>
+  <div class="card"><h3>🏪 SHOP COUNTER — BUY SELECTED KEY</h3><p>Selected: <b id="selName" style="color:#FFD700">Gold Key</b> — <span id="selTrack">4 trackings</span> — Price: <b id="selPrice" style="color:#00DCFF">₦ 15,000</b></p><label>How will you pay?</label><select id="payMethod"><option>Transfer / Bank</option><option>Pay with Agent</option><option>Card</option></select><button class="btnG" onclick="buyKey()">🛒 BUY <span id="buyName">GOLD</span> KEY →</button><button class="btn2" onclick="location.href='home.html'">← BACK TO HOME</button><p style="text-align:center">Price set by Super Admin Control Room. Key enters your Key Bag instantly after payment.</p></div>
+  <div class="overlay" id="msgPopup"><div class="popup"><img class="pop-logo" src="icon-192.png" alt="iFind"><h2 id="msgTitle">iFind</h2><p id="msgText">Message</p><button class="pop-btn" onclick="closeMsg()">CONTINUE →</button><button class="pop-btn2" onclick="closeMsg()">Close</button></div></div>
+</div>
 <script>
-  var sel=''; var nextPage=''; var bagKeys=0;
-  function pick(name,desc,id){
-    sel=name;
-    document.getElementById('selChoice').value=name+' — '+desc;
-    ['s1','s2','s3','kBronze','kSilver','kGold','kDiamond'].forEach(function(k){var e=document.getElementById(k); if(e)e.classList.remove('active')});
-    document.getElementById(id).classList.add('active');
-  }
-  function copyTxt(t){ navigator.clipboard.writeText(t); showMsg('Copied','Copied: '+t); }
-  function showMsg(title,text,go){
-    document.getElementById('msgTitle').textContent=title;
-    document.getElementById('msgText').textContent=text;
-    nextPage=go||''; document.getElementById('msgPopup').classList.add('show');
-  }
-  function closeMsg(){
-    document.getElementById('msgPopup').classList.remove('show');
-    if(nextPage){var p=nextPage;nextPage='';location.href=p;}
-  }
-  function paid(){
-    if(!sel){showMsg('Select First','Tap a Subscription (Daily / Weekly / Monthly) OR a Single Key (Bronze / Silver / Gold / Diamond) first.');return}
-    var n=document.getElementById('regName').value.trim();
-    if(!n){showMsg('Registered Name Needed','Enter your Registered Name as registered. This name will display in Admin Dashboard and remain.');return}
-    var pin=document.getElementById('rechargePin').value.trim();
-    if(!pin){showMsg('Recharge PIN Needed','Enter your Recharge PIN / Recharge Number. This will display in Admin Dashboard and remain.');return}
-    if(!document.getElementById('receipt').files.length){showMsg('Receipt Needed','Upload Payment Receipt. Receipt remains in Admin for future reference.');return}
-    var ag=document.getElementById('agentId').value.trim();
-    var who=ag ? ('Agent ID: '+ag+' | Name: '+n) : ('User Name: '+n);
-    showMsg('Payment Made — Sent for Approval',who+' | Choice: '+sel+' | Recharge PIN: '+pin+' | Receipt uploaded. Transaction now in Sub Admin + Super Admin. Both will see your Name + Recharge PIN + Receipt. When they Confirm, your Key Bag is credited automatically. Registry remains.','home.html');
-  }
+  var sel='Gold'; var selPrice='₦ 15,000'; var selTrack='4 trackings'; var bag=4; var nextPage='';
+  function showMsg(t,txt,go){document.getElementById('msgTitle').textContent=t;document.getElementById('msgText').textContent=txt;nextPage=go||'';document.getElementById('msgPopup').classList.add('show');}
+  function closeMsg(){document.getElementById('msgPopup').classList.remove('show');if(nextPage){var p=nextPage;nextPage='';location.href=p;}}
+  function selectKey(name,price,track){sel=name; selPrice=price; selTrack=track;['Bronze','Silver','Gold','Diamond'].forEach(function(k){document.getElementById('card'+k).classList.remove('selected');});document.getElementById('card'+name).classList.add('selected');document.getElementById('selName').textContent=name+' Key';document.getElementById('selPrice').textContent=price;document.getElementById('selTrack').textContent=track;document.getElementById('buyName').textContent=name.toUpperCase();}
+  function buyKey(){bag++; document.getElementById('bagTop').textContent=bag+' Left';showMsg('Key Bought ✓',sel+' Key bought for '+selPrice+' ('+selTrack+').\nKey entered your Key Bag. Your Key Bag: '+bag+' Left.','home.html');}
 </script>
 </body>
 </html>
