@@ -35,6 +35,15 @@
   .btn{width:100%;padding:16px;border-radius:10px;border:0;background:#00A66A;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:14px}
   .btn2{width:100%;padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
   .note{text-align:center;font-size:12px;color:#A9BDD6;margin-top:12px;line-height:1.6;padding:0 20px}
+  /* DESIGNED IFIND POPUP - NO BROWSER ALERT */
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99;align-items:flex-end;justify-content:center}
+  .overlay.show{display:flex}
+  .popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #00C07A;border-radius:20px 20px 0 0;padding:22px 20px 26px;text-align:center;animation:up .3s ease}
+  @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .pop-logo{width:68px;height:68px;border-radius:16px;object-fit:cover;border:2px solid rgba(0,192,122,.6);margin:0 auto;display:block}
+  .tick{width:56px;height:56px;margin:14px auto 0;background:#00C07A;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900}
+  .popup h2{font-size:21px;margin-top:12px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
+  .pop-btn{width:100%;padding:15px;border-radius:10px;border:0;background:#00A66A;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}
 </style>
 </head>
 <body>
@@ -70,7 +79,17 @@
     <button class="btn" id="confirmBtn" onclick="confirmPhone()" disabled>✓ CONFIRM — YES, THIS IS MY PHONE</button>
     <button class="btn2" onclick="location.href='login.html'">This is NOT my phone</button>
   </div>
-  <div class="note">After CONFIRM, you go to Activate by buying Key.<br>Every new registration + login shows this Proof Screen.</div></div>
+  <div class="note">After CONFIRM, you go to Activate by buying Key.<br>Every new registration + login shows this Proof Screen.</div>
+  <!-- DESIGNED CONFIRMATION POPUP -->
+  <div class="overlay" id="confirmPopup">
+    <div class="popup">
+      <img class="pop-logo" src="icon-192.png" alt="iFind">
+      <div class="tick">✓</div>
+      <h2>Confirmed!</h2>
+      <p><b style="color:#fff">iFind can truly track this phone.</b><br>Proof accepted. Your phone is verified.<br>Now go to Activate by buying Key.</p>
+      <button class="pop-btn" onclick="goActivate()">CONTINUE TO ACTIVATE →</button>
+    </div>
+  </div></div>
 <script>
   var pct=0;
   var t=setInterval(function(){
@@ -94,7 +113,9 @@
     }
   },120);
   function confirmPhone(){
-    alert('Confirmed! iFind can truly track this phone.\nNow go to Activate.');
+    document.getElementById('confirmPopup').classList.add('show');
+  }
+  function goActivate(){
     location.href='keyshop.html';
   }
 </script>
