@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFind — Register</title>
+<title>iFind — Proof Screen</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:#020A18;font-family:Inter, Arial, sans-serif;color:#fff}
@@ -18,31 +18,21 @@
   .brand{display:flex;align-items:center;gap:10px}
   .mark{width:36px;height:36px;background:#007AFF;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900}
   .brand b{font-size:20px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#8AB4E8;font-weight:700}
-  .back{color:#fff;text-decoration:none;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.3);padding:7px 11px;border-radius:8px}
-  .hero{padding:22px 20px 0}
-  h1{font-size:28px;line-height:1.15}.sub{color:#A9BDD6;font-size:13.5px;line-height:1.55;margin-top:8px}
-  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 20px 0}
-  .tab{padding:14px;border-radius:10px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;text-align:center}
-  .tab b{display:block;font-size:15px}.tab small{font-size:11px;color:#A9BDD6}
-  .tab.active{border-color:#007AFF;background:rgba(0,122,255,.18);box-shadow:0 0 0 1px #007AFF}
-  .form{padding:16px 20px 0;display:grid;gap:12px}
-  .card{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:12px;padding:16px}
-  .card h3{font-size:13px;letter-spacing:1.2px;color:#6BB6FF;margin-bottom:12px}
-  label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}
-  label:first-child{margin-top:0}
-  input,select{width:100%;padding:13px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#071A3A;color:#fff;font-size:14.5px;outline:none}
-  input:focus,select:focus{border-color:#007AFF}
-  input::placeholder{color:#7D93B0}
-  .pass{position:relative}.pass button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#6BB6FF;font-weight:800;font-size:12px;cursor:pointer}
-  .upload{border:1.5px dashed rgba(0,122,255,.6);border-radius:10px;padding:16px;text-align:center;background:rgba(0,122,255,.06);cursor:pointer;display:block}
-  .upload b{font-size:14px}.upload p{font-size:12px;color:#A9BDD6;margin-top:4px}
-  .upload input{display:none}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .ref{border:1px solid rgba(0,192,122,.35);background:rgba(0,192,122,.06);border-radius:12px;padding:14px}
-  .ref h4{font-size:13px;color:#22C07A;letter-spacing:.8px;margin-bottom:8px}
-  .btn{width:100%;padding:16px;border-radius:10px;border:0;background:#007AFF;color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 10px 28px rgba(0,122,255,.35);margin-top:6px}
-  .note{text-align:center;font-size:12.5px;color:#A9BDD6;margin-top:14px}.note a{color:#2EA5FF;font-weight:800;text-decoration:none}
-  .hidden{display:none}
+  .back{color:#fff;text-decoration:none;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.3);padding:7px 11px;border-radius:8px}  .hero{padding:22px 20px 0;text-align:center}
+  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.2px;color:#22C07A;border:1px solid rgba(34,192,122,.45);background:rgba(34,192,122,.10);padding:8px 12px;border-radius:999px}
+  h1{font-size:26px;line-height:1.2;margin-top:12px}
+  .sub{color:#A9BDD6;font-size:13.5px;line-height:1.55;margin-top:8px}
+  .search{margin:16px 20px 0;border:1px solid rgba(0,122,255,.4);background:rgba(4,28,60,.8);border-radius:12px;padding:14px;text-align:center}
+  .search b{font-size:14px}.search p{font-size:12.5px;color:#A9BDD6;margin-top:4px}
+  .bar{height:8px;background:#0A2A5A;border-radius:999px;margin-top:10px;overflow:hidden}
+  .fill{height:100%;width:0%;background:linear-gradient(90deg,#007AFF,#00D4FF);transition:width .3s}
+  .card{margin:14px 20px 0;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:12px;padding:16px}
+  .card h3{font-size:12px;letter-spacing:1.2px;color:#6BB6FF}
+  .row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px}
+  .row:last-child{border-bottom:0}.row span{color:#A9BDD6}.row b{text-align:right}
+  .btn{width:100%;padding:16px;border-radius:10px;border:0;background:#00A66A;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:14px}
+  .btn2{width:100%;padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+  .note{text-align:center;font-size:12px;color:#A9BDD6;margin-top:12px;line-height:1.6;padding:0 20px}
 </style>
 </head>
 <body>
@@ -50,86 +40,59 @@
   <div class="topline"></div>
   <div class="header">
     <div class="brand"><div class="mark">◎</div><div><b>iFind</b><small>HIGH TECH TRACKING</small></div></div>
-    <a class="back" href="test-index.html">← Back</a>
+    <a class="back" href="login.html">← Back</a>
   </div>
-  <div class="hero"><h1>Create Account</h1><p class="sub">First pick your account type. Personal is simple. Agent needs full verification.</p></div>
-  <div class="tabs">
-    <div class="tab active" id="tabPersonal" onclick="showType('personal')"><b>PERSONAL</b><small>For phone owners</small></div>
-    <div class="tab" id="tabAgent" onclick="showType('agent')"><b>AGENT</b><small>For approved agents</small></div>
-  </div>  <!-- PERSONAL -->
-  <div class="form" id="formPersonal">
-    <div class="card">
-      <h3>PERSONAL REGISTRATION</h3>
-      <label>Full Name</label><input id="pName" placeholder="e.g. Mary Okwara">
-      <label>Create Password</label><div class="pass"><input type="password" id="pPass1" placeholder="Create password"><button onclick="toggle('pPass1',this)">SHOW</button></div>
-      <label>Confirm Password</label><div class="pass"><input type="password" id="pPass2" placeholder="Confirm password"><button onclick="toggle('pPass2',this)">SHOW</button></div>
-    </div>
-    <button class="btn" onclick="submitPersonal()">CREATE PERSONAL ACCOUNT →</button>
-    <div class="note">Already have account? <a href="login.html">LOGIN</a></div>
+  <div class="hero">
+    <span class="badge">● PROOF — TRACKING IS ACTIVE</span>
+    <h1>iFind Found Your Phone</h1>
+    <p class="sub">This is proof iFind can truly track this phone. Confirm it is your phone, then Activate.</p>
   </div>
-
-  <!-- AGENT -->
-  <div class="form hidden" id="formAgent">
-    <div class="card">
-      <h3>AGENT — BASIC DETAILS</h3>
-      <label>Full Name</label><input placeholder="Full name as on ID">
-      <label>Phone Number</label><input placeholder="e.g. 0803 123 4567">
-      <label>Create Password</label><div class="pass"><input type="password" id="aPass1" placeholder="Create password"><button onclick="toggle('aPass1',this)">SHOW</button></div>
-      <label>Confirm Password</label><div class="pass"><input type="password" id="aPass2" placeholder="Confirm password"><button onclick="toggle('aPass2',this)">SHOW</button></div>
-      <div class="grid2">
-        <div><label>Gender</label><select><option>Male</option><option>Female</option></select></div>
-        <div><label>State of Origin</label><input placeholder="State"></div>
-      </div>
-      <label>Local Government (LGA)</label><input placeholder="LGA">
-      <label>Current Residential Address</label><input placeholder="Full address">
-    </div>
-    <div class="card">
-      <h3>AGENT — PHOTOS + ID (REQUIRED)</h3>
-      <label>Photo 1 — Selfie (Face Only)</label>
-      <label class="upload"><b>TAP TO UPLOAD SELFIE</b><p>Face only, clear photo</p><input type="file" accept="image/*"></label>
-      <label>Photo 2 — Holding ID Card</label>
-      <label class="upload"><b>TAP TO UPLOAD HOLDING ID</b><p>Face visible + ID visible</p><input type="file" accept="image/*"></label>
-      <label>Valid ID Type</label>
-      <select><option>NIN</option><option>Voter Card</option><option>International Passport</option><option>Driving Licence</option></select>
-      <label>ID Number</label><input placeholder="ID number">
-    </div>
-    <div class="card">
-      <h3>AGENT — 2 REFEREES (REQUIRED)</h3>
-      <div class="ref"><h4>REFEREE 1</h4>
-        <label>Full Name</label><input placeholder="Referee 1 full name">
-        <label>Valid ID Card</label><input placeholder="Referee 1 ID">
-        <label>Phone Number</label><input placeholder="Referee 1 phone">
-        <label>State of Origin</label><input placeholder="State">
-        <label>Current Residential Address</label><input placeholder="Address">
-      </div>
-      <div class="ref" style="margin-top:12px"><h4>REFEREE 2</h4>
-        <label>Full Name</label><input placeholder="Referee 2 full name">
-        <label>Valid ID Card</label><input placeholder="Referee 2 ID">
-        <label>Phone Number</label><input placeholder="Referee 2 phone">
-        <label>State of Origin</label><input placeholder="State">
-        <label>Current Residential Address</label><input placeholder="Address">
-      </div>
-    </div>
-    <button class="btn" onclick="alert('Agent registration submitted. Admin will review photos + referees.')">SUBMIT AGENT REGISTRATION →</button>
-    <div class="note">No 2 Photos + No 2 Referees = No Approval.<br>Already have account? <a href="login.html">LOGIN</a></div>
-  </div></div>
+  <div class="search">
+    <b id="searchText">🔍 iFind is locating your phone...</b>
+    <p id="searchSub">Searching via IMEI + Token + GPS...</p>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <p id="pct" style="margin-top:8px;font-weight:800">0%</p>
+  </div>  <div class="card" id="detailsCard" style="opacity:.35">
+    <h3>REGISTERED PHONE DETAILS FOUND</h3>
+    <div class="row"><span>Phone Name</span><b id="dName">—</b></div>
+    <div class="row"><span>Phone Type</span><b id="dType">—</b></div>
+    <div class="row"><span>Country</span><b id="dCountry">—</b></div>
+    <div class="row"><span>State</span><b id="dState">—</b></div>
+    <div class="row"><span>Location / Area</span><b id="dArea">—</b></div>
+    <div class="row"><span>Precise Location</span><b id="dPrecise">—</b></div>
+    <div class="row"><span>Direction</span><b id="dDir">—</b></div>
+    <div class="row"><span>Status</span><b style="color:#22C07A" id="dStatus">Searching...</b></div>
+  </div>
+  <div style="padding:0 20px">
+    <button class="btn" id="confirmBtn" onclick="confirmPhone()" disabled>✓ CONFIRM — YES, THIS IS MY PHONE</button>
+    <button class="btn2" onclick="location.href='login.html'">This is NOT my phone</button>
+  </div>
+  <div class="note">After CONFIRM, you go to Activate by buying Key.<br>Every new registration + login shows this Proof Screen.</div></div>
 <script>
-  function showType(t){
-    document.getElementById('formPersonal').classList.toggle('hidden', t!=='personal');
-    document.getElementById('formAgent').classList.toggle('hidden', t!=='agent');
-    document.getElementById('tabPersonal').classList.toggle('active', t==='personal');
-    document.getElementById('tabAgent').classList.toggle('active', t==='agent');
-  }
-  function toggle(id,btn){
-    var el=document.getElementById(id);
-    if(el.type==='password'){el.type='text';btn.textContent='HIDE'}else{el.type='password';btn.textContent='SHOW'}
-  }
-  function submitPersonal(){
-    var n=document.getElementById('pName').value.trim();
-    if(!n){alert('Enter Full Name');return}
-    if(document.getElementById('pPass1').value!==document.getElementById('pPass2').value){alert('Passwords do not match');return}
-    alert('Personal account created for '+n+'.\nNext: Proof Screen + Activation.');
-    location.href='login.html';
+  var pct=0;
+  var t=setInterval(function(){
+    pct+=7; if(pct>100)pct=100;
+    document.getElementById('fill').style.width=pct+'%';
+    document.getElementById('pct').textContent=pct+'%';
+    if(pct>=100){
+      clearInterval(t);
+      document.getElementById('searchText').textContent='✅ Phone Found — 100%';
+      document.getElementById('searchSub').textContent='Details below are from your registered phone.';
+      document.getElementById('detailsCard').style.opacity='1';
+      document.getElementById('dName').textContent='Tecno Spark 10';
+      document.getElementById('dType').textContent='Android';
+      document.getElementById('dCountry').textContent='Nigeria';
+      document.getElementById('dState').textContent='FCT Abuja';
+      document.getElementById('dArea').textContent='Wuse 2, Abuja';
+      document.getElementById('dPrecise').textContent='Exact + Approximate';
+      document.getElementById('dDir').textContent='Showing on map';
+      document.getElementById('dStatus').textContent='● TRACKING ACTIVE';
+      document.getElementById('confirmBtn').disabled=false;
+    }
+  },120);
+  function confirmPhone(){
+    alert('Confirmed! iFind can truly track this phone.\nNow go to Activate.');
+    location.href='keyshop.html';
   }
 </script>
 </body>
