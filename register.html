@@ -31,14 +31,20 @@
   .form{padding:14px 20px 0;display:grid;gap:12px}
   .card{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:12px;padding:18px}
   .card h3{font-size:13px;letter-spacing:1px;color:#6BB6FF;margin-bottom:2px}
+  .card p{font-size:12px;color:#A9BDD6;line-height:1.5;margin-top:6px}
   label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:12px 0 6px}
-  input,select{width:100%;padding:14px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#071A3A;color:#fff;font-size:15px;outline:none}
-  input:focus,select:focus{border-color:#007AFF}input::placeholder{color:#7D93B0}
+  input,select,textarea{width:100%;padding:14px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#071A3A;color:#fff;font-size:15px;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:#007AFF}input::placeholder,textarea::placeholder{color:#7D93B0}
+  input[type=file]{padding:12px;background:#071A3A}
   .pass{position:relative}.pass button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#6BB6FF;font-weight:800;font-size:12px;cursor:pointer}
   .btn{width:100%;padding:16px;border-radius:10px;border:0;background:#007AFF;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:6px}
   .note{text-align:center;font-size:12.5px;color:#A9BDD6;margin-top:6px}.note a{color:#2EA5FF;font-weight:800;text-decoration:none}
   .info{margin:14px 20px 0;border:1px solid rgba(0,192,122,.35);background:rgba(0,192,122,.06);border-radius:10px;padding:14px;font-size:12.5px;line-height:1.6;color:#B9CDEA}
   .info b{color:#22C07A}
+  .upload{border:1.5px dashed rgba(0,122,255,.6);border-radius:10px;padding:14px;text-align:center;background:rgba(0,122,255,.06)}
+  .upload small{color:#A9BDD6;font-size:12px;display:block;margin-top:6px}
+  .ref{border:1px solid rgba(0,192,122,.35);background:rgba(0,192,122,.06);border-radius:12px;padding:14px;margin-top:12px}
+  .ref h4{font-size:13px;color:#22C07A;letter-spacing:.8px}
   .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:99;align-items:flex-end;justify-content:center}
   .overlay.show{display:flex}
   .popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #00C07A;border-radius:20px 20px 0 0;padding:22px 20px 26px;text-align:center}
@@ -65,7 +71,6 @@
     <button class="sw active" id="swPersonal" onclick="setType('personal')">👤<b>PERSONAL</b><small>For me + my family<br>My own phones</small></button>
     <button class="sw" id="swAgent" onclick="setType('agent')">💼<b>AGENT</b><small>For customers<br>Earn + manage</small></button>
   </div>  <div class="form">
-    <!-- PERSONAL FORM -->
     <div class="card" id="personalForm">
       <h3>PERSONAL ACCOUNT — REQUIRED DETAILS</h3>
       <label>Full Name *</label><input id="pName" placeholder="e.g. Mary Okwara">
@@ -73,28 +78,57 @@
       <label>Password *</label><div class="pass"><input type="password" id="pPass" placeholder="Create password"><button onclick="togglePass('pPass',event)">SHOW</button></div>
       <label>Confirm Password *</label><input type="password" id="pPass2" placeholder="Repeat password">
     </div>
-    <!-- AGENT FORM -->
     <div class="card" id="agentForm" style="display:none">
-      <h3>AGENT ACCOUNT — REQUIRED DETAILS</h3>
+      <h3>AGENT ACCOUNT — FULL VERIFICATION REQUIRED</h3>
+      <p>No approval without 2 Photos + 2 Referees + Valid ID. All fields required.</p>
       <label>Full Name *</label><input id="aName" placeholder="e.g. John Agent">
       <label>Phone Number (WhatsApp) *</label><input id="aPhone" placeholder="e.g. +234 800 000 0000">
-      <label>Business / Shop Name *</label><input id="aBiz" placeholder="e.g. John Phone World">
-      <label>State / Location *</label><input id="aState" placeholder="e.g. FCT Abuja - Wuse 2">
       <label>Password *</label><div class="pass"><input type="password" id="aPass" placeholder="Create password"><button onclick="togglePass('aPass',event)">SHOW</button></div>
       <label>Confirm Password *</label><input type="password" id="aPass2" placeholder="Repeat password">
+      <label>Gender *</label><select id="aGender"><option value="">Select Gender</option><option>Male</option><option>Female</option></select>
+      <label>State of Origin *</label><input id="aStateOrigin" placeholder="e.g. Anambra">
+      <label>Local Government (LGA) *</label><input id="aLGA" placeholder="e.g. Awka South">
+      <label>Current Residential Address *</label><textarea id="aAddress" rows="2" placeholder="e.g. No 12, Wuse 2, Abuja"></textarea>
+      <label>Photo 1 — Selfie (Face Only) *</label>
+      <div class="upload"><input type="file" id="aSelfie" accept="image/*"><small>Face only, clear photo. No cap / sunglasses.</small></div>
+      <label>Photo 2 — Holding ID Card *</label>
+      <div class="upload"><input type="file" id="aHolding" accept="image/*"><small>Face visible + ID visible in same photo.</small></div>
+      <label>Type of Valid ID *</label>
+      <select id="aIdType"><option value="">Select Valid ID</option><option>NIN</option><option>Voter Card</option><option>International Passport</option><option>Driving Licence</option></select>
+      <label>ID Number *</label><input id="aIdNumber" placeholder="e.g. ID number">
+      <label>Upload Valid ID — Snapshot / Photo of ID *</label>
+      <div class="upload"><input type="file" id="aIdFile" accept="image/*"><small>Snapshot of NIN / Voter Card / Passport / Licence. Must be clear.</small></div>
+    </div>
+    <!-- 2 REFEREES — AGENT ONLY -->
+    <div class="card" id="refereeForm" style="display:none">
+      <h3>AGENT — 2 REFEREES (REQUIRED)</h3>
+      <p>Both referees must be real people who know you. Admin may call them.</p>
+      <div class="ref"><h4>REFEREE 1</h4>
+        <label>Full Name *</label><input id="r1Name" placeholder="Referee 1 full name">
+        <label>Valid ID Card *</label><input id="r1Id" placeholder="Referee 1 ID - e.g. NIN / Voter Card">
+        <label>Phone Number *</label><input id="r1Phone" placeholder="Referee 1 phone">
+        <label>State of Origin *</label><input id="r1State" placeholder="Referee 1 State">
+        <label>Current Residential Address *</label><input id="r1Addr" placeholder="Referee 1 address">
+      </div>
+      <div class="ref"><h4>REFEREE 2</h4>
+        <label>Full Name *</label><input id="r2Name" placeholder="Referee 2 full name">
+        <label>Valid ID Card *</label><input id="r2Id" placeholder="Referee 2 ID - e.g. NIN / Voter Card">
+        <label>Phone Number *</label><input id="r2Phone" placeholder="Referee 2 phone">
+        <label>State of Origin *</label><input id="r2State" placeholder="Referee 2 State">
+        <label>Current Residential Address *</label><input id="r2Addr" placeholder="Referee 2 address">
+      </div>
     </div>
     <div class="card">
       <h3>YOUR PHONE TO TRACK — REQUIRED</h3>
       <label>Phone Name *</label><input id="phoneName" placeholder="e.g. Tecno Spark 10">
-      <label>Phone Type *</label>
-      <select id="phoneType"><option>Android</option><option>iPhone</option><option>Other</option></select>
+      <label>Phone Type *</label><select id="phoneType"><option>Android</option><option>iPhone</option><option>Other</option></select>
       <label>IMEI (If you know it)</label><input id="imei" placeholder="Optional - 15 digits">
       <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="agree" checked style="width:18px;height:18px"> <span style="font-size:12.5px;color:#A9BDD6">I agree to track only my own phone / with permission.</span></label>
     </div>
     <button class="btn" onclick="doRegister()">CREATE ACCOUNT →</button>
     <div class="note">Already have account? <a href="login.html">LOGIN</a></div>
   </div>
-  <div class="info"><b>AFTER REGISTER:</b><br>1. Login → 2. Proof Screen — Confirm your phone → 3. Activate by buying Key → 4. Home.</div>
+  <div class="info"><b>AFTER REGISTER:</b><br>Personal: Login → Proof → Activate.<br>Agent: Login → Proof → <b>Admin reviews 2 Photos + ID + 2 Referees</b> → Approval → Agent Dashboard.</div>
   <div class="overlay" id="msgPopup">
     <div class="popup">
       <img class="pop-logo" src="icon-192.png" alt="iFind">
@@ -103,7 +137,7 @@
       <button class="pop-btn" id="msgBtn" onclick="closeMsg()">CONTINUE →</button>
       <button class="pop-btn2" onclick="closeMsg()">Close</button>
     </div>
-  </div></div>
+ </div></div>
 <script>
   var accType='personal'; var nextPage='';
   function setType(t){
@@ -112,6 +146,7 @@
     document.getElementById('swAgent').classList.toggle('active',t==='agent');
     document.getElementById('personalForm').style.display=t==='personal'?'block':'none';
     document.getElementById('agentForm').style.display=t==='agent'?'block':'none';
+    document.getElementById('refereeForm').style.display=t==='agent'?'block':'none';
   }
   function togglePass(id,e){
     var el=document.getElementById(id); var b=e.target;
@@ -129,15 +164,30 @@
   function doRegister(){
     var name='',phone='',pass='',pass2='';
     if(accType==='personal'){name=document.getElementById('pName').value.trim();phone=document.getElementById('pPhone').value.trim();pass=document.getElementById('pPass').value;pass2=document.getElementById('pPass2').value;}
-    else{name=document.getElementById('aName').value.trim();phone=document.getElementById('aPhone').value.trim();pass=document.getElementById('aPass').value;pass2=document.getElementById('aPass2').value;var biz=document.getElementById('aBiz').value.trim();var st=document.getElementById('aState').value.trim();if(!biz){showMsg('Business Name Needed','Agent must enter Business / Shop Name.');return}if(!st){showMsg('Location Needed','Agent must enter State / Location.');return}}
+    else{
+      name=document.getElementById('aName').value.trim();phone=document.getElementById('aPhone').value.trim();pass=document.getElementById('aPass').value;pass2=document.getElementById('aPass2').value;
+      if(!document.getElementById('aGender').value){showMsg('Gender Needed','Agent must select Gender.');return}
+      if(!document.getElementById('aStateOrigin').value.trim()){showMsg('State of Origin Needed','Agent must enter State of Origin.');return}
+      if(!document.getElementById('aLGA').value.trim()){showMsg('LGA Needed','Agent must enter Local Government.');return}
+      if(!document.getElementById('aAddress').value.trim()){showMsg('Address Needed','Agent must enter Current Residential Address.');return}
+      if(!document.getElementById('aSelfie').files.length){showMsg('Selfie Needed','Agent must upload Photo 1 — Selfie (Face Only).');return}
+      if(!document.getElementById('aHolding').files.length){showMsg('Holding ID Needed','Agent must upload Photo 2 — Holding ID Card.');return}
+      if(!document.getElementById('aIdType').value){showMsg('Valid ID Needed','Agent must select Valid ID type: NIN / Voter Card / Passport / Licence.');return}
+      if(!document.getElementById('aIdNumber').value.trim()){showMsg('ID Number Needed','Agent must enter ID Number.');return}
+      if(!document.getElementById('aIdFile').files.length){showMsg('ID Snapshot Needed','Agent must upload Snapshot / Photo of Valid ID.');return}
+      var r1=['r1Name','r1Id','r1Phone','r1State','r1Addr'];
+      for(var i=0;i<r1.length;i++){if(!document.getElementById(r1[i]).value.trim()){showMsg('Referee 1 Incomplete','Please fill ALL Referee 1 fields: Name + ID + Phone + State + Address.');return}}
+      var r2=['r2Name','r2Id','r2Phone','r2State','r2Addr'];
+      for(var j=0;j<r2.length;j++){if(!document.getElementById(r2[j]).value.trim()){showMsg('Referee 2 Incomplete','Please fill ALL Referee 2 fields: Name + ID + Phone + State + Address.');return}}
+    }
     if(!name){showMsg('Full Name Needed','Please enter your Full Name.');return}
     if(!phone){showMsg('Phone Needed','Please enter Phone Number (WhatsApp).');return}
     if(!pass){showMsg('Password Needed','Please create a Password.');return}
     if(pass!==pass2){showMsg('Password Mismatch','Password and Confirm Password must match.');return}
-    var pn=document.getElementById('phoneName').value.trim();
-    if(!pn){showMsg('Phone Name Needed','Please enter Phone Name to track, e.g. Tecno Spark 10.');return}
+    if(!document.getElementById('phoneName').value.trim()){showMsg('Phone Name Needed','Please enter Phone Name to track.');return}
     if(!document.getElementById('agree').checked){showMsg('Permission Needed','Please tick agreement to track only your own phone / with permission.');return}
-    showMsg('Account Created — '+accType.toUpperCase(),'Welcome '+name+'. Your '+accType+' account is created. Now Login to see Proof Screen.','login.html');
+    if(accType==='agent'){showMsg('Agent Application Sent','Welcome '+name+'. 2 Photos + ID + 2 Referees received. Admin will review and approve you. Now Login.','login.html');}
+    else{showMsg('Account Created — PERSONAL','Welcome '+name+'. Your personal account is created. Now Login to see Proof Screen.','login.html');}
   }
 </script>
 </body>
