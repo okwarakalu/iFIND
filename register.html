@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iFind — Register</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#007AFF">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#020A18;font-family:Inter, Arial, sans-serif;color:#fff}
+  .app{max-width:430px;margin:0 auto;min-height:100vh;
+    background:linear-gradient(180deg, rgba(2,10,24,.88), rgba(2,10,24,.92)),
+    repeating-linear-gradient(0deg, rgba(0,122,255,.07) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, rgba(0,122,255,.07) 0 1px, transparent 1px 28px),
+    radial-gradient(500px 300px at 50% -50px, rgba(0,122,255,.35), transparent 70%), #020A18;
+    padding-bottom:24px}
+  .topline{height:3px;background:linear-gradient(90deg,#007AFF,#00D4FF,#007AFF)}
+  .header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid rgba(0,122,255,.25);background:rgba(4,22,48,.85)}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid rgba(0,122,255,.5)}
+  .brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#8AB4E8;font-weight:700}
+  .back{color:#fff;text-decoration:none;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.3);padding:7px 11px;border-radius:8px}  .hero{padding:20px 20px 0;text-align:center}
+  .hero-logo{width:80px;height:80px;margin:0 auto;border-radius:16px;object-fit:cover;border:2px solid rgba(0,122,255,.6);display:block}
+  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.2px;color:#6BB6FF;border:1px solid rgba(0,122,255,.5);background:rgba(0,122,255,.12);padding:8px 12px;border-radius:6px;margin-top:12px}
+  h1{font-size:26px;margin-top:10px}.sub{color:#A9BDD6;font-size:13.5px;line-height:1.55;margin-top:8px}
+  .switch{margin:16px 20px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .sw{padding:16px 10px;border-radius:12px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;text-align:center}
+  .sw.active{border-color:#007AFF;background:rgba(0,122,255,.18)}
+  .sw b{font-size:15px;display:block}.sw small{font-size:11.5px;color:#A9BDD6;display:block;margin-top:4px;line-height:1.4}
+  .form{padding:14px 20px 0;display:grid;gap:12px}
+  .card{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:12px;padding:18px}
+  .card h3{font-size:13px;letter-spacing:1px;color:#6BB6FF;margin-bottom:2px}
+  label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:12px 0 6px}
+  input,select{width:100%;padding:14px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#071A3A;color:#fff;font-size:15px;outline:none}
+  input:focus,select:focus{border-color:#007AFF}input::placeholder{color:#7D93B0}
+  .pass{position:relative}.pass button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#6BB6FF;font-weight:800;font-size:12px;cursor:pointer}
+  .btn{width:100%;padding:16px;border-radius:10px;border:0;background:#007AFF;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:6px}
+  .note{text-align:center;font-size:12.5px;color:#A9BDD6;margin-top:6px}.note a{color:#2EA5FF;font-weight:800;text-decoration:none}
+  .info{margin:14px 20px 0;border:1px solid rgba(0,192,122,.35);background:rgba(0,192,122,.06);border-radius:10px;padding:14px;font-size:12.5px;line-height:1.6;color:#B9CDEA}
+  .info b{color:#22C07A}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:99;align-items:flex-end;justify-content:center}
+  .overlay.show{display:flex}
+  .popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #00C07A;border-radius:20px 20px 0 0;padding:22px 20px 26px;text-align:center}
+  .pop-logo{width:68px;height:68px;border-radius:16px;object-fit:cover;border:2px solid rgba(0,192,122,.6);margin:0 auto;display:block}
+  .popup h2{font-size:21px;margin-top:14px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
+  .pop-btn{width:100%;padding:15px;border-radius:10px;border:0;background:#00A66A;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}
+  .pop-btn2{width:100%;padding:13px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topline"></div>
+  <div class="header">
+    <div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>HIGH TECH TRACKING</small></div></div>
+    <a class="back" href="index.html">← Back</a>
+  </div>
+  <div class="hero">
+    <img class="hero-logo" src="icon-192.png" alt="iFind">
+    <span class="badge">CREATE ACCOUNT • SECURE</span>
+    <h1>Register On iFind</h1>
+    <p class="sub">Choose account type. Personal = Track your own phones. Agent = Track for customers + earn.</p>
+  </div>
+  <div class="switch">
+    <button class="sw active" id="swPersonal" onclick="setType('personal')">👤<b>PERSONAL</b><small>For me + my family<br>My own phones</small></button>
+    <button class="sw" id="swAgent" onclick="setType('agent')">💼<b>AGENT</b><small>For customers<br>Earn + manage</small></button>
+  </div>  <div class="form">
+    <!-- PERSONAL FORM -->
+    <div class="card" id="personalForm">
+      <h3>PERSONAL ACCOUNT — REQUIRED DETAILS</h3>
+      <label>Full Name *</label><input id="pName" placeholder="e.g. Mary Okwara">
+      <label>Phone Number (WhatsApp) *</label><input id="pPhone" placeholder="e.g. +234 800 000 0000">
+      <label>Password *</label><div class="pass"><input type="password" id="pPass" placeholder="Create password"><button onclick="togglePass('pPass',event)">SHOW</button></div>
+      <label>Confirm Password *</label><input type="password" id="pPass2" placeholder="Repeat password">
+    </div>
+    <!-- AGENT FORM -->
+    <div class="card" id="agentForm" style="display:none">
+      <h3>AGENT ACCOUNT — REQUIRED DETAILS</h3>
+      <label>Full Name *</label><input id="aName" placeholder="e.g. John Agent">
+      <label>Phone Number (WhatsApp) *</label><input id="aPhone" placeholder="e.g. +234 800 000 0000">
+      <label>Business / Shop Name *</label><input id="aBiz" placeholder="e.g. John Phone World">
+      <label>State / Location *</label><input id="aState" placeholder="e.g. FCT Abuja - Wuse 2">
+      <label>Password *</label><div class="pass"><input type="password" id="aPass" placeholder="Create password"><button onclick="togglePass('aPass',event)">SHOW</button></div>
+      <label>Confirm Password *</label><input type="password" id="aPass2" placeholder="Repeat password">
+    </div>
+    <div class="card">
+      <h3>YOUR PHONE TO TRACK — REQUIRED</h3>
+      <label>Phone Name *</label><input id="phoneName" placeholder="e.g. Tecno Spark 10">
+      <label>Phone Type *</label>
+      <select id="phoneType"><option>Android</option><option>iPhone</option><option>Other</option></select>
+      <label>IMEI (If you know it)</label><input id="imei" placeholder="Optional - 15 digits">
+      <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="agree" checked style="width:18px;height:18px"> <span style="font-size:12.5px;color:#A9BDD6">I agree to track only my own phone / with permission.</span></label>
+    </div>
+    <button class="btn" onclick="doRegister()">CREATE ACCOUNT →</button>
+    <div class="note">Already have account? <a href="login.html">LOGIN</a></div>
+  </div>
+  <div class="info"><b>AFTER REGISTER:</b><br>1. Login → 2. Proof Screen — Confirm your phone → 3. Activate by buying Key → 4. Home.</div>
+  <div class="overlay" id="msgPopup">
+    <div class="popup">
+      <img class="pop-logo" src="icon-192.png" alt="iFind">
+      <h2 id="msgTitle">iFind</h2>
+      <p id="msgText">Message</p>
+      <button class="pop-btn" id="msgBtn" onclick="closeMsg()">CONTINUE →</button>
+      <button class="pop-btn2" onclick="closeMsg()">Close</button>
+    </div>
+  </div></div>
+<script>
+  var accType='personal'; var nextPage='';
+  function setType(t){
+    accType=t;
+    document.getElementById('swPersonal').classList.toggle('active',t==='personal');
+    document.getElementById('swAgent').classList.toggle('active',t==='agent');
+    document.getElementById('personalForm').style.display=t==='personal'?'block':'none';
+    document.getElementById('agentForm').style.display=t==='agent'?'block':'none';
+  }
+  function togglePass(id,e){
+    var el=document.getElementById(id); var b=e.target;
+    if(el.type==='password'){el.type='text';b.textContent='HIDE'}else{el.type='password';b.textContent='SHOW'}
+  }
+  function showMsg(title,text,go){
+    document.getElementById('msgTitle').textContent=title;
+    document.getElementById('msgText').textContent=text;
+    nextPage=go||''; document.getElementById('msgPopup').classList.add('show');
+  }
+  function closeMsg(){
+    document.getElementById('msgPopup').classList.remove('show');
+    if(nextPage){var p=nextPage;nextPage='';location.href=p;}
+  }
+  function doRegister(){
+    var name='',phone='',pass='',pass2='';
+    if(accType==='personal'){name=document.getElementById('pName').value.trim();phone=document.getElementById('pPhone').value.trim();pass=document.getElementById('pPass').value;pass2=document.getElementById('pPass2').value;}
+    else{name=document.getElementById('aName').value.trim();phone=document.getElementById('aPhone').value.trim();pass=document.getElementById('aPass').value;pass2=document.getElementById('aPass2').value;var biz=document.getElementById('aBiz').value.trim();var st=document.getElementById('aState').value.trim();if(!biz){showMsg('Business Name Needed','Agent must enter Business / Shop Name.');return}if(!st){showMsg('Location Needed','Agent must enter State / Location.');return}}
+    if(!name){showMsg('Full Name Needed','Please enter your Full Name.');return}
+    if(!phone){showMsg('Phone Needed','Please enter Phone Number (WhatsApp).');return}
+    if(!pass){showMsg('Password Needed','Please create a Password.');return}
+    if(pass!==pass2){showMsg('Password Mismatch','Password and Confirm Password must match.');return}
+    var pn=document.getElementById('phoneName').value.trim();
+    if(!pn){showMsg('Phone Name Needed','Please enter Phone Name to track, e.g. Tecno Spark 10.');return}
+    if(!document.getElementById('agree').checked){showMsg('Permission Needed','Please tick agreement to track only your own phone / with permission.');return}
+    showMsg('Account Created — '+accType.toUpperCase(),'Welcome '+name+'. Your '+accType+' account is created. Now Login to see Proof Screen.','login.html');
+  }
+</script>
+</body>
+</html>
