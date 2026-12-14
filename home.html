@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iFind — Home</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#007AFF">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#020A18;font-family:Inter, Arial, sans-serif;color:#fff}
+  .app{max-width:430px;margin:0 auto;min-height:100vh;
+    background:linear-gradient(180deg, rgba(2,10,24,.88), rgba(2,10,24,.92)),
+    repeating-linear-gradient(0deg, rgba(0,122,255,.07) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, rgba(0,122,255,.07) 0 1px, transparent 1px 28px),
+    radial-gradient(500px 300px at 50% -50px, rgba(0,122,255,.35), transparent 70%), #020A18;
+    padding-bottom:24px}
+  .topline{height:3px;background:linear-gradient(90deg,#007AFF,#00D4FF,#007AFF)}
+  .header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid rgba(0,122,255,.25);background:rgba(4,22,48,.85)}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid rgba(0,122,255,.5)}
+  .brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#8AB4E8;font-weight:700}
+  .logout{color:#fff;text-decoration:none;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.3);padding:7px 10px;border-radius:8px}  .hero{padding:20px 20px 0;text-align:center}
+  .hero-logo{width:80px;height:80px;margin:0 auto;border-radius:16px;object-fit:cover;border:2px solid rgba(0,122,255,.6);display:block}
+  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.2px;color:#22C07A;border:1px solid rgba(34,192,122,.45);background:rgba(34,192,122,.10);padding:8px 12px;border-radius:999px;margin-top:12px}
+  h1{font-size:26px;margin-top:10px}.sub{color:#A9BDD6;font-size:13.5px;line-height:1.55;margin-top:8px}
+  .bag{margin:16px 20px 0;border:1px solid rgba(0,192,122,.45);background:rgba(0,192,122,.08);border-radius:12px;padding:14px}
+  .bag b{color:#22C07A;font-size:14px}.bag p{font-size:12.5px;color:#A9BDD6;margin-top:4px;line-height:1.5}
+  .card{margin:14px 20px 0;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:12px;padding:16px}
+  .card h3{font-size:13px;letter-spacing:1px;color:#6BB6FF}
+  .card p{font-size:12.5px;color:#A9BDD6;line-height:1.55;margin-top:6px}
+  label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}label:first-child{margin-top:0}
+  input,select{width:100%;padding:14px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#071A3A;color:#fff;font-size:15px;outline:none}
+  input:focus{border-color:#007AFF}input::placeholder{color:#7D93B0}
+  .btn{width:100%;padding:15px;border-radius:10px;border:0;background:#007AFF;color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px}
+  .btnG{width:100%;padding:15px;border-radius:10px;border:0;background:#00A66A;color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
+  .btn2{width:100%;padding:13px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+  .row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px}
+  .row:last-child{border-bottom:0}.row span{color:#A9BDD6}.row b{text-align:right}
+  .track{border:1px solid rgba(0,122,255,.4);background:rgba(0,122,255,.08);border-radius:10px;padding:12px;margin-top:10px}
+  .track b{font-size:14px}.track p{font-size:12.5px;color:#A9BDD6;margin-top:4px;line-height:1.5}
+  .note{text-align:center;font-size:12px;color:#A9BDD6;margin-top:12px;line-height:1.6;padding:0 20px}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:99;align-items:flex-end;justify-content:center}
+  .overlay.show{display:flex}
+  .popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #00C07A;border-radius:20px 20px 0 0;padding:22px 20px 26px;text-align:center}
+  .pop-logo{width:68px;height:68px;border-radius:16px;object-fit:cover;border:2px solid rgba(0,192,122,.6);margin:0 auto;display:block}
+  .popup h2{font-size:21px;margin-top:14px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
+  .pop-btn{width:100%;padding:15px;border-radius:10px;border:0;background:#00A66A;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}
+  .pop-btn2{width:100%;padding:13px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topline"></div>
+  <div class="header">
+    <div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>HIGH TECH TRACKING</small></div></div>
+    <a class="logout" href="index.html">Log Out</a>
+  </div>
+  <div class="hero">
+    <img class="hero-logo" src="icon-192.png" alt="iFind">
+    <span class="badge">● ACTIVATED — FULL TRACKING ON</span>
+    <h1 id="welcomeHome">Welcome Home</h1>
+    <p class="sub">Your iFind is activated. Track your phones, use your Key Bag, see live location.</p>
+  </div>
+  <div class="bag"><b>🎒 MY KEY BAG: <span id="bagText">1 GOLD KEY — 4 Trackings Left</span></b><p id="bagDetail">Gold Key — Value: 4 trackings. Each tracking uses 1. When 0 left, key disappears. Buy another key in Key Shop.</p>
+  <button class="btn2" onclick="location.href='keyshop.html'">🔑 BUY MORE KEYS / SUBSCRIBE →</button></div>
+  <div class="card"><h3>🪪 MY ID</h3>
+  <div class="row"><span>Registered Name</span><b id="myName">Mary Okwara</b></div>
+  <div class="row"><span>Account Type</span><b id="myType">Personal</b></div>
+  <div class="row"><span>Agent ID (Agents Only)</span><b id="myAgentId">— No Agent ID —</b></div>
+  <div class="row"><span>Recharge PIN</span><b>8842-9910</b></div>
+  <div class="row"><span>Status</span><b style="color:#22C07A">ACTIVATED ✓</b></div></div>  <div class="card"><h3>📍 LIVE TRACKING — MY PHONE</h3>
+  <p>Tap Refresh GPS to get real location. This uses your Key Bag value when you track.</p>
+  <div class="row"><span>Phone</span><b>Tecno Spark 10</b></div>
+  <div class="row"><span>Location</span><b id="liveLoc">Wuse 2, Abuja</b></div>
+  <div class="row"><span>Lat / Lon</span><b id="liveCoord">9.0820, 7.5350</b></div>
+  <div class="row"><span>Status</span><b style="color:#22C07A" id="liveStatus">● TRACKING ACTIVE</b></div>
+  <button class="btn" onclick="refreshGPS()">📍 REFRESH REAL GPS →</button>
+  <button class="btn2" onclick="useKey()">🔑 USE 1 TRACKING FROM KEY BAG</button></div>
+  <div class="card"><h3>📱 MY TRACK LIST</h3><p>Phones you track. Each tracking uses Key Bag value.</p>
+  <div class="track"><b>Tecno Spark 10 — My Phone</b><p>Location: Wuse 2, Abuja • Status: FOUND ✓ • Last seen: 2 mins ago</p><button class="btn2" onclick="trackPhone('Tecno Spark 10')">TRACK THIS PHONE →</button></div>
+  <div class="track"><b>Samsung A14 — Family</b><p>Location: Garki, Abuja • Status: FOUND ✓ • Last seen: 15 mins ago</p><button class="btn2" onclick="trackPhone('Samsung A14')">TRACK THIS PHONE →</button></div>
+  <div class="track"><b>iPhone 13 — Family</b><p>Location: Searching... • Status: TRACKING...</p><button class="btn2" onclick="trackPhone('iPhone 13')">TRACK THIS PHONE →</button></div>
+  </div>
+  <div class="card"><h3>➕ ADD PHONE TO TRACK</h3>
+  <label>Owner Full Name</label><input id="newOwner" placeholder="e.g. John Doe">
+  <label>Phone Name</label><input id="newPhone" placeholder="e.g. Tecno Spark 10">
+  <label>Phone Number</label><input id="newNum" placeholder="e.g. +234 800 000 0000">
+  <button class="btnG" onclick="addPhone()">ADD PHONE →</button></div>
+  <div class="note">When Key Bag = 0, you cannot track until you buy another key or subscribe again.<br>Agents: Use Key Bag to serve customers. Each customer tracking uses 1 from your Key Bag.</div>
+  <div class="overlay" id="msgPopup">
+    <div class="popup">
+      <img class="pop-logo" src="icon-192.png" alt="iFind">
+      <h2 id="msgTitle">iFind</h2>
+      <p id="msgText">Message</p>
+      <button class="pop-btn" onclick="closeMsg()">CONTINUE →</button>
+      <button class="pop-btn2" onclick="closeMsg()">Close</button>
+    </div>
+  </div></div>
+<script>
+  var left=4; var nextPage='';
+  function showMsg(title,text,go){
+    document.getElementById('msgTitle').textContent=title;
+    document.getElementById('msgText').textContent=text;
+    nextPage=go||''; document.getElementById('msgPopup').classList.add('show');
+  }
+  function closeMsg(){
+    document.getElementById('msgPopup').classList.remove('show');
+    if(nextPage){var p=nextPage;nextPage='';location.href=p;}
+  }
+  function updateBag(){
+    if(left<=0){document.getElementById('bagText').textContent='0 Keys — Key Disappeared';document.getElementById('bagDetail').textContent='Key value finished. Key disappeared automatically. Buy another key or subscribe again to continue tracking.';}
+    else{document.getElementById('bagText').textContent='1 GOLD KEY — '+left+' Trackings Left';document.getElementById('bagDetail').textContent='Gold Key — Value: 4 trackings. Each tracking uses 1. '+left+' left.';}
+  }
+  function useKey(){
+    if(left<=0){showMsg('Key Bag Empty','Your key value is finished. Key disappeared. Buy another key in Key Shop to continue.','keyshop.html');return}
+    left--; updateBag();
+    if(left<=0){showMsg('Key Finished — Disappeared','You used last tracking. Key disappeared automatically. Buy another key to continue.','keyshop.html');}
+    else{showMsg('Tracking Used — 1 Used','1 tracking used from Key Bag. '+left+' trackings left.');}
+  }
+  function trackPhone(name){
+    if(left<=0){showMsg('Key Bag Empty','Cannot track '+name+'. Key Bag is empty. Buy another key.','keyshop.html');return}
+    showMsg('Tracking '+name,'iFind is tracking '+name+'... Location will update. This uses Key Bag value. Both Control Rooms record this tracking.');
+  }
+  function refreshGPS(){
+    if(!navigator.geolocation){showMsg('GPS','GPS not supported on this device. Location shown is last known.');return}
+    document.getElementById('liveStatus').textContent='● LOCATING VIA GPS...';
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat=pos.coords.latitude.toFixed(4), lon=pos.coords.longitude.toFixed(4);
+      document.getElementById('liveCoord').textContent=lat+', '+lon;
+      document.getElementById('liveLoc').textContent='GPS Located — '+lat+', '+lon;
+      document.getElementById('liveStatus').textContent='● TRACKING ACTIVE — FOUND';
+      showMsg('GPS Located','Real GPS: '+lat+', '+lon+'. Location updated. Both Control Rooms record this tracking.');
+    },function(){document.getElementById('liveStatus').textContent='● TRACKING ACTIVE';showMsg('GPS Permission','Allow Location permission for Real GPS.');});
+  }
+  function addPhone(){
+    var o=document.getElementById('newOwner').value.trim();
+    var ph=document.getElementById('newPhone').value.trim();
+    if(!o){showMsg('Owner Needed','Enter Owner Full Name.');return}
+    if(!ph){showMsg('Phone Needed','Enter Phone Name to track.');return}
+    showMsg('Phone Added',ph+' for '+o+' added to My Track List. You can now track it using Key Bag.');
+  }
+</script>
+</body>
+</html>
