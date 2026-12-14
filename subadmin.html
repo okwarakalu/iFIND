@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFind — Sub Admin Control Room</title>
+<title>iFind — Control Room</title>
 <meta name="theme-color" content="#007AFF">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
@@ -18,15 +18,18 @@
   .card h3{font-size:13px;letter-spacing:1px;color:#FFC107}
   .card p{font-size:12.5px;color:#A9BDD6;line-height:1.55;margin-top:6px}
   label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}
-  input,select{width:100%;padding:13px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#071A3A;color:#fff;font-size:14px}
+  input,select,textarea{width:100%;padding:13px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#071A3A;color:#fff;font-size:14px}
   .btn{width:100%;padding:14px;border-radius:10px;border:0;background:#00A66A;color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
   .btnR{width:100%;padding:14px;border-radius:10px;border:0;background:#D32F2F;color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
   .btn2{width:100%;padding:13px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+  .btnD{width:100%;padding:13px;border-radius:10px;border:0;background:#555;color:#AAA;font-size:14px;font-weight:700;cursor:not-allowed;margin-top:10px}
   .tx{border:1px solid rgba(255,193,7,.4);background:rgba(255,193,7,.06);border-radius:10px;padding:12px;margin-top:10px}
   .tx b{font-size:14px}.tx p{font-size:12.5px;color:#A9BDD6;line-height:1.5;margin-top:4px}
+  .receipt{width:100%;height:120px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#071A3A;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:#A9BDD6;margin-top:10px;padding:10px}
+  .photo{width:100%;height:130px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#071A3A;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:#A9BDD6;margin-top:10px;padding:10px}
   .stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
   .st{border:1px solid rgba(255,255,255,.15);background:#071A3A;border-radius:10px;padding:10px;text-align:center}.st b{font-size:16px}.st small{display:block;font-size:10px;color:#A9BDD6;margin-top:3px}
-  .chatbox{background:#071A3A;border-radius:10px;padding:12px;min-height:110px;margin-top:10px}
+  .chatbox{background:#071A3A;border-radius:10px;padding:12px;min-height:100px;margin-top:10px}
   .msg{padding:9px 11px;border-radius:10px;margin:7px 0;font-size:13.5px;line-height:1.5;max-width:92%}
   .me{background:#007AFF;margin-left:auto}.other{background:#1A2A4A}
   .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:99;align-items:flex-end;justify-content:center}
@@ -39,47 +42,62 @@
 </head>
 <body>
 <div class="app"><div class="topline"></div>
-<div class="header"><div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>SUB ADMIN CONTROL ROOM</small></div></div></div>
-<div class="card" id="loginCard"><h3>SUB ADMIN LOGIN</h3><p>Password: 123456 — Set by Super Admin. Can be edited by Super Admin.</p><label>Sub Admin Password</label><input type="password" id="subPass" placeholder="Enter 123456"><button class="btn" onclick="subLogin()">ENTER CONTROL ROOM →</button></div>
-<div id="mainSub" style="display:none"><div class="card"><h3>SUB ADMIN — DASHBOARD</h3><p>Confirm = Key Bag credited automatically. Reject = No credit. Super Admin sees everything you do — Updated in both rooms. Registry + Receipt remain forever.</p>
-<p><b style="color:#fff">Pending: <span id="pendingCount">2</span> | Approved: <span id="approvedCount">0</span> | Registry: <span id="regCount">2</span></b></p></div>
-<div class="card"><h3>TRACKED PHONES — LIVE RECORD</h3><p>Both dashboards see tracked phones. Updated: Today / This Week / Total / Found / Not Found.</p>
-<div class="stat"><div class="st"><b id="tToday">5</b><small>TODAY</small></div><div class="st"><b id="tWeek">18</b><small>THIS WEEK</small></div><div class="st"><b id="tTotal">142</b><small>TOTAL</small></div></div>
-<div class="stat"><div class="st"><b style="color:#22C07A" id="tFound">4</b><small>FOUND</small></div><div class="st"><b style="color:#FF5252" id="tNot">1</b><small>NOT FOUND</small></div><div class="st"><b>● LIVE</b><small>TRACKING NOW</small></div></div>
-<p>Latest: Mary Okwara — Tecno Spark 10 — FOUND — Wuse 2, Abuja — 2 mins ago<br>Latest: John Agent — iPhone 13 — TRACKING...</p></div>
+<div class="header"><div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>CONTROL ROOM</small></div></div></div>
+<div class="card" id="loginCard"><h3>LOGIN — CONTROL ROOM</h3><p>Enter your Name + Password to enter.</p>
+<label>Your Name</label><input id="loginName" placeholder="Type any name — e.g. Kalu">
+<label>Password</label><input type="password" id="loginPass" placeholder="Enter password">
+<button class="btn" onclick="doLogin()">ENTER →</button></div>
+<div id="mainArea" style="display:none">
+<div class="card"><h2 id="welcomeText">Welcome</h2><p>Here are your tasks for today.</p></div><div class="card"><h3>DASHBOARD</h3><p><b style="color:#fff">Pending: <span id="pendingCount">2</span> | Approved: <span id="approvedCount">0</span> | Registry: 2</b></p></div>
+<div class="card"><h3>TRACKED PHONES — LIVE RECORD</h3>
+<div class="stat"><div class="st"><b>5</b><small>TODAY</small></div><div class="st"><b>18</b><small>THIS WEEK</small></div><div class="st"><b>142</b><small>TOTAL</small></div></div>
+<div class="stat"><div class="st"><b style="color:#22C07A">4</b><small>FOUND</small></div><div class="st"><b style="color:#FF5252">1</b><small>NOT FOUND</small></div><div class="st"><b>● LIVE</b><small>TRACKING NOW</small></div></div></div>
 <div class="card"><h3>PENDING TRANSACTIONS — CONFIRM / REJECT</h3>
-<div class="tx" id="tx1"><b>Mary Okwara — GOLD KEY</b><p>Registered Name: Mary Okwara<br>Recharge PIN: 8842-9910<br>Type: User<br>Choice: GOLD KEY — Value: 4 Trackings<br>Receipt: Uploaded ✓ — Remains stored<br>Status: <span id="st1">PENDING</span></p>
+<div class="tx"><b>Mary Okwara — GOLD KEY</b><p>Registered Name: Mary Okwara<br>Recharge PIN: 8842-9910<br>Type: User<br>Choice: GOLD KEY — 4 Trackings<br>Status: <span id="st1">PENDING</span></p>
+<div class="receipt">🧾 PAYMENT RECEIPT — VISIBLE<br>Mary Okwara — GOLD KEY<br>Tap to enlarge — Receipt remains stored</div>
+<label>Reason for Rejection (User will see this)</label><textarea id="rej1" rows="2" placeholder="Type reason for rejection"></textarea>
 <button class="btn" onclick="confirmTx('st1','Mary Okwara — GOLD KEY')">✓ CONFIRM — CREDIT KEY BAG</button>
-<button class="btnR" onclick="rejectTx('st1')">✕ REJECT</button></div>
-<div class="tx" id="tx2"><b>John Agent — AG-1234 — DIAMOND KEY</b><p>Registered Name: John Agent<br>Agent ID: AG-1234<br>Recharge PIN: 2210-5531<br>Type: Agent<br>Choice: DIAMOND KEY — Value: 6 Trackings<br>Receipt: Uploaded ✓ — Remains stored<br>Status: <span id="st2">PENDING</span></p>
+<button class="btnR" onclick="rejectTx('st1','rej1')">✕ REJECT — SEND REASON</button></div>
+<div class="tx"><b>John Agent — AG-1234 — DIAMOND KEY</b><p>Registered Name: John Agent<br>Agent ID: AG-1234<br>Recharge PIN: 2210-5531<br>Type: Agent<br>Choice: DIAMOND KEY — 6 Trackings<br>Status: <span id="st2">PENDING</span></p>
+<div class="receipt">🧾 PAYMENT RECEIPT — VISIBLE<br>John Agent — DIAMOND KEY<br>Tap to enlarge — Receipt remains stored</div>
+<label>Reason for Rejection (Agent will see this)</label><textarea id="rej2" rows="2" placeholder="Type reason for rejection"></textarea>
 <button class="btn" onclick="confirmTx('st2','John Agent — DIAMOND KEY')">✓ CONFIRM — CREDIT KEY BAG</button>
-<button class="btnR" onclick="rejectTx('st2')">✕ REJECT</button></div>
-</div><div class="card"><h3>REGISTRY — REMAINS FOREVER</h3><p>Every Confirm / Reject remains here. Receipt remains. Name + Recharge PIN + Agent ID remain.</p><div id="registry"><p>— Registry will appear here —</p></div></div>
-<div class="card"><h3>KEY PRICES + VALUES — VIEW (Super Admin Edits)</h3><p>Sub Admin views only. Super Admin edits.</p>
-<label>Bronze — Price + Value</label><input value="Price: Admin | Value: 1 Tracking" readonly>
-<label>Silver — Price + Value</label><input value="Price: Admin | Value: 2 Trackings" readonly>
-<label>Gold — Price + Value</label><input value="Price: Admin | Value: 4 Trackings" readonly>
-<label>Diamond — Price + Value</label><input value="Price: Admin | Value: 6 Trackings" readonly>
-<label>Daily / Weekly / Monthly — Price + Tasks</label><input value="Price: Admin | Tasks as set by Super Admin" readonly>
-<label>Approved Account — View</label><input value="iFIND Approved Key Agent | 0000000000 | Bank — Set by Super Admin" readonly></div>
-<div class="card"><h3>AGENTS — VIEW ONLY</h3><p>Super Admin can Ban / Restore. Sub Admin views only. Banned = Restricted, NOT deleted.</p>
-<div class="tx"><b>John Agent — AG-1234</b><p>Status: <span style="color:#22C07A">ACTIVE</span><br>Key Bag: 1 Diamond Key — 6 left</p></div>
-<div class="tx"><b>Peter Agent — AG-5678</b><p>Status: <span style="color:#FF5252">BANNED — Restricted</span><br>Account restricted, cannot carry out functions. Can be restored by Super Admin.</p></div></div>
-<div class="card"><h3>💬 CHAT PORTAL — SUB ↔ SUPER ADMIN</h3><p>Text + Files. Your message reflects in Super Admin. Super Admin reply reflects here.</p>
-<div class="chatbox" id="chatBox"><div class="msg other">Super Admin: Confirm Mary Okwara Gold Key today.</div><div class="msg me">Sub Admin: Done, confirmed. Registry updated.</div></div>
-<label>Send Message to Super Admin</label><input id="chatInput" placeholder="Type message to Super Admin...">
+<button class="btnR" onclick="rejectTx('st2','rej2')">✕ REJECT — SEND REASON</button></div>
+</div><div class="card"><h3>👥 ALL iFIND KEY AGENTS — REGISTERED + VERIFIED + APPROVED</h3><p>Tap agent to view all photos + documents. View ONLY — Cannot Download / Save.</p>
+<div class="tx" onclick="showAgent('John Agent','AG-1234','APPROVED')"><b>John Agent — AG-1234 — APPROVED ✓</b><p>Tap to view Selfie + Holding ID + Valid ID + 2 Referees</p><button class="btn2">👁 VIEW AGENT DETAILS →</button></div>
+<div class="tx" onclick="showAgent('Peter Agent','AG-5678','REGISTERED — WAITING APPROVAL')"><b>Peter Agent — AG-5678 — REGISTERED — WAITING</b><p>Registered just now — Photos + Documents already visible for viewing before approval</p><button class="btn2">👁 VIEW AGENT DETAILS →</button></div>
+<div id="agentDetail" style="display:none" class="tx"><b id="agTitle">Agent Details</b>
+<p id="agInfo">Agent info will show here.</p>
+<div class="photo">📸 PHOTO 1 — SELFIE (Face Only)<br>Visible — Tap to enlarge</div>
+<div class="photo">📸 PHOTO 2 — HOLDING ID (Face + ID)<br>Visible — Tap to enlarge</div>
+<div class="photo">🪪 VALID ID — NIN / Voter Card / Passport / Licence<br>ID Number + Snapshot visible<br>Tap to enlarge</div>
+<p><b style="color:#fff">2 REFEREES:</b><br>Referee 1: Name + ID + Phone + State + Address<br>Referee 2: Name + ID + Phone + State + Address<br><b>State of Origin + LGA + Address + Gender</b></p>
+<button class="btnD" onclick="blockDownload()">⬇ DOWNLOAD / SAVE — NOT ALLOWED FOR THIS CONTROL ROOM</button>
+<p>View only. Download / Save is disabled here.</p></div>
+</div>
+<div class="card"><h3>REGISTRY — REMAINS FOREVER</h3><div id="registry"><p>— Registry will appear here —</p></div></div>
+<div class="card"><h3>KEY PRICES + VALUES — VIEW</h3>
+<label>Bronze / Silver / Gold / Diamond</label><input value="Price: Admin | Value: 1 / 2 / 4 / 6 Trackings" readonly>
+<label>Daily / Weekly / Monthly</label><input value="Price: Admin | Tasks as set" readonly>
+<label>Approved Account</label><input value="iFIND Approved Key Agent | 0000000000 | Bank" readonly></div>
+<div class="card"><h3>💬 CHAT PORTAL</h3>
+<div class="chatbox" id="chatBox"><div class="msg other">Hello, confirm Mary Gold Key today.</div><div class="msg me">Done, confirmed.</div></div>
+<label>Send Message</label><input id="chatInput" placeholder="Type message...">
 <input type="file" id="chatFile" style="margin-top:8px">
 <button class="btn" onclick="sendChat()">SEND MESSAGE →</button>
-<button class="btn2" onclick="sendFile()">📁 SEND FILE TO SUPER ADMIN</button></div>
+<button class="btn2" onclick="sendFile()">📁 SEND FILE</button></div>
 <div class="overlay" id="msgPopup"><div class="popup"><img class="pop-logo" src="icon-192.png" alt="iFind"><h2 id="msgTitle">iFind</h2><p id="msgText">Message</p><button class="pop-btn" onclick="closeMsg()">CLOSE</button></div></div></div></div>
 <script>
+  var myName='';
   function showMsg(t,x){document.getElementById('msgTitle').textContent=t;document.getElementById('msgText').textContent=x;document.getElementById('msgPopup').classList.add('show')}
   function closeMsg(){document.getElementById('msgPopup').classList.remove('show')}
-  function subLogin(){var p=document.getElementById('subPass').value;if(p!=='123456'){showMsg('Wrong Password','Enter Sub Admin Password 123456. Super Admin can change this password.');return}document.getElementById('loginCard').style.display='none';document.getElementById('mainSub').style.display='block';showMsg('Welcome Sub Admin','Control Room active. Super Admin sees all your actions.');}
-  function confirmTx(stId,name){document.getElementById(stId).textContent='CONFIRMED ✓ — KEY BAG CREDITED — Synced to Super Admin';document.getElementById(stId).style.color='#22C07A';var p=parseInt(document.getElementById('pendingCount').textContent);document.getElementById('pendingCount').textContent=Math.max(0,p-1);var a=parseInt(document.getElementById('approvedCount').textContent);document.getElementById('approvedCount').textContent=a+1;document.getElementById('registry').innerHTML+='<div class="tx"><b>'+name+' — CONFIRMED</b><p>Key Bag credited automatically. Receipt remains. Record remains. Time: '+new Date().toLocaleString()+'</p></div>';showMsg('Confirmed — Key Bag Credited',name+' — Key Bag credited. Super Admin notified + updated. Registry remains.');}
-  function rejectTx(stId){document.getElementById(stId).textContent='REJECTED ✕ — NO CREDIT — Synced to Super Admin';document.getElementById(stId).style.color='#FF5252';document.getElementById('registry').innerHTML+='<div class="tx"><b>Rejected — Record Remains</b><p>Rejected at '+new Date().toLocaleString()+'. Receipt + Name + Recharge PIN remain.</p></div>';showMsg('Rejected','No credit. Super Admin notified. Record remains.');}
-  function sendChat(){var v=document.getElementById('chatInput').value.trim();if(!v){showMsg('Message Needed','Type message to Super Admin.');return}document.getElementById('chatBox').innerHTML+='<div class="msg me">Sub Admin: '+v+' — Sent to Super Admin ✓</div>';document.getElementById('chatInput').value='';showMsg('Message Sent','Message reflected in Super Admin Dashboard.');}
-  function sendFile(){if(!document.getElementById('chatFile').files.length){showMsg('File Needed','Choose file to send to Super Admin.');return}document.getElementById('chatBox').innerHTML+='<div class="msg me">Sub Admin: 📁 File sent to Super Admin ✓ — '+document.getElementById('chatFile').files[0].name+'</div>';showMsg('File Sent','File reflected in Super Admin Dashboard.');}
+  function doLogin(){var n=document.getElementById('loginName').value.trim();var p=document.getElementById('loginPass').value;if(!n){showMsg('Name Needed','Type your Name.');return}if(p!=='123456'){showMsg('Wrong Password','Enter correct password.');return}myName=n;document.getElementById('loginCard').style.display='none';document.getElementById('mainArea').style.display='block';document.getElementById('welcomeText').textContent='Welcome, '+myName;showMsg('Welcome, '+myName,'Control Room active, '+myName+'.');}
+  function confirmTx(stId,name){document.getElementById(stId).textContent='CONFIRMED ✓ — KEY BAG CREDITED';document.getElementById(stId).style.color='#22C07A';var p=parseInt(document.getElementById('pendingCount').textContent);document.getElementById('pendingCount').textContent=Math.max(0,p-1);var a=parseInt(document.getElementById('approvedCount').textContent);document.getElementById('approvedCount').textContent=a+1;document.getElementById('registry').innerHTML+='<div class="tx"><b>'+name+' — CONFIRMED by '+myName+'</b><p>Key Bag credited. Receipt remains. '+new Date().toLocaleString()+'</p></div>';showMsg('Confirmed',name+' — Key Bag credited by '+myName+'.');}
+  function rejectTx(stId,rejId){var reason=document.getElementById(rejId).value.trim();if(!reason){showMsg('Reason Needed','Type reason for rejection. User / Agent will see this reason.');return}document.getElementById(stId).textContent='REJECTED ✕ — Reason sent';document.getElementById(stId).style.color='#FF5252';document.getElementById('registry').innerHTML+='<div class="tx"><b>Rejected — Reason: '+reason+'</b><p>By '+myName+' at '+new Date().toLocaleString()+'</p></div>';showMsg('Rejected — Reason Sent','Reason: '+reason);}
+  function showAgent(name,id,status){document.getElementById('agentDetail').style.display='block';document.getElementById('agTitle').textContent=name+' — '+id+' — '+status;document.getElementById('agInfo').textContent='Full Name: '+name+' | Agent ID: '+id+' | Status: '+status+' | All photos + Valid ID + 2 Referees visible below. View only.';showMsg('Agent Details — View Only',name+' — '+id+' — Selfie + Holding ID + Valid ID + 2 Referees visible. Download / Save disabled for this Control Room.');}
+  function blockDownload(){showMsg('Download Not Allowed','This Control Room can VIEW ONLY. Download / Save is disabled. The other Control Room can Download / Save.');}
+  function sendChat(){var v=document.getElementById('chatInput').value.trim();if(!v){showMsg('Message Needed','Type message.');return}document.getElementById('chatBox').innerHTML+='<div class="msg me">'+myName+': '+v+'</div>';document.getElementById('chatInput').value='';showMsg('Message Sent','Message reflected on the other side.');}
+  function sendFile(){if(!document.getElementById('chatFile').files.length){showMsg('File Needed','Choose file.');return}document.getElementById('chatBox').innerHTML+='<div class="msg me">'+myName+': 📁 File sent ✓ — '+document.getElementById('chatFile').files[0].name+'</div>';showMsg('File Sent','File reflected on the other side.');}
 </script>
 </body>
 </html>
