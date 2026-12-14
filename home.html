@@ -11,25 +11,25 @@
   body{background:#020A18;font-family:Inter, Arial, sans-serif;color:#fff}
   .app{max-width:430px;margin:0 auto;min-height:100vh;background:
     radial-gradient(400px 200px at 50% 0, rgba(0,220,255,.18), transparent 70%),
-    radial-gradient(300px 300px at 85% 40%, rgba(0,220,255,.08), transparent 70%),
     repeating-linear-gradient(0deg, rgba(0,220,255,.06) 0 1px, transparent 1px 30px),
     repeating-linear-gradient(90deg, rgba(0,220,255,.06) 0 1px, transparent 1px 30px),
-    #020A18;padding-bottom:24px}
+    #020A18;padding-bottom:20px}
   .topline{height:3px;background:linear-gradient(90deg,#00DCFF,#007AFF,#00DCFF);box-shadow:0 0 12px #00DCFF}
   .header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.35);background:rgba(2,10,24,.95)}
   .brand{display:flex;align-items:center;gap:10px}
   .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid #00DCFF;box-shadow:0 0 10px rgba(0,220,255,.5)}
-  .brand b{font-size:22px;letter-spacing:.5px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#00DCFF;font-weight:800}
+  .brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#00DCFF;font-weight:800}
   .logout{color:#fff;text-decoration:none;font-size:12px;font-weight:700;border:1px solid rgba(0,220,255,.5);padding:7px 10px;border-radius:6px;background:rgba(0,220,255,.08)}
-  .folderbtn{background:rgba(0,220,255,.12);border:1px solid #00DCFF;color:#fff;padding:8px 11px;border-radius:6px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 0 10px rgba(0,220,255,.3)}  .hero{padding:18px 16px 0}
-  .hero-top{display:flex;justify-content:space-between;align-items:center}
-  .hero-top small{font-size:11px;letter-spacing:1px;color:#00DCFF;font-weight:800}
-  .hero-logo{width:64px;height:64px;border-radius:12px;object-fit:cover;border:1px solid #00DCFF;box-shadow:0 0 14px rgba(0,220,255,.5)}
-  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:#22C07A;border:1px solid rgba(34,192,122,.5);background:rgba(34,192,122,.08);padding:7px 10px;border-radius:6px;margin-top:12px}
-  h1{font-size:26px;margin-top:10px}.sub{color:#A9BDD6;font-size:13px;line-height:1.55;margin-top:6px}
+  .folderbtn{background:rgba(0,220,255,.12);border:1px solid #00DCFF;color:#fff;padding:8px 11px;border-radius:6px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 0 10px rgba(0,220,255,.3)}  .topinfo{padding:12px 16px 0;display:flex;justify-content:space-between;align-items:center}
+  .topinfo small{font-size:11px;letter-spacing:1px;color:#00DCFF;font-weight:800}
+  .keybag-display{font-size:12px;font-weight:800;color:#fff;background:rgba(0,220,255,.12);border:1px solid #00DCFF;padding:6px 10px;border-radius:999px}
+  .trackline{margin:10px 16px 0;border:1px solid rgba(0,220,255,.45);background:linear-gradient(180deg, rgba(0,220,255,.10), rgba(0,122,255,.06));border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;box-shadow:0 0 12px rgba(0,220,255,.12)}
+  .trackline b{font-size:13px}.trackline small{display:block;font-size:11px;color:#A9BDD6;margin-top:2px}
+  .trackline .val{font-size:16px;font-weight:800;color:#00DCFF;letter-spacing:1px}
+  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:#22C07A;border:1px solid rgba(34,192,122,.5);background:rgba(34,192,122,.08);padding:7px 10px;border-radius:6px;margin:12px 16px 0}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px 0}
-  .gcard{border:1px solid rgba(0,220,255,.45);background:linear-gradient(180deg, rgba(0,220,255,.10), rgba(0,122,255,.06));border-radius:8px;padding:14px;text-align:left;cursor:pointer;box-shadow:0 0 12px rgba(0,220,255,.12)}
-  .gcard b{font-size:13.5px;display:block}.gcard small{font-size:11px;color:#A9BDD6;display:block;margin-top:4px;line-height:1.4}
+  .gcard{border:1px solid rgba(0,220,255,.45);background:linear-gradient(180deg, rgba(0,220,255,.10), rgba(0,122,255,.06));border-radius:8px;padding:16px;text-align:center;cursor:pointer;box-shadow:0 0 12px rgba(0,220,255,.12)}
+  .gcard b{font-size:14px;display:block}.gcard small{font-size:11.5px;color:#A9BDD6;display:block;margin-top:4px;line-height:1.4}
   .gcard .big{font-size:18px;margin-top:8px;font-weight:800;color:#00DCFF}
   .full{grid-column:1/-1}
   .card{margin:14px 16px 0;border:1px solid rgba(0,220,255,.4);background:rgba(4,22,48,.85);border-radius:8px;padding:16px;box-shadow:0 0 12px rgba(0,220,255,.10)}
@@ -43,7 +43,6 @@
   .btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
   .row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(0,220,255,.15);font-size:13.5px}
   .row:last-child{border-bottom:0}.row span{color:#A9BDD6}.row b{text-align:right}
-  .note{text-align:center;font-size:12px;color:#A9BDD6;margin-top:12px;line-height:1.6;padding:0 16px}
   .portal{display:none;position:fixed;inset:0;background:#020A18;z-index:100;overflow-y:auto;padding-bottom:30px}
   .portal.show{display:block}
   .portal-top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.4);background:rgba(2,10,24,.98);position:sticky;top:0;z-index:10}
@@ -55,9 +54,6 @@
   .popup h2{font-size:21px;margin-top:14px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
   .pop-btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:#007AFF;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}
   .pop-btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
-  .eye{cursor:pointer;background:rgba(0,220,255,.12);border:1px solid #00DCFF;padding:6px 10px;border-radius:999px;font-size:13px;display:inline-block;margin-left:8px}
-  .hidden-code{letter-spacing:3px}
-  .bottomnav{margin:16px 16px 0;border:1px solid rgba(0,220,255,.4);background:rgba(4,22,48,.9);border-radius:8px;padding:12px;text-align:center;font-size:12px;font-weight:800;letter-spacing:1px;color:#00DCFF}
 </style>
 </head>
 <body>
@@ -68,30 +64,23 @@
     <button class="folderbtn" onclick="openPortal('folderPortal')">📁 Folder</button>
     <a class="logout" href="index.html">Log Out</a>
   </div>
-  <div class="hero">
-    <div class="hero-top"><small>HOME — PERSONAL</small><img class="hero-logo" src="icon-192.png" alt="iFind"></div>
-    <span class="badge">● ACTIVATED — FULL TRACKING ON</span>
-    <h1>Welcome, Mary</h1>
-    <p class="sub">This is your profile — Mary Okwara.<br>Tap a button → Portal opens → ← BACK returns to immediate previous page.</p>
+  <div class="topinfo"><small>HOME — PERSONAL • Mary Okwara</small><span class="keybag-display">🎒 Key Bag: <span id="bagTop">4 Left</span></span></div>
+  <div class="trackline" onclick="toggleTrackLine('icode')">
+    <div><b>🪪 MY iCODE — FOR TRACKING</b><small>Tap line → Show + Copy • Tap again → Close</small></div>
+    <div class="val" id="icodeLine">•••-•••-•••</div>
   </div>
+  <div class="trackline" onclick="toggleTrackLine('recharge')">
+    <div><b>🔁 MY iRECHARGE — FOR KEY TRANSFER</b><small>Tap line → Show + Copy • Tap again → Close</small></div>
+    <div class="val" id="rechargeLine">•••-•••-•••</div>
+  </div>
+  <span class="badge">● ACTIVATED — FULL TRACKING ON</span>
   <div class="grid">
-    <div class="gcard" onclick="openPortal('icodePortal')"><b>🪪 MY iCODE</b><small>For Tracking<br>Tap to open portal</small><div class="big">•••-•••-•••</div><small>Tap eye inside portal</small></div>
-    <div class="gcard" onclick="openPortal('rechargePortal')"><b>🔁 MY iRECHARGE</b><small>For Key Transfer<br>Tap to open portal</small><div class="big">•••-•••-•••</div><small>Tap eye inside portal</small></div>
-    <div class="gcard" onclick="openPortal('bagPortal')"><b>🎒 KEY BAG</b><small>Gold Key</small><div class="big" id="bagGrid">4 Left</div><small>Value: 4 trackings</small></div>
-    <div class="gcard" onclick="openPortal('phonePortal')"><b>📍 MY PHONE</b><small>Tecno Spark 10</small><div class="big" style="font-size:13px">No 12, Aminu Kano<br>Wuse 2, Abuja</div><small>FOUND ✓ — Exact</small></div>
-    <div class="gcard" onclick="openPortal('trackPortal')"><b>👥 MY TRACK LIST</b><small>Tap to open portal</small><div class="big">3 Saved</div><small>Click name → Track</small></div>
+    <div class="gcard" onclick="openPortal('trackPortal')"><b>👥 MY TRACK LIST</b><small>Tap to open portal</small><div class="big">3 Saved</div><small>Click name → iCode → Track</small></div>
     <div class="gcard" onclick="location.href='keyshop.html'"><b>🔑 KEY SHOP</b><small>Buy Key / Subscribe</small><div class="big">→ KEY SHOP</div><small>Bronze / Silver / Gold</small></div>
-    <div class="gcard" onclick="openPortal('agentPortal')"><b>✅ CHECK AGENT ID</b><small>Verify Agent</small><div class="big">🔍 VERIFY →</div><small>Before give iRecharge</small></div>
-    <div class="gcard" onclick="openPortal('folderPortal')"><b>📁 FOLDER</b><small>All Functions</small><div class="big">📁 OPEN →</div><small>Feedback + Share + All</small></div>
-  </div>
-  <div class="bottomnav">🏠 HOME — ONLY HOME — NO PROFILE — NO ACTIVITY</div>
-  <div class="note">Home is short — Only buttons. Tap button → Portal opens for that function only. Tap ← BACK or phone Back → Returns to immediate previous page (Home or Folder).</div>  <div class="portal" id="icodePortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>🪪 MY iCODE — FOR TRACKING</b></div><div style="padding:16px"><div class="card"><h3>iCODE — HIDDEN BY DEFAULT</h3><p>9-digit, starts with 171. Tap eye to show / hide. Copy when needed.</p><div style="text-align:center;padding:16px"><div style="font-size:28px;color:#00DCFF"><span id="icodeVal">•••-•••-•••</span> <span class="eye" onclick="toggleCode('icode')" id="icodeEye">👁️ Show</span></div><p id="icodeHint" style="font-size:12px;color:#A9BDD6;margin-top:8px">Hidden — Tap Show to copy</p><button class="btnG" onclick="copyCode('icode')">📋 COPY iCODE</button><p style="margin-top:10px">Give Agent / User: Name + iCode → They can track your phone anywhere in world.</p></div></div></div></div>
-  <div class="portal" id="rechargePortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>🔁 MY iRECHARGE — KEY TRANSFER</b></div><div style="padding:16px"><div class="card"><h3>iRECHARGE — HIDDEN BY DEFAULT</h3><p>9-digit, starts with 060. Tap eye to show / hide.</p><div style="text-align:center;padding:16px"><div style="font-size:28px;color:#00DCFF"><span id="rechargeVal">•••-•••-•••</span> <span class="eye" onclick="toggleCode('recharge')" id="rechargeEye">👁️ Show</span></div><p id="rechargeHint" style="font-size:12px;color:#A9BDD6;margin-top:8px">Hidden — Tap Show to copy</p><button class="btnG" onclick="copyCode('recharge')">📋 COPY iRECHARGE</button><p style="margin-top:10px">Give VERIFIED Agent: Name + iRecharge → Agent transfers Key to you.</p></div></div><div class="card"><h3>REQUEST KEY FROM AGENT</h3><label>Agent Name (Verified Only)</label><input id="agName" placeholder="e.g. John Agent — Must be verified"><label>Your iRecharge</label><input id="myRecharge" value="•••-•••-•••" readonly><button class="btn2" onclick="requestKey()">REQUEST KEY FROM AGENT →</button></div></div></div>
-  <div class="portal" id="bagPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>🎒 KEY BAG</b></div><div style="padding:16px"><div class="card"><h3>KEY BAG — GOLD KEY</h3><p>Value: 4 trackings. At 0, Key disappears.</p><div style="text-align:center;padding:16px;font-size:32px"><b id="bagPortalVal">4 Left</b></div><button class="btn" onclick="location.href='keyshop.html'">🔑 BUY MORE KEYS → KEY SHOP</button></div></div></div>
-  <div class="portal" id="phonePortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>📍 MY PHONE — EXACT LOCATION</b></div><div style="padding:16px"><div class="card"><h3>EXACT LOCATION — STREET + HOUSE NUMBER</h3><div class="row"><span>Phone</span><b>Tecno Spark 10</b></div><div class="row"><span>Exact Address</span><b style="text-align:right">No 12, Aminu Kano Crescent, Wuse 2, Abuja</b></div><div class="row"><span>Street</span><b>Aminu Kano Crescent</b></div><div class="row"><span>House No</span><b>No 12</b></div><div class="row"><span>Area</span><b>Wuse 2, Abuja</b></div><div class="row"><span>Lat / Lon</span><b id="liveCoord">9.0820, 7.5350</b></div><div class="row"><span>Status</span><b style="color:#22C07A" id="liveStatus">● FOUND — EXACT</b></div><button class="btn" onclick="refreshGPS()">📍 REFRESH REAL GPS →</button></div></div></div>
-  <div class="portal" id="trackPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>👥 MY TRACK LIST</b></div><div style="padding:16px"><div class="card"><h3>TRACK LIST — CLICK NAME TO SEE iCODE</h3><p>Permission: User A tracks User B ONLY if User B gives Name + iCode.</p><div class="grid" style="padding:10px 0 0"><div class="gcard" onclick="openPerson('Mary Okwara','171-482-907','Tecno Spark 10')"><b>Mary Okwara</b><small>iCode: 171-482-907<br>Tecno Spark 10</small></div><div class="gcard" onclick="openPerson('John Doe','171-239-481','Samsung A14')"><b>John Doe</b><small>iCode: 171-239-481<br>Samsung A14</small></div><div class="gcard" onclick="openPerson('Aisha Bello','171-905-312','iPhone 13')"><b>Aisha Bello</b><small>iCode: 171-905-312<br>iPhone 13</small></div><div class="gcard" onclick="openPerson('Kalu Okwara','171-771-208','Infinix Hot 30')"><b>Kalu Okwara</b><small>iCode: 171-771-208<br>Infinix Hot 30</small></div></div><div id="personDetail" style="display:none;margin-top:12px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);border-radius:8px;padding:14px"><b id="personName">Name</b><p id="personCode" style="font-size:14px;color:#fff">iCode</p><p id="personLoc" style="font-size:13px">Exact will show after Track.</p><button class="btnG" onclick="trackSelected()">📍 TRACK THIS PHONE →</button></div></div><div class="card"><h3>➕ ADD NAME + iCODE</h3><p>Cost: <b style="color:#fff">As set by Super Admin.</b></p><label>Person Registered Name *</label><input id="addName" placeholder="e.g. John Doe"><label>Person iCode *</label><input id="addCode" placeholder="e.g. 171-239-481"><label>Phone Name (Optional)</label><input id="addPhone" placeholder="e.g. Samsung A14"><button class="btnG" onclick="savePerson()">SAVE — DEDUCT COST SET BY SUPER ADMIN →</button></div></div></div>
-  <div class="portal" id="agentPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>✅ CHECK AGENT ID</b></div><div style="padding:16px"><div class="card"><h3>VERIFY iFIND AGENT</h3><p>Before you give iRecharge / Pay — Check Agent first.</p><label>Agent Name *</label><input id="checkAgName" placeholder="e.g. John Agent"><label>Agent ID *</label><input id="checkAgId" placeholder="e.g. AG-1234"><button class="btn" onclick="verifyAgent()">🔍 VERIFY AGENT →</button><div id="agentResult" style="display:none;margin-top:12px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);border-radius:8px;padding:14px"><b id="agentResultTitle">Result</b><p id="agentResultText" style="font-size:13px">Result</p></div></div></div></div>
-  <div class="portal" id="folderPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>📁 FOLDER — ALL FUNCTIONS</b></div><div style="padding:16px"><div class="card"><h3>📁 FOLDER — ALL FUNCTIONS IN ONE PLACE</h3><p>Tap any function → Its Portal opens. ← BACK returns to immediate previous page.</p><button class="btn2" onclick="openPortal('icodePortal')">🪪 MY iCODE →</button><button class="btn2" onclick="openPortal('rechargePortal')">🔁 MY iRECHARGE →</button><button class="btn2" onclick="openPortal('bagPortal')">🎒 KEY BAG →</button><button class="btn2" onclick="openPortal('phonePortal')">📍 MY PHONE →</button><button class="btn2" onclick="openPortal('trackPortal')">👥 MY TRACK LIST →</button><button class="btn2" onclick="location.href='keyshop.html'">🔑 KEY SHOP →</button><button class="btn2" onclick="openPortal('agentPortal')">✅ CHECK AGENT ID →</button></div><div class="card"><h3>📁 FEEDBACK — TYPE FEEDBACK</h3><p>Type feedback. NOT email. Goes to Super Admin only.</p><label>Your Feedback</label><textarea id="fbTextFolder" rows="3" placeholder="Type your feedback to Super Admin..."></textarea><button class="btn" onclick="sendFeedbackFolder()">SEND FEEDBACK → SUPER ADMIN</button></div><div class="card"><h3>🔗 SHARE iFIND LINK</h3><p>Copy Link → Paste to someone → They click → Install Portal opens → iFind installs.</p><label>iFind Install Link</label><input id="shareLink" value="https://okwarakalu.github.io/iFIND/index.html" readonly><button class="btn" onclick="copyShareLink()">📋 COPY iFIND LINK →</button><button class="btn2" onclick="window.open('https://okwarakalu.github.io/iFIND/index.html','_blank')">🔗 OPEN INSTALL PORTAL →</button></div></div></div>
+    <div class="gcard full" onclick="openPortal('agentPortal')"><b>✅ CHECK AGENT ID</b><small>Only Agent ID — ID displays Agent Name</small><div class="big">🔍 VERIFY AGENT →</div></div>
+  </div>  <div class="portal" id="trackPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>👥 MY TRACK LIST</b></div><div style="padding:16px"><div class="card"><h3>TRACK LIST — CLICK NAME TO SEE iCODE</h3><p>Permission: User A tracks User B ONLY if User B gives Name + iCode.</p><div class="grid" style="padding:10px 0 0"><div class="gcard" onclick="openPerson('Mary Okwara','171-482-907','Tecno Spark 10')"><b>Mary Okwara</b><small>iCode: 171-482-907<br>Tecno Spark 10</small></div><div class="gcard" onclick="openPerson('John Doe','171-239-481','Samsung A14')"><b>John Doe</b><small>iCode: 171-239-481<br>Samsung A14</small></div><div class="gcard" onclick="openPerson('Aisha Bello','171-905-312','iPhone 13')"><b>Aisha Bello</b><small>iCode: 171-905-312<br>iPhone 13</small></div><div class="gcard" onclick="openPerson('Kalu Okwara','171-771-208','Infinix Hot 30')"><b>Kalu Okwara</b><small>iCode: 171-771-208<br>Infinix Hot 30</small></div></div><div id="personDetail" style="display:none;margin-top:12px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);border-radius:8px;padding:14px"><b id="personName">Name</b><p id="personCode" style="font-size:14px;color:#fff">iCode</p><p id="personLoc" style="font-size:13px">Exact will show after Track.</p><button class="btnG" onclick="trackSelected()">📍 TRACK THIS PHONE →</button></div></div><div class="card"><h3>➕ ADD NAME + iCODE</h3><p>Cost: <b style="color:#fff">As set by Super Admin.</b></p><label>Person Registered Name *</label><input id="addName" placeholder="e.g. John Doe"><label>Person iCode *</label><input id="addCode" placeholder="e.g. 171-239-481"><label>Phone Name (Optional)</label><input id="addPhone" placeholder="e.g. Samsung A14"><button class="btnG" onclick="savePerson()">SAVE — DEDUCT COST SET BY SUPER ADMIN →</button></div></div></div>
+  <div class="portal" id="agentPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>✅ CHECK AGENT ID</b></div><div style="padding:16px"><div class="card"><h3>VERIFY iFIND AGENT — AGENT ID ONLY</h3><p>Enter Agent ID only. Agent ID will display Agent Name. Before you give iRecharge / Pay — Check Agent first.</p><label>Agent ID *</label><input id="checkAgId" placeholder="e.g. AG-1234"><button class="btn" onclick="verifyAgent()">🔍 VERIFY AGENT →</button><div id="agentResult" style="display:none;margin-top:12px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);border-radius:8px;padding:14px"><b id="agentResultTitle">Result</b><p id="agentResultText" style="font-size:13px">Result</p></div></div><div class="card"><h3>🔁 REQUEST KEY FROM AGENT</h3><p>Give VERIFIED Agent your Name + iRecharge. Tap iRecharge line on Home to show it.</p><label>Agent ID (Verified Only)</label><input id="agName" placeholder="e.g. AG-1234"><button class="btn2" onclick="requestKey()">REQUEST KEY FROM AGENT →</button></div></div></div>
+  <div class="portal" id="folderPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>📁 FOLDER</b></div><div style="padding:16px"><div class="card"><h3>📁 FOLDER — ONLY FEEDBACK + SHARE LINK</h3><p>Folder contains ONLY these two. No other functions inside Folder.</p></div><div class="card"><h3>📁 FEEDBACK — TYPE FEEDBACK</h3><p>Type feedback. NOT email. Goes to Super Admin only.</p><label>Your Feedback</label><textarea id="fbTextFolder" rows="3" placeholder="Type your feedback to Super Admin..."></textarea><button class="btn" onclick="sendFeedbackFolder()">SEND FEEDBACK → SUPER ADMIN</button></div><div class="card"><h3>🔗 SHARE iFIND LINK</h3><p>Copy Link → Paste to someone → They click → Install Portal opens → iFind installs.</p><label>iFind Install Link</label><input id="shareLink" value="https://okwarakalu.github.io/iFIND/index.html" readonly><button class="btn" onclick="copyShareLink()">📋 COPY iFIND LINK →</button><button class="btn2" onclick="window.open('https://okwarakalu.github.io/iFIND/index.html','_blank')">🔗 OPEN INSTALL PORTAL →</button></div></div></div>
   <div class="overlay" id="msgPopup">
     <div class="popup">
       <img class="pop-logo" src="icon-192.png" alt="iFind">
@@ -100,9 +89,9 @@
       <button class="pop-btn" onclick="closeMsg()">CONTINUE →</button>
       <button class="pop-btn2" onclick="closeMsg()">Close</button>
     </div>
- </div></div>
+  </div></div>
 <script>
-  var left=4; var selName=''; var selCode=''; var selPhone=''; var nextPage=''; var agentVerified=false;
+  var left=4; var selName=''; var selCode=''; var selPhone=''; var nextPage='';
   var realIcode='171-482-907'; var realRecharge='060-884-291';
   var icodeShown=false; var rechargeShown=false;
   var stack=[];
@@ -122,7 +111,6 @@
     window.scrollTo(0,0);
     try{history.pushState({portal:id},'');}catch(e){}
   }
-  function closePortal(id){document.getElementById(id).classList.remove('show');}
   function goBack(){
     var cur=document.querySelector('.portal.show');
     if(cur){cur.classList.remove('show');}
@@ -130,7 +118,6 @@
       var prev=stack.pop();
       document.getElementById(prev).classList.add('show');
     }
-    try{history.back();}catch(e){}
   }
   window.addEventListener('popstate',function(){
     var cur=document.querySelector('.portal.show');
@@ -140,24 +127,16 @@
       document.getElementById(prev).classList.add('show');
     }
   });
-  function toggleCode(which){
+  function toggleTrackLine(which){
     if(which==='icode'){
       icodeShown=!icodeShown;
-      document.getElementById('icodeVal').textContent=icodeShown?realIcode:'•••-•••-•••';
-      document.getElementById('icodeEye').textContent=icodeShown?'🙈 Hide':'👁️ Show';
-      document.getElementById('icodeHint').textContent=icodeShown?'Visible — Tap Hide to cover again':'Hidden — Tap Show to copy';
+      document.getElementById('icodeLine').textContent=icodeShown?realIcode:'•••-•••-•••';
+      if(icodeShown){navigator.clipboard.writeText(realIcode);showMsg('iCODE Copied','171-482-907 copied. Tap line again to close / hide.');}
     } else {
       rechargeShown=!rechargeShown;
-      document.getElementById('rechargeVal').textContent=rechargeShown?realRecharge:'•••-•••-•••';
-      document.getElementById('rechargeEye').textContent=rechargeShown?'🙈 Hide':'👁️ Show';
-      document.getElementById('rechargeHint').textContent=rechargeShown?'Visible — Tap Hide to cover again':'Hidden — Tap Show to copy';
-      document.getElementById('myRecharge').value=rechargeShown?realRecharge:'•••-•••-•••';
+      document.getElementById('rechargeLine').textContent=rechargeShown?realRecharge:'•••-•••-•••';
+      if(rechargeShown){navigator.clipboard.writeText(realRecharge);showMsg('iRECHARGE Copied','060-884-291 copied. Tap line again to close / hide.');}
     }
-  }
-  function copyCode(which){
-    var val=which==='icode'?realIcode:realRecharge;
-    navigator.clipboard.writeText(val);
-    showMsg('Copied',val+' copied. Tap Hide to cover again.');
   }
   function copyShareLink(){
     var link=document.getElementById('shareLink').value;
@@ -190,44 +169,29 @@
     if(!c){showMsg('iCode Needed','Enter Person iCode — 9-digit, starts with 171.');return}
     if(!c.startsWith('171')){showMsg('iCode Must Start With 171','iCode must be 9-digit and start with 171.');return}
     if(left<=0){showMsg('Key Needed','To save, system deducts cost set by Super Admin. Key Bag empty. Buy key.','keyshop.html');return}
-    left--; document.getElementById('bagGrid').textContent=left+' Left';
-    var bp=document.getElementById('bagPortalVal'); if(bp) bp.textContent=left+' Left';
+    left--; document.getElementById('bagTop').textContent=left+' Left';
     if(left<=0){showMsg('Saved — Cost Deducted — Key Finished',n+' ('+c+') saved. Cost set by Super Admin deducted. Key Bag 0 — Key disappeared.');}
     else{showMsg('Saved — Cost Deducted (Super Admin Set)',n+' ('+c+') saved. Cost set by Super Admin deducted. '+left+' left.');}
     document.getElementById('addName').value=''; document.getElementById('addCode').value=''; document.getElementById('addPhone').value='';
   }
   function verifyAgent(){
-    var an=document.getElementById('checkAgName').value.trim();
     var aid=document.getElementById('checkAgId').value.trim();
-    if(!an){showMsg('Agent Name Needed','Enter Agent Name.');return}
-    if(!aid){showMsg('Agent ID Needed','Enter Agent ID, e.g. AG-1234.');return}
+    if(!aid){showMsg('Agent ID Needed','Enter Agent ID only, e.g. AG-1234.');return}
     document.getElementById('agentResult').style.display='block';
     if(aid.toUpperCase()==='AG-1234'){
-      agentVerified=true;
       document.getElementById('agentResultTitle').textContent='✓ VERIFIED iFIND AGENT';
-      document.getElementById('agentResultText').textContent=an+' — '+aid.toUpperCase()+' — VERIFIED ✓ — Safe to give iRecharge / Pay.';
-      showMsg('✓ VERIFIED iFIND AGENT',an+' — '+aid.toUpperCase()+' is verified. Safe to give Name + iRecharge (060-884-291).');
+      document.getElementById('agentResultText').textContent='Agent Name: John Agent — Agent ID: AG-1234 — VERIFIED ✓ — Safe to give iRecharge / Pay.';
+      showMsg('✓ VERIFIED iFIND AGENT','Agent Name: John Agent — ID: AG-1234 is verified. Safe to give Name + iRecharge (060-884-291).');
     } else {
-      agentVerified=false;
       document.getElementById('agentResultTitle').textContent='✕ NOT A VERIFIED iFIND AGENT';
-      document.getElementById('agentResultText').textContent=an+' — '+aid.toUpperCase()+' — NOT verified / Banned / Fake. DO NOT give iRecharge / DO NOT pay.';
-      showMsg('✕ NOT VERIFIED','This Agent is NOT verified. DO NOT give iRecharge / DO NOT pay.');
+      document.getElementById('agentResultText').textContent='Agent ID: '+aid.toUpperCase()+' — NOT verified / Banned / Fake. DO NOT give iRecharge / DO NOT pay.';
+      showMsg('✕ NOT VERIFIED','This Agent ID is NOT verified. DO NOT give iRecharge / DO NOT pay.');
     }
   }
   function requestKey(){
     var ag=document.getElementById('agName').value.trim();
-    if(!ag){showMsg('Agent Name Needed','Enter Agent Name.');return}
-    showMsg('Key Request Sent to '+ag,'Request: Name: Mary Okwara + iRecharge: 060-884-291. Agent '+ag+' will input Name + iRecharge and transfer Key to you.');
-  }
-  function refreshGPS(){
-    if(!navigator.geolocation){showMsg('GPS','GPS not supported. Last exact: No 12, Aminu Kano Crescent, Wuse 2, Abuja.');return}
-    document.getElementById('liveStatus').textContent='● LOCATING VIA GPS...';
-    navigator.geolocation.getCurrentPosition(function(pos){
-      var lat=pos.coords.latitude.toFixed(4), lon=pos.coords.longitude.toFixed(4);
-      document.getElementById('liveCoord').textContent=lat+', '+lon;
-      document.getElementById('liveStatus').textContent='● FOUND — EXACT';
-      showMsg('GPS Located — Exact','Real GPS: '+lat+', '+lon+'\nExact: No 12, Aminu Kano Crescent, Wuse 2, Abuja — House No 12.');
-    },function(){document.getElementById('liveStatus').textContent='● FOUND — EXACT';showMsg('GPS Permission','Allow Location permission for Real GPS.');});
+    if(!ag){showMsg('Agent ID Needed','Enter Agent ID.');return}
+    showMsg('Key Request Sent','Request: Name: Mary Okwara + iRecharge: 060-884-291. Agent '+ag.toUpperCase()+' will input Name + iRecharge and transfer Key to you.');
   }
 </script>
 </body>
