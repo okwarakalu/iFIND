@@ -9,13 +9,7 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:#020A18;font-family:Inter, Arial, sans-serif;color:#fff}
-  /* ONLY CHANGE: Background now looks like Shop Wall — Same app, same layout */
-  .app{max-width:430px;margin:0 auto;min-height:100vh;background:
-    radial-gradient(500px 220px at 50% 0, rgba(255,215,0,.12), transparent 70%),
-    repeating-linear-gradient(0deg, rgba(0,220,255,.06) 0 1px, transparent 1px 30px),
-    repeating-linear-gradient(90deg, rgba(0,220,255,.06) 0 1px, transparent 1px 30px),
-    linear-gradient(180deg, #1A1200 0%, #020A18 18%, #020A18 100%);
-    padding-bottom:20px}
+  .app{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(500px 220px at 50% 0, rgba(255,215,0,.12), transparent 70%),repeating-linear-gradient(0deg, rgba(0,220,255,.06) 0 1px, transparent 1px 30px),repeating-linear-gradient(90deg, rgba(0,220,255,.06) 0 1px, transparent 1px 30px),linear-gradient(180deg, #1A1200 0%, #020A18 18%, #020A18 100%);padding-bottom:20px}
   .topline{height:3px;background:linear-gradient(90deg,#00DCFF,#007AFF,#00DCFF);box-shadow:0 0 12px #00DCFF}
   .header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.35);background:rgba(2,10,24,.95)}
   .brand{display:flex;align-items:center;gap:10px}
@@ -25,7 +19,6 @@
   .hero{padding:18px 16px 0;text-align:center}
   .bigkey{font-size:64px;filter:drop-shadow(0 0 18px #FFD700)}
   h1{font-size:30px;letter-spacing:2px;margin-top:6px}.sub{color:#A9BDD6;font-size:13px;margin-top:6px;line-height:1.5}
-  /* ONLY CHANGE: Wall label looks like Shop Wall board — Same position, same text */
   .wall-label{margin:16px 16px 0;border:1px solid rgba(255,215,0,.35);background:linear-gradient(180deg, rgba(120,85,0,.25), rgba(2,10,24,.9));border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
   .wall-label b{font-size:12px;letter-spacing:1px;color:#FFD700}.wall-label span{font-size:12px;color:#A9BDD6}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 0}
@@ -39,10 +32,12 @@
   .card{margin:14px 16px 0;border:1px solid rgba(0,220,255,.4);background:rgba(4,22,48,.85);border-radius:8px;padding:16px}
   .card h3{font-size:12px;letter-spacing:1px;color:#00DCFF}.card p{font-size:12.5px;color:#A9BDD6;line-height:1.55;margin-top:6px}
   label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}
-  input,select{width:100%;padding:14px 12px;border-radius:6px;border:1px solid rgba(0,220,255,.4);background:#071A3A;color:#fff;font-size:15px;outline:none}
-  .btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:linear-gradient(180deg,#007AFF,#0047B3);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px}
+  input{width:100%;padding:14px 12px;border-radius:6px;border:1px solid rgba(0,220,255,.4);background:#071A3A;color:#fff;font-size:15px;outline:none}
+  input:focus{border-color:#00DCFF;box-shadow:0 0 10px rgba(0,220,255,.4)}input::placeholder{color:#7D93B0}
   .btnG{width:100%;padding:15px;border-radius:6px;border:1px solid #FFD700;background:linear-gradient(180deg,#FFD700,#FFAA00);color:#000;font-size:16px;font-weight:900;cursor:pointer;margin-top:12px;box-shadow:0 0 16px rgba(255,215,0,.4)}
   .btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+  .agentBtn{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px;text-align:left}
+  .agentBtn.selected{border-color:#FFD700;background:rgba(255,215,0,.12);box-shadow:0 0 12px rgba(255,215,0,.4)}
   .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;align-items:flex-end;justify-content:center}
   .overlay.show{display:flex}
   .popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #00DCFF;border-radius:16px 16px 0 0;padding:22px 16px 26px;text-align:center}
@@ -51,30 +46,105 @@
   .pop-btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:#007AFF;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}
   .pop-btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
 </style>
-</head>
-<body>
+</head><body>
 <div class="app">
   <div class="topline"></div>
   <div class="header">
     <div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>HIGH TECH TRACKING</small></div></div>
     <span class="back" onclick="history.back()">← BACK</span>
   </div>
-  <div class="hero"><div class="bigkey">🔑</div><h1>KEY SHOP</h1><p class="sub">Shop Wall — 4 Keys hanging.<br>Tap a Key to select it → Buy at Counter below.</p></div>
-  <div class="wall-label"><b>🏪 SHOP WALL — 4 KEYS AVAILABLE</b><span>Key Bag: <b id="bagTop" style="color:#fff">4 Left</b></span></div>  <div class="grid">
-    <div class="keycard" id="cardBronze" onclick="selectKey('Bronze','₦ 5,000','1 tracking')"><div class="hook"></div><span class="keyicon">🗝️</span><b>🥉 BRONZE KEY</b><small>1 Tracking<br>For 1 phone</small><div class="price">₦ 5,000</div></div>
-    <div class="keycard" id="cardSilver" onclick="selectKey('Silver','₦ 9,000','2 trackings')"><div class="hook"></div><span class="keyicon">🔑</span><b>🥈 SILVER KEY</b><small>2 Trackings<br>For 2 phones</small><div class="price">₦ 9,000</div></div>
-    <div class="keycard selected" id="cardGold" onclick="selectKey('Gold','₦ 15,000','4 trackings')"><span class="tag">MOST POPULAR</span><div class="hook"></div><span class="keyicon">🔑</span><b>🥇 GOLD KEY</b><small>4 Trackings<br>For family</small><div class="price">₦ 15,000</div></div>
-    <div class="keycard" id="cardDiamond" onclick="selectKey('Diamond','₦ 25,000','Unlimited')"><div class="hook"></div><span class="keyicon">💎</span><b>💎 DIAMOND KEY</b><small>Unlimited<br>For business</small><div class="price">₦ 25,000</div></div>
+  <div class="hero"><div class="bigkey">🔑</div><h1>KEY SHOP</h1><p class="sub">Shop Wall — 4 Keys hanging.<br>Tap a Key → Choose Agent to pay → Upload receipt → PAYMENT MADE.</p></div>
+  <div class="wall-label"><b>🏪 SHOP WALL — 4 KEYS AVAILABLE</b><span>Key Bag: <b id="bagTop" style="color:#fff">Loading...</b></span></div>
+  <div class="grid">
+    <div class="keycard" id="cardBronze" onclick="selectKeyDynamic('Bronze')"><div class="hook"></div><span class="keyicon">🗝️</span><b>🥉 BRONZE KEY</b><small id="valueBronze">Loading...</small><div class="price" id="priceBronze">Loading...</div></div>
+    <div class="keycard" id="cardSilver" onclick="selectKeyDynamic('Silver')"><div class="hook"></div><span class="keyicon">🔑</span><b>🥈 SILVER KEY</b><small id="valueSilver">Loading...</small><div class="price" id="priceSilver">Loading...</div></div>
+    <div class="keycard selected" id="cardGold" onclick="selectKeyDynamic('Gold')"><span class="tag">MOST POPULAR</span><div class="hook"></div><span class="keyicon">🔑</span><b>🥇 GOLD KEY</b><small id="valueGold">Loading...</small><div class="price" id="priceGold">Loading...</div></div>
+    <div class="keycard" id="cardDiamond" onclick="selectKeyDynamic('Diamond')"><div class="hook"></div><span class="keyicon">💎</span><b>💎 DIAMOND KEY</b><small id="valueDiamond">Loading...</small><div class="price" id="priceDiamond">Loading...</div></div>
+  </div>  <div class="card">
+    <h3>🏪 SHOP COUNTER — BUY SELECTED KEY</h3>
+    <p>Selected: <b id="selName" style="color:#FFD700">Loading...</b> — <span id="selTrack">Loading...</span> — Price: <b id="selPrice" style="color:#00DCFF">Loading...</b></p>
+    <label>1. CHOOSE iFIND AGENT TO PAY TO * — Tap Agent Name</label>
+    <button class="agentBtn" id="agentBtn1" onclick="selectPayAgent('John Agent','AG-1234','Access Bank','1234567890','John Agent','agentBtn1')">👤 John Agent — AG-1234</button>
+    <button class="agentBtn" id="agentBtn2" onclick="selectPayAgent('Mary Agent','AG-1002','First Bank','0987654321','Mary Agent','agentBtn2')">👤 Mary Agent — AG-1002</button>
+    <button class="agentBtn" id="agentBtn3" onclick="selectPayAgent('Kalu Agent','AG-1003','GTBank','1122334455','Kalu Agent','agentBtn3')">👤 Kalu Agent — AG-1003</button>
+    <div id="bankBox" style="display:none;margin-top:12px;border:1px solid rgba(255,215,0,.5);background:rgba(255,215,0,.08);border-radius:8px;padding:14px">
+      <b id="bankAgentTitle">Agent Bank Details</b>
+      <p style="margin-top:8px">Bank Name: <b id="bankName" style="color:#fff">—</b></p>
+      <p>Account Number: <b id="bankNum" style="color:#fff">—</b> <span style="color:#00DCFF;cursor:pointer;font-weight:800" onclick="copyBankNum()">📋 COPY</span></p>
+      <p>Account Name: <b id="bankAccName" style="color:#fff">—</b></p>
+      <p style="color:#FFC107">Copy details → Pay to this Agent's bank → Come back, upload receipt below.</p>
+    </div>
+    <label>2. Your Registered Name *</label><input id="payName" placeholder="e.g. Mary Okwara">
+    <label>3. Your iRecharge Pin *</label><input id="payRecharge" placeholder="e.g. 060-884-291 — 9-digit, starts with 060">
+    <label>4. Upload Payment Receipt *</label><input type="file" id="payReceipt" accept="image/*,.pdf" style="padding:10px">
+    <button class="btnG" onclick="paymentMade()">✅ PAYMENT MADE → SEND TO ADMIN</button>
+    <button class="btn2" onclick="location.href='home.html'">← BACK TO HOME</button>
+    <p style="text-align:center">After PAYMENT MADE, Admin reviews receipt in Control Room → Approve / Decline. Key enters Key Bag ONLY after Approve.</p>
   </div>
-  <div class="card"><h3>🏪 SHOP COUNTER — BUY SELECTED KEY</h3><p>Selected: <b id="selName" style="color:#FFD700">Gold Key</b> — <span id="selTrack">4 trackings</span> — Price: <b id="selPrice" style="color:#00DCFF">₦ 15,000</b></p><label>How will you pay?</label><select id="payMethod"><option>Transfer / Bank</option><option>Pay with Agent</option><option>Card</option></select><button class="btnG" onclick="buyKey()">🛒 BUY <span id="buyName">GOLD</span> KEY →</button><button class="btn2" onclick="location.href='home.html'">← BACK TO HOME</button><p style="text-align:center">Price set by Super Admin Control Room. Key enters your Key Bag instantly after payment.</p></div>
-  <div class="overlay" id="msgPopup"><div class="popup"><img class="pop-logo" src="icon-192.png" alt="iFind"><h2 id="msgTitle">iFind</h2><p id="msgText">Message</p><button class="pop-btn" onclick="closeMsg()">CONTINUE →</button><button class="pop-btn2" onclick="closeMsg()">Close</button></div></div>
-</div>
+  <div class="overlay" id="msgPopup"><div class="popup"><img class="pop-logo" src="icon-192.png" alt="iFind"><h2 id="msgTitle">iFind</h2><p id="msgText">Message</p><button class="pop-btn" onclick="closeMsg()">CONTINUE →</button><button class="pop-btn2" onclick="closeMsg()">Close</button></div></div></div>
 <script>
-  var sel='Gold'; var selPrice='₦ 15,000'; var selTrack='4 trackings'; var bag=4; var nextPage='';
+  var sel='Gold'; var selPrice=''; var selTrack='';
+  var bag = parseInt(localStorage.getItem('ifind_bag') || '4');
+  var nextPage='';
+  var payAgent=''; var payAgentId=''; var payBank=''; var payAccNum=''; var payAccName='';
+  document.getElementById('bagTop').textContent=bag+' Left';
+  function getKeyData(){
+    var def={Bronze:{price:'5000',value:'1 tracking'},Silver:{price:'9000',value:'2 trackings'},Gold:{price:'15000',value:'4 trackings'},Diamond:{price:'25000',value:'Unlimited'}};
+    try{ return JSON.parse(localStorage.getItem('ifind_key_prices')||JSON.stringify(def)); }catch(e){ return def; }
+  }
+  function fmt(n){return '₦ '+parseInt(n).toLocaleString('en-NG');}
+  function loadKeyShopPrices(){
+    var d=getKeyData();
+    document.getElementById('priceBronze').textContent=fmt(d.Bronze.price);
+    document.getElementById('priceSilver').textContent=fmt(d.Silver.price);
+    document.getElementById('priceGold').textContent=fmt(d.Gold.price);
+    document.getElementById('priceDiamond').textContent=fmt(d.Diamond.price);
+    document.getElementById('valueBronze').textContent=d.Bronze.value;
+    document.getElementById('valueSilver').textContent=d.Silver.value;
+    document.getElementById('valueGold').textContent=d.Gold.value;
+    document.getElementById('valueDiamond').textContent=d.Diamond.value;
+    sel='Gold'; selPrice=fmt(d.Gold.price); selTrack=d.Gold.value;
+    document.getElementById('selName').textContent='Gold Key';
+    document.getElementById('selPrice').textContent=selPrice;
+    document.getElementById('selTrack').textContent=selTrack;
+  }
   function showMsg(t,txt,go){document.getElementById('msgTitle').textContent=t;document.getElementById('msgText').textContent=txt;nextPage=go||'';document.getElementById('msgPopup').classList.add('show');}
   function closeMsg(){document.getElementById('msgPopup').classList.remove('show');if(nextPage){var p=nextPage;nextPage='';location.href=p;}}
-  function selectKey(name,price,track){sel=name; selPrice=price; selTrack=track;['Bronze','Silver','Gold','Diamond'].forEach(function(k){document.getElementById('card'+k).classList.remove('selected');});document.getElementById('card'+name).classList.add('selected');document.getElementById('selName').textContent=name+' Key';document.getElementById('selPrice').textContent=price;document.getElementById('selTrack').textContent=track;document.getElementById('buyName').textContent=name.toUpperCase();}
-  function buyKey(){bag++; document.getElementById('bagTop').textContent=bag+' Left';showMsg('Key Bought ✓',sel+' Key bought for '+selPrice+' ('+selTrack+').\nKey entered your Key Bag. Your Key Bag: '+bag+' Left.','home.html');}
+  function selectKeyDynamic(name){
+    var d=getKeyData();
+    sel=name; selPrice=fmt(d[name].price); selTrack=d[name].value;
+    ['Bronze','Silver','Gold','Diamond'].forEach(function(k){document.getElementById('card'+k).classList.remove('selected');});
+    document.getElementById('card'+name).classList.add('selected');
+    document.getElementById('selName').textContent=name+' Key';
+    document.getElementById('selPrice').textContent=selPrice;
+    document.getElementById('selTrack').textContent=selTrack;
+  }
+  function selectPayAgent(name,aid,bank,num,acc,btnId){
+    payAgent=name; payAgentId=aid; payBank=bank; payAccNum=num; payAccName=acc;
+    ['agentBtn1','agentBtn2','agentBtn3'].forEach(function(id){document.getElementById(id).classList.remove('selected');});
+    document.getElementById(btnId).classList.add('selected');
+    document.getElementById('bankBox').style.display='block';
+    document.getElementById('bankAgentTitle').textContent='Pay To: '+name+' — '+aid;
+    document.getElementById('bankName').textContent=bank;
+    document.getElementById('bankNum').textContent=num;
+    document.getElementById('bankAccName').textContent=acc;
+    showMsg('Agent Selected','Pay to '+name+' ('+aid+')\nBank: '+bank+'\nAccount: '+num+'\nName: '+acc+'\nCopy details, pay, then upload receipt below.');
+  }
+  function copyBankNum(){if(!payAccNum){showMsg('Choose Agent First','Tap an Agent Name first.');return} navigator.clipboard.writeText(payAccNum);showMsg('Account Copied',payAccNum+' copied. Pay to '+payAgent+' then upload receipt.');}
+  function paymentMade(){
+    var n=document.getElementById('payName').value.trim();
+    var r=document.getElementById('payRecharge').value.trim();
+    if(!payAgent){showMsg('Choose Agent','Tap an iFIND Agent Name first to see bank details.');return}
+    if(!n){showMsg('Name Needed','Enter your Registered Name.');return}
+    if(!r){showMsg('iRecharge Needed','Enter your iRecharge Pin — 9-digit, starts with 060.');return}
+    if(!r.startsWith('060')){showMsg('iRecharge Must Start With 060','iRecharge must start with 060, e.g. 060-884-291.');return}
+    if(!document.getElementById('payReceipt').files.length){showMsg('Receipt Needed','Upload payment receipt first.');return}
+    var payments=JSON.parse(localStorage.getItem('ifind_payments')||'[]');
+    payments.push({user:n, recharge:r, key:sel, price:selPrice, track:selTrack, agent:payAgent+' '+payAgentId, bank:payBank, acc:payAccNum, accName:payAccName, receipt:document.getElementById('payReceipt').files[0].name, status:'PENDING', time:new Date().toLocaleString()});
+    localStorage.setItem('ifind_payments', JSON.stringify(payments));
+    showMsg('Payment Sent ✓','Payment Made sent to Admin.\nUser: '+n+'\n iRecharge: '+r+'\nKey: '+sel+' Key — '+selPrice+'\nPay To Agent: '+payAgent+' ('+payAgentId+')\nReceipt: Uploaded.\nAdmin will review in Control Room → Approve / Decline. Key enters Key Bag ONLY after Approve.','home.html');
+  }
+  loadKeyShopPrices();
 </script>
 </body>
 </html>
