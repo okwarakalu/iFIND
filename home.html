@@ -51,6 +51,8 @@
   .pop-btn2{width:100%;padding:13px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
   .folder{margin:14px 20px 0;border:1px solid rgba(0,122,255,.4);background:rgba(0,122,255,.08);border-radius:12px;padding:14px;display:none}
   .folder.show{display:block}
+  .eye{cursor:pointer;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:6px 10px;border-radius:999px;font-size:13px;display:inline-block;margin-left:8px}
+  .hidden-code{letter-spacing:3px}
 </style>
 </head>
 <body>
@@ -62,30 +64,31 @@
     <a class="logout" href="index.html">Log Out</a>
   </div>
   <div class="folder" id="leftFolder">
-    <h3 style="font-size:13px;letter-spacing:1px;color:#6BB6FF">📁 LEFT FOLDER — SHARE iFIND</h3>
-    <p style="font-size:12.5px;color:#A9BDD6;line-height:1.55;margin-top:6px">Copy this iFind Link, paste to someone. When they click it, it opens Install Portal where iFind installs directly into their device.</p>
-    <label>iFind Install Link</label>
+    <h3 style="font-size:13px;letter-spacing:1px;color:#6BB6FF">📁 LEFT FOLDER</h3>
+    <p style="font-size:12.5px;color:#A9BDD6;line-height:1.55;margin-top:6px">Folder contains only: Feedback + Share iFind Link. No Profile, No Activity. Only Home.</p>
+    <label>📁 FEEDBACK — TYPE FEEDBACK</label>
+    <textarea id="fbTextFolder" rows="2" placeholder="Type your feedback to Super Admin..."></textarea>
+    <button class="btn" onclick="sendFeedbackFolder()">SEND FEEDBACK → SUPER ADMIN</button>
+    <label>🔗 SHARE iFIND LINK</label>
     <input id="shareLink" value="https://okwarakalu.github.io/iFIND/index.html" readonly>
     <button class="btn" onclick="copyShareLink()">📋 COPY iFIND LINK →</button>
     <button class="btn2" onclick="window.open('https://okwarakalu.github.io/iFIND/index.html','_blank')">🔗 OPEN INSTALL PORTAL →</button>
-    <p style="font-size:12px;color:#A9BDD6;margin-top:8px">Share to: WhatsApp / SMS / Facebook / Anywhere. New person clicks → Sees Welcome → Taps INSTALL → iFind installs.</p>
+    <p style="font-size:12px;color:#A9BDD6;margin-top:8px">Copy Link → Paste to someone → They click → Install Portal opens → iFind installs directly into their device.</p>
   </div>
   <div class="hero">
     <img class="hero-logo" src="icon-192.png" alt="iFind">
     <span class="badge">● ACTIVATED — FULL TRACKING ON</span>
-    <h1>Welcome Home</h1>
-    <p class="sub">Grid Home. Top left Folder = Share iFind Link. Two Pins retained.</p>
+    <h1>Welcome, Mary</h1>
+    <p class="sub">This is your profile — Mary Okwara.<br>Grid Home. Codes covered — Tap eye to show.</p>
   </div>
   <div class="grid">
-    <div class="gcard full" style="border-color:#00C07A;background:rgba(0,192,122,.08)"><b>🪪 MY iCODE — FOR TRACKING</b><small>9-digit, starts with 171</small><div class="big" style="color:#22C07A">171-482-907</div><small>Name + iCode → Track anywhere in world</small></div>
-    <div class="gcard full" style="border-color:#FFC107;background:rgba(255,193,7,.08)"><b>🔁 MY iRECHARGE — FOR KEY TRANSFER</b><small>9-digit, starts with 060</small><div class="big" style="color:#FFC107">060-884-291</div><small>Name + iRecharge → Agent transfers Key to you</small></div>
+    <div class="gcard full" style="border-color:#00C07A;background:rgba(0,192,122,.08)"><b>🪪 MY iCODE — FOR TRACKING</b><small>9-digit, starts with 171 — Tap eye to show / hide</small><div class="big" style="color:#22C07A"><span id="icodeVal" class="hidden-code">•••-•••-•••</span> <span class="eye" onclick="toggleCode('icode')" id="icodeEye">👁️ Show</span></div><small id="icodeHint">Hidden — Tap Show to copy</small><button class="btn2" onclick="copyCode('icode')">📋 COPY iCODE</button></div>
+    <div class="gcard full" style="border-color:#FFC107;background:rgba(255,193,7,.08)"><b>🔁 MY iRECHARGE — FOR KEY TRANSFER</b><small>9-digit, starts with 060 — Tap eye to show / hide</small><div class="big" style="color:#FFC107"><span id="rechargeVal" class="hidden-code">•••-•••-•••</span> <span class="eye" onclick="toggleCode('recharge')" id="rechargeEye">👁️ Show</span></div><small id="rechargeHint">Hidden — Tap Show to copy</small><button class="btn2" onclick="copyCode('recharge')">📋 COPY iRECHARGE</button></div>
     <div class="gcard"><b>🎒 KEY BAG</b><small>Gold Key</small><div class="big" id="bagGrid">4 Left</div><small>Value: 4 trackings</small></div>
     <div class="gcard"><b>📍 MY PHONE</b><small>Tecno Spark 10</small><div class="big" style="font-size:13px">No 12, Aminu Kano Crescent<br>Wuse 2, Abuja</div><small>FOUND ✓ — Exact</small></div>
     <div class="gcard" onclick="document.getElementById('trackSec').scrollIntoView()"><b>👥 MY TRACK LIST</b><small>Tap to see names</small><div class="big">3 Saved</div><small>Click name → iCode → Track</small></div>
     <div class="gcard" onclick="location.href='keyshop.html'"><b>🔑 KEY SHOP</b><small>Buy Key / Subscribe</small><div class="big">→</div><small>Bronze / Silver / Gold / Diamond</small></div>
-    <div class="gcard full" onclick="toggleFolder()"><b>🔗 SHARE iFIND LINK</b><small>Top Left Folder → Copy Link → Send to someone</small><div class="big">📁 COPY LINK →</div><small>They click → Install Portal opens → iFind installs</small></div>
     <div class="gcard full" onclick="document.getElementById('agentCheckSec').scrollIntoView()"><b>✅ CHECK AGENT ID — VERIFY AGENT</b><small>Before you give iRecharge / Pay</small><div class="big">🔍 VERIFY →</div></div>
-    <div class="gcard full" onclick="document.getElementById('feedbackSec').scrollIntoView()"><b>📁 FEEDBACK — TYPE FEEDBACK</b><small>Goes to Super Admin only</small><div class="big">✍️</div></div>
   </div>  <div class="card" id="trackSec"><h3>👥 MY TRACK LIST — GRID</h3><p>Permission: User A tracks User B ONLY if User B gives: Registered Name + iCode.</p>
   <div class="grid" style="padding:10px 0 0">
     <div class="gcard" onclick="openPerson('Mary Okwara','171-482-907','Tecno Spark 10')"><b>Mary Okwara</b><small>iCode: 171-482-907<br>Tecno Spark 10<br>Tap →</small></div>
@@ -110,9 +113,9 @@
   <button class="btn" onclick="verifyAgent()">🔍 VERIFY AGENT →</button>
   <div id="agentResult" style="display:none;margin-top:12px;border:1px solid rgba(0,192,122,.5);background:rgba(0,192,122,.08);border-radius:10px;padding:14px"><b id="agentResultTitle">Result</b><p id="agentResultText" style="font-size:13px">Result text</p></div>
   </div>
-  <div class="card"><h3>🔁 RECEIVE KEY FROM AGENT — VIA iRECHARGE (060-...)</h3><p>Give VERIFIED Agent your Name + iRecharge Number. Agent inputs them and transfers Key to you.</p>
+  <div class="card"><h3>🔁 RECEIVE KEY FROM AGENT — VIA iRECHARGE (060-...)</h3><p>Give VERIFIED Agent your Name + iRecharge Number. Agent inputs them and transfers Key to you. Tap eye above to show iRecharge when ready to copy.</p>
   <label>Agent Name (Verified Agent Only)</label><input id="agName" placeholder="e.g. John Agent — Must be verified above">
-  <label>Your iRecharge Number</label><input id="myRecharge" value="060-884-291" readonly>
+  <label>Your iRecharge Number</label><input id="myRecharge" value="•••-•••-•••" readonly>
   <button class="btn2" onclick="requestKey()">REQUEST KEY FROM AGENT — USING MY iRECHARGE →</button></div>
   <div class="card"><h3>📍 EXACT LOCATION — STREET + HOUSE NUMBER</h3><p>Algorithm shows as close as possible — Street + House Number — Walk and enter house.</p>
   <div class="row"><span>Phone</span><b>Tecno Spark 10</b></div>
@@ -123,10 +126,7 @@
   <div class="row"><span>Lat / Lon</span><b id="liveCoord">9.0820, 7.5350</b></div>
   <div class="row"><span>Status</span><b style="color:#22C07A" id="liveStatus">● FOUND — EXACT</b></div>
   <button class="btn" onclick="refreshGPS()">📍 REFRESH REAL GPS — EXACT LOCATION →</button></div>
-  <div class="card" id="feedbackSec"><h3>📁 FEEDBACK — TYPE FEEDBACK</h3><p>Type feedback. NOT email. Goes to Super Admin only.</p>
-  <label>Your Feedback</label><textarea id="fbText" rows="3" placeholder="Type your feedback to Super Admin..."></textarea>
-  <button class="btn" onclick="sendFeedback()">SEND FEEDBACK → SUPER ADMIN</button></div>
-  <div class="note">Retained: Background details hidden in algorithm. iCode 171-... = Track. iRecharge 060-... = Key Transfer. Add User cost = Super Admin. Share Link in Top Left Folder.</div>
+  <div class="note">Retained: Background details hidden in algorithm. iCode 171-... = Track. iRecharge 060-... = Key Transfer. Add User cost = Super Admin. Feedback + Share Link inside Left Folder only. Only Home — No Profile, No Activity. Codes hidden — Tap eye to show.</div>
   <div class="overlay" id="msgPopup">
     <div class="popup">
       <img class="pop-logo" src="icon-192.png" alt="iFind">
@@ -138,6 +138,8 @@
   </div></div>
 <script>
   var left=4; var selName=''; var selCode=''; var selPhone=''; var nextPage=''; var agentVerified=false;
+  var realIcode='171-482-907'; var realRecharge='060-884-291';
+  var icodeShown=false; var rechargeShown=false;
   function showMsg(title,text,go){
     document.getElementById('msgTitle').textContent=title;
     document.getElementById('msgText').textContent=text;
@@ -148,10 +150,35 @@
     if(nextPage){var p=nextPage;nextPage='';location.href=p;}
   }
   function toggleFolder(){var f=document.getElementById('leftFolder');f.classList.toggle('show');if(f.classList.contains('show')){f.scrollIntoView();}}
+  function toggleCode(which){
+    if(which==='icode'){
+      icodeShown=!icodeShown;
+      document.getElementById('icodeVal').textContent=icodeShown?realIcode:'•••-•••-•••';
+      document.getElementById('icodeEye').textContent=icodeShown?'🙈 Hide':'👁️ Show';
+      document.getElementById('icodeHint').textContent=icodeShown?'Visible — Tap Hide to cover again':'Hidden — Tap Show to copy';
+    } else {
+      rechargeShown=!rechargeShown;
+      document.getElementById('rechargeVal').textContent=rechargeShown?realRecharge:'•••-•••-•••';
+      document.getElementById('rechargeEye').textContent=rechargeShown?'🙈 Hide':'👁️ Show';
+      document.getElementById('rechargeHint').textContent=rechargeShown?'Visible — Tap Hide to cover again':'Hidden — Tap Show to copy';
+      document.getElementById('myRecharge').value=rechargeShown?realRecharge:'•••-•••-•••';
+    }
+  }
+  function copyCode(which){
+    var val=which==='icode'?realIcode:realRecharge;
+    navigator.clipboard.writeText(val);
+    showMsg('Copied',val+' copied. Paste it to Agent / User when needed. Tap Hide to cover again.');
+  }
   function copyShareLink(){
     var link=document.getElementById('shareLink').value;
     navigator.clipboard.writeText(link);
-    showMsg('iFind Link Copied','Link copied: '+link+'\nPaste to someone. When they click it, Install Portal opens and iFind installs directly into their device.');
+    showMsg('iFind Link Copied','Link copied: '+link+'\nPaste to someone. When they click it, Install Portal opens and iFind installs directly.');
+  }
+  function sendFeedbackFolder(){
+    var t=document.getElementById('fbTextFolder').value.trim();
+    if(!t){showMsg('Feedback Needed','Type your feedback first.');return}
+    document.getElementById('fbTextFolder').value='';
+    showMsg('Feedback Sent','Your feedback sent to Super Admin only.');
   }
   function openPerson(name,code,phone){
     selName=name; selCode=code; selPhone=phone;
@@ -188,7 +215,7 @@
       agentVerified=true;
       document.getElementById('agentResultTitle').textContent='✓ VERIFIED iFIND AGENT';
       document.getElementById('agentResultText').textContent=an+' — '+aid.toUpperCase()+' — VERIFIED ✓ — Safe to give iRecharge / Pay.';
-      showMsg('✓ VERIFIED iFIND AGENT',an+' — '+aid.toUpperCase()+' is verified. Safe to give Name + iRecharge (060-884-291).');
+      showMsg('✓ VERIFIED iFIND AGENT',an+' — '+aid.toUpperCase()+' is verified. Safe to give Name + iRecharge (060-884-291). Tap eye to show iRecharge.');
     } else {
       agentVerified=false;
       document.getElementById('agentResultTitle').textContent='✕ NOT A VERIFIED iFIND AGENT';
@@ -210,12 +237,6 @@
       document.getElementById('liveStatus').textContent='● FOUND — EXACT';
       showMsg('GPS Located — Exact','Real GPS: '+lat+', '+lon+'\nExact: No 12, Aminu Kano Crescent, Wuse 2, Abuja — House No 12.');
     },function(){document.getElementById('liveStatus').textContent='● FOUND — EXACT';showMsg('GPS Permission','Allow Location permission for Real GPS.');});
-  }
-  function sendFeedback(){
-    var t=document.getElementById('fbText').value.trim();
-    if(!t){showMsg('Feedback Needed','Type your feedback first.');return}
-    document.getElementById('fbText').value='';
-    showMsg('Feedback Sent','Your feedback sent to Super Admin only.');
   }
 </script>
 </body>
