@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iFind — Key Shop</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#007AFF">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#020A18;font-family:Inter, Arial, sans-serif;color:#fff}
+  .app{max-width:430px;margin:0 auto;min-height:100vh;
+    background:linear-gradient(180deg, rgba(2,10,24,.88), rgba(2,10,24,.92)),
+    repeating-linear-gradient(0deg, rgba(0,122,255,.07) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, rgba(0,122,255,.07) 0 1px, transparent 1px 28px),
+    radial-gradient(500px 300px at 50% -50px, rgba(0,122,255,.35), transparent 70%), #020A18;
+    padding-bottom:24px}
+  .topline{height:3px;background:linear-gradient(90deg,#007AFF,#00D4FF,#007AFF)}
+  .header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid rgba(0,122,255,.25);background:rgba(4,22,48,.85)}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid rgba(0,122,255,.5)}
+  .brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#8AB4E8;font-weight:700}
+  .back{color:#fff;text-decoration:none;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.3);padding:7px 11px;border-radius:8px}  .hero{padding:20px 20px 0;text-align:center}
+  .hero-logo{width:80px;height:80px;margin:0 auto;border-radius:16px;object-fit:cover;border:2px solid rgba(0,122,255,.6);display:block}
+  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.2px;color:#FFC107;border:1px solid rgba(255,193,7,.5);background:rgba(255,193,7,.10);padding:8px 12px;border-radius:999px;margin-top:12px}
+  h1{font-size:26px;margin-top:10px}.sub{color:#A9BDD6;font-size:13.5px;line-height:1.55;margin-top:8px}
+  .keys{padding:16px 20px 0;display:grid;gap:12px}
+  .key{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:12px;padding:16px;display:flex;gap:13px;align-items:center;cursor:pointer}
+  .key.active{border-color:#007AFF;background:rgba(0,122,255,.15);box-shadow:0 0 0 1px #007AFF}
+  .key.best{border-color:#00C07A;background:rgba(0,192,122,.08)}
+  .kicon{width:48px;height:48px;flex-shrink:0;background:#0A2A5A;border:1px solid rgba(0,122,255,.4);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px}
+  .key h3{font-size:15.5px}.key p{font-size:12.5px;color:#A9BDD6;margin-top:3px;line-height:1.45}
+  .price{margin-left:auto;text-align:right}.price b{font-size:17px}.price small{display:block;font-size:10px;color:#22C07A;font-weight:800;letter-spacing:.5px;margin-top:3px}
+  .card{margin:14px 20px 0;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:12px;padding:16px}
+  label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}label:first-child{margin-top:0}
+  input{width:100%;padding:14px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#071A3A;color:#fff;font-size:15px;outline:none}
+  input:focus{border-color:#007AFF}input::placeholder{color:#7D93B0}
+  .btn{width:100%;padding:16px;border-radius:10px;border:0;background:#00A66A;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:14px}
+  .btn2{width:100%;padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+  .note{text-align:center;font-size:12px;color:#A9BDD6;margin-top:12px;line-height:1.6;padding:0 20px}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:99;align-items:flex-end;justify-content:center}
+  .overlay.show{display:flex}
+  .popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #00C07A;border-radius:20px 20px 0 0;padding:22px 20px 26px;text-align:center}
+  .pop-logo{width:68px;height:68px;border-radius:16px;object-fit:cover;border:2px solid rgba(0,192,122,.6);margin:0 auto;display:block}
+  .popup h2{font-size:21px;margin-top:14px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
+  .pop-btn{width:100%;padding:15px;border-radius:10px;border:0;background:#00A66A;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}
+  .pop-btn2{width:100%;padding:13px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topline"></div>
+  <div class="header">
+    <div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>HIGH TECH TRACKING</small></div></div>
+    <a class="back" href="proof.html">← Back</a>
+  </div>
+  <div class="hero">
+    <img class="hero-logo" src="icon-192.png" alt="iFind">
+    <span class="badge">🔑 ACTIVATE — BUY KEY</span>
+    <h1>Activate iFind</h1>
+    <p class="sub">Your phone is confirmed. Buy a Key to activate full tracking. Pick a Key, enter your Key Code if you already bought one.</p>
+  </div>
+  <div class="keys">
+    <div class="key" id="k1" onclick="pickKey('1 DAY KEY','₦2,000','k1')"><div class="kicon">🔑</div><div><h3>1 Day Key</h3><p>24 hours • Full tracking</p></div><div class="price"><b>₦2,000</b><small>TAP TO SELECT</small></div></div>
+    <div class="key best active" id="k2" onclick="pickKey('7 DAYS KEY','₦5,000','k2')"><div class="kicon">🔑</div><div><h3>7 Days Key</h3><p>7 days • Full tracking • Most popular</p></div><div class="price"><b>₦5,000</b><small>★ BEST VALUE</small></div></div>
+    <div class="key" id="k3" onclick="pickKey('30 DAYS KEY','₦12,000','k3')"><div class="kicon">🔑</div><div><h3>30 Days Key</h3><p>30 days • Full tracking • Save more</p></div><div class="price"><b>₦12,000</b><small>TAP TO SELECT</small></div></div>
+  </div>  <div class="card">
+    <label>Selected Key</label>
+    <input id="selKey" value="7 DAYS KEY — ₦5,000" readonly>
+    <label>Enter Key Code (If you already bought Key)</label>
+    <input id="keyCode" placeholder="e.g. IFIND-XXXX-XXXX">
+    <label>WhatsApp Number (For Key delivery)</label>
+    <input id="waNum" placeholder="e.g. +234 800 000 0000">
+    <button class="btn" onclick="buyKey()">BUY KEY →</button>
+    <button class="btn2" onclick="activateCode()">ACTIVATE WITH KEY CODE →</button>
+  </div>
+  <div class="note">After Activation, you go to Home: My Track List + Agent ID + Live Tracking.<br>Agents can also buy Keys for customers.</div>
+  <div class="overlay" id="msgPopup">
+    <div class="popup">
+      <img class="pop-logo" src="icon-192.png" alt="iFind">
+      <h2 id="msgTitle">iFind</h2>
+      <p id="msgText">Message</p>
+      <button class="pop-btn" id="msgBtn" onclick="closeMsg()">CONTINUE →</button>
+      <button class="pop-btn2" onclick="closeMsg()">Close</button>
+    </div>
+  </div></div>
+<script>
+  var sel='7 DAYS KEY — ₦5,000'; var nextPage='';
+  function pickKey(name,price,id){
+    sel=name+' — '+price;
+    document.getElementById('selKey').value=sel;
+    ['k1','k2','k3'].forEach(function(k){document.getElementById(k).classList.remove('active')});
+    document.getElementById(id).classList.add('active');
+  }
+  function showMsg(title,text,go){
+    document.getElementById('msgTitle').textContent=title;
+    document.getElementById('msgText').textContent=text;
+    nextPage=go||''; document.getElementById('msgPopup').classList.add('show');
+  }
+  function closeMsg(){
+    document.getElementById('msgPopup').classList.remove('show');
+    if(nextPage){var p=nextPage;nextPage='';location.href=p;}
+  }
+  function buyKey(){
+    var wa=document.getElementById('waNum').value.trim();
+    if(!wa){showMsg('WhatsApp Needed','Enter WhatsApp Number so we can send your Key Code.');return}
+    showMsg('Key Order — '+sel,'Order received. Pay and your Key Code will be sent to '+wa+'. After you get Code, enter it above and tap ACTIVATE WITH KEY CODE.');
+  }
+  function activateCode(){
+    var code=document.getElementById('keyCode').value.trim();
+    if(!code){showMsg('Key Code Needed','Enter your Key Code, e.g. IFIND-XXXX-XXXX. If you have not bought, tap BUY KEY first.');return}
+    showMsg('Activated!','Key '+code+' accepted. iFind is now FULLY ACTIVE for '+sel+'. Welcome to Home.','home.html');
+  }
+</script>
+</body>
+</html>
