@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iFIND — Locate iCode — Live Supabase</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#020A18;font-family:Inter,Arial;color:#fff}
+.app{max-width:430px;margin:0 auto;min-height:100vh}
+.topline{height:3px;background:linear-gradient(90deg,#00DCFF,#007AFF,#00DCFF)}
+.header{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.35)}
+.header b{font-size:20px}.header small{display:block;font-size:9px;letter-spacing:2px;color:#00DCFF}
+.back{color:#fff;text-decoration:none;font-size:12px;border:1px solid rgba(0,220,255,.5);padding:7px 10px;border-radius:6px}
+.card{margin:14px 16px;border:1px solid rgba(0,220,255,.4);background:rgba(4,22,48,.9);border-radius:8px;padding:16px}
+.card h3{font-size:12px;letter-spacing:1px;color:#00DCFF}
+.card p{font-size:13px;color:#A9BDD6;line-height:1.6;margin-top:6px}
+label{font-size:12px;font-weight:700;display:block;margin:10px 0 6px;color:#B9CDEA}
+input{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(0,220,255,.4);background:#071A3A;color:#fff;font-size:15px}
+.btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:linear-gradient(180deg,#007AFF,#0047B3);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px}
+.btnG{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:linear-gradient(180deg,#00A66A,#007A4A);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
+#map{height:320px;border-radius:8px;margin-top:12px;border:1px solid rgba(0,220,255,.4)}
+.big{font-size:18px;color:#fff;font-weight:800;line-height:1.4}
+.green{color:#00FF88}.red{color:#FF4444}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="topline"></div>
+<div class="header"><div><b>iFind</b><small>LOCATE iCODE — LIVE</small></div><a class="back" href="index.html">Home</a></div>
+<div class="card">
+<h3>🔍 LOCATE BY iCODE — LOCATION ONLY — LIVE SUPABASE</h3>
+<p>iCALL removed. LOCATION ONLY. Live Storage = Supabase.</p>
+<label>Enter iCode *</label>
+<input id="icode" placeholder="e.g. 171-482-907" value="171-482-907">
+<button class="btn" onclick="locateSelf()">📍 LOCATE MYSELF + SAVE TO SUPABASE →</button>
+<button class="btnG" onclick="findOther()">🔍 FIND OTHER iCODE FROM SUPABASE →</button>
+<p id="status">Waiting...</p>
+</div>
+<div class="card">
+<h3>📍 LIVE LOCATION — REAL GPS</h3>
+<p id="addr" class="big">Not located yet.</p>
+<p id="coords">Lat: - , Lng: -</p>
+<p id="detail">Country: - | State: - | Town: - | Street: -</p>
+<div id="map"></div>
+<p style="margin-top:10px">Pin = Real GPS. Arrow circle = Accuracy. Live = From Supabase.</p>
+<button class="btn" onclick="locateSelf()">🔄 REFRESH MY LOCATION</button>
+</div>
+<div class="card">
+<h3>🧠 SELF MEMORY — SUPABASE LAST LOCATION</h3>
+<p id="memory">No memory yet.</p>
+</div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var SUPABASE_URL = "https://gxnqphbhscgmzxbxwoj.supabase.co";
+var SUPABASE_ANON_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+var supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+var map=null, marker=null;
+function showOnMap(lat,lng,acc,code,full){
+  if(!map){ map=L.map('map').setView([lat,lng], 18); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map); }
+  else { map.setView([lat,lng], 18); }
+  if(marker) map.removeLayer(marker);
+  marker=L.marker([lat,lng]).addTo(map).bindPopup('<b>'+code+'</b><br>'+full).openPopup();
+  L.circle([lat,lng],{radius:acc||20,color:'#00DCFF',fillOpacity:0.15}).addTo(map);
+}
+function locateSelf(){
+  var code=document.getElementById('icode').value.trim()||'171-482-907';
+  document.getElementById('status').innerHTML='Calling Self <b>'+code+'</b>... Asking GPS permission...';
+  if(!navigator.geolocation){ document.getElementById('status').innerHTML='<span class="red">GPS not supported.</span>'; return; }
+  navigator.geolocation.getCurrentPosition(async function(pos){
+    var lat=pos.coords.latitude, lng=pos.coords.longitude, acc=pos.coords.accuracy;
+    document.getElementById('coords').textContent='Lat: '+lat.toFixed(6)+' , Lng: '+lng.toFixed(6)+' | Accuracy: '+Math.round(acc)+'m';
+    document.getElementById('status').innerHTML='<span class="green">Self FOUND ✓ — Saving to Supabase Live...</span>';
+    var full='GPS: '+lat.toFixed(6)+', '+lng.toFixed(6);
+    var country='-', state='-', town='-', street='-';
+    try{
+      var r=await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+lat+'&lon='+lng+'&zoom=18&addressdetails=1');
+      var d=await r.json(); var a=d.address||{};
+      country=a.country||'-'; state=a.state||a.region||'-'; town=a.city||a.town||a.village||a.suburb||'-'; street=((a.road||'')+' '+(a.house_number||'')).trim()||'-';
+      full=d.display_name||full;
+    }catch(e){}
+    document.getElementById('addr').textContent=full;
+    document.getElementById('detail').textContent='Country: '+country+' | State: '+state+' | Town: '+town+' | Street: '+street;
+    showOnMap(lat,lng,acc,code,full);
+    var result=await supabaseClient.from('ifind_locations').upsert({icode:code, lat:lat, lng:lng, accuracy:acc, address:full, country:country, state:state, town:town, street:street, status:'ON', updated_at:new Date().toISOString()}, {onConflict:'icode'});
+    if(result.error){ document.getElementById('status').innerHTML='<span class="red">GPS OK, but Supabase save failed: '+result.error.message+'</span>'; }
+    else { document.getElementById('status').innerHTML='<span class="green">LIVE ✓ — iCode '+code+' saved to Supabase. Any other phone can now find it.</span>'; document.getElementById('memory').innerHTML='iCode <b>'+code+'</b> — Live at: '+new Date().toLocaleString()+'<br>'+full+'<br><span class="green">Self remembers in Supabase ✓</span>'; }
+    localStorage.setItem('ifind_last_location', JSON.stringify({icode:code, lat:lat, lng:lng, addr:full, time:new Date().toLocaleString()}));
+  }, function(err){ document.getElementById('status').innerHTML='<span class="red">Permission DENIED or GPS OFF: '+err.message+'</span>'; }, {enableHighAccuracy:true, timeout:15000, maximumAge:0});
+}
+async function findOther(){
+  var code=document.getElementById('icode').value.trim()||'171-482-907';
+  document.getElementById('status').innerHTML='Searching Supabase for iCode <b>'+code+'</b>...';
+  var res=await supabaseClient.from('ifind_locations').select('*').eq('icode', code).single();
+  if(res.error || !res.data){ document.getElementById('status').innerHTML='<span class="red">Not found in Supabase. That iCode has not yet located itself.</span>'; return; }
+  var d=res.data;
+  document.getElementById('addr').textContent=d.address||'';
+  document.getElementById('coords').textContent='Lat: '+d.lat+' , Lng: '+d.lng;
+  document.getElementById('detail').textContent='Country: '+d.country+' | State: '+d.state+' | Town: '+d.town+' | Street: '+d.street;
+  document.getElementById('status').innerHTML='<span class="green">FOUND IN SUPABASE ✓ — iCode '+code+' — Updated: '+new Date(d.updated_at).toLocaleString()+'</span>';
+  document.getElementById('memory').innerHTML='iCode <b>'+code+'</b> — Last Live: '+new Date(d.updated_at).toLocaleString()+'<br>'+d.address;
+  showOnMap(d.lat, d.lng, d.accuracy||20, code, d.address);
+}
+</script>
+</body>
+  </html>
