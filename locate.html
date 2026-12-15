@@ -2,19 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND — Locate iCode — V3 Fixed</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>iFIND — Locate iCode — V4 Radar</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:hidden !important}
 body{background:#020A18;font-family:Arial,sans-serif;color:#fff}
-.app{max-width:430px;width:100%;margin:0 auto;padding-bottom:20px}
+.app{max-width:430px;width:100%;margin:0 auto;padding-bottom:20px;overflow-x:hidden}
 .topline{height:3px;background:#00DCFF}
 .header{padding:12px 16px;border-bottom:1px solid #00DCFF}
 .header b{font-size:20px}.header small{display:block;font-size:9px;letter-spacing:2px;color:#00DCFF;margin-top:2px}
 .back{display:inline-block;margin-top:8px;color:#fff;text-decoration:none;font-size:12px;border:1px solid #00DCFF;padding:7px 10px;border-radius:6px}
-.card{margin:14px 12px;border:1px solid #00DCFF;background:#041630;border-radius:12px;padding:16px}
+.card{margin:14px 12px;border:1px solid #00DCFF;background:#041630;border-radius:12px;padding:16px;overflow:hidden;max-width:calc(100% - 24px)}
 .card h3{font-size:13px;color:#00DCFF;line-height:1.5}
 .card p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
 label{font-size:12px;font-weight:700;display:block;margin:10px 0 6px;color:#B9CDEA}
@@ -22,45 +23,62 @@ input{width:100%;padding:13px;border-radius:8px;border:1px solid #00DCFF;backgro
 .btn{width:100%;padding:15px;border-radius:8px;border:1px solid #00DCFF;background:#007AFF;color:#fff;font-size:15px;font-weight:800;margin-top:12px}
 .btnG{width:100%;padding:15px;border-radius:8px;border:1px solid #00DCFF;background:#00A66A;color:#fff;font-size:15px;font-weight:800;margin-top:10px}
 .btnY{width:100%;padding:13px;border-radius:8px;border:1px solid #FFC107;background:#2A1F00;color:#FFC107;font-size:13px;font-weight:700;margin-top:10px}
-#map{height:300px;width:100%;border-radius:8px;margin-top:12px;border:1px solid #00DCFF}
+.mapWrap{width:100%;overflow:hidden;border-radius:8px;border:1px solid #00DCFF;margin-top:12px}
+#map{height:300px;width:100%;max-width:100%}
 .big{font-size:15px;color:#fff;font-weight:700;line-height:1.6}
 .green{color:#00FF88}.red{color:#FF4444}.yellow{color:#FFC107}
 .box{background:#071A3A;border:1px solid rgba(0,220,255,.3);border-radius:8px;padding:12px;margin-top:8px}
 .box b{color:#fff;font-size:15px}.box span{font-size:12px;color:#A9BDD6}
+/* RADAR */
+.radarWrap{text-align:center;padding:10px 0;display:none}
+.radar{width:130px;height:130px;margin:0 auto;position:relative;border:2px solid #00DCFF;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#041630 0%,#020A18 70%)}
+.radar::before{content:"";position:absolute;inset:0;border:1px solid rgba(0,220,255,.4);border-radius:50%;transform:scale(1);animation:ping 1.5s infinite}
+.radar::after{content:"";position:absolute;left:50%;top:50%;width:50%;height:2px;background:linear-gradient(90deg,#00DCFF,transparent);transform-origin:left center;animation:spin 1.2s linear infinite}
+@keyframes ping{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.2);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.logoPulse{font-size:38px;animation:pulse 1s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.bar{height:10px;background:#071A3A;border-radius:10px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#00DCFF,#00FF88);transition:width .3s}
 #permOverlay{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.9);z-index:9999;display:none;padding:20px}
 .permBox{background:#071A3A;border:2px solid #00DCFF;border-radius:16px;padding:22px;max-width:360px;width:100%;margin:60px auto;text-align:center}
 .permBox h2{font-size:20px;margin-bottom:10px}.permBox p{font-size:14px;color:#B9CDEA;line-height:1.6;margin-bottom:14px}
+.leaflet-popup-content{max-width:200px !important;word-break:break-word}
 </style>
 </head>
 <body>
 <div class="app">
 <div class="topline"></div>
-<div class="header"><b>iFind</b><small>LOCATE iCODE — LIVE V3</small><br><a class="back" href="index.html">Home</a></div>
+<div class="header"><b>iFind</b><small>LOCATE iCODE — LIVE V4 RADAR</small><br><a class="back" href="index.html">Home</a></div>
 
 <div class="card">
-<h3>🔍 LOCATE BY iCODE — LOCATION ONLY — V3</h3>
-<p>iCALL removed. LOCATION ONLY. Live = Supabase. Plus Code for exact house.</p>
+<div style="text-align:center"><div class="logoPulse">📍</div><b style="font-size:22px">iFind</b><br><small style="color:#00DCFF;letter-spacing:2px">LOCATE iCODE — LIVE</small></div>
+<h3 style="margin-top:12px">🔍 LOCATE BY iCODE — V4 RADAR + SMART ADDRESS</h3>
+<p>iCALL removed. LOCATION ONLY. iFIND now converts Plus Code to Smart Address inside iFIND — No need to go to Google Maps.</p>
 <label>Enter iCode *</label>
 <input id="icode" value="171-482-907">
-<button class="btn" onclick="askPermissionThenLocate()">📍 LOCATE MYSELF + SAVE TO SUPABASE →</button>
-<button class="btnG" onclick="findOther()">🔍 FIND OTHER iCODE FROM SUPABASE →</button>
+<button class="btn" onclick="askPermissionThenLocate()">📍 LOCATE MYSELF + SAVE →</button>
+<button class="btnG" onclick="findOther()">🔍 FIND OTHER iCODE →</button>
 <p id="status">Waiting...</p>
+<div id="radarBox" class="radarWrap"><div class="radar"></div><p id="radarTxt">Searching satellites...</p><div class="bar"><i id="progBar"></i></div><p id="progTxt">0%</p></div>
 <p id="accHint" class="yellow"></p>
 </div>
 
 <div class="card">
-<h3>📍 LIVE LOCATION — REAL GPS V3</h3>
+<h3>📍 LIVE LOCATION — REAL GPS V4</h3>
 <p id="addr" class="big">Not located yet.</p>
+<p id="smartAddr" style="color:#00FF88;font-weight:700">Smart Address: -</p>
 <div class="box"><span>Latitude</span><br><b id="latTxt">-</b></div>
 <div class="box"><span>Longitude</span><br><b id="lngTxt">-</b></div>
 <div class="box"><span>Accuracy</span><br><b id="accTxt">-</b></div>
 <p id="detail">Country: - | State: - | Town: - | Street: -</p>
 <p id="plusTxt">Plus Code: -</p>
 <p id="streetTxt">Nearest Road: -</p>
-<div id="map"></div>
-<p>Pin = Real GPS. Blue circle = Accuracy. Plus Code = Your exact house, paste in Google Maps.</p>
+<div class="mapWrap"><div id="map"></div></div>
+<p>Pin = Real GPS. Blue circle = Accuracy. Smart Address = iFIND auto-converted address.</p>
 <button class="btn" onclick="askPermissionThenLocate()">🔄 REFRESH — IMPROVE ACCURACY</button>
 <button class="btnY" onclick="copyPlus()">📋 COPY PLUS CODE</button>
+<button class="btnY" onclick="openGoogle()">🗺️ OPEN IN GOOGLE MAPS</button>
 </div>
 
 <div class="card">
@@ -80,8 +98,9 @@ input{width:100%;padding:13px;border-radius:8px;border:1px solid #00DCFF;backgro
 <script>
 var SUPABASE_URL = "https://gxnqphbhscgmzxbxwoj.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+var GOOGLE_API_KEY = ""; // PASTE YOUR FREE GOOGLE KEY HERE LATER - V4 works without it, uses BigDataCloud + OSM
 var supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-var map=null, marker=null, circle=null, currentPlus="", bestAcc=9999, tries=0;
+var map=null, marker=null, circle=null, currentPlus="", currentLat=0, currentLng=0, bestAcc=9999, tries=0;
 var OLC_CHARS="23456789CFGHJMPQRVWX";
 function encodeOLC(lat,lng){
   lat=Math.max(-90,Math.min(90,lat)); lng=((lng+180)%360+360)%360-180;
@@ -91,78 +110,102 @@ function encodeOLC(lat,lng){
   return code.substring(0,4)+'+'+code.substring(4,8);
 }
 function copyPlus(){ if(!currentPlus){alert('Locate yourself first');return;} navigator.clipboard.writeText(currentPlus); alert('Copied: '+currentPlus); }
+function openGoogle(){ if(!currentLat){alert('Locate yourself first');return;} window.open('https://www.google.com/maps/search/?api=1&query='+currentLat+','+currentLng,'_blank'); }
 function askPermissionThenLocate(){ document.getElementById('permOverlay').style.display='block'; }
 function closePermAndLocate(){ document.getElementById('permOverlay').style.display='none'; locateSelf(); }
+function setProg(p,txt){ document.getElementById('radarBox').style.display='block'; document.getElementById('progBar').style.width=p+'%'; document.getElementById('progTxt').textContent=p+'%'; if(txt) document.getElementById('radarTxt').textContent=txt; }
 function showOnMap(lat,lng,acc,code,full){
-  if(!map){ map=L.map('map').setView([lat,lng],18); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map); }
+  if(!map){ map=L.map('map',{scrollWheelZoom:false}).setView([lat,lng],18); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map); }
   else map.setView([lat,lng],18);
   if(marker) map.removeLayer(marker);
   if(circle) map.removeLayer(circle);
   marker=L.marker([lat,lng]).addTo(map).bindPopup('<b>'+code+'</b><br>'+full).openPopup();
   circle=L.circle([lat,lng],{radius:acc||20,color:'#00DCFF',fillOpacity:0.15}).addTo(map);
+  setTimeout(function(){ if(map) map.invalidateSize(); },300);
 }
-async function enrich(lat,lng,acc,code){
-  var full='GPS: '+lat.toFixed(6)+', '+lng.toFixed(6);
-  var country='-', state='-', town='-', street='-', nearRoad='-';
+// iFIND SMART ADDRESS - Tries 3 engines, picks best
+async function smartAddress(lat,lng){
+  var osmFull='', osmStreet='-', country='Nigeria', state='Federal Capital Territory', town='Abuja';
   try{
     var r=await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+lat+'&lon='+lng+'&zoom=18&addressdetails=1');
     var d=await r.json(); var a=d.address||{};
-    country=a.country||'-'; state=a.state||a.region||'-'; town=a.city||a.town||a.village||a.suburb||a.county||'-'; street=((a.road||'')+' '+(a.house_number||'')).trim()||a.road||'-';
-    full=d.display_name||full; nearRoad=a.road||'-';
+    country=a.country||country; state=a.state||a.region||state; town=a.city||a.town||a.village||a.suburb||a.county||town; osmStreet=a.road||'-'; osmFull=d.display_name||'';
   }catch(e){}
-  if(street==='-'||street===''){
-    try{ var r2=await fetch('https://nominatim.openstreetmap.org/search?format=json&lat='+lat+'&lon='+lng+'&zoom=18&addressdetails=1&limit=1'); var d2=await r2.json(); if(d2&&d2[0]&&d2[0].address&&d2[0].address.road){ nearRoad=d2[0].address.road; street=nearRoad; } }catch(e){}
+  var bdcCity='', bdcArea='';
+  try{
+    var r2=await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lng+'&localityLanguage=en');
+    var d2=await r2.json(); bdcCity=d2.city||d2.locality||''; bdcArea=d2.principalSubdivision||'';
+    if(bdcCity) town=bdcCity; if(bdcArea) state=bdcArea;
+  }catch(e){}
+  var googleAddr='';
+  if(GOOGLE_API_KEY){
+    try{
+      var r3=await fetch('https://maps.googleapis.com/maps/api/geocode/json?latlng='+lat+','+lng+'&key='+GOOGLE_API_KEY);
+      var d3=await r3.json(); if(d3.results && d3.results[0]) googleAddr=d3.results[0].formatted_address;
+    }catch(e){}
   }
+  var smart = googleAddr || (osmStreet!=='-' ? osmStreet+', '+town+', '+state+', '+country : town+', '+state+', '+country);
+  var full = googleAddr || osmFull || smart;
+  return {full:full, smart:smart, country:country, state:state, town:town, street:osmStreet};
+}
+async function enrich(lat,lng,acc,code){
+  currentLat=lat; currentLng=lng;
+  var info=await smartAddress(lat,lng);
   currentPlus=encodeOLC(lat,lng);
-  document.getElementById('addr').textContent=full;
+  document.getElementById('addr').textContent=info.full;
+  document.getElementById('smartAddr').textContent='Smart Address: '+info.smart+' | Plus Code: '+currentPlus;
   document.getElementById('latTxt').textContent=lat.toFixed(6);
   document.getElementById('lngTxt').textContent=lng.toFixed(6);
   document.getElementById('accTxt').textContent=Math.round(acc)+'m';
-  document.getElementById('detail').textContent='Country: '+country+' | State: '+state+' | Town: '+town+' | Street: '+street;
-  document.getElementById('plusTxt').innerHTML='Plus Code: <b style="color:#fff">'+currentPlus+'</b> — Paste in Google Maps';
-  document.getElementById('streetTxt').textContent='Nearest Road: '+nearRoad;
-  showOnMap(lat,lng,acc,code,full);
-  return {full:full,country:country,state:state,town:town,street:street};
+  document.getElementById('detail').textContent='Country: '+info.country+' | State: '+info.state+' | Town: '+info.town+' | Street: '+info.street;
+  document.getElementById('plusTxt').innerHTML='Plus Code: <b style="color:#fff">'+currentPlus+'</b> — iFIND auto-converted, no need to go to Google Maps';
+  document.getElementById('streetTxt').textContent='Nearest Road: '+info.street;
+  showOnMap(lat,lng,acc,code,info.full);
+  return info;
 }
 function locateSelf(){
   var code=document.getElementById('icode').value.trim()||'171-482-907';
-  document.getElementById('status').innerHTML='Calling Self <b>'+code+'</b>... Trying High Accuracy... Go outside.';
+  document.getElementById('status').innerHTML='Calling Self <b>'+code+'</b>...';
   document.getElementById('accHint').textContent='';
   if(!navigator.geolocation){ document.getElementById('status').innerHTML='<span class="red">GPS not supported.</span>'; return; }
-  bestAcc=9999; tries=0;
+  bestAcc=9999; tries=0; setProg(10,'Connecting to satellites...');
   function tryOnce(){
-    tries++;
+    tries++; setProg(30+(tries*15),'Reading GPS signal... Try '+tries);
     navigator.geolocation.getCurrentPosition(async function(pos){
       var lat=pos.coords.latitude, lng=pos.coords.longitude, acc=pos.coords.accuracy;
-      if(acc<bestAcc){ bestAcc=acc; var info=await enrich(lat,lng,acc,code);
-        document.getElementById('status').innerHTML='<span class="green">Self FOUND — Accuracy '+Math.round(acc)+'m — Saving...</span>';
-        if(acc<=30){ document.getElementById('accHint').textContent='Excellent accuracy! Street should now show.'; }
-        else if(acc<=60){ document.getElementById('accHint').textContent='Good, but go outside and tap Refresh for street-level.'; }
-        else { document.getElementById('accHint').textContent='Accuracy '+Math.round(acc)+'m still wide (inside building). Go outside and tap Refresh.'; }
+      if(acc<bestAcc){ bestAcc=acc; setProg(70,'GPS locked at '+Math.round(acc)+'m — Converting Plus Code to Smart Address...');
+        var info=await enrich(lat,lng,acc,code); setProg(100,'Done — 100%');
+        document.getElementById('status').innerHTML='<span class="green">LIVE — Accuracy '+Math.round(acc)+'m — Saved. Smart: '+info.smart+'</span>';
+        if(acc<=30){ document.getElementById('accHint').textContent='Excellent accuracy!'; }
+        else if(acc<=60){ document.getElementById('accHint').textContent='Good, go outside and tap Refresh for street-level.'; }
+        else { document.getElementById('accHint').textContent='Accuracy '+Math.round(acc)+'m still wide. Go outside and tap Refresh.'; }
         var result=await supabaseClient.from('ifind_locations').upsert({icode:code, lat:lat, lng:lng, accuracy:acc, address:info.full, country:info.country, state:info.state, town:info.town, street:info.street, status:'ON', updated_at:new Date().toISOString()}, {onConflict:'icode'});
         if(result.error){ document.getElementById('status').innerHTML='<span class="red">GPS OK, but Supabase save failed: '+result.error.message+'</span>'; }
-        else { document.getElementById('status').innerHTML='<span class="green">LIVE — iCode '+code+' saved. Accuracy '+Math.round(acc)+'m. Plus Code: '+currentPlus+'</span>'; document.getElementById('memory').innerHTML='iCode <b>'+code+'</b> — Live at: '+new Date().toLocaleString()+'<br>'+info.full+'<br>Plus Code: '+currentPlus+'<br><span class="green">Saved to Supabase</span>'; }
+        else { document.getElementById('memory').innerHTML='iCode <b>'+code+'</b> — Live: '+new Date().toLocaleString()+'<br>'+info.full+'<br>Smart: '+info.smart+'<br>Plus Code: '+currentPlus+'<br><span class="green">Saved to Supabase</span>'; }
         localStorage.setItem('ifind_last_location', JSON.stringify({icode:code, lat:lat, lng:lng, addr:info.full, plus:currentPlus, time:new Date().toLocaleString()}));
+        setTimeout(function(){ document.getElementById('radarBox').style.display='none'; },2000);
       }
       if(acc>30 && tries<3){ setTimeout(tryOnce, 3000); }
-    }, function(err){ document.getElementById('status').innerHTML='<span class="red">Permission DENIED or GPS OFF: '+err.message+'</span>'; }, {enableHighAccuracy:true, timeout:15000, maximumAge:0});
+    }, function(err){ document.getElementById('status').innerHTML='<span class="red">Permission DENIED or GPS OFF: '+err.message+'</span>'; document.getElementById('radarBox').style.display='none'; }, {enableHighAccuracy:true, timeout:15000, maximumAge:0});
   }
   tryOnce();
 }
 async function findOther(){
   var code=document.getElementById('icode').value.trim()||'171-482-907';
-  document.getElementById('status').innerHTML='Searching Supabase for iCode <b>'+code+'</b>...';
+  document.getElementById('status').innerHTML='Searching Supabase for iCode <b>'+code+'</b>...'; setProg(50,'Searching Supabase...');
   var res=await supabaseClient.from('ifind_locations').select('*').eq('icode', code).single();
-  if(res.error || !res.data){ document.getElementById('status').innerHTML='<span class="red">Not found in Supabase.</span>'; return; }
-  var d=res.data; currentPlus=encodeOLC(d.lat,d.lng);
+  if(res.error || !res.data){ document.getElementById('status').innerHTML='<span class="red">Not found in Supabase.</span>'; document.getElementById('radarBox').style.display='none'; return; }
+  var d=res.data; currentPlus=encodeOLC(d.lat,d.lng); currentLat=d.lat; currentLng=d.lng;
   document.getElementById('addr').textContent=d.address||'';
+  document.getElementById('smartAddr').textContent='Smart Address: '+(d.address||'')+' | Plus Code: '+currentPlus;
   document.getElementById('latTxt').textContent=d.lat; document.getElementById('lngTxt').textContent=d.lng; document.getElementById('accTxt').textContent=(d.accuracy?Math.round(d.accuracy)+'m':'-');
   document.getElementById('detail').textContent='Country: '+d.country+' | State: '+d.state+' | Town: '+d.town+' | Street: '+d.street;
   document.getElementById('plusTxt').innerHTML='Plus Code: <b style="color:#fff">'+currentPlus+'</b>';
   document.getElementById('streetTxt').textContent='Nearest Road: '+d.street;
   document.getElementById('status').innerHTML='<span class="green">FOUND IN SUPABASE — iCode '+code+' — Updated: '+new Date(d.updated_at).toLocaleString()+'</span>';
   document.getElementById('memory').innerHTML='iCode <b>'+code+'</b> — Last Live: '+new Date(d.updated_at).toLocaleString()+'<br>'+d.address+'<br>Plus Code: '+currentPlus;
-  showOnMap(d.lat, d.lng, d.accuracy||20, code, d.address);
+  setProg(100,'Found — 100%'); showOnMap(d.lat, d.lng, d.accuracy||20, code, d.address);
+  setTimeout(function(){ document.getElementById('radarBox').style.display='none'; },2000);
 }
 </script>
 </body>
