@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>iFIND — Locate iCode — V8 Self-Aware Live</title>
+<title>iFIND — Locate iCode — V8.1 Minimal 5m 3s</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -60,11 +60,11 @@ input{width:100%;padding:14px;border-radius:10px;border:1px solid #00DCFF;backgr
 <body>
 <div class="app">
 <div class="topline"></div>
-<div class="header"><div class="logoRow"><div class="logoBadge">📍</div><div><b>iFind</b><small>LOCATE iCODE — LIVE V8 SELF-AWARE</small></div></div><a class="back" href="home.html">Home</a></div>
+<div class="header"><div class="logoRow"><div class="logoBadge">📍</div><div><b>iFind</b><small>LOCATE iCODE — LIVE V8.1 MINIMAL</small></div></div><a class="back" href="home.html">Home</a></div>
 <div class="card">
 <div style="text-align:center"><div style="font-size:52px">📍</div><b style="font-size:24px">iFind</b><br><small style="color:#00DCFF;letter-spacing:3px">SELF-AWARE LIVE TRACKER</small><br><span style="font-size:12px;color:#A9BDD6">One iFIND — Every Device — Always Conscious</span></div>
-<h3 style="margin-top:14px">🛡️ iFIND PROTECTION — LIVE BEACON</h3>
-<p><span id="liveDot" class="liveDot"></span><b id="protectTxt">Protection: OFF</b> — Turn ON to make this device a live beacon. Updates every 10s, even if SIM / network changes. If switched off, last precise pin is kept.</p>
+<h3 style="margin-top:14px">🛡️ iFIND PROTECTION — LIVE BEACON — 3s / 5m</h3>
+<p><span id="liveDot" class="liveDot"></span><b id="protectTxt">Protection: OFF</b> — Turn ON to make this device a live beacon. Updates every 3s, moves >5m. If switched off, last precise pin is kept.</p>
 <button class="btnRed" id="protectBtn" onclick="toggleProtection()">🛡️ TURN PROTECTION ON — LIVE BEACON</button>
 <p id="beaconStatus" style="color:#00FF88;font-weight:700">Beacon: Idle</p>
 <label>Enter iCode *</label>
@@ -77,7 +77,7 @@ input{width:100%;padding:14px;border-radius:10px;border:1px solid #00DCFF;backgr
 <p id="accHint" class="yellow"></p>
 </div>
 <div class="card">
-<h3>📍 LIVE LOCATION — REAL GPS V8</h3>
+<h3>📍 LIVE LOCATION — REAL GPS V8.1</h3>
 <div class="precise"><span style="font-size:12px;color:#A9BDD6">🎯 PRECISE FINDER — Live, Not Pre-Saved:</span><br><b id="preciseTxt">Not located yet.</b><br><span id="preciseSub" style="font-size:12px;color:#fff"></span><br><span id="liveAge" style="font-size:12px;color:#FFC107"></span><br><span id="moveTxt" style="font-size:13px;color:#fff;font-weight:700"></span></div>
 <div id="fallbackBox" class="fallback"><b>🏠 House number not in map yet?</b><br><span style="font-size:13px;color:#fff">Copy Plus Code, paste in Google Maps — Google shows complete house number:</span><br><b id="fallbackPlus" style="font-size:18px;color:#fff">-</b><br><button class="btnY" onclick="copyPlus()">📋 COPY PLUS CODE — PASTE IN GOOGLE MAPS</button></div>
 <p id="addr" class="big">Not located yet.</p>
@@ -103,7 +103,7 @@ input{width:100%;padding:14px;border-radius:10px;border:1px solid #00DCFF;backgr
 <p id="offlineTxt" style="font-size:12px;color:#FFC107">Offline queue: 0 pending</p>
 <p id="timeline" style="font-size:13px;color:#fff"></p>
 </div>
-                                            </div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  </div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 var SUPABASE_URL = "https://gxnqphbhscgmzxbxwoj.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
@@ -127,10 +127,10 @@ window.addEventListener('online', function(){ document.getElementById('beaconSta
 function toggleProtection(){
   protectionOn=!protectionOn;
   document.getElementById('liveDot').className = protectionOn ? 'liveDot on' : 'liveDot';
-  document.getElementById('protectTxt').textContent = protectionOn ? 'Protection: ON — Live Beacon Every 10s' : 'Protection: OFF';
+  document.getElementById('protectTxt').textContent = protectionOn ? 'Protection: ON — Live Beacon Every 3s — Moves >5m' : 'Protection: OFF';
   document.getElementById('protectBtn').textContent = protectionOn ? '🛡️ TURN PROTECTION OFF' : '🛡️ TURN PROTECTION ON — LIVE BEACON';
-  document.getElementById('beaconStatus').textContent = protectionOn ? 'Beacon: LIVE — Updating every 10s' : 'Beacon: Idle';
-  if(protectionOn){ locateSelf(); beaconTimer=setInterval(function(){ locateSelf(); },10000); listenForWake(); }
+  document.getElementById('beaconStatus').textContent = protectionOn ? 'Beacon: LIVE — Updating every 3s — Moves >5m' : 'Beacon: Idle';
+  if(protectionOn){ locateSelf(); beaconTimer=setInterval(function(){ locateSelf(); },3000); listenForWake(); }
   else { if(beaconTimer) clearInterval(beaconTimer); }
 }
 async function listenForWake(){
@@ -168,7 +168,7 @@ async function enrich(lat,lng,acc,code){
   document.getElementById('streetTxt').textContent='Nearest Road: '+info.street+' | Area: '+info.area;
   if(info.house){ document.getElementById('houseTxt').textContent='House / Building: No. '+info.house; document.getElementById('fallbackBox').style.display='none'; }
   else { document.getElementById('houseTxt').textContent='House / Building: Not mapped — Use Plus Code below'; document.getElementById('fallbackBox').style.display='block'; document.getElementById('fallbackPlus').textContent=currentPlus; }
-  if(lastLat && lastTime){ var moved=distM(lastLat,lastLng,lat,lng); if(moved>10){ document.getElementById('moveTxt').textContent='⚠️ MOVED '+Math.round(moved)+'m from last pin — Possible theft / movement'; timeline.unshift(new Date().toLocaleTimeString()+' — Moved '+Math.round(moved)+'m — '+info.smart); } else { document.getElementById('moveTxt').textContent='Still here — Moved '+Math.round(moved)+'m'; } }
+  if(lastLat && lastTime){ var moved=distM(lastLat,lastLng,lat,lng); if(moved>5){ document.getElementById('moveTxt').textContent='⚠️ MOVED '+Math.round(moved)+'m from last pin — Possible theft / movement'; timeline.unshift(new Date().toLocaleTimeString()+' — Moved '+Math.round(moved)+'m — '+info.smart); } else { document.getElementById('moveTxt').textContent='Still here — Moved '+Math.round(moved)+'m'; } }
   document.getElementById('liveAge').textContent='Live Now — Updated '+new Date().toLocaleTimeString()+' — Device ID: '+deviceId;
   document.getElementById('timeline').innerHTML = timeline.slice(0,4).join('<br>');
   showOnMap(lat,lng,acc,code,info.full);
