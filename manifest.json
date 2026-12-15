@@ -2,17 +2,26 @@
   "name": "iFind - Find Your Phone. Find Your People.",
   "short_name": "iFind",
   "description": "High Tech Tracking System - Find Your Phone. Find Your People.",
+  "id": "/iFIND/index.html",
   "start_url": "/iFIND/index.html",
+  "scope": "/iFIND/",
   "display": "standalone",
   "background_color": "#020A18",
-  "theme_color": "#007AFF",
+  "theme_color": "#020A18",
   "orientation": "portrait",
+  "categories": ["navigation", "utilities", "lifestyle"],
   "icons": [
     {
       "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "icon-512.png",
@@ -25,6 +34,28 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],  "shortcuts": [
+    {
+      "name": "Locate Myself",
+      "short_name": "Locate",
+      "description": "Turn on Live Beacon and save live location",
+      "url": "/iFIND/locate.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "My Track List",
+      "short_name": "Track List",
+      "description": "Track people in your Track List",
+      "url": "/iFIND/home.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Agent Lost Device",
+      "short_name": "Agent Search",
+      "description": "Agent: Find lost device by Name + iCode",
+      "url": "/iFIND/agent-home.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
