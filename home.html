@@ -6,6 +6,7 @@
 <title>iFind — Home</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#020A18">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:#020A18;font-family:Inter, Arial, sans-serif;color:#fff}
@@ -20,7 +21,8 @@
   .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid #00DCFF;box-shadow:0 0 10px rgba(0,220,255,.5)}
   .brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#00DCFF;font-weight:800}
   .logout{color:#fff;text-decoration:none;font-size:12px;font-weight:700;border:1px solid rgba(0,220,255,.5);padding:7px 10px;border-radius:6px;background:rgba(0,220,255,.08)}
-  .folderbtn{background:rgba(0,220,255,.12);border:1px solid #00DCFF;color:#fff;padding:8px 11px;border-radius:6px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 0 10px rgba(0,220,255,.3)}  .topinfo{padding:12px 16px 0;display:flex;justify-content:space-between;align-items:center}
+  .folderbtn{background:rgba(0,220,255,.12);border:1px solid #00DCFF;color:#fff;padding:8px 11px;border-radius:6px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 0 10px rgba(0,220,255,.3)}
+  .topinfo{padding:12px 16px 0;display:flex;justify-content:space-between;align-items:center}
   .topinfo small{font-size:11px;letter-spacing:1px;color:#00DCFF;font-weight:800}
   .keybag-display{font-size:12px;font-weight:800;color:#fff;background:rgba(0,220,255,.12);border:1px solid #00DCFF;padding:6px 10px;border-radius:999px}
   .trackline{margin:10px 16px 0;border:1px solid rgba(0,220,255,.45);background:linear-gradient(180deg, rgba(0,220,255,.10), rgba(0,122,255,.06));border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;box-shadow:0 0 12px rgba(0,220,255,.12)}
@@ -54,6 +56,10 @@
   .popup h2{font-size:21px;margin-top:14px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
   .pop-btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:#007AFF;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}
   .pop-btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+  .trackRow{border:1px solid rgba(0,220,255,.45);background:rgba(0,220,255,.08);border-radius:8px;padding:12px;margin-top:10px}
+  .trackRow b{font-size:14px}.trackRow small{font-size:12px;color:#A9BDD6;display:block;margin-top:3px}
+  .searchBtn{width:100%;padding:12px;border-radius:6px;border:1px solid #00DCFF;background:linear-gradient(180deg,#00A66A,#007A4A);color:#fff;font-size:13px;font-weight:800;cursor:pointer;margin-top:8px}
+  .liveBox{margin-top:10px;border:1px solid #00FF88;background:#002A1A;border-radius:8px;padding:12px;font-size:13px;line-height:1.6;display:none}
 </style>
 </head>
 <body>
@@ -75,10 +81,10 @@
   </div>
   <span class="badge">● ACTIVATED — FULL TRACKING ON</span>
   <div class="grid">
-    <div class="gcard" onclick="openPortal('trackPortal')"><b>👥 MY TRACK LIST</b><small>Tap to open portal</small><div class="big">3 Saved</div><small>Click name → iCode → Track</small></div>
+    <div class="gcard" onclick="openPortal('trackPortal')"><b>👥 MY TRACK LIST</b><small>Tap to open portal</small><div class="big"><span id="trackCount">4 Saved</span></div><small>Click name → iCode → Track</small></div>
     <div class="gcard" onclick="location.href='keyshop.html'"><b>🔑 KEY SHOP</b><small>Buy Key / Subscribe</small><div class="big">→ KEY SHOP</div><small>Bronze / Silver / Gold</small></div>
     <div class="gcard full" onclick="openPortal('agentPortal')"><b>✅ CHECK AGENT ID</b><small>Only Agent ID — ID displays Agent Name</small><div class="big">🔍 VERIFY AGENT →</div></div>
-  </div>  <div class="portal" id="trackPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>👥 MY TRACK LIST</b></div><div style="padding:16px"><div class="card"><h3>TRACK LIST — CLICK NAME TO SEE iCODE</h3><p>Permission: User A tracks User B ONLY if User B gives Name + iCode.</p><div class="grid" style="padding:10px 0 0"><div class="gcard" onclick="openPerson('Mary Okwara','171-482-907','Tecno Spark 10')"><b>Mary Okwara</b><small>iCode: 171-482-907<br>Tecno Spark 10</small></div><div class="gcard" onclick="openPerson('John Doe','171-239-481','Samsung A14')"><b>John Doe</b><small>iCode: 171-239-481<br>Samsung A14</small></div><div class="gcard" onclick="openPerson('Aisha Bello','171-905-312','iPhone 13')"><b>Aisha Bello</b><small>iCode: 171-905-312<br>iPhone 13</small></div><div class="gcard" onclick="openPerson('Kalu Okwara','171-771-208','Infinix Hot 30')"><b>Kalu Okwara</b><small>iCode: 171-771-208<br>Infinix Hot 30</small></div></div><div id="personDetail" style="display:none;margin-top:12px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);border-radius:8px;padding:14px"><b id="personName">Name</b><p id="personCode" style="font-size:14px;color:#fff">iCode</p><p id="personLoc" style="font-size:13px">Exact will show after Track.</p><button class="btnG" onclick="trackSelected()">📍 TRACK THIS PHONE →</button></div></div><div class="card"><h3>➕ ADD NAME + iCODE</h3><p>Cost: <b style="color:#fff">As set by Super Admin.</b></p><label>Person Registered Name *</label><input id="addName" placeholder="e.g. John Doe"><label>Person iCode *</label><input id="addCode" placeholder="e.g. 171-239-481"><label>Phone Name (Optional)</label><input id="addPhone" placeholder="e.g. Samsung A14"><button class="btnG" onclick="savePerson()">SAVE — DEDUCT COST SET BY SUPER ADMIN →</button></div></div></div>
+  </div>  <div class="portal" id="trackPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>👥 MY TRACK LIST</b></div><div style="padding:16px"><div class="card"><h3>TRACK LIST — LIMITLESS — CLICK SEARCH BESIDE EACH NAME</h3><p>Permission: User A tracks User B ONLY if User B gives Name + iCode. Name + iCode = Permission. No second permission needed. iFIND wakes device automatically.</p><div id="trackListWrap"></div><div id="personDetail" style="display:none;margin-top:12px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);border-radius:8px;padding:14px"><b id="personName">Name</b><p id="personCode" style="font-size:14px;color:#fff">iCode</p><p id="personLoc" style="font-size:13px">Exact will show after Track.</p><div id="liveResult" class="liveBox"></div><button class="btnG" onclick="trackSelected()">📍 TRACK THIS PHONE → Wake + Live Location</button><button class="btn2" onclick="openGoogleForSelected()">🗺️ OPEN IN GOOGLE MAPS</button></div></div><div class="card"><h3>➕ ADD NAME + iCODE — LIMITLESS</h3><p>Cost: <b style="color:#fff">As set by Super Admin — 1 Key per save.</b> Limitless saves.</p><label>Person Registered Name *</label><input id="addName" placeholder="e.g. John Doe"><label>Person iCode *</label><input id="addCode" placeholder="e.g. 171-239-481"><label>Phone Name (Optional)</label><input id="addPhone" placeholder="e.g. Samsung A14"><button class="btnG" onclick="savePerson()">SAVE — DEDUCT COST SET BY SUPER ADMIN →</button></div></div></div>
   <div class="portal" id="agentPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>✅ CHECK AGENT ID</b></div><div style="padding:16px"><div class="card"><h3>VERIFY iFIND AGENT — AGENT ID ONLY</h3><p>Enter Agent ID only. Agent ID will display Agent Name. Before you give iRecharge / Pay — Check Agent first.</p><label>Agent ID *</label><input id="checkAgId" placeholder="e.g. AG-1234"><button class="btn" onclick="verifyAgent()">🔍 VERIFY AGENT →</button><div id="agentResult" style="display:none;margin-top:12px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);border-radius:8px;padding:14px"><b id="agentResultTitle">Result</b><p id="agentResultText" style="font-size:13px">Result</p></div></div><div class="card"><h3>🔁 REQUEST KEY FROM AGENT</h3><p>Give VERIFIED Agent your Name + iRecharge. Tap iRecharge line on Home to show it.</p><label>Agent ID (Verified Only)</label><input id="agName" placeholder="e.g. AG-1234"><button class="btn2" onclick="requestKey()">REQUEST KEY FROM AGENT →</button></div></div></div>
   <div class="portal" id="folderPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>📁 FOLDER</b></div><div style="padding:16px"><div class="card"><h3>📁 FOLDER — ONLY FEEDBACK + SHARE LINK</h3><p>Folder contains ONLY these two. No other functions inside Folder.</p></div><div class="card"><h3>📁 FEEDBACK — TYPE FEEDBACK</h3><p>Type feedback. NOT email. Goes to Super Admin only.</p><label>Your Feedback</label><textarea id="fbTextFolder" rows="3" placeholder="Type your feedback to Super Admin..."></textarea><button class="btn" onclick="sendFeedbackFolder()">SEND FEEDBACK → SUPER ADMIN</button></div><div class="card"><h3>🔗 SHARE iFIND LINK</h3><p>Copy Link → Paste to someone → They click → Install Portal opens → iFind installs.</p><label>iFind Install Link</label><input id="shareLink" value="https://okwarakalu.github.io/iFIND/index.html" readonly><button class="btn" onclick="copyShareLink()">📋 COPY iFIND LINK →</button><button class="btn2" onclick="window.open('https://okwarakalu.github.io/iFIND/index.html','_blank')">🔗 OPEN INSTALL PORTAL →</button></div></div></div>
   <div class="overlay" id="msgPopup">
@@ -91,108 +97,79 @@
     </div>
   </div></div>
 <script>
-  var left=4; var selName=''; var selCode=''; var selPhone=''; var nextPage='';
+  var SUPABASE_URL = "https://gxnqphbhscgmzxbxwoj.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+  var supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  var left=4; var selName=''; var selCode=''; var selPhone=''; var nextPage=''; var selLat=0; var selLng=0;
   var realIcode='171-482-907'; var realRecharge='060-884-291';
   var icodeShown=false; var rechargeShown=false;
   var stack=[];
-  function showMsg(title,text,go){
-    document.getElementById('msgTitle').textContent=title;
-    document.getElementById('msgText').textContent=text;
-    nextPage=go||''; document.getElementById('msgPopup').classList.add('show');
+  var defaultPeople=[
+    {name:'Mary Okwara',code:'171-482-907',phone:'Tecno Spark 10'},
+    {name:'John Doe',code:'171-239-481',phone:'Samsung A14'},
+    {name:'Aisha Bello',code:'171-905-312',phone:'iPhone 13'},
+    {name:'Kalu Okwara',code:'171-771-208',phone:'Infinix Hot 30'}
+  ];
+  function getPeople(){ try{ var s=localStorage.getItem('ifind_tracklist'); if(s) return JSON.parse(s); }catch(e){} return defaultPeople; }
+  function setPeople(p){ localStorage.setItem('ifind_tracklist', JSON.stringify(p)); }
+  function renderTrackList(){
+    var list=getPeople(); var wrap=document.getElementById('trackListWrap'); wrap.innerHTML='';
+    document.getElementById('trackCount').textContent=list.length+' Saved';
+    list.forEach(function(person,idx){
+      var div=document.createElement('div'); div.className='trackRow';
+      div.innerHTML='<b>'+person.name+'</b><small>iCode: '+person.code+'<br>'+person.phone+'</small><button class="searchBtn" onclick="trackPersonByIndex('+idx+')">🔍 SEARCH — Wake '+person.name+' → Live Location</button>';
+      wrap.appendChild(div);
+    });
   }
-  function closeMsg(){
-    document.getElementById('msgPopup').classList.remove('show');
-    if(nextPage){var p=nextPage;nextPage='';location.href=p;}
-  }
-  function openPortal(id){
-    var cur=document.querySelector('.portal.show');
-    if(cur){stack.push(cur.id);}
-    document.getElementById(id).classList.add('show');
-    window.scrollTo(0,0);
-    try{history.pushState({portal:id},'');}catch(e){}
-  }
-  function goBack(){
-    var cur=document.querySelector('.portal.show');
-    if(cur){cur.classList.remove('show');}
-    if(stack.length>0){
-      var prev=stack.pop();
-      document.getElementById(prev).classList.add('show');
-    }
-  }
-  window.addEventListener('popstate',function(){
-    var cur=document.querySelector('.portal.show');
-    if(cur){cur.classList.remove('show');}
-    if(stack.length>0){
-      var prev=stack.pop();
-      document.getElementById(prev).classList.add('show');
-    }
-  });
-  function toggleTrackLine(which){
-    if(which==='icode'){
-      icodeShown=!icodeShown;
-      document.getElementById('icodeLine').textContent=icodeShown?realIcode:'•••-•••-•••';
-      if(icodeShown){navigator.clipboard.writeText(realIcode);showMsg('iCODE Copied','171-482-907 copied. Tap line again to close / hide.');}
-    } else {
-      rechargeShown=!rechargeShown;
-      document.getElementById('rechargeLine').textContent=rechargeShown?realRecharge:'•••-•••-•••';
-      if(rechargeShown){navigator.clipboard.writeText(realRecharge);showMsg('iRECHARGE Copied','060-884-291 copied. Tap line again to close / hide.');}
-    }
-  }
-  function copyShareLink(){
-    var link=document.getElementById('shareLink').value;
-    navigator.clipboard.writeText(link);
-    showMsg('iFind Link Copied','Link copied: '+link+'\nPaste to someone. When they click it, Install Portal opens and iFind installs directly.');
-  }
-  function sendFeedbackFolder(){
-    var t=document.getElementById('fbTextFolder').value.trim();
-    if(!t){showMsg('Feedback Needed','Type your feedback first.');return}
-    document.getElementById('fbTextFolder').value='';
-    showMsg('Feedback Sent','Your feedback sent to Super Admin only.');
-  }
-  function openPerson(name,code,phone){
-    selName=name; selCode=code; selPhone=phone;
-    document.getElementById('personDetail').style.display='block';
-    document.getElementById('personName').textContent=name+' — '+phone;
-    document.getElementById('personCode').textContent='iCode: '+code+' | Phone: '+phone;
-    document.getElementById('personLoc').textContent='Tap TRACK THIS PHONE to see exact location.';
-  }
-  function trackSelected(){
+  function trackPersonByIndex(idx){ var p=getPeople()[idx]; openPerson(p.name,p.code,p.phone); trackSelected(); }
+  function showMsg(title,text,go){ document.getElementById('msgTitle').textContent=title; document.getElementById('msgText').textContent=text; nextPage=go||''; document.getElementById('msgPopup').classList.add('show'); }
+  function closeMsg(){ document.getElementById('msgPopup').classList.remove('show'); if(nextPage){var p=nextPage;nextPage='';location.href=p;} }
+  function openPortal(id){ var cur=document.querySelector('.portal.show'); if(cur){stack.push(cur.id);} document.getElementById(id).classList.add('show'); window.scrollTo(0,0); try{history.pushState({portal:id},'');}catch(e){} if(id==='trackPortal') renderTrackList(); }
+  function goBack(){ var cur=document.querySelector('.portal.show'); if(cur){cur.classList.remove('show');} if(stack.length>0){ var prev=stack.pop(); document.getElementById(prev).classList.add('show'); } }
+  window.addEventListener('popstate',function(){ var cur=document.querySelector('.portal.show'); if(cur){cur.classList.remove('show');} if(stack.length>0){ var prev=stack.pop(); document.getElementById(prev).classList.add('show'); } });
+  function toggleTrackLine(which){ if(which==='icode'){ icodeShown=!icodeShown; document.getElementById('icodeLine').textContent=icodeShown?realIcode:'•••-•••-•••'; if(icodeShown){navigator.clipboard.writeText(realIcode);showMsg('iCODE Copied','171-482-907 copied. Tap line again to close / hide.');} } else { rechargeShown=!rechargeShown; document.getElementById('rechargeLine').textContent=rechargeShown?realRecharge:'•••-•••-•••'; if(rechargeShown){navigator.clipboard.writeText(realRecharge);showMsg('iRECHARGE Copied','060-884-291 copied. Tap line again to close / hide.');} } }
+  function copyShareLink(){ var link=document.getElementById('shareLink').value; navigator.clipboard.writeText(link); showMsg('iFind Link Copied','Link copied: '+link+'\nPaste to someone. When they click it, Install Portal opens and iFind installs directly.'); }
+  function sendFeedbackFolder(){ var t=document.getElementById('fbTextFolder').value.trim(); if(!t){showMsg('Feedback Needed','Type your feedback first.');return} document.getElementById('fbTextFolder').value=''; showMsg('Feedback Sent','Your feedback sent to Super Admin only.'); }
+  function openPerson(name,code,phone){ selName=name; selCode=code; selPhone=phone; selLat=0; selLng=0; document.getElementById('personDetail').style.display='block'; document.getElementById('personName').textContent=name+' — '+phone; document.getElementById('personCode').textContent='iCode: '+code+' | Phone: '+phone; document.getElementById('personLoc').textContent='Tap TRACK THIS PHONE to see exact live location.'; document.getElementById('liveResult').style.display='none'; }
+  function encodeOLC(lat,lng){ var CH="23456789CFGHJMPQRVWX"; lat=Math.max(-90,Math.min(90,lat)); lng=((lng+180)%360+360)%360-180; var la=Math.floor((lat+90)*8000), lo=Math.floor((lng+180)*8000); var c=""; for(var i=0;i<5;i++){ c=CH.charAt(lo%20)+c; lo=Math.floor(lo/20); c=CH.charAt(la%20)+c; la=Math.floor(la/20);} return c.substring(0,4)+'+'+c.substring(4,8); }
+  async function trackSelected(){
     if(!selName){showMsg('Select Person','Tap a name first.');return}
-    if(left<=0){showMsg('Key Bag Empty','Cannot track '+selName+'. Buy another key.','keyshop.html');return}
-    showMsg('Tracking '+selName,'iFind is tracking '+selName+' (iCode '+selCode+')...\nExact: No 14, Ademola Adetokunbo Street, Wuse 2, Abuja — House No 14. Both Control Rooms record this.');
-    document.getElementById('personLoc').textContent='Exact: No 14, Ademola Adetokunbo Street, Wuse 2, Abuja — House No 14 — FOUND ✓';
+    document.getElementById('personLoc').textContent='Waking '+selName+' — Sending wake signal — No permission needed (Name + iCode = Permission)...';
+    try{ await supabaseClient.from('ifind_locations').update({wake_requested:new Date().toISOString()}).eq('icode',selCode); }catch(e){}
+    var res=await supabaseClient.from('ifind_locations').select('*').eq('icode',selCode).single();
+    if(res.error||!res.data){
+      document.getElementById('personLoc').textContent='No live record yet for '+selName+'. Wake stored — Device will send location the moment it comes online.';
+      showMsg('Wake Stored — Device Offline','Wake sent to '+selName+' ('+selCode+'). No live record yet. When device comes online, it will send live location automatically. Last search stored.');
+      return;
+    }
+    var d=res.data; selLat=d.lat; selLng=d.lng;
+    var ageMin=(Date.now()-new Date(d.updated_at).getTime())/60000;
+    var ageTxt=ageMin<1?'LIVE NOW — '+Math.round(ageMin*60)+' seconds ago':ageMin<60?'Last seen '+Math.round(ageMin)+' mins ago — May be OFFLINE':'OFFLINE — Last precise pin '+Math.round(ageMin/60)+' hours ago';
+    var plus=encodeOLC(d.lat,d.lng);
+    var accTxt=d.accuracy?Math.round(d.accuracy)+'m':'-';
+    var prec= d.accuracy<=30?'EXACT — House-level':d.accuracy<=60?'GOOD — Street-level':d.accuracy<=150?'APPROXIMATE — Do NOT claim exact house':'TOO WIDE';
+    var html='<b>'+selName+' — '+ageTxt+'</b><br>'+(d.address||'')+'<br>Smart: '+d.town+', '+d.state+', '+d.country+' | Street: '+(d.street||'-')+'<br>GPS: '+d.lat+', '+d.lng+' | Accuracy: '+accTxt+' | '+prec+'<br>Plus Code: '+plus+'<br>Phone: '+(d.device_id||selPhone)+' | Battery: '+(d.battery_pct!=null?d.battery_pct+'%':'-')+'<br>Status: '+(ageMin<1?'LIVE NOW':'LAST PRECISE PIN BEFORE SWITCH-OFF');
+    document.getElementById('personLoc').textContent=ageTxt+' — '+(d.address||'');
+    var box=document.getElementById('liveResult'); box.style.display='block'; box.innerHTML=html;
+    showMsg(ageMin<1?'DEVICE FOUND LIVE — '+selName:'DEVICE OFFLINE — Last Pin — '+selName, (d.address||'')+'\nPlus Code: '+plus+'\nAccuracy: '+accTxt+' — '+prec+'\n'+ageTxt);
   }
+  function openGoogleForSelected(){ if(!selLat){showMsg('Track First','Tap TRACK THIS PHONE first.');return} window.open('https://www.google.com/maps/search/?api=1&query='+selLat+','+selLng,'_blank'); }
   function savePerson(){
-    var n=document.getElementById('addName').value.trim();
-    var c=document.getElementById('addCode').value.trim();
+    var n=document.getElementById('addName').value.trim(); var c=document.getElementById('addCode').value.trim(); var ph=document.getElementById('addPhone').value.trim()||'Phone';
     if(!n){showMsg('Name Needed','Enter Person Registered Name.');return}
     if(!c){showMsg('iCode Needed','Enter Person iCode — 9-digit, starts with 171.');return}
     if(!c.startsWith('171')){showMsg('iCode Must Start With 171','iCode must be 9-digit and start with 171.');return}
     if(left<=0){showMsg('Key Needed','To save, system deducts cost set by Super Admin. Key Bag empty. Buy key.','keyshop.html');return}
+    var list=getPeople(); if(list.some(function(x){return x.code===c;})){showMsg('Already Saved',n+' ('+c+') is already in your Track List.');return}
     left--; document.getElementById('bagTop').textContent=left+' Left';
+    list.push({name:n,code:c,phone:ph}); setPeople(list); renderTrackList();
     if(left<=0){showMsg('Saved — Cost Deducted — Key Finished',n+' ('+c+') saved. Cost set by Super Admin deducted. Key Bag 0 — Key disappeared.');}
-    else{showMsg('Saved — Cost Deducted (Super Admin Set)',n+' ('+c+') saved. Cost set by Super Admin deducted. '+left+' left.');}
+    else{showMsg('Saved — Cost Deducted (Super Admin Set)',n+' ('+c+') saved. Cost set by Super Admin deducted. '+left+' left. Limitless saves — Buy more Keys when needed.');}
     document.getElementById('addName').value=''; document.getElementById('addCode').value=''; document.getElementById('addPhone').value='';
   }
-  function verifyAgent(){
-    var aid=document.getElementById('checkAgId').value.trim();
-    if(!aid){showMsg('Agent ID Needed','Enter Agent ID only, e.g. AG-1234.');return}
-    document.getElementById('agentResult').style.display='block';
-    if(aid.toUpperCase()==='AG-1234'){
-      document.getElementById('agentResultTitle').textContent='✓ VERIFIED iFIND AGENT';
-      document.getElementById('agentResultText').textContent='Agent Name: John Agent — Agent ID: AG-1234 — VERIFIED ✓ — Safe to give iRecharge / Pay.';
-      showMsg('✓ VERIFIED iFIND AGENT','Agent Name: John Agent — ID: AG-1234 is verified. Safe to give Name + iRecharge (060-884-291).');
-    } else {
-      document.getElementById('agentResultTitle').textContent='✕ NOT A VERIFIED iFIND AGENT';
-      document.getElementById('agentResultText').textContent='Agent ID: '+aid.toUpperCase()+' — NOT verified / Banned / Fake. DO NOT give iRecharge / DO NOT pay.';
-      showMsg('✕ NOT VERIFIED','This Agent ID is NOT verified. DO NOT give iRecharge / DO NOT pay.');
-    }
-  }
-  function requestKey(){
-    var ag=document.getElementById('agName').value.trim();
-    if(!ag){showMsg('Agent ID Needed','Enter Agent ID.');return}
-    showMsg('Key Request Sent','Request: Name: Mary Okwara + iRecharge: 060-884-291. Agent '+ag.toUpperCase()+' will input Name + iRecharge and transfer Key to you.');
-  }
+  function verifyAgent(){ var aid=document.getElementById('checkAgId').value.trim(); if(!aid){showMsg('Agent ID Needed','Enter Agent ID only, e.g. AG-1234.');return} document.getElementById('agentResult').style.display='block'; if(aid.toUpperCase()==='AG-1234'){ document.getElementById('agentResultTitle').textContent='✓ VERIFIED iFIND AGENT'; document.getElementById('agentResultText').textContent='Agent Name: John Agent — Agent ID: AG-1234 — VERIFIED ✓ — Safe to give iRecharge / Pay.'; showMsg('✓ VERIFIED iFIND AGENT','Agent Name: John Agent — ID: AG-1234 is verified. Safe to give Name + iRecharge (060-884-291).'); } else { document.getElementById('agentResultTitle').textContent='✕ NOT A VERIFIED iFIND AGENT'; document.getElementById('agentResultText').textContent='Agent ID: '+aid.toUpperCase()+' — NOT verified / Banned / Fake. DO NOT give iRecharge / DO NOT pay.'; showMsg('✕ NOT VERIFIED','This Agent ID is NOT verified. DO NOT give iRecharge / DO NOT pay.'); } }
+  function requestKey(){ var ag=document.getElementById('agName').value.trim(); if(!ag){showMsg('Agent ID Needed','Enter Agent ID.');return} showMsg('Key Request Sent','Request: Name: Mary Okwara + iRecharge: 060-884-291. Agent '+ag.toUpperCase()+' will input Name + iRecharge and transfer Key to you.'); }
+  renderTrackList();
 </script>
 </body>
-</html>
+ </html>
