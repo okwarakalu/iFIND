@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>iFIND — Locate iCode — V4 Radar</title>
+<title>iFIND — Locate iCode — V5 Free Map</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -21,7 +21,7 @@ body{background:#020A18;font-family:Arial,sans-serif;color:#fff}
 label{font-size:12px;font-weight:700;display:block;margin:10px 0 6px;color:#B9CDEA}
 input{width:100%;padding:13px;border-radius:8px;border:1px solid #00DCFF;background:#071A3A;color:#fff;font-size:15px}
 .btn{width:100%;padding:15px;border-radius:8px;border:1px solid #00DCFF;background:#007AFF;color:#fff;font-size:15px;font-weight:800;margin-top:12px}
-.btnG{width:100%;padding:15px;border-radius:8px;border:1px solid #00DCFF;background:#00A66A;color:#fff;font-size:15px;font-weight:800;margin-top:10px}
+.btnG{width:100%;padding:15px;border-radius:8px;border:1px solid #00A66A;background:#00A66A;color:#fff;font-size:15px;font-weight:800;margin-top:10px}
 .btnY{width:100%;padding:13px;border-radius:8px;border:1px solid #FFC107;background:#2A1F00;color:#FFC107;font-size:13px;font-weight:700;margin-top:10px}
 .mapWrap{width:100%;overflow:hidden;border-radius:8px;border:1px solid #00DCFF;margin-top:12px}
 #map{height:300px;width:100%;max-width:100%}
@@ -29,7 +29,6 @@ input{width:100%;padding:13px;border-radius:8px;border:1px solid #00DCFF;backgro
 .green{color:#00FF88}.red{color:#FF4444}.yellow{color:#FFC107}
 .box{background:#071A3A;border:1px solid rgba(0,220,255,.3);border-radius:8px;padding:12px;margin-top:8px}
 .box b{color:#fff;font-size:15px}.box span{font-size:12px;color:#A9BDD6}
-/* RADAR */
 .radarWrap{text-align:center;padding:10px 0;display:none}
 .radar{width:130px;height:130px;margin:0 auto;position:relative;border:2px solid #00DCFF;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#041630 0%,#020A18 70%)}
 .radar::before{content:"";position:absolute;inset:0;border:1px solid rgba(0,220,255,.4);border-radius:50%;transform:scale(1);animation:ping 1.5s infinite}
@@ -49,12 +48,11 @@ input{width:100%;padding:13px;border-radius:8px;border:1px solid #00DCFF;backgro
 <body>
 <div class="app">
 <div class="topline"></div>
-<div class="header"><b>iFind</b><small>LOCATE iCODE — LIVE V4 RADAR</small><br><a class="back" href="index.html">Home</a></div>
-
+<div class="header"><b>iFind</b><small>LOCATE iCODE — LIVE V5 FREE MAP</small><br><a class="back" href="index.html">Home</a></div>
 <div class="card">
 <div style="text-align:center"><div class="logoPulse">📍</div><b style="font-size:22px">iFind</b><br><small style="color:#00DCFF;letter-spacing:2px">LOCATE iCODE — LIVE</small></div>
-<h3 style="margin-top:12px">🔍 LOCATE BY iCODE — V4 RADAR + SMART ADDRESS</h3>
-<p>iCALL removed. LOCATION ONLY. iFIND now converts Plus Code to Smart Address inside iFIND — No need to go to Google Maps.</p>
+<h3 style="margin-top:12px">🔍 LOCATE BY iCODE — V5 FREE MAP + SMART ADDRESS</h3>
+<p>No Google $30 needed. Free OpenStreetMap + BigDataCloud. LOCATION ONLY.</p>
 <label>Enter iCode *</label>
 <input id="icode" value="171-482-907">
 <button class="btn" onclick="askPermissionThenLocate()">📍 LOCATE MYSELF + SAVE →</button>
@@ -63,9 +61,8 @@ input{width:100%;padding:13px;border-radius:8px;border:1px solid #00DCFF;backgro
 <div id="radarBox" class="radarWrap"><div class="radar"></div><p id="radarTxt">Searching satellites...</p><div class="bar"><i id="progBar"></i></div><p id="progTxt">0%</p></div>
 <p id="accHint" class="yellow"></p>
 </div>
-
 <div class="card">
-<h3>📍 LIVE LOCATION — REAL GPS V4</h3>
+<h3>📍 LIVE LOCATION — REAL GPS V5</h3>
 <p id="addr" class="big">Not located yet.</p>
 <p id="smartAddr" style="color:#00FF88;font-weight:700">Smart Address: -</p>
 <div class="box"><span>Latitude</span><br><b id="latTxt">-</b></div>
@@ -80,25 +77,21 @@ input{width:100%;padding:13px;border-radius:8px;border:1px solid #00DCFF;backgro
 <button class="btnY" onclick="copyPlus()">📋 COPY PLUS CODE</button>
 <button class="btnY" onclick="openGoogle()">🗺️ OPEN IN GOOGLE MAPS</button>
 </div>
-
 <div class="card">
 <h3>🧠 SELF MEMORY — SUPABASE LAST LOCATION</h3>
 <p id="memory">No memory yet.</p>
 </div>
 </div>
-
 <div id="permOverlay"><div class="permBox">
 <h2>📍 iFIND Needs Your Exact Location</h2>
 <p>We use your Exact Location to save your Live Pin and let people with your iCode find you.<br><br>Your location is private. Only people with your iCode can see it.</p>
 <button class="btn" onclick="closePermAndLocate()">I Understand — Allow Location →</button>
 <button class="btnY" onclick="document.getElementById('permOverlay').style.display='none'">Not Now</button>
 </div></div>
-
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 var SUPABASE_URL = "https://gxnqphbhscgmzxbxwoj.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
-var GOOGLE_API_KEY = ""; // PASTE YOUR FREE GOOGLE KEY HERE LATER - V4 works without it, uses BigDataCloud + OSM
 var supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 var map=null, marker=null, circle=null, currentPlus="", currentLat=0, currentLng=0, bestAcc=9999, tries=0;
 var OLC_CHARS="23456789CFGHJMPQRVWX";
@@ -123,7 +116,6 @@ function showOnMap(lat,lng,acc,code,full){
   circle=L.circle([lat,lng],{radius:acc||20,color:'#00DCFF',fillOpacity:0.15}).addTo(map);
   setTimeout(function(){ if(map) map.invalidateSize(); },300);
 }
-// iFIND SMART ADDRESS - Tries 3 engines, picks best
 async function smartAddress(lat,lng){
   var osmFull='', osmStreet='-', country='Nigeria', state='Federal Capital Territory', town='Abuja';
   try{
@@ -137,15 +129,8 @@ async function smartAddress(lat,lng){
     var d2=await r2.json(); bdcCity=d2.city||d2.locality||''; bdcArea=d2.principalSubdivision||'';
     if(bdcCity) town=bdcCity; if(bdcArea) state=bdcArea;
   }catch(e){}
-  var googleAddr='';
-  if(GOOGLE_API_KEY){
-    try{
-      var r3=await fetch('https://maps.googleapis.com/maps/api/geocode/json?latlng='+lat+','+lng+'&key='+GOOGLE_API_KEY);
-      var d3=await r3.json(); if(d3.results && d3.results[0]) googleAddr=d3.results[0].formatted_address;
-    }catch(e){}
-  }
-  var smart = googleAddr || (osmStreet!=='-' ? osmStreet+', '+town+', '+state+', '+country : town+', '+state+', '+country);
-  var full = googleAddr || osmFull || smart;
+  var smart = osmStreet!=='-' ? osmStreet+', '+town+', '+state+', '+country : town+', '+state+', '+country;
+  var full = osmFull || smart;
   return {full:full, smart:smart, country:country, state:state, town:town, street:osmStreet};
 }
 async function enrich(lat,lng,acc,code){
@@ -163,6 +148,18 @@ async function enrich(lat,lng,acc,code){
   showOnMap(lat,lng,acc,code,info.full);
   return info;
 }
+// V5 FIX: Save without needing UPDATE policy - delete + insert
+async function saveLocation(code, lat, lng, acc, info){
+  var payload = {icode:code, lat:lat, lng:lng, accuracy:acc, address:info.full, country:info.country, state:info.state, town:info.town, street:info.street, status:'ON', updated_at:new Date().toISOString()};
+  // Try 1: upsert (works if UPDATE policy exists)
+  var up = await supabaseClient.from('ifind_locations').upsert(payload, {onConflict:'icode'});
+  if(!up.error) return {ok:true, method:'upsert'};
+  // Try 2: delete + insert (works if DELETE + INSERT exist, no UPDATE needed)
+  await supabaseClient.from('ifind_locations').delete().eq('icode', code);
+  var ins = await supabaseClient.from('ifind_locations').insert(payload);
+  if(!ins.error) return {ok:true, method:'delete+insert'};
+  return {ok:false, error: ins.error.message || up.error.message};
+}
 function locateSelf(){
   var code=document.getElementById('icode').value.trim()||'171-482-907';
   document.getElementById('status').innerHTML='Calling Self <b>'+code+'</b>...';
@@ -173,15 +170,15 @@ function locateSelf(){
     tries++; setProg(30+(tries*15),'Reading GPS signal... Try '+tries);
     navigator.geolocation.getCurrentPosition(async function(pos){
       var lat=pos.coords.latitude, lng=pos.coords.longitude, acc=pos.coords.accuracy;
-      if(acc<bestAcc){ bestAcc=acc; setProg(70,'GPS locked at '+Math.round(acc)+'m — Converting Plus Code to Smart Address...');
+      if(acc<bestAcc){ bestAcc=acc; setProg(70,'GPS locked at '+Math.round(acc)+'m — Converting to Smart Address...');
         var info=await enrich(lat,lng,acc,code); setProg(100,'Done — 100%');
-        document.getElementById('status').innerHTML='<span class="green">LIVE — Accuracy '+Math.round(acc)+'m — Saved. Smart: '+info.smart+'</span>';
+        document.getElementById('status').innerHTML='<span class="green">LIVE — Accuracy '+Math.round(acc)+'m — Saving... Smart: '+info.smart+'</span>';
         if(acc<=30){ document.getElementById('accHint').textContent='Excellent accuracy!'; }
         else if(acc<=60){ document.getElementById('accHint').textContent='Good, go outside and tap Refresh for street-level.'; }
         else { document.getElementById('accHint').textContent='Accuracy '+Math.round(acc)+'m still wide. Go outside and tap Refresh.'; }
-        var result=await supabaseClient.from('ifind_locations').upsert({icode:code, lat:lat, lng:lng, accuracy:acc, address:info.full, country:info.country, state:info.state, town:info.town, street:info.street, status:'ON', updated_at:new Date().toISOString()}, {onConflict:'icode'});
-        if(result.error){ document.getElementById('status').innerHTML='<span class="red">GPS OK, but Supabase save failed: '+result.error.message+'</span>'; }
-        else { document.getElementById('memory').innerHTML='iCode <b>'+code+'</b> — Live: '+new Date().toLocaleString()+'<br>'+info.full+'<br>Smart: '+info.smart+'<br>Plus Code: '+currentPlus+'<br><span class="green">Saved to Supabase</span>'; }
+        var result=await saveLocation(code, lat, lng, acc, info);
+        if(!result.ok){ document.getElementById('status').innerHTML='<span class="red">GPS OK, but Supabase save failed: '+result.error+' — Run the SQL in Supabase SQL Editor.</span>'; }
+        else { document.getElementById('status').innerHTML='<span class="green">LIVE — Saved via '+result.method+' — Smart: '+info.smart+'</span>'; document.getElementById('memory').innerHTML='iCode <b>'+code+'</b> — Live: '+new Date().toLocaleString()+'<br>'+info.full+'<br>Smart: '+info.smart+'<br>Plus Code: '+currentPlus+'<br><span class="green">Saved to Supabase ('+result.method+')</span>'; }
         localStorage.setItem('ifind_last_location', JSON.stringify({icode:code, lat:lat, lng:lng, addr:info.full, plus:currentPlus, time:new Date().toLocaleString()}));
         setTimeout(function(){ document.getElementById('radarBox').style.display='none'; },2000);
       }
@@ -209,4 +206,4 @@ async function findOther(){
 }
 </script>
 </body>
-  </html>
+</html>
