@@ -4,89 +4,61 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>iFind — Create Account</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#020A18">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#020A18;font-family:Inter,Arial,sans-serif;color:#fff}
-.app{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(400px 200px at 50% 0,rgba(0,220,255,.18),transparent 70%),repeating-linear-gradient(0deg,rgba(0,220,255,.06) 0 1px,transparent 1px 30px),repeating-linear-gradient(90deg,rgba(0,220,255,.06) 0 1px,transparent 1px 30px),#020A18;padding-bottom:20px}
-.topline{height:3px;background:linear-gradient(90deg,#00DCFF,#007AFF,#00DCFF);box-shadow:0 0 12px #00DCFF}
-.header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.35);background:rgba(2,10,24,.95);position:sticky;top:0;z-index:50}
-.brand{display:flex;align-items:center;gap:10px}.brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid #00DCFF;box-shadow:0 0 10px rgba(0,220,255,.5)}
-.brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#00DCFF;font-weight:800}
-.hero{padding:18px 16px 0;text-align:center}.hero-logo{width:80px;height:80px;margin:0 auto;border-radius:14px;object-fit:cover;border:1px solid #00DCFF;box-shadow:0 0 14px rgba(0,220,255,.5);display:block}
-.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:#22C07A;border:1px solid rgba(34,192,122,.5);background:rgba(34,192,122,.08);padding:7px 10px;border-radius:6px;margin-top:12px}
-h1{font-size:26px;margin-top:10px}.sub{color:#A9BDD6;font-size:13px;line-height:1.55;margin-top:6px}
-.card{margin:14px 16px 0;border:1px solid rgba(0,220,255,.4);background:rgba(4,22,48,.85);border-radius:8px;padding:16px;box-shadow:0 0 12px rgba(0,220,255,.10)}
-.card h3{font-size:12px;letter-spacing:1px;color:#00DCFF}.card p{font-size:12.5px;color:#A9BDD6;line-height:1.55;margin-top:6px}
-label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}label:first-child{margin-top:0}
-input,select{width:100%;padding:14px 12px;border-radius:6px;border:1px solid rgba(0,220,255,.4);background:#071A3A;color:#fff;font-size:15px;outline:none}
-input:focus{border-color:#00DCFF;box-shadow:0 0 10px rgba(0,220,255,.4)}input::placeholder{color:#7D93B0}
-.pass-wrap{position:relative}.pass-wrap input{padding-right:46px}.eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(0,220,255,.12);border:1px solid #00DCFF;border-radius:6px;padding:6px 9px;cursor:pointer;font-size:14px}
-.btn,.btnG,.btn2,.btnGold{position:relative;width:100%;padding:15px;border-radius:4px;cursor:pointer;font-size:15px;font-weight:800;letter-spacing:.5px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
-.btn{border:1px solid #00DCFF;background:linear-gradient(180deg,#007AFF,#0047B3);color:#fff;box-shadow:0 0 14px rgba(0,220,255,.25);margin-top:12px}
-.btnG{border:1px solid #00FFAA;background:linear-gradient(180deg,#00A66A,#007A4A);color:#fff;margin-top:10px}
-.btn2{border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);color<div class="app">
+body{background:#020A18;font-family:Arial,sans-serif;color:#fff}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:#020A18;padding-bottom:20px}
+.topline{height:3px;background:#00DCFF}
+.header{padding:12px 16px;border-bottom:1px solid #00DCFF}
+.brand b{font-size:22px}.brand small{display:block;font-size:9px;color:#00DCFF;letter-spacing:2px}
+.hero{padding:18px 16px 0;text-align:center}.badge{display:inline-block;font-size:11px;color:#22C07A;border:1px solid #22C07A;padding:7px 10px;border-radius:6px;margin-top:12px}
+h1{font-size:26px;margin-top:10px}.sub{color:#A9BDD6;font-size:13px;margin-top:6px}
+.card{margin:14px 16px 0;border:1px solid #00DCFF;background:#041630;border-radius:8px;padding:16px}
+.card h3{font-size:12px;color:#00DCFF}.card p{font-size:12.5px;color:#A9BDD6;margin-top:6px}
+label{font-size:12.5px;display:block;margin:10px 0 6px}
+input{width:100%;padding:14px;border-radius:6px;border:1px solid #00DCFF;background:#071A3A;color:#fff;font-size:15px}
+.btnG{width:100%;padding:15px;border-radius:4px;border:1px solid #00FFAA;background:#00A66A;color:#fff;font-size:15px;font-weight:800;margin-top:10px;cursor:pointer}
+.btn2{width:100%;padding:13px;border-radius:4px;border:1px solid #00DCFF;background:#071A3A;color:#fff;font-size:14px;margin-top:10px;cursor:pointer}
+.btnGold{width:100%;padding:15px;border-radius:4px;border:1px solid #FFC107;background:#FFC107;color:#000;font-size:15px;font-weight:800;margin-top:10px;cursor:pointer}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.role{border:1px solid #00DCFF;background:#071A3A;border-radius:8px;padding:14px;text-align:center;cursor:pointer}
+.role.active{background:#0A2A4A}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;align-items:flex-end;justify-content:center}.overlay.show{display:flex}
+.popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #00DCFF;border-radius:16px 16px 0 0;padding:22px 16px;text-align:center}
+.pop-btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:#007AFF;color:#fff;font-size:16px;font-weight:800;margin-top:16px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
 <div class="topline"></div>
-<div class="header"><div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>HIGH TECH TRACKING</small></div></div></div>
-<div class="hero"><img class="hero-logo" src="icon-192.png" alt="iFind"><span class="badge">● iFIND — HIGH TECH TRACKING</span><h1>Create Your iFIND Account</h1><p class="sub">Choose who you are — Personal User or Agent.<br>System sends you to correct Home after Activation.</p></div>
-<div class="card">
-<h3>WHO ARE YOU? — CHOOSE ONE</h3>
+<div class="header"><div class="brand"><b>iFind</b><small>HIGH TECH TRACKING</small></div></div>
+<div class="hero"><span class="badge">iFIND — HIGH TECH TRACKING</span><h1>Create Your iFIND Account</h1><p class="sub">Choose who you are — Personal User or Agent.</p></div>
+<div class="card"><h3>WHO ARE YOU? — CHOOSE ONE</h3>
 <div class="role-grid">
-<div class="role active" id="rolePersonal" onclick="setRole('personal')"><b>👤 PERSONAL USER</b><small>Track my device<br>Track my family<br>Goes to Personal Home</small></div>
-<div class="role" id="roleAgent" onclick="setRole('agent')"><b>🕵️ iFind Agent</b><small>Transfer Keys<br>Serve customers<br>Goes to Agent Home</small></div>
+<div class="role active" id="rolePersonal" onclick="setRole('personal')"><b>PERSONAL USER</b><small>Track my device / family</small></div>
+<div class="role" id="roleAgent" onclick="setRole('agent')"><b>iFind Agent</b><small>Transfer Keys / Serve</small></div>
 </div>
-<label>Full Name * — As you want it on iFIND</label><input id="regName" placeholder="e.g. Okwara Kalu Okwara">
+<label>Full Name *</label><input id="regName" placeholder="e.g. Okwara Kalu Okwara">
 <label>Phone Number *</label><input id="regPhone" placeholder="e.g. 0803 123 4567">
 <label>Email *</label><input id="regEmail" type="email" placeholder="e.g. you@email.com">
-<label>Password * — Min 6 characters</label><div class="pass-wrap"><input id="regPass" type="password" placeholder="Create password"><span class="eye" onclick="togglePass('regPass',this)">👁</span></div>
-<label>Confirm Password *</label><div class="pass-wrap"><input id="regPass2" type="password" placeholder="Confirm password"><span class="eye" onclick="togglePass('regPass2',this)">👁</span></div>
-<div id="agentOnly" style="display:none"><label>Agent Code * — Agent Only — From Super Admin / Control Room</label><input id="regAgentCode" placeholder="Agent Code from Super Admin — NO fake AG-1234"><p style="font-size:12px;color:#FFC107">No fake Agent ID. Agent must have real Agent Code from Super Admin / Control Room. If you have none, register as Personal User.</p></div>
-<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="agree" style="width:18px;height:18px;margin-top:2px"> I agree to iFIND Terms &amp; Privacy. iFIND will locate this device to protect it.</label>
-<button class="btnG" onclick="doRegister()">CREATE ACCOUNT → LOGIN IMMEDIATELY →</button>
-<button class="btn2" onclick="location.href='index.html'">Already have account? LOGIN →</button>
-<p style="text-align:center;margin-top:10px">After Register → Login → Proof locates you → <b style="color:#fff">ACTIVATE iFIND</b> → iCODE is given only after Activation Payment is Confirmed.</p>
+<label>Password * — Min 6</label><input id="regPass" type="password" placeholder="Create password">
+<label>Confirm Password *</label><input id="regPass2" type="password" placeholder="Confirm password">
+<div id="agentOnly" style="display:none"><label>Agent Code * — From Super Admin</label><input id="regAgentCode" placeholder="Agent Code — NO fake AG-1234"></div>
+<label><input type="checkbox" id="agree" style="width:18px;height:18px"> I agree to Terms &amp; Privacy</label>
+<button class="btnG" onclick="doRegister()">CREATE ACCOUNT — LOGIN IMMEDIATELY</button>
+<button class="btn2" onclick="location.href='index.html'">Already have account? LOGIN</button>
 </div>
-<div class="card"><h3>⚡ HOW ACTIVATION WORKS — SIM CARD DESIGN</h3><p>1. Register → Login → iFIND locates you.<br>2. iCODE is <b style="color:#fff">PARTIAL — 171-48••• — Rest hidden</b> on SIM Card.<br>3. Tap <b style="color:#fff">ACTIVATE — GET iCODE / ACTIVATE iFIND</b> → Payment Portal → Pay through <b style="color:#fff">Approved iFIND Agent</b> — Agent names from Control Room.<br>4. Copy Bank Details → Pay → Upload Receipt FIRST → Click PAYMENT MADE → Admin notified.<br>5. Admin CONFIRM → <b style="color:#22C07A">iFIND ACTIVATED + AWAKE</b> → iCODE fully visible. Admin REJECT → Reason goes to your Notification Bell.</p><button class="btnGold" onclick="location.href='activate.html'">⚡ GO TO ACTIVATE iFIND — SIM CARD PORTAL →</button></div>
-<div class="foot">HIGH TECH TRACKING SYSTEM</div>
-<div class="overlay" id="msgPopup"><div class="popup"><img class="pop-logo" src="icon-192.png" alt="iFind"><h2 id="msgTitle">iFind</h2><p id="msgText">Message</p><button class="pop-btn" onclick="closeMsg()">CONTINUE →</button><button class="pop-btn2" onclick="closeMsg()">Close</button></div></div>
-</div><div class="app">
-<div class="topline"></div>
-<div class="header"><div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>HIGH TECH TRACKING</small></div></div></div>
-<div class="hero"><img class="hero-logo" src="icon-192.png" alt="iFind"><span class="badge">● iFIND — HIGH TECH TRACKING</span><h1>Create Your iFIND Account</h1><p class="sub">Choose who you are — Personal User or Agent.<br>System sends you to correct Home after Activation.</p></div>
-<div class="card">
-<h3>WHO ARE YOU? — CHOOSE ONE</h3>
-<div class="role-grid">
-<div class="role active" id="rolePersonal" onclick="setRole('personal')"><b>👤 PERSONAL USER</b><small>Track my device<br>Track my family<br>Goes to Personal Home</small></div>
-<div class="role" id="roleAgent" onclick="setRole('agent')"><b>🕵️ iFind Agent</b><small>Transfer Keys<br>Serve customers<br>Goes to Agent Home</small></div>
+<div class="card"><h3>HOW ACTIVATION WORKS — SIM CARD</h3><p>1. Register — Login — iFIND locates you.<br>2. iCODE is PARTIAL — 171-48... — Rest hidden on SIM Card.<br>3. Tap ACTIVATE — GET iCODE — Pay through Approved Agent — Upload Receipt — Admin Confirms — Full iCODE revealed.</p><button class="btnGold" onclick="location.href='activate.html'">GO TO ACTIVATE iFIND — SIM PORTAL</button></div>
+<div class="overlay" id="msgPopup"><div class="popup"><h2 id="msgTitle">iFind</h2><p id="msgText">Message</p><button class="pop-btn" onclick="closeMsg()">CONTINUE</button></div></div>
 </div>
-<label>Full Name * — As you want it on iFIND</label><input id="regName" placeholder="e.g. Okwara Kalu Okwara">
-<label>Phone Number *</label><input id="regPhone" placeholder="e.g. 0803 123 4567">
-<label>Email *</label><input id="regEmail" type="email" placeholder="e.g. you@email.com">
-<label>Password * — Min 6 characters</label><div class="pass-wrap"><input id="regPass" type="password" placeholder="Create password"><span class="eye" onclick="togglePass('regPass',this)">👁</span></div>
-<label>Confirm Password *</label><div class="pass-wrap"><input id="regPass2" type="password" placeholder="Confirm password"><span class="eye" onclick="togglePass('regPass2',this)">👁</span></div>
-<div id="agentOnly" style="display:none"><label>Agent Code * — Agent Only — From Super Admin / Control Room</label><input id="regAgentCode" placeholder="Agent Code from Super Admin — NO fake AG-1234"><p style="font-size:12px;color:#FFC107">No fake Agent ID. Agent must have real Agent Code from Super Admin / Control Room. If you have none, register as Personal User.</p></div>
-<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="agree" style="width:18px;height:18px;margin-top:2px"> I agree to iFIND Terms &amp; Privacy. iFIND will locate this device to protect it.</label>
-<button class="btnG" onclick="doRegister()">CREATE ACCOUNT → LOGIN IMMEDIATELY →</button>
-<button class="btn2" onclick="location.href='index.html'">Already have account? LOGIN →</button>
-<p style="text-align:center;margin-top:10px">After Register → Login → Proof locates you → <b style="color:#fff">ACTIVATE iFIND</b> → iCODE is given only after Activation Payment is Confirmed.</p>
-</div>
-<div class="card"><h3>⚡ HOW ACTIVATION WORKS — SIM CARD DESIGN</h3><p>1. Register → Login → iFIND locates you.<br>2. iCODE is <b style="color:#fff">PARTIAL — 171-48••• — Rest hidden</b> on SIM Card.<br>3. Tap <b style="color:#fff">ACTIVATE — GET iCODE / ACTIVATE iFIND</b> → Payment Portal → Pay through <b style="color:#fff">Approved iFIND Agent</b> — Agent names from Control Room.<br>4. Copy Bank Details → Pay → Upload Receipt FIRST → Click PAYMENT MADE → Admin notified.<br>5. Admin CONFIRM → <b style="color:#22C07A">iFIND ACTIVATED + AWAKE</b> → iCODE fully visible. Admin REJECT → Reason goes to your Notification Bell.</p><button class="btnGold" onclick="location.href='activate.html'">⚡ GO TO ACTIVATE iFIND — SIM CARD PORTAL →</button></div>
-<div class="foot">HIGH TECH TRACKING SYSTEM</div>
-<div class="overlay" id="msgPopup"><div class="popup"><img class="pop-logo" src="icon-192.png" alt="iFind"><h2 id="msgTitle">iFind</h2><p id="msgText">Message</p><button class="pop-btn" onclick="closeMsg()">CONTINUE →</button><button class="pop-btn2" onclick="closeMsg()">Close</button></div></div>
-</div><script>
-// === iFIND REGISTER — V5.4 — TRUE REGISTER — NO FAKE AGENT — SIM ACTIVATION FLOW ===
-const SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
-const SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+<script>
+var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var role='personal';var nextPage='';
 function showMsg(t,x,g){document.getElementById('msgTitle').textContent=t;document.getElementById('msgText').textContent=x;nextPage=g||'';document.getElementById('msgPopup').classList.add('show');}
 function closeMsg(){document.getElementById('msgPopup').classList.remove('show');if(nextPage){var p=nextPage;nextPage='';location.href=p;}}
-function togglePass(id,el){var i=document.getElementById(id);if(i.type==='password'){i.type='text';el.textContent='🙈';}else{i.type='password';el.textContent='👁';}}
 function setRole(r){role=r;document.getElementById('rolePersonal').classList.toggle('active',r==='personal');document.getElementById('roleAgent').classList.toggle('active',r==='agent');document.getElementById('agentOnly').style.display=r==='agent'?'block':'none';}
-function getDeviceFingerprint(){var fp=[navigator.userAgent,navigator.platform,screen.width+'x'+screen.height,navigator.language,Intl.DateTimeFormat().resolvedOptions().timeZone,new Date().getTimezoneOffset()].join('|');var h=0;for(var i=0;i<fp.length;i++){h=((h<<5)-h)+fp.charCodeAt(i);h=h&h;}return 'FP-'+Math.abs(h).toString();}
-function getDeviceInfo(){var ua=navigator.userAgent||'';var type='Phone';if(/iPad/.test(ua))type='iPad';else if(/Tablet|Tab/.test(ua))type='Tablet';else if(/Android/.test(ua))type='Android Phone';else if(/iPhone/.test(ua))type='iPhone';else if(/Windows|Macintosh/.test(ua))type='Computer / Other Device';return type+' | '+(navigator.platform||'');}
+function getFp(){var s=navigator.userAgent+navigator.platform+screen.width;var h=0;for(var i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h=h&h;}return 'FP-'+Math.abs(h);}
 async function doRegister(){
 var name=document.getElementById('regName').value.trim();
 var phone=document.getElementById('regPhone').value.trim();
@@ -94,38 +66,17 @@ var email=document.getElementById('regEmail').value.trim();
 var pass=document.getElementById('regPass').value.trim();
 var pass2=document.getElementById('regPass2').value.trim();
 var agentCode=document.getElementById('regAgentCode').value.trim();
-if(!name){showMsg('Name Needed','Enter your Full Name.');return;}
-if(!phone){showMsg('Phone Needed','Enter your Phone Number.');return;}
-if(!email||email.indexOf('@')<0){showMsg('Email Needed','Enter a valid Email.');return;}
-if(!pass||pass.length<6){showMsg('Password Needed','Password must be at least 6 characters.');return;}
-if(pass!==pass2){showMsg('Passwords Do Not Match','Confirm Password must match Password.');return;}
-if(!document.getElementById('agree').checked){showMsg('Agree Needed','Tick: I agree to iFIND Terms & Privacy.');return;}
-if(role==='agent'){
-if(!agentCode){showMsg('Agent Code Needed','Agent must have real Agent Code from Super Admin / Control Room. No fake AG-1234. If you have none, register as Personal User.');return;}
-if(agentCode.toUpperCase()==='AG-1234'){showMsg('Fake Agent Code Removed','AG-1234 is FAKE and removed. No agent exists with that ID. Use real Agent Code from Super Admin / Control Room, or register as Personal User.');return;}
-}
-try{var chk=await fetch(SUPABASE_URL+'/rest/v1/users?select=full_name&full_name=eq.'+encodeURIComponent(name),{headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY}});var chkArr=await chk.json();if(chkArr&&chkArr.length>0){showMsg('Already Registered','Name '+name+' is already registered. Go to LOGIN with your password.','index.html');return;}}catch(e){}
-// SAVE — No iCODE yet — iCODE generated in system, kept hidden, given ONLY after Admin CONFIRMS Activation Payment
-// Partial iCODE preview: first 5 chars open, rest hidden — Full iCODE stored in local + Supabase but NOT shown
+if(!name){showMsg('Name Needed','Enter Full Name.');return;}
+if(!phone){showMsg('Phone Needed','Enter Phone Number.');return;}
+if(!email||email.indexOf('@')<0){showMsg('Email Needed','Enter valid Email.');return;}
+if(!pass||pass.length<6){showMsg('Password Needed','Password min 6 characters.');return;}
+if(pass!==pass2){showMsg('Passwords Do Not Match','Confirm must match Password.');return;}
+if(!document.getElementById('agree').checked){showMsg('Agree Needed','Tick I agree.');return;}
+if(role==='agent'){if(!agentCode){showMsg('Agent Code Needed','Agent must have real Agent Code from Super Admin. No fake AG-1234.');return;}if(agentCode.toUpperCase()==='AG-1234'){showMsg('Fake Agent Removed','AG-1234 is FAKE and removed.');return;}}
 var fullIcode='171'+Math.floor(100000+Math.random()*900000);
-localStorage.setItem('ifind_name',name);
-localStorage.setItem('ifind_phone',phone);
-localStorage.setItem('ifind_email',email);
-localStorage.setItem('ifind_password',pass);
-localStorage.setItem('ifind_role',role);
-localStorage.setItem('ifind_agent_code',agentCode||'');
-localStorage.setItem('ifind_fingerprint',getDeviceFingerprint());
-localStorage.setItem('ifind_device',getDeviceInfo());
-localStorage.setItem('ifind_activated','false');
-localStorage.setItem('ifind_activation_status','PENDING');
-localStorage.setItem('ifind_icode_full',fullIcode);
-localStorage.setItem('ifind_icode',''); // EMPTY for display — Hidden until Confirm
-localStorage.setItem('ifind_icode_partial',fullIcode.slice(0,5)+'•••-•••');
-localStorage.setItem('ifind_keybag','0');
-localStorage.setItem('ifind_bronze_keys','0');
-localStorage.setItem('ifind_notifications',JSON.stringify([]));
-try{await fetch(SUPABASE_URL+'/rest/v1/users',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({full_name:name,phone:phone,email:email,password:pass,role:role,agent_code:agentCode||null,icode:fullIcode,device_fingerprint:getDeviceFingerprint(),device_info:getDeviceInfo(),is_activated:false,activation_status:'PENDING',created_at:new Date().toISOString()})});}catch(e){}
-showMsg('Account Created ✓ — Login Now','Welcome, '+name+'. Your account is created. Now LOGIN immediately with same Name + Password. iFIND algorithm will locate you, show Proof, then show your SIM Card with partial iCODE: '+fullIcode.slice(0,5)+'•••-•••. Tap ACTIVATE — GET iCODE → Pay through Approved Agent → Upload Receipt → Admin Confirms → Then full iCODE is revealed.','index.html');
+localStorage.setItem('ifind_name',name);localStorage.setItem('ifind_phone',phone);localStorage.setItem('ifind_email',email);localStorage.setItem('ifind_password',pass);localStorage.setItem('ifind_role',role);localStorage.setItem('ifind_agent_code',agentCode||'');localStorage.setItem('ifind_fingerprint',getFp());localStorage.setItem('ifind_activated','false');localStorage.setItem('ifind_activation_status','PENDING');localStorage.setItem('ifind_icode_full',fullIcode);localStorage.setItem('ifind_icode','');localStorage.setItem('ifind_icode_partial',fullIcode.slice(0,5)+'...');localStorage.setItem('ifind_notifications',JSON.stringify([]));
+try{await fetch(SUPABASE_URL+'/rest/v1/users',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({full_name:name,phone:phone,email:email,password:pass,role:role,agent_code:agentCode||null,icode:fullIcode,device_fingerprint:getFp(),is_activated:false,activation_status:'PENDING',created_at:new Date().toISOString()})});}catch(e){}
+showMsg('Account Created — Login Now','Welcome, '+name+'. Now LOGIN immediately. iFIND will locate you, show SIM with partial iCODE: '+fullIcode.slice(0,5)+'... Tap ACTIVATE — GET iCODE.','index.html');
 }
 </script>
 </body>
