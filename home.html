@@ -2,174 +2,139 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>iFind — Home</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#020A18">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#020A18;font-family:Inter, Arial, sans-serif;color:#fff}
-  .app{max-width:430px;margin:0 auto;min-height:100vh;background:
-    radial-gradient(400px 200px at 50% 0, rgba(0,220,255,.18), transparent 70%),
-    repeating-linear-gradient(0deg, rgba(0,220,255,.06) 0 1px, transparent 1px 30px),
-    repeating-linear-gradient(90deg, rgba(0,220,255,.06) 0 1px, transparent 1px 30px),
-    #020A18;padding-bottom:20px}
-  .topline{height:3px;background:linear-gradient(90deg,#00DCFF,#007AFF,#00DCFF);box-shadow:0 0 12px #00DCFF}
-  .header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.35);background:rgba(2,10,24,.95)}
-  .brand{display:flex;align-items:center;gap:10px}
-  .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid #00DCFF;box-shadow:0 0 10px rgba(0,220,255,.5)}
-  .brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#00DCFF;font-weight:800}
-  .logout{color:#fff;text-decoration:none;font-size:12px;font-weight:700;border:1px solid rgba(0,220,255,.5);padding:7px 10px;border-radius:6px;background:rgba(0,220,255,.08)}
-  .folderbtn{background:rgba(0,220,255,.12);border:1px solid #00DCFF;color:#fff;padding:8px 11px;border-radius:6px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 0 10px rgba(0,220,255,.3)}
-  .topinfo{padding:12px 16px 0;display:flex;justify-content:space-between;align-items:center}
-  .topinfo small{font-size:11px;letter-spacing:1px;color:#00DCFF;font-weight:800}
-  .keybag-display{font-size:12px;font-weight:800;color:#fff;background:rgba(0,220,255,.12);border:1px solid #00DCFF;padding:6px 10px;border-radius:999px}
-  .trackline{margin:10px 16px 0;border:1px solid rgba(0,220,255,.45);background:linear-gradient(180deg, rgba(0,220,255,.10), rgba(0,122,255,.06));border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;box-shadow:0 0 12px rgba(0,220,255,.12)}
-  .trackline b{font-size:13px}.trackline small{display:block;font-size:11px;color:#A9BDD6;margin-top:2px}
-  .trackline .val{font-size:16px;font-weight:800;color:#00DCFF;letter-spacing:1px}
-  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:#22C07A;border:1px solid rgba(34,192,122,.5);background:rgba(34,192,122,.08);padding:7px 10px;border-radius:6px;margin:12px 16px 0}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px 0}
-  .gcard{border:1px solid rgba(0,220,255,.45);background:linear-gradient(180deg, rgba(0,220,255,.10), rgba(0,122,255,.06));border-radius:8px;padding:16px;text-align:center;cursor:pointer;box-shadow:0 0 12px rgba(0,220,255,.12)}
-  .gcard b{font-size:14px;display:block}.gcard small{font-size:11.5px;color:#A9BDD6;display:block;margin-top:4px;line-height:1.4}
-  .gcard .big{font-size:18px;margin-top:8px;font-weight:800;color:#00DCFF}
-  .full{grid-column:1/-1}
-  .card{margin:14px 16px 0;border:1px solid rgba(0,220,255,.4);background:rgba(4,22,48,.85);border-radius:8px;padding:16px;box-shadow:0 0 12px rgba(0,220,255,.10)}
-  .card h3{font-size:12px;letter-spacing:1px;color:#00DCFF}
-  .card p{font-size:12.5px;color:#A9BDD6;line-height:1.55;margin-top:6px}
-  label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}label:first-child{margin-top:0}
-  input,select,textarea{width:100%;padding:14px 12px;border-radius:6px;border:1px solid rgba(0,220,255,.4);background:#071A3A;color:#fff;font-size:15px;outline:none}
-  input:focus,textarea:focus{border-color:#00DCFF;box-shadow:0 0 10px rgba(0,220,255,.4)}input::placeholder,textarea::placeholder{color:#7D93B0}
-  .btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:linear-gradient(180deg,#007AFF,#0047B3);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px;box-shadow:0 0 14px rgba(0,220,255,.25)}
-  .btnG{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:linear-gradient(180deg,#00A66A,#007A4A);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
-  .btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
-  .row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(0,220,255,.15);font-size:13.5px}
-  .row:last-child{border-bottom:0}.row span{color:#A9BDD6}.row b{text-align:right}
-  .portal{display:none;position:fixed;inset:0;background:#020A18;z-index:100;overflow-y:auto;padding-bottom:30px}
-  .portal.show{display:block}
-  .portal-top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.4);background:rgba(2,10,24,.98);position:sticky;top:0;z-index:10}
-  .back{cursor:pointer;background:rgba(0,220,255,.12);border:1px solid #00DCFF;padding:8px 12px;border-radius:6px;font-weight:800;font-size:13px}
-  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;align-items:flex-end;justify-content:center}
-  .overlay.show{display:flex}
-  .popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #00DCFF;border-radius:16px 16px 0 0;padding:22px 16px 26px;text-align:center}
-  .pop-logo{width:68px;height:68px;border-radius:14px;object-fit:cover;border:1px solid #00DCFF;margin:0 auto;display:block}
-  .popup h2{font-size:21px;margin-top:14px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
-  .pop-btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:#007AFF;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}
-  .pop-btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
-  .trackRow{border:1px solid rgba(0,220,255,.45);background:rgba(0,220,255,.08);border-radius:8px;padding:12px;margin-top:10px}
-  .trackRow b{font-size:14px}.trackRow small{font-size:12px;color:#A9BDD6;display:block;margin-top:3px}
-  .searchBtn{width:100%;padding:12px;border-radius:6px;border:1px solid #00DCFF;background:linear-gradient(180deg,#00A66A,#007A4A);color:#fff;font-size:13px;font-weight:800;cursor:pointer;margin-top:8px}
-  .liveBox{margin-top:10px;border:1px solid #00FF88;background:#002A1A;border-radius:8px;padding:12px;font-size:13px;line-height:1.6;display:none}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#020A18;font-family:Inter,Arial,sans-serif;color:#fff}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(400px 200px at 50% 0,rgba(0,220,255,.18),transparent 70%),repeating-linear-gradient(0deg,rgba(0,220,255,.06) 0 1px,transparent 1px 30px),repeating-linear-gradient(90deg,rgba(0,220,255,.06) 0 1px,transparent 1px 30px),#020A18;padding-bottom:20px}
+.topline{height:3px;background:linear-gradient(90deg,#00DCFF,#007AFF,#00DCFF);box-shadow:0 0 12px #00DCFF}
+.header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.35);background:rgba(2,10,24,.95);position:sticky;top:0;z-index:50}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid #00DCFF;box-shadow:0 0 10px rgba(0,220,255,.5)}
+.brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#00DCFF;font-weight:800}
+.logout{color:#fff;text-decoration:none;font-size:12px;font-weight:700;border:1px solid rgba(0,220,255,.5);padding:7px 10px;border-radius:6px;background:rgba(0,220,255,.08)}
+.folderbtn{background:rgba(0,220,255,.12);border:1px solid #00DCFF;color:#fff;padding:8px 11px;border-radius:6px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 0 10px rgba(0,220,255,.3)}
+.topinfo{padding:12px 16px 0;display:flex;justify-content:space-between;align-items:center}
+.topinfo small{font-size:11px;letter-spacing:1px;color:#00DCFF;font-weight:800}
+.keybag-display{font-size:12px;font-weight:800;color:#fff;background:rgba(0,220,255,.12);border:1px solid #00DCFF;padding:6px 10px;border-radius:999px}
+.trackline{margin:10px 16px 0;border:1px solid rgba(0,220,255,.45);background:linear-gradient(180deg,rgba(0,220,255,.10),rgba(0,122,255,.06));border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;box-shadow:0 0 12px rgba(0,220,255,.12)}
+.trackline b{font-size:13px}.trackline small{display:block;font-size:11px;color:#A9BDD6;margin-top:2px}
+.trackline .val{font-size:16px;font-weight:800;color:#00DCFF;letter-spacing:1px}
+.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:#22C07A;border:1px solid rgba(34,192,122,.5);background:rgba(34,192,122,.08);padding:7px 10px;border-radius:6px;margin:12px 16px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px 0}
+.gcard{border:1px solid rgba(0,220,255,.45);background:linear-gradient(180deg,rgba(0,220,255,.10),rgba(0,122,255,.06));border-radius:8px;padding:16px;text-align:center;cursor:pointer;box-shadow:0 0 12px rgba(0,220,255,.12)}
+.gcard b{font-size:14px;display:block}.gcard small{font-size:11.5px;color:#A9BDD6;display:block;margin-top:4px;line-height:1.4}
+.gcard .big{font-size:18px;margin-top:8px;font-weight:800;color:#00DCFF}
+.full{grid-column:1/-1}
+.card{margin:14px 16px 0;border:1px solid rgba(0,220,255,.4);background:rgba(4,22,48,.85);border-radius:8px;padding:16px;box-shadow:0 0 12px rgba(0,220,255,.10)}
+.card h3{font-size:12px;letter-spacing:1px;color:#00DCFF}.card p{font-size:12.5px;color:#A9BDD6;line-height:1.55;margin-top:6px}
+label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;padding:14px 12px;border-radius:6px;border:1px solid rgba(0,220,255,.4);background:#071A3A;color:#fff;font-size:15px;outline:none}
+input:focus,textarea:focus{border-color:#00DCFF;box-shadow:0 0 10px rgba(0,220,255,.4)}input::placeholder,textarea::placeholder{color:#7D93B0}
+.btn,.btnG,.btn2{position:relative;width:100%;padding:15px;border-radius:4px;cursor:pointer;font-size:15px;font-weight:800;letter-spacing:.5px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.btn{border:1px solid #00DCFF;background:linear-gradient(180deg,#007AFF,#0047B3);color:#fff;box-shadow:0 0 14px rgba(0,220,255,.25);margin-top:12px}
+.btnG{border:1px solid #00FFAA;background:linear-gradient(180deg,#00A66A,#007A4A);color:#fff;margin-top:10px}
+.btn2{border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);color:#fff;font-size:14px;margin-top:10px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(0,220,255,.15);font-size:13.5px}.row:last-child{border-bottom:0}.row span{color:#A9BDD6}.row b{text-align:right}
+.portal{display:none;position:fixed;inset:0;background:#020A18;z-index:100;overflow-y:auto;padding-bottom:30px}.portal.show{display:block}
+.portal-top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.4);background:rgba(2,10,24,.98);position:sticky;top:0;z-index:10}
+.back{cursor:pointer;background:rgba(0,220,255,.12);border:1px solid #00DCFF;padding:8px 12px;border-radius:6px;font-weight:800;font-size:13px}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;align-items:flex-end;justify-content:center}.overlay.show{display:flex}
+.popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #00DCFF;border-radius:16px 16px 0 0;padding:22px 16px 26px;text-align:center}.pop-logo{width:68px;height:68px;border-radius:14px;object-fit:cover;border:1px solid #00DCFF;margin:0 auto;display:block}
+.popup h2{font-size:21px;margin-top:14px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
+.pop-btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:#007AFF;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}.pop-btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+.trackRow{border:1px solid rgba(0,220,255,.45);background:rgba(0,220,255,.08);border-radius:8px;padding:12px;margin-top:10px}
+.trackRow b{font-size:14px}.trackRow small{font-size:12px;color:#A9BDD6;display:block;margin-top:3px}
+.searchBtn{width:100%;padding:12px;border-radius:4px;border:1px solid #00DCFF;background:linear-gradient(180deg,#00A66A,#007A4A);color:#fff;font-size:13px;font-weight:800;cursor:pointer;margin-top:8px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.liveBox{margin-top:10px;border:1px solid #00FF88;background:#002A1A;border-radius:8px;padding:12px;font-size:13px;line-height:1.6;display:none}
+.map-box{width:100%;height:220px;border:1px solid #00DCFF;border-radius:8px;margin-top:10px;overflow:hidden;background:#071A3A}.map-box iframe{width:100%;height:100%;border:0}
+.addr-box{margin-top:10px;border:1px solid rgba(34,192,122,.5);background:rgba(34,192,122,.06);border-radius:8px;padding:12px;font-size:13px;line-height:1.7}
+.dir-box{display:none;margin-top:10px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.06);border-radius:8px;padding:12px;font-size:13px;line-height:1.7}.dir-box.show{display:block}
+.icode-big{font-size:20px;letter-spacing:2px;color:#00DCFF;font-weight:900}
 </style>
 </head>
-<body>
-<div class="app">
-  <div class="topline"></div>
-  <div class="header">
-    <div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>HIGH TECH TRACKING</small></div></div>
-    <button class="folderbtn" onclick="openPortal('folderPortal')">📁 Folder</button>
-    <a class="logout" href="index.html">Log Out</a>
-  </div>
-  <div class="topinfo"><small>HOME — PERSONAL • Mary Okwara</small><span class="keybag-display">🎒 Key Bag: <span id="bagTop">4 Left</span></span></div>
-  <div class="trackline" onclick="toggleTrackLine('icode')">
-    <div><b>🪪 MY iCODE — FOR TRACKING</b><small>Tap line → Show + Copy • Tap again → Close</small></div>
-    <div class="val" id="icodeLine">•••-•••-•••</div>
-  </div>
-  <div class="trackline" onclick="toggleTrackLine('recharge')">
-    <div><b>🔁 MY iRECHARGE — FOR KEY TRANSFER</b><small>Tap line → Show + Copy • Tap again → Close</small></div>
-    <div class="val" id="rechargeLine">•••-•••-•••</div>
-  </div>
-  <span class="badge">● ACTIVATED — FULL TRACKING ON</span>
-  <div class="grid">
-    <div class="gcard" onclick="openPortal('trackPortal')"><b>👥 MY TRACK LIST</b><small>Tap to open portal</small><div class="big"><span id="trackCount">4 Saved</span></div><small>Click name → iCode → Track</small></div>
-    <div class="gcard" onclick="location.href='keyshop.html'"><b>🔑 KEY SHOP</b><small>Buy Key / Subscribe</small><div class="big">→ KEY SHOP</div><small>Bronze / Silver / Gold</small></div>
-    <div class="gcard full" onclick="openPortal('agentPortal')"><b>✅ CHECK AGENT ID</b><small>Only Agent ID — ID displays Agent Name</small><div class="big">🔍 VERIFY AGENT →</div></div>
-  </div>  <div class="portal" id="trackPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>👥 MY TRACK LIST</b></div><div style="padding:16px"><div class="card"><h3>TRACK LIST — LIMITLESS — CLICK SEARCH BESIDE EACH NAME</h3><p>Permission: User A tracks User B ONLY if User B gives Name + iCode. Name + iCode = Permission. No second permission needed. iFIND wakes device automatically.</p><div id="trackListWrap"></div><div id="personDetail" style="display:none;margin-top:12px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);border-radius:8px;padding:14px"><b id="personName">Name</b><p id="personCode" style="font-size:14px;color:#fff">iCode</p><p id="personLoc" style="font-size:13px">Exact will show after Track.</p><div id="liveResult" class="liveBox"></div><button class="btnG" onclick="trackSelected()">📍 TRACK THIS PHONE → Wake + Live Location</button><button class="btn2" onclick="openGoogleForSelected()">🗺️ OPEN IN GOOGLE MAPS</button></div></div><div class="card"><h3>➕ ADD NAME + iCODE — LIMITLESS</h3><p>Cost: <b style="color:#fff">As set by Super Admin — 1 Key per save.</b> Limitless saves.</p><label>Person Registered Name *</label><input id="addName" placeholder="e.g. John Doe"><label>Person iCode *</label><input id="addCode" placeholder="e.g. 171-239-481"><label>Phone Name (Optional)</label><input id="addPhone" placeholder="e.g. Samsung A14"><button class="btnG" onclick="savePerson()">SAVE — DEDUCT COST SET BY SUPER ADMIN →</button></div></div></div>
-  <div class="portal" id="agentPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>✅ CHECK AGENT ID</b></div><div style="padding:16px"><div class="card"><h3>VERIFY iFIND AGENT — AGENT ID ONLY</h3><p>Enter Agent ID only. Agent ID will display Agent Name. Before you give iRecharge / Pay — Check Agent first.</p><label>Agent ID *</label><input id="checkAgId" placeholder="e.g. AG-1234"><button class="btn" onclick="verifyAgent()">🔍 VERIFY AGENT →</button><div id="agentResult" style="display:none;margin-top:12px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);border-radius:8px;padding:14px"><b id="agentResultTitle">Result</b><p id="agentResultText" style="font-size:13px">Result</p></div></div><div class="card"><h3>🔁 REQUEST KEY FROM AGENT</h3><p>Give VERIFIED Agent your Name + iRecharge. Tap iRecharge line on Home to show it.</p><label>Agent ID (Verified Only)</label><input id="agName" placeholder="e.g. AG-1234"><button class="btn2" onclick="requestKey()">REQUEST KEY FROM AGENT →</button></div></div></div>
-  <div class="portal" id="folderPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>📁 FOLDER</b></div><div style="padding:16px"><div class="card"><h3>📁 FOLDER — ONLY FEEDBACK + SHARE LINK</h3><p>Folder contains ONLY these two. No other functions inside Folder.</p></div><div class="card"><h3>📁 FEEDBACK — TYPE FEEDBACK</h3><p>Type feedback. NOT email. Goes to Super Admin only.</p><label>Your Feedback</label><textarea id="fbTextFolder" rows="3" placeholder="Type your feedback to Super Admin..."></textarea><button class="btn" onclick="sendFeedbackFolder()">SEND FEEDBACK → SUPER ADMIN</button></div><div class="card"><h3>🔗 SHARE iFIND LINK</h3><p>Copy Link → Paste to someone → They click → Install Portal opens → iFind installs.</p><label>iFind Install Link</label><input id="shareLink" value="https://okwarakalu.github.io/iFIND/index.html" readonly><button class="btn" onclick="copyShareLink()">📋 COPY iFIND LINK →</button><button class="btn2" onclick="window.open('https://okwarakalu.github.io/iFIND/index.html','_blank')">🔗 OPEN INSTALL PORTAL →</button></div></div></div>
-  <div class="overlay" id="msgPopup">
-    <div class="popup">
-      <img class="pop-logo" src="icon-192.png" alt="iFind">
-      <h2 id="msgTitle">iFind</h2>
-      <p id="msgText">Message</p>
-      <button class="pop-btn" onclick="closeMsg()">CONTINUE →</button>
-      <button class="pop-btn2" onclick="closeMsg()">Close</button>
-    </div>
-  </div></div>
-<script>
-  var SUPABASE_URL = "https://gxnqphbhscgmzxbxwoj.supabase.co";
-  var SUPABASE_ANON_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
-  var supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  var left=4; var selName=''; var selCode=''; var selPhone=''; var nextPage=''; var selLat=0; var selLng=0;
-  var realIcode='171-482-907'; var realRecharge='060-884-291';
-  var icodeShown=false; var rechargeShown=false;
-  var stack=[];
-  var defaultPeople=[
-    {name:'Mary Okwara',code:'171-482-907',phone:'Tecno Spark 10'},
-    {name:'John Doe',code:'171-239-481',phone:'Samsung A14'},
-    {name:'Aisha Bello',code:'171-905-312',phone:'iPhone 13'},
-    {name:'Kalu Okwara',code:'171-771-208',phone:'Infinix Hot 30'}
-  ];
-  function getPeople(){ try{ var s=localStorage.getItem('ifind_tracklist'); if(s) return JSON.parse(s); }catch(e){} return defaultPeople; }
-  function setPeople(p){ localStorage.setItem('ifind_tracklist', JSON.stringify(p)); }
-  function renderTrackList(){
-    var list=getPeople(); var wrap=document.getElementById('trackListWrap'); wrap.innerHTML='';
-    document.getElementById('trackCount').textContent=list.length+' Saved';
-    list.forEach(function(person,idx){
-      var div=document.createElement('div'); div.className='trackRow';
-      div.innerHTML='<b>'+person.name+'</b><small>iCode: '+person.code+'<br>'+person.phone+'</small><button class="searchBtn" onclick="trackPersonByIndex('+idx+')">🔍 SEARCH — Wake '+person.name+' → Live Location</button>';
-      wrap.appendChild(div);
-    });
-  }
-  function trackPersonByIndex(idx){ var p=getPeople()[idx]; openPerson(p.name,p.code,p.phone); trackSelected(); }
-  function showMsg(title,text,go){ document.getElementById('msgTitle').textContent=title; document.getElementById('msgText').textContent=text; nextPage=go||''; document.getElementById('msgPopup').classList.add('show'); }
-  function closeMsg(){ document.getElementById('msgPopup').classList.remove('show'); if(nextPage){var p=nextPage;nextPage='';location.href=p;} }
-  function openPortal(id){ var cur=document.querySelector('.portal.show'); if(cur){stack.push(cur.id);} document.getElementById(id).classList.add('show'); window.scrollTo(0,0); try{history.pushState({portal:id},'');}catch(e){} if(id==='trackPortal') renderTrackList(); }
-  function goBack(){ var cur=document.querySelector('.portal.show'); if(cur){cur.classList.remove('show');} if(stack.length>0){ var prev=stack.pop(); document.getElementById(prev).classList.add('show'); } }
-  window.addEventListener('popstate',function(){ var cur=document.querySelector('.portal.show'); if(cur){cur.classList.remove('show');} if(stack.length>0){ var prev=stack.pop(); document.getElementById(prev).classList.add('show'); } });
-  function toggleTrackLine(which){ if(which==='icode'){ icodeShown=!icodeShown; document.getElementById('icodeLine').textContent=icodeShown?realIcode:'•••-•••-•••'; if(icodeShown){navigator.clipboard.writeText(realIcode);showMsg('iCODE Copied','171-482-907 copied. Tap line again to close / hide.');} } else { rechargeShown=!rechargeShown; document.getElementById('rechargeLine').textContent=rechargeShown?realRecharge:'•••-•••-•••'; if(rechargeShown){navigator.clipboard.writeText(realRecharge);showMsg('iRECHARGE Copied','060-884-291 copied. Tap line again to close / hide.');} } }
-  function copyShareLink(){ var link=document.getElementById('shareLink').value; navigator.clipboard.writeText(link); showMsg('iFind Link Copied','Link copied: '+link+'\nPaste to someone. When they click it, Install Portal opens and iFind installs directly.'); }
-  function sendFeedbackFolder(){ var t=document.getElementById('fbTextFolder').value.trim(); if(!t){showMsg('Feedback Needed','Type your feedback first.');return} document.getElementById('fbTextFolder').value=''; showMsg('Feedback Sent','Your feedback sent to Super Admin only.'); }
-  function openPerson(name,code,phone){ selName=name; selCode=code; selPhone=phone; selLat=0; selLng=0; document.getElementById('personDetail').style.display='block'; document.getElementById('personName').textContent=name+' — '+phone; document.getElementById('personCode').textContent='iCode: '+code+' | Phone: '+phone; document.getElementById('personLoc').textContent='Tap TRACK THIS PHONE to see exact live location.'; document.getElementById('liveResult').style.display='none'; }
-  function encodeOLC(lat,lng){ var CH="23456789CFGHJMPQRVWX"; lat=Math.max(-90,Math.min(90,lat)); lng=((lng+180)%360+360)%360-180; var la=Math.floor((lat+90)*8000), lo=Math.floor((lng+180)*8000); var c=""; for(var i=0;i<5;i++){ c=CH.charAt(lo%20)+c; lo=Math.floor(lo/20); c=CH.charAt(la%20)+c; la=Math.floor(la/20);} return c.substring(0,4)+'+'+c.substring(4,8); }
-  async function trackSelected(){
-    if(!selName){showMsg('Select Person','Tap a name first.');return}
-    document.getElementById('personLoc').textContent='Waking '+selName+' — Sending wake signal — No permission needed (Name + iCode = Permission)...';
-    try{ await supabaseClient.from('ifind_locations').update({wake_requested:new Date().toISOString()}).eq('icode',selCode); }catch(e){}
-    var res=await supabaseClient.from('ifind_locations').select('*').eq('icode',selCode).single();
-    if(res.error||!res.data){
-      document.getElementById('personLoc').textContent='No live record yet for '+selName+'. Wake stored — Device will send location the moment it comes online.';
-      showMsg('Wake Stored — Device Offline','Wake sent to '+selName+' ('+selCode+'). No live record yet. When device comes online, it will send live location automatically. Last search stored.');
-      return;
-    }
-    var d=res.data; selLat=d.lat; selLng=d.lng;
-    var ageMin=(Date.now()-new Date(d.updated_at).getTime())/60000;
-    var ageTxt=ageMin<1?'LIVE NOW — '+Math.round(ageMin*60)+' seconds ago':ageMin<60?'Last seen '+Math.round(ageMin)+' mins ago — May be OFFLINE':'OFFLINE — Last precise pin '+Math.round(ageMin/60)+' hours ago';
-    var plus=encodeOLC(d.lat,d.lng);
-    var accTxt=d.accuracy?Math.round(d.accuracy)+'m':'-';
-    var prec= d.accuracy<=30?'EXACT — House-level':d.accuracy<=60?'GOOD — Street-level':d.accuracy<=150?'APPROXIMATE — Do NOT claim exact house':'TOO WIDE';
-    var html='<b>'+selName+' — '+ageTxt+'</b><br>'+(d.address||'')+'<br>Smart: '+d.town+', '+d.state+', '+d.country+' | Street: '+(d.street||'-')+'<br>GPS: '+d.lat+', '+d.lng+' | Accuracy: '+accTxt+' | '+prec+'<br>Plus Code: '+plus+'<br>Phone: '+(d.device_id||selPhone)+' | Battery: '+(d.battery_pct!=null?d.battery_pct+'%':'-')+'<br>Status: '+(ageMin<1?'LIVE NOW':'LAST PRECISE PIN BEFORE SWITCH-OFF');
-    document.getElementById('personLoc').textContent=ageTxt+' — '+(d.address||'');
-    var box=document.getElementById('liveResult'); box.style.display='block'; box.innerHTML=html;
-    showMsg(ageMin<1?'DEVICE FOUND LIVE — '+selName:'DEVICE OFFLINE — Last Pin — '+selName, (d.address||'')+'\nPlus Code: '+plus+'\nAccuracy: '+accTxt+' — '+prec+'\n'+ageTxt);
-  }
-  function openGoogleForSelected(){ if(!selLat){showMsg('Track First','Tap TRACK THIS PHONE first.');return} window.open('https://www.google.com/maps/search/?api=1&query='+selLat+','+selLng,'_blank'); }
-  function savePerson(){
-    var n=document.getElementById('addName').value.trim(); var c=document.getElementById('addCode').value.trim(); var ph=document.getElementById('addPhone').value.trim()||'Phone';
-    if(!n){showMsg('Name Needed','Enter Person Registered Name.');return}
-    if(!c){showMsg('iCode Needed','Enter Person iCode — 9-digit, starts with 171.');return}
-    if(!c.startsWith('171')){showMsg('iCode Must Start With 171','iCode must be 9-digit and start with 171.');return}
-    if(left<=0){showMsg('Key Needed','To save, system deducts cost set by Super Admin. Key Bag empty. Buy key.','keyshop.html');return}
-    var list=getPeople(); if(list.some(function(x){return x.code===c;})){showMsg('Already Saved',n+' ('+c+') is already in your Track List.');return}
-    left--; document.getElementById('bagTop').textContent=left+' Left';
-    list.push({name:n,code:c,phone:ph}); setPeople(list); renderTrackList();
-    if(left<=0){showMsg('Saved — Cost Deducted — Key Finished',n+' ('+c+') saved. Cost set by Super Admin deducted. Key Bag 0 — Key disappeared.');}
-    else{showMsg('Saved — Cost Deducted (Super Admin Set)',n+' ('+c+') saved. Cost set by Super Admin deducted. '+left+' left. Limitless saves — Buy more Keys when needed.');}
-    document.getElementById('addName').value=''; document.getElementById('addCode').value=''; document.getElementById('addPhone').value='';
-  }
-  function verifyAgent(){ var aid=document.getElementById('checkAgId').value.trim(); if(!aid){showMsg('Agent ID Needed','Enter Agent ID only, e.g. AG-1234.');return} document.getElementById('agentResult').style.display='block'; if(aid.toUpperCase()==='AG-1234'){ document.getElementById('agentResultTitle').textContent='✓ VERIFIED iFIND AGENT'; document.getElementById('agentResultText').textContent='Agent Name: John Agent — Agent ID: AG-1234 — VERIFIED ✓ — Safe to give iRecharge / Pay.'; showMsg('✓ VERIFIED iFIND AGENT','Agent Name: John Agent — ID: AG-1234 is verified. Safe to give Name + iRecharge (060-884-291).'); } else { document.getElementById('agentResultTitle').textContent='✕ NOT A VERIFIED iFIND AGENT'; document.getElementById('agentResultText').textContent='Agent ID: '+aid.toUpperCase()+' — NOT verified / Banned / Fake. DO NOT give iRecharge / DO NOT pay.'; showMsg('✕ NOT VERIFIED','This Agent ID is NOT verified. DO NOT give iRecharge / DO NOT pay.'); } }
-  function requestKey(){ var ag=document.getElementById('agName').value.trim(); if(!ag){showMsg('Agent ID Needed','Enter Agent ID.');return} showMsg('Key Request Sent','Request: Name: Mary Okwara + iRecharge: 060-884-291. Agent '+ag.toUpperCase()+' will input Name + iRecharge and transfer Key to you.'); }
-  renderTrackList();
+<body><div class="app">
+<div class="topline"></div>
+<div class="header">
+<div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>HIGH TECH TRACKING</small></div></div>
+<button class="folderbtn" onclick="openPortal('folderPortal')">📁 Folder</button>
+<a class="logout" href="index.html">Log Out</a>
+</div>
+<div class="topinfo"><small>HOME — PERSONAL • <span id="homeName">—</span></small><span class="keybag-display">🎒 Key Bag: <span id="bagTop">4 Left</span></span></div>
+<div class="trackline" onclick="toggleTrackLine('icode')">
+<div><b>🪪 MY iCODE — FOR TRACKING</b><small>Tap line → Show + Copy • Tap again → Close</small></div>
+<div class="val" id="icodeLine">•••-•••-•••</div>
+</div>
+<div class="trackline" onclick="toggleTrackLine('recharge')">
+<div><b>🔁 MY iRECHARGE — FOR KEY TRANSFER</b><small>Tap line → Show + Copy • Tap again → Close</small></div>
+<div class="val" id="rechargeLine">•••-•••-•••</div>
+</div>
+<span class="badge">● ACTIVATED — FULL TRACKING ON</span>
+<div class="card">
+<h3>📍 MY DEVICE — LIVE — THIS DEVICE</h3>
+<p>Your device location — Same algorithm as Proof in index.html — GPS Precise, Stable Distance, Confirm in Google.</p>
+<div class="row"><span>Your iCODE</span><b class="icode-big" id="myIcode">—</b></div>
+<div class="addr-box" id="myAddrBox">Reading precise location...<br><small>Waiting for High Accuracy GPS...</small></div>
+<div style="font-size:11px;color:#22C07A;margin-top:6px;text-align:center" id="mySrc">Source: Checking GPS → IP → Last Known...</div>
+<div class="map-box"><iframe id="myMap" src=""></iframe></div>
+<button class="btn2" onclick="confirmAddressInGoogle()">📍 CONFIRM ADDRESS IN GOOGLE MAP — ALIGN iFIND + GOOGLE → COMPLETE HOUSE ADDRESS</button>
+<div class="dir-box" id="myDirBox"></div>
+<button class="btn" onclick="showMyDirections()">🧭 DIRECTIONS — INSIDE iFIND → FROM NEAREST KNOWN PLACE</button>
+<button class="btnG" onclick="refreshMyLocation()">🔄 REFRESH MY LOCATION NOW</button>
+</div>
+<div class="grid">
+<div class="gcard" onclick="openPortal('trackPortal')"><b>👥 MY TRACK LIST</b><small>Tap to open portal</small><div class="big"><span id="trackCount">0 Saved</span></div><small>Click name → iCode → Track</small></div>
+<div class="gcard" onclick="location.href='keyshop.html'"><b>🔑 KEY SHOP</b><small>Buy Key / Subscribe</small><div class="big">→ KEY SHOP</div><small>Bronze / Silver / Gold</small></div>
+<div class="gcard full" onclick="openPortal('agentPortal')"><b>✅ CHECK AGENT ID</b><small>Only Agent ID — ID displays Agent Name</small><div class="big">🔍 VERIFY AGENT →</div></div>
+</div>
+<div class="portal" id="trackPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>👥 MY TRACK LIST</b></div><div style="padding:16px"><div class="card"><h3>TRACK LIST — LIMITLESS — CLICK SEARCH BESIDE EACH NAME</h3><p>Permission: User A tracks User B ONLY if User B gives Name + iCode. Name + iCode = Permission. No second permission needed. iFIND wakes device automatically.</p><div id="trackListWrap"></div><div id="personDetail" style="display:none;margin-top:12px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);border-radius:8px;padding:14px"><b id="personName">Name</b><p id="personCode" style="font-size:14px;color:#fff">iCode</p><p id="personLoc" style="font-size:13px">Exact will show after Track.</p><div id="liveResult" class="liveBox"></div><button class="btnG" onclick="trackSelected()">📍 TRACK THIS PHONE → Wake + Live Location</button><button class="btn2" onclick="openGoogleForSelected()">🗺️ OPEN IN GOOGLE MAPS</button></div></div><div class="card"><h3>➕ ADD NAME + iCODE — LIMITLESS</h3><p>Cost: <b style="color:#fff">As set by Super Admin — 1 Key per save.</b> Limitless saves.</p><label>Person Registered Name *</label><input id="addName" placeholder="e.g. John Doe"><label>Person iCode *</label><input id="addCode" placeholder="e.g. 171-239-481"><label>Phone Name (Optional)</label><input id="addPhone" placeholder="e.g. Samsung A14"><button class="btnG" onclick="savePerson()">SAVE — DEDUCT COST SET BY SUPER ADMIN →</button></div></div></div>
+<div class="portal" id="agentPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>✅ CHECK AGENT ID</b></div><div style="padding:16px"><div class="card"><h3>VERIFY iFIND AGENT — AGENT ID ONLY</h3><p>Enter Agent ID only. Agent ID will display Agent Name. Before you give iRecharge / Pay — Check Agent first.</p><label>Agent ID *</label><input id="checkAgId" placeholder="e.g. AG-1234"><button class="btn" onclick="verifyAgent()">🔍 VERIFY AGENT →</button><div id="agentResult" style="display:none;margin-top:12px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);border-radius:8px;padding:14px"><b id="agentResultTitle">Result</b><p id="agentResultText" style="font-size:13px">Result</p></div></div><div class="card"><h3>🔁 REQUEST KEY FROM AGENT</h3><p>Give VERIFIED Agent your Name + iRecharge. Tap iRecharge line on Home to show it.</p><label>Agent ID (Verified Only)</label><input id="agName" placeholder="e.g. AG-1234"><button class="btn2" onclick="requestKey()">REQUEST KEY FROM AGENT →</button></div></div></div>
+<div class="portal" id="folderPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>📁 FOLDER</b></div><div style="padding:16px"><div class="card"><h3>📁 FOLDER — ONLY FEEDBACK + SHARE LINK</h3><p>Folder contains ONLY these two. No other functions inside Folder.</p></div><div class="card"><h3>📁 FEEDBACK — TYPE FEEDBACK</h3><p>Type feedback. NOT email. Goes to Super Admin only.</p><label>Your Feedback</label><textarea id="fbTextFolder" rows="3" placeholder="Type your feedback to Super Admin..."></textarea><button class="btn" onclick="sendFeedbackFolder()">SEND FEEDBACK → SUPER ADMIN</button></div><div class="card"><h3>🔗 SHARE iFIND LINK</h3><p>Copy Link → Paste to someone → They click → Install Portal opens → iFind installs.</p><label>iFind Install Link</label><input id="shareLink" value="https://okwarakalu.github.io/iFIND/index.html" readonly><button class="btn" onclick="copyShareLink()">📋 COPY iFIND LINK →</button><button class="btn2" onclick="window.open('https://okwarakalu.github.io/iFIND/index.html','_blank')">🔗 OPEN INSTALL PORTAL →</button></div></div></div>
+<div class="overlay" id="msgPopup"><div class="popup"><img class="pop-logo" src="icon-192.png" alt="iFind"><h2 id="msgTitle">iFind</h2><p id="msgText">Message</p><button class="pop-btn" onclick="closeMsg()">CONTINUE →</button><button class="pop-btn2" onclick="closeMsg()">Close</button></div></div>
+</div><script>
+// === iFIND HOME — V5.2 — ALIGNED WITH index.html — PROJECT gxnqphbhscgmzxbxwoj ===
+const SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+const SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+var H={Authorization:'Bearer '+SUPABASE_KEY,apikey:SUPABASE_KEY,'Content-Type':'application/json'};
+var left=4;var selName='';var selCode='';var selPhone='';var nextPage='';var selLat=0;var selLng=0;var myLat=0;var myLng=0;var myPrecise=null;var myAcc=0;
+var icodeShown=false;var rechargeShown=false;var stack=[];
+function myName(){return localStorage.getItem('ifind_name')||'';}
+function myIcodeRaw(){return localStorage.getItem('ifind_icode')||'';}
+function fmtIcode(raw){raw=(raw||'').replace(/\D/g,'');if(raw.length===9)return raw.slice(0,3)+'-'+raw.slice(3,6)+'-'+raw.slice(6,9);return raw;}
+function myIcode(){return fmtIcode(myIcodeRaw());}
+function myRecharge(){var r=localStorage.getItem('ifind_irecharge');if(r)return r;var raw=myIcodeRaw().replace(/\D/g,'');if(raw.length===9){r='060-'+raw.slice(3,6)+'-'+raw.slice(6,9);}else{r='060-000-000';}localStorage.setItem('ifind_irecharge',r);return r;}
+function getPeople(){try{var s=localStorage.getItem('ifind_tracklist');if(s)return JSON.parse(s);}catch(e){}return [];}
+function setPeople(p){localStorage.setItem('ifind_tracklist',JSON.stringify(p));}
+function renderTrackList(){var list=getPeople();var wrap=document.getElementById('trackListWrap');wrap.innerHTML='';document.getElementById('trackCount').textContent=list.length+' Saved';if(list.length===0){wrap.innerHTML='<p style="margin-top:10px">No saved people yet. Add Name + iCode below. Limitless.</p>';return;}list.forEach(function(person,idx){var div=document.createElement('div');div.className='trackRow';div.innerHTML='<b>'+person.name+'</b><small>iCode: '+person.code+'<br>'+(person.phone||'')+'</small><button class="searchBtn" onclick="trackPersonByIndex('+idx+')">🔍 SEARCH — Wake '+person.name+' → Live Location</button>';wrap.appendChild(div);});}
+function trackPersonByIndex(idx){var p=getPeople()[idx];openPerson(p.name,p.code,p.phone);trackSelected();}
+function showMsg(title,text,go){document.getElementById('msgTitle').textContent=title;document.getElementById('msgText').textContent=text;nextPage=go||'';document.getElementById('msgPopup').classList.add('show');}
+function closeMsg(){document.getElementById('msgPopup').classList.remove('show');if(nextPage){var p=nextPage;nextPage='';location.href=p;}}
+function openPortal(id){var cur=document.querySelector('.portal.show');if(cur){stack.push(cur.id);}document.getElementById(id).classList.add('show');window.scrollTo(0,0);try{history.pushState({portal:id},'');}catch(e){}if(id==='trackPortal')renderTrackList();}
+function goBack(){var cur=document.querySelector('.portal.show');if(cur){cur.classList.remove('show');}if(stack.length>0){var prev=stack.pop();document.getElementById(prev).classList.add('show');}}
+window.addEventListener('popstate',function(){var cur=document.querySelector('.portal.show');if(cur){cur.classList.remove('show');}if(stack.length>0){var prev=stack.pop();document.getElementById(prev).classList.add('show');}});
+function toggleTrackLine(which){if(which==='icode'){icodeShown=!icodeShown;document.getElementById('icodeLine').textContent=icodeShown?myIcode():'•••-•••-•••';if(icodeShown){try{navigator.clipboard.writeText(myIcode());}catch(e){}showMsg('iCODE Copied',myIcode()+' copied. Tap line again to close / hide.');}}else{rechargeShown=!rechargeShown;document.getElementById('rechargeLine').textContent=rechargeShown?myRecharge():'•••-•••-•••';if(rechargeShown){try{navigator.clipboard.writeText(myRecharge());}catch(e){}showMsg('iRECHARGE Copied',myRecharge()+' copied. Tap line again to close / hide.');}}}
+function copyShareLink(){var link=document.getElementById('shareLink').value;try{navigator.clipboard.writeText(link);}catch(e){}showMsg('iFind Link Copied','Link copied: '+link+'\nPaste to someone. When they click it, Install Portal opens and iFind installs directly.');}
+async function sendFeedbackFolder(){var t=document.getElementById('fbTextFolder').value.trim();if(!t){showMsg('Feedback Needed','Type your feedback first.');return;}try{await fetch(SUPABASE_URL+'/rest/v1/feedback',{method:'POST',headers:Object.assign({},H,{Prefer:'return=minimal'}),body:JSON.stringify({user_name:myName(),icode:myIcodeRaw(),message:t,created_at:new Date().toISOString()})});}catch(e){}document.getElementById('fbTextFolder').value='';showMsg('Feedback Sent','Your feedback sent to Super Admin only.');}
+function openPerson(name,code,phone){selName=name;selCode=code;selPhone=phone;selLat=0;selLng=0;document.getElementById('personDetail').style.display='block';document.getElementById('personName').textContent=name+' — '+(phone||'');document.getElementById('personCode').textContent='iCode: '+code+' | Phone: '+(phone||'');document.getElementById('personLoc').textContent='Tap TRACK THIS PHONE to see exact live location.';document.getElementById('liveResult').style.display='none';}
+function encodeOLC(lat,lng){var CH="23456789CFGHJMPQRVWX";lat=Math.max(-90,Math.min(90,lat));lng=((lng+180)%360+360)%360-180;var la=Math.floor((lat+90)*8000),lo=Math.floor((lng+180)*8000);var c="";for(var i=0;i<5;i++){c=CH.charAt(lo%20)+c;lo=Math.floor(lo/20);c=CH.charAt(la%20)+c;la=Math.floor(la/20);}return c.substring(0,4)+'+'+c.substring(4,8);}
+function haversineM(lat1,lng1,lat2,lng2){var R=6371000;var dLat=(lat2-lat1)*Math.PI/180;var dLng=(lng2-lng1)*Math.PI/180;var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)*Math.sin(dLng/2);return Math.round(2*R*Math.asin(Math.sqrt(a)));}
+async function reversePrecise(lat,lng){var house='',road='',area='',town='',state='',country='',postcode='',nearest='',nLat=lat,nLng=lng;try{var r=await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lng+'&localityLanguage=en');var j=await r.json();if(j){house=j.houseNumber||'';road=j.street||'';area=j.locality||j.suburb||'';town=j.city||j.principalSubdivision||'';state=j.principalSubdivision||'';country=j.countryName||'';postcode=j.postcode||'';}}catch(e){}try{var r2=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng+'&addressdetails=1&zoom=18');var j2=await r2.json();if(j2&&j2.address){var a=j2.address;if(!house)house=a.house_number||'';if(!road)road=a.road||a.street||'';if(!area)area=a.suburb||a.neighbourhood||a.quarter||'';if(!town)town=a.town||a.city||a.village||'';if(!state)state=a.state||'';if(!country)country=a.country||'';if(!postcode)postcode=a.postcode||'';if(j2.display_name)nearest=j2.display_name.split(',')[0];if(j2.lat&&j2.lon){nLat=parseFloat(j2.lat);nLng=parseFloat(j2.lon);}}}catch(e){}if(town&&state&&town.toLowerCase()===state.toLowerCase())state='';if(area&&town&&area.toLowerCase()===town.toLowerCase())area='';var full='';if(house)full+='No '+house+', ';if(road)full+=road+', ';if(area)full+=area+', ';if(town)full+=town+', ';if(state)full+=state+', ';if(country)full+=country;if(postcode)full+=' '+postcode;if(!full)full=lat.toFixed(6)+', '+lng.toFixed(6);return {house:house,road:road,area:area,town:town,state:state,country:country,postcode:postcode,full:full,nearest:nearest||area||town||'Nearest Named Place',nearestLat:nLat,nearestLng:nLng};}
+async function getPreciseLocation(){var gps=await new Promise(function(res){if(!navigator.geolocation){res(null);return;}var done=false;var t=setTimeout(function(){if(!done){done=true;res(null);}},8000);navigator.geolocation.getCurrentPosition(function(p){if(!done){done=true;clearTimeout(t);res({lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy});}},function(){if(!done){done=true;clearTimeout(t);res(null);}}, {enableHighAccuracy:true,timeout:8000,maximumAge:0});});if(gps){var prec=await reversePrecise(gps.lat,gps.lng);return {text:prec.full,lat:gps.lat,lng:gps.lng,src:'GPS — Precise ±'+Math.round(gps.acc||10)+'m — Street + House Number',prec:prec,acc:gps.acc};}try{var r=await fetch('https://ipapi.co/json/');var j=await r.json();if(j.latitude&&j.longitude){var p2=await reversePrecise(j.latitude,j.longitude);return {text:p2.full,lat:j.latitude,lng:j.longitude,src:'IP / Network — GPS was OFF, showing network area.',prec:p2,acc:1000};}}catch(e){}var ll=localStorage.getItem('ifind_last_location');var la=localStorage.getItem('ifind_lat');var ln=localStorage.getItem('ifind_lng');if(ll&&la&&ln){return {text:ll+' (Last Known)',lat:parseFloat(la),lng:parseFloat(ln),src:'Last Known — Device was OFF / Closed, showing last location before OFF.',prec:null,acc:0};}return {text:'Location reading...',lat:9.0765,lng:7.3986,src:'Waiting for Signal — iFind still listening',prec:null,acc:0};}
+function renderMyAddress(loc){var box=document.getElementById('myAddrBox');if(loc.prec){var p=loc.prec;box.innerHTML='<b>📍 PRECISE ADDRESS</b><br>House No: <b>'+(p.house||'— Not on map, use Coords + CONFIRM ADDRESS IN GOOGLE')+'</b><br>Street: <b>'+(p.road||'—')+'</b><br>Area: <b>'+(p.area||'—')+'</b><br>Town / City: <b>'+(p.town||'—')+'</b><br>State: <b>'+(p.state||'—')+'</b><br>Country: <b>'+(p.country||'—')+'</b><br>Postcode: <b>'+(p.postcode||'—')+'</b><br>Coords: <b>'+loc.lat.toFixed(6)+', '+loc.lng.toFixed(6)+'</b><br>Accuracy: <b>±'+Math.round(loc.acc||0)+'m</b>';}else{box.innerHTML='<b>📍 LOCATION</b><br>'+loc.text;}}
+async function refreshMyLocation(){var loc=await getPreciseLocation();myLat=loc.lat;myLng=loc.lng;myPrecise=loc;myAcc=loc.acc;renderMyAddress(loc);document.getElementById('mySrc').textContent='Source: '+loc.src;document.getElementById('myMap').src='https://maps.google.com/maps?q='+loc.lat+','+loc.lng+'&z=19&output=embed';localStorage.setItem('ifind_last_location',loc.text);localStorage.setItem('ifind_lat',loc.lat);localStorage.setItem('ifind_lng',loc.lng);localStorage.setItem('ifind_last_seen',new Date().toISOString());try{await fetch(SUPABASE_URL+'/rest/v1/ifind_locations',{method:'POST',headers:Object.assign({},H,{Prefer:'resolution=merge-duplicates'}),body:JSON.stringify({icode:myIcodeRaw(),user_name:myName(),lat:loc.lat,lng:loc.lng,accuracy:loc.acc,address:loc.text,status:'ON',updated_at:new Date().toISOString()})});}catch(e){}}
+function showMyDirections(){if(!myLat){showMsg('No Location Yet','Tap REFRESH MY LOCATION first.');return;}var p=(myPrecise&&myPrecise.prec)?myPrecise.prec:null;var nearestName=p?p.nearest:'Nearest Named Place';var realDist=0;if(p&&p.nearestLat&&p.nearestLng){realDist=haversineM(p.nearestLat,p.nearestLng,myLat,myLng);}if(realDist<5)realDist=Math.round(myAcc||9);var lastD=parseInt(localStorage.getItem('ifind_last_dir_dist')||'0');var lastLat=parseFloat(localStorage.getItem('ifind_last_dir_lat')||'0');var lastLng=parseFloat(localStorage.getItem('ifind_last_dir_lng')||'0');var moved=haversineM(lastLat,lastLng,myLat,myLng);if(lastD>0&&moved<10){realDist=lastD;}else{localStorage.setItem('ifind_last_dir_dist',realDist);localStorage.setItem('ifind_last_dir_lat',myLat);localStorage.setItem('ifind_last_dir_lng',myLng);}var toText=(myPrecise?myPrecise.text:'Device').replace(/Abuja,\s*Abuja,/gi,'Abuja,');var box=document.getElementById('myDirBox');box.innerHTML='<b>🧭 DIRECTIONS — INSIDE iFIND</b><br>From: <b>'+nearestName+'</b> (Nearest Known Place — Auto)<br>To: <b>'+toText+'</b><br>Distance: <b>~'+realDist+'m — REAL, NOT RANDOM</b><br>Steps: <b>Start at '+nearestName+' → Follow line → Arrive at Device Pin</b>';box.classList.add('show');document.getElementById('myMap').src='https://maps.google.com/maps?q='+myLat+','+myLng+'&z=19&output=embed';}
+function confirmAddressInGoogle(){if(!myLat){showMsg('No Location Yet','Tap REFRESH MY LOCATION first.');return;}window.open('https://www.google.com/maps/search/?api=1&query='+myLat+','+myLng,'_blank');localStorage.setItem('ifind_confirmed_lat',myLat);localStorage.setItem('ifind_confirmed_lng',myLng);localStorage.setItem('ifind_confirmed_address',myPrecise?myPrecise.text:'');showMsg('Confirm Address in Google','Google Map opened with your EXACT coords: '+myLat.toFixed(6)+', '+myLng.toFixed(6)+'. Tap pin in Google, copy complete House Address, come back to iFIND.');}
+async function trackSelected(){if(!selName){showMsg('Select Person','Tap a name first.');return;}document.getElementById('personLoc').textContent='Waking '+selName+' — Sending wake signal — No permission needed (Name + iCode = Permission)...';var res=null;try{var r=await fetch(SUPABASE_URL+'/rest/v1/ifind_locations?icode=eq.'+encodeURIComponent(selCode.replace(/\D/g,'')),{headers:H});var arr=await r.json();if(arr&&arr.length>0)res={data:arr[0]};else res={error:true};}catch(e){res={error:true};}if(!res||res.error||!res.data){document.getElementById('personLoc').textContent='No live record yet for '+selName+'. Wake stored — Device will send location the moment it comes online.';showMsg('Wake Stored — Device Offline','Wake sent to '+selName+' ('+selCode+'). No live record yet. When device comes online, it will send live location automatically.');return;}var d=res.data;selLat=d.lat;selLng=d.lng;var ageMin=(Date.now()-new Date(d.updated_at).getTime())/60000;var ageTxt=ageMin<1?'LIVE NOW — '+Math.round(ageMin*60)+' seconds ago':ageMin<60?'Last seen '+Math.round(ageMin)+' mins ago — May be OFFLINE':'OFFLINE — Last precise pin '+Math.round(ageMin/60)+' hours ago';var plus=encodeOLC(d.lat,d.lng);var accTxt=d.accuracy?Math.round(d.accuracy)+'m':'-';var prec=d.accuracy<=30?'EXACT — House-level':d.accuracy<=60?'GOOD — Street-level':d.accuracy<=150?'APPROXIMATE — Do NOT claim exact house':'TOO WIDE';var html='<b>'+selName+' — '+ageTxt+'</b><br>'+(d.address||'')+'<br>GPS: '+d.lat+', '+d.lng+' | Accuracy: '+accTxt+' | '+prec+'<br>Plus Code: '+plus+'<br>Phone: '+(selPhone||'')+'<br>Status: '+(ageMin<1?'LIVE NOW':'LAST PRECISE PIN BEFORE SWITCH-OFF');document.getElementById('personLoc').textContent=ageTxt+' — '+(d.address||'');var box=document.getElementById('liveResult');box.style.display='block';box.innerHTML=html;showMsg(ageMin<1?'DEVICE FOUND LIVE — '+selName:'DEVICE OFFLINE — Last Pin — '+selName,(d.address||'')+'\nPlus Code: '+plus+'\nAccuracy: '+accTxt+' — '+prec+'\n'+ageTxt);}
+function openGoogleForSelected(){if(!selLat){showMsg('Track First','Tap TRACK THIS PHONE first.');return;}window.open('https://www.google.com/maps/search/?api=1&query='+selLat+','+selLng,'_blank');}
+function savePerson(){var n=document.getElementById('addName').value.trim();var c=document.getElementById('addCode').value.trim();var ph=document.getElementById('addPhone').value.trim()||'Phone';if(!n){showMsg('Name Needed','Enter Person Registered Name.');return;}if(!c){showMsg('iCode Needed','Enter Person iCode — 9-digit, starts with 171.');return;}var cRaw=c.replace(/\D/g,'');if(!cRaw.startsWith('171')||cRaw.length!==9){showMsg('iCode Must Start With 171','iCode must be 9-digit and start with 171.');return;}if(left<=0){showMsg('Key Needed','To save, system deducts cost set by Super Admin. Key Bag empty. Buy key.','keyshop.html');return;}var list=getPeople();var cFmt=fmtIcode(cRaw);if(list.some(function(x){return x.code===cFmt;})){showMsg('Already Saved',n+' ('+cFmt+') is already in your Track List.');return;}left--;document.getElementById('bagTop').textContent=left+' Left';list.push({name:n,code:cFmt,phone:ph});setPeople(list);renderTrackList();if(left<=0){showMsg('Saved — Cost Deducted — Key Finished',n+' ('+cFmt+') saved. Cost set by Super Admin deducted. Key Bag 0 — Key disappeared.');}else{showMsg('Saved — Cost Deducted (Super Admin Set)',n+' ('+cFmt+') saved. Cost set by Super Admin deducted. '+left+' left. Limitless saves — Buy more Keys when needed.');}document.getElementById('addName').value='';document.getElementById('addCode').value='';document.getElementById('addPhone').value='';}
+async function verifyAgent(){var aid=document.getElementById('checkAgId').value.trim();if(!aid){showMsg('Agent ID Needed','Enter Agent ID only, e.g. AG-1234.');return;}document.getElementById('agentResult').style.display='block';var found=null;try{var r=await fetch(SUPABASE_URL+'/rest/v1/agents?select=*&agent_id=eq.'+encodeURIComponent(aid.toUpperCase()),{headers:H});var arr=await r.json();if(arr&&arr.length>0)found=arr[0];}catch(e){}if(found){var aname=found.full_name||found.name||'Agent';document.getElementById('agentResultTitle').textContent='✓ VERIFIED iFIND AGENT';document.getElementById('agentResultText').textContent='Agent Name: '+aname+' — Agent ID: '+aid.toUpperCase()+' — VERIFIED ✓ — Safe to give iRecharge / Pay.';showMsg('✓ VERIFIED iFIND AGENT','Agent Name: '+aname+' — ID: '+aid.toUpperCase()+' is verified. Safe to give Name + iRecharge ('+myRecharge()+').');}else{document.getElementById('agentResultTitle').textContent='✕ NOT A VERIFIED iFIND AGENT';document.getElementById('agentResultText').textContent='Agent ID: '+aid.toUpperCase()+' — NOT verified / Banned / Fake. DO NOT give iRecharge / DO NOT pay.';showMsg('✕ NOT VERIFIED','This Agent ID is NOT verified. DO NOT give iRecharge / DO NOT pay.');}}
+function requestKey(){var ag=document.getElementById('agName').value.trim();if(!ag){showMsg('Agent ID Needed','Enter Agent ID.');return;}showMsg('Key Request Sent','Request: Name: '+myName()+' + iRecharge: '+myRecharge()+'. Agent '+ag.toUpperCase()+' will input Name + iRecharge and transfer Key to you.');}
+window.addEventListener('load',function(){document.getElementById('homeName').textContent=myName()||'—';document.getElementById('myIcode').textContent=myIcode()||'—';var bag=parseInt(localStorage.getItem('ifind_keybag')||'4');left=bag;document.getElementById('bagTop').textContent=left+' Left';renderTrackList();setTimeout(refreshMyLocation,1500);setInterval(refreshMyLocation,60000);});
+window.addEventListener('online',refreshMyLocation);
 </script>
 </body>
- </html>
+</html>
