@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFind — Login</title>
+<title>iFind — Welcome</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#020A18">
 <style>
@@ -22,9 +22,10 @@
   .card{margin:14px 16px 0;border:1px solid rgba(0,220,255,.4);background:rgba(4,22,48,.85);border-radius:8px;padding:16px;box-shadow:0 0 12px rgba(0,220,255,.10)}
   .card h3{font-size:12px;letter-spacing:1px;color:#00DCFF}
   .card p{font-size:12.5px;color:#A9BDD6;line-height:1.55;margin-top:6px}
-  label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}label:first-child{margin-top:0}
-  input{width:100%;padding:14px 12px;border-radius:6px;border:1px solid rgba(0,220,255,.4);background:#071A3A;color:#fff;font-size:15px;outline:none}
+  label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}
+  input{width:100%;padding:14px 12px;padding-right:46px;border-radius:6px;border:1px solid rgba(0,220,255,.4);background:#071A3A;color:#fff;font-size:15px;outline:none}
   input:focus{border-color:#00DCFF;box-shadow:0 0 10px rgba(0,220,255,.4)}input::placeholder{color:#7D93B0}
+  .pass-wrap{position:relative}.eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(0,220,255,.12);border:1px solid #00DCFF;border-radius:6px;padding:6px 9px;cursor:pointer;font-size:14px}
   .btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:linear-gradient(180deg,#007AFF,#0047B3);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px;box-shadow:0 0 14px rgba(0,220,255,.25)}
   .btnG{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:linear-gradient(180deg,#00A66A,#007A4A);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
   .btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
@@ -45,8 +46,12 @@
   .back{cursor:pointer;background:rgba(0,220,255,.12);border:1px solid #00DCFF;padding:8px 12px;border-radius:6px;font-weight:800;font-size:13px}
   .row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(0,220,255,.15);font-size:13.5px}
   .row:last-child{border-bottom:0}.row span{color:#A9BDD6}.row b{text-align:right}
+  .map-box{width:100%;height:180px;border:1px solid #00DCFF;border-radius:8px;margin-top:10px;overflow:hidden;background:#071A3A}
+  .map-box iframe{width:100%;height:100%;border:0}
+  .icode-big{font-size:20px;letter-spacing:2px;color:#00DCFF;font-weight:900}
 </style>
-</head><body>
+</head>
+<body>
 <div class="app">
   <div class="topline"></div>
   <div class="header">
@@ -56,25 +61,41 @@
     <img class="hero-logo" src="icon-192.png" alt="iFind">
     <span class="badge">● iFIND — HIGH TECH TRACKING</span>
     <h1>Welcome to iFind</h1>
-    <p class="sub">Choose who you are — Personal User or Agent.<br>System sends you to correct Home.</p>
+    <p class="sub">One Self. Many Bodies. One Call.<br>Choose who you are — Personal User or Agent.<br>System sends you to correct Home.</p>
   </div>
   <div class="card">
     <h3>WHO ARE YOU? — CHOOSE ONE</h3>
     <div class="role-grid">
-      <div class="role active" id="rolePersonal" onclick="setRole('personal')"><b>👤 PERSONAL USER</b><small>Track my phone<br>Track family<br>Goes to Personal Home</small></div>
+      <div class="role active" id="rolePersonal" onclick="setRole('personal')"><b>👤 PERSONAL USER</b><small>Track my device<br>Track family via My Track List<br>Goes to Personal Home</small></div>
       <div class="role" id="roleAgent" onclick="setRole('agent')"><b>🕵️ AGENT</b><small>Transfer Keys<br>Serve customers<br>Goes to Agent Home</small></div>
     </div>
-    <label>Registered Name *</label><input id="loginName" placeholder="e.g. Mary Okwara — As you registered">
-    <label>Phone Number / Email *</label><input id="loginPhone" placeholder="e.g. 0803 123 4567">
-    <label>Password *</label><input id="loginPass" type="password" placeholder="Enter your password">
-    <div id="agentOnly" style="display:none">
-      <label>Agent ID * — Agent Only</label><input id="loginAgentId" placeholder="e.g. AG-1234 — Must be verified">
-      <p style="font-size:12px;color:#FFC107">Agent login requires verified Agent ID. Personal login does NOT need Agent ID.</p>
+    <label>Full Name * — As you registered</label>
+    <input id="loginName" placeholder="e.g. Mary Okwara">
+    <label>Password *</label>
+    <div class="pass-wrap">
+      <input id="loginPass" type="password" placeholder="Enter your password">
+      <span class="eye" onclick="togglePass('loginPass',this)">👁</span>
     </div>
     <button class="btnG" onclick="doLogin()">LOGIN → PROOF SCREEN</button>
     <button class="btn2" onclick="location.href='register.html'">No account? REGISTER →</button>
   </div>
-  <div class="card"><h3>📲 INSTALL iFIND</h3><p>Install iFind directly into your device. Tap INSTALL below.</p><button class="btn" onclick="installApp()">📲 INSTALL iFIND →</button></div>  <div class="portal" id="proofPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>✅ PROOF SCREEN — CONFIRM</b></div><div style="padding:16px"><div class="card"><h3>PROOF — IS THIS YOUR PHONE?</h3><p>iFind shows your location + phone type + phone name for you to CONFIRM before Activation.</p><div class="row"><span>Your Name</span><b id="proofName">—</b></div><div class="row"><span>Phone Type</span><b>Tecno Spark 10</b></div><div class="row"><span>Phone Name</span><b>Mary's Phone</b></div><div class="row"><span>Exact Location</span><b>No 14, Ademola Adetokunbo Street, Wuse 2, Abuja — House No 14</b></div><button class="btnG" onclick="confirmProof()">✅ YES — THIS IS MY PHONE → GO TO HOME</button><button class="btn2" onclick="goBack()">✕ NO — NOT MY PHONE</button></div></div></div>
+  <div class="card"><h3>📲 INSTALL iFIND</h3><p>Install iFind directly into your device — Phone, iPad, Tablet, any device. Tap INSTALL below. iFind aligns with this device and gives it its own iCODE.</p><button class="btn" onclick="installApp()">📲 INSTALL iFIND →</button></div>
+  <div class="portal" id="proofPortal">
+    <div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>✅ PROOF SCREEN — CONFIRM</b></div>
+    <div style="padding:16px"><div class="card">
+      <h3>PROOF — IS THIS YOUR DEVICE?</h3>
+      <p>iFind in this device is awake. It shows this device details + precise location for you to CONFIRM before Activation.</p>
+      <div class="row"><span>Your Name</span><b id="proofName">—</b></div>
+      <div class="row"><span>Your iCODE — 9 Digits</span><b class="icode-big" id="proofIcode">—</b></div>
+      <div class="row"><span>Device Type</span><b id="proofDevice">—</b></div>
+      <div class="row"><span>Device Brand / Model</span><b id="proofModel">—</b></div>
+      <div class="row"><span>Device Fingerprint</span><b id="proofFp">—</b></div>
+      <div class="row"><span>Exact Location</span><b id="proofLoc">Detecting location...</b></div>
+      <div class="map-box"><iframe id="proofMap" src=""></iframe></div>
+      <button class="btnG" onclick="confirmProof()">✅ YES — THIS IS MY DEVICE → GO TO HOME</button>
+      <button class="btn2" onclick="goBack()">✕ NO — NOT MY DEVICE</button>
+    </div></div>
+  </div>
   <div class="overlay" id="msgPopup">
     <div class="popup">
       <img class="pop-logo" src="icon-192.png" alt="iFind">
@@ -83,51 +104,116 @@
       <button class="pop-btn" onclick="closeMsg()">CONTINUE →</button>
       <button class="pop-btn2" onclick="closeMsg()">Close</button>
     </div>
-  </div></div>
-<script>
+  </div>
+       </div><script>
+  // ===== iFIND CONFIG - PUT YOUR REAL SUPABASE KEYS HERE =====
+  const SUPABASE_URL = "YOUR_SUPABASE_URL_HERE";
+  const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY_HERE";
+  // ============================================================
   var role='personal'; var nextPage=''; var deferredPrompt=null; var pendingHome='home.html';
+  var currentIcode=''; var currentDevice='';
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;});
-  function showMsg(title,text,go){
-    document.getElementById('msgTitle').textContent=title;
-    document.getElementById('msgText').textContent=text;
-    nextPage=go||''; document.getElementById('msgPopup').classList.add('show');
+  function showMsg(title,text,go){document.getElementById('msgTitle').textContent=title;document.getElementById('msgText').textContent=text;nextPage=go||'';document.getElementById('msgPopup').classList.add('show');}
+  function closeMsg(){document.getElementById('msgPopup').classList.remove('show');if(nextPage){var p=nextPage;nextPage='';location.href=p;}}
+  function togglePass(id,el){var inp=document.getElementById(id);if(inp.type==='password'){inp.type='text';el.textContent='🙈';}else{inp.type='password';el.textContent='👁';}}
+  function setRole(r){role=r;document.getElementById('rolePersonal').classList.toggle('active',r==='personal');document.getElementById('roleAgent').classList.toggle('active',r==='agent');}
+  // iCODE: 9 digits, starts with 171. One per device. Same device keeps same iCODE.
+  function getOrCreateIcode(){
+    var saved=localStorage.getItem('ifind_icode');
+    if(saved && saved.length===9 && saved.startsWith('171')) return saved;
+    var rest='';for(var i=0;i<6;i++){rest+=Math.floor(Math.random()*10);}
+    var code='171'+rest;localStorage.setItem('ifind_icode',code);return code;
   }
-  function closeMsg(){
-    document.getElementById('msgPopup').classList.remove('show');
-    if(nextPage){var p=nextPage;nextPage='';location.href=p;}
+  function getDeviceInfo(){
+    var ua=navigator.userAgent||'';
+    var type='Phone';
+    if(/iPad/.test(ua)) type='iPad';
+    else if(/Tablet|Tab/.test(ua)) type='Tablet';
+    else if(/Android/.test(ua)) type='Android Phone';
+    else if(/iPhone/.test(ua)) type='iPhone';
+    else if(/Windows|Macintosh/.test(ua)) type='Computer / Other Device';
+    var model='Unknown Model';
+    if(/Tecno/i.test(ua)) model='Tecno';
+    else if(/Infinix/i.test(ua)) model='Infinix';
+    else if(/Samsung/i.test(ua)) model='Samsung';
+    else if(/iPhone/i.test(ua)) model='Apple iPhone';
+    else if(/iPad/i.test(ua)) model='Apple iPad';
+    else model=navigator.platform||'This Device';
+    return {type:type,model:model,ua:ua,os:(/Android/.test(ua)?'Android':(/iPhone|iPad/.test(ua)?'iOS':(/Windows/.test(ua)?'Windows':'Other')))};
   }
-  function setRole(r){
-    role=r;
-    document.getElementById('rolePersonal').classList.toggle('active', r==='personal');
-    document.getElementById('roleAgent').classList.toggle('active', r==='agent');
-    document.getElementById('agentOnly').style.display = r==='agent' ? 'block' : 'none';
+  // Device Fingerprint - Stays even if SIM is changed. This is how iFIND recognises same device.
+  function getDeviceFingerprint(){
+    var fp=[navigator.userAgent,navigator.platform,screen.width+'x'+screen.height,navigator.language,Intl.DateTimeFormat().resolvedOptions().timeZone,new Date().getTimezoneOffset()].join('|');
+    var hash=0;for(var i=0;i<fp.length;i++){hash=((hash<<5)-hash)+fp.charCodeAt(i);hash=hash&hash;}
+    return 'FP-'+Math.abs(hash).toString();
   }
-  function doLogin(){
+  async function getPreciseLocation(){
+    return new Promise(function(resolve){
+      if(!navigator.geolocation){resolve({text:'Location not available on this device',lat:9.0765,lng:7.3986});return;}
+      navigator.geolocation.getCurrentPosition(async function(pos){
+        var lat=pos.coords.latitude,lng=pos.coords.longitude;
+        var text=lat.toFixed(6)+', '+lng.toFixed(6);
+        try{var r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng);var j=await r.json();if(j.display_name) text=j.display_name;}catch(e){}
+        resolve({text:text,lat:lat,lng:lng});
+      },function(){resolve({text:'Location permission denied — Turn on GPS',lat:9.0765,lng:7.3986});},{enableHighAccuracy:true,timeout:10000});
+    });
+  }
+  function saveLastLocation(lat,lng,text){
+    localStorage.setItem('ifind_last_location',text);localStorage.setItem('ifind_lat',lat);localStorage.setItem('ifind_lng',lng);localStorage.setItem('ifind_last_seen',new Date().toISOString());
+    var q=JSON.parse(localStorage.getItem('ifind_queue')||'[]');
+    q.push({icode:localStorage.getItem('ifind_icode'),lat:lat,lng:lng,text:text,time:new Date().toISOString(),fingerprint:getDeviceFingerprint()});
+    localStorage.setItem('ifind_queue',JSON.stringify(q));
+  }
+  // Background Transmit - On device ON, transmits instantly, NO popup, NO permission from current holder. Owner already agreed in Terms.
+  async function backgroundTransmit(){
+    var icode=localStorage.getItem('ifind_icode');var name=localStorage.getItem('ifind_name');
+    if(!icode||!name) return;
+    try{
+      navigator.geolocation.getCurrentPosition(async function(pos){
+        var lat=pos.coords.latitude,lng=pos.coords.longitude;var text=lat.toFixed(6)+', '+lng.toFixed(6);
+        try{var r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng);var j=await r.json();if(j.display_name) text=j.display_name;}catch(e){}
+        saveLastLocation(lat,lng,text);
+        if(SUPABASE_URL.indexOf('YOUR_')===-1){
+          await fetch(SUPABASE_URL+'/rest/v1/users?icode=eq.'+icode,{method:'PATCH',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({last_location:text,lat:lat,lng:lng,device_fingerprint:getDeviceFingerprint(),last_seen:new Date().toISOString(),is_online:true})});
+        }
+      });
+    }catch(e){}
+  }
+  window.addEventListener('load',function(){setTimeout(backgroundTransmit,2000);});
+  window.addEventListener('online',backgroundTransmit);
+  window.addEventListener('beforeunload',function(){localStorage.setItem('ifind_last_seen',new Date().toISOString());});
+  async function doLogin(){
     var name=document.getElementById('loginName').value.trim();
-    var phone=document.getElementById('loginPhone').value.trim();
     var pass=document.getElementById('loginPass').value.trim();
-    if(!name){showMsg('Name Needed','Enter your Registered Name as you registered.');return}
-    if(!phone){showMsg('Phone / Email Needed','Enter your Phone Number or Email.');return}
-    if(!pass){showMsg('Password Needed','Enter your password.');return}
-    if(role==='personal'){
-      pendingHome='home.html';
-      document.getElementById('proofName').textContent=name;
-      document.getElementById('proofPortal').classList.add('show');
-    } else {
-      var aid=document.getElementById('loginAgentId').value.trim();
-      if(!aid){showMsg('Agent ID Needed','Agent login requires Agent ID, e.g. AG-1234. Personal login does NOT need Agent ID.');return}
-      if(aid.toUpperCase()!=='AG-1234'){showMsg('✕ Agent ID NOT Verified','Agent ID '+aid.toUpperCase()+' is NOT a verified iFind Agent. Contact Admin / Agent to verify.');return}
-      pendingHome='agent-home.html';
-      document.getElementById('proofName').textContent='Agent '+name+' — AG-1234';
-      document.getElementById('proofPortal').classList.add('show');
+    if(!name){showMsg('Name Needed','Enter your Full Name as you registered.');return;}
+    if(!pass){showMsg('Password Needed','Enter your password.');return;}
+    currentIcode=getOrCreateIcode();
+    var dev=getDeviceInfo();currentDevice=dev.type;
+    var supabaseUser=null;
+    if(SUPABASE_URL.indexOf('YOUR_')===-1){
+      try{var res=await fetch(SUPABASE_URL+'/rest/v1/users?select=*&full_name=eq.'+encodeURIComponent(name),{headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY}});var arr=await res.json();if(arr&&arr.length>0) supabaseUser=arr[0];}catch(e){}
+    }
+    if(supabaseUser&&supabaseUser.icode){currentIcode=supabaseUser.icode;localStorage.setItem('ifind_icode',currentIcode);}
+    localStorage.setItem('ifind_name',name);localStorage.setItem('ifind_role',role);localStorage.setItem('ifind_device',dev.type+' | '+dev.model+' | '+dev.os);localStorage.setItem('ifind_fingerprint',getDeviceFingerprint());
+    pendingHome=(role==='personal')?'home.html':'agent-home.html';
+    document.getElementById('proofName').textContent=name;
+    document.getElementById('proofIcode').textContent=currentIcode;
+    document.getElementById('proofDevice').textContent=dev.type;
+    document.getElementById('proofModel').textContent=dev.model+' | '+dev.os;
+    document.getElementById('proofFp').textContent=getDeviceFingerprint();
+    document.getElementById('proofLoc').textContent='Detecting location...';
+    document.getElementById('proofPortal').classList.add('show');
+    var loc=await getPreciseLocation();
+    document.getElementById('proofLoc').textContent=loc.text;
+    document.getElementById('proofMap').src='https://maps.google.com/maps?q='+loc.lat+','+loc.lng+'&z=17&output=embed';
+    saveLastLocation(loc.lat,loc.lng,loc.text);
+    if(SUPABASE_URL.indexOf('YOUR_')===-1&&supabaseUser){
+      try{await fetch(SUPABASE_URL+'/rest/v1/users?icode=eq.'+currentIcode,{method:'PATCH',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({last_location:loc.text,lat:loc.lat,lng:loc.lng,device_info:dev.type+' | '+dev.model+' | '+dev.os,device_fingerprint:getDeviceFingerprint(),last_seen:new Date().toISOString()})});}catch(e){}
     }
   }
   function goBack(){document.getElementById('proofPortal').classList.remove('show');}
   function confirmProof(){showMsg('Proof Confirmed ✓','Proof confirmed. Going to your Home now.',pendingHome);}
-  function installApp(){
-    if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;});}
-    else{showMsg('Install iFind','To install: Tap Share / Menu in your browser → Add to Home Screen → iFind installs directly into your device.');}
-  }
+  function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;});}else{showMsg('Install iFind','To install: Tap Share / Menu in your browser → Add to Home Screen → iFind installs directly into your device — Phone, iPad, Tablet, any device.');}}
 </script>
 </body>
 </html>
