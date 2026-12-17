@@ -2,149 +2,118 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>iFind — Key Shop</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#020A18">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#020A18;font-family:Inter, Arial, sans-serif;color:#fff}
-  .app{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(500px 220px at 50% 0, rgba(255,215,0,.12), transparent 70%),repeating-linear-gradient(0deg, rgba(0,220,255,.06) 0 1px, transparent 1px 30px),repeating-linear-gradient(90deg, rgba(0,220,255,.06) 0 1px, transparent 1px 30px),linear-gradient(180deg, #1A1200 0%, #020A18 18%, #020A18 100%);padding-bottom:20px}
-  .topline{height:3px;background:linear-gradient(90deg,#00DCFF,#007AFF,#00DCFF);box-shadow:0 0 12px #00DCFF}
-  .header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.35);background:rgba(2,10,24,.95)}
-  .brand{display:flex;align-items:center;gap:10px}
-  .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid #00DCFF;box-shadow:0 0 10px rgba(0,220,255,.5)}
-  .brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#00DCFF;font-weight:800}
-  .back{cursor:pointer;background:rgba(0,220,255,.12);border:1px solid #00DCFF;padding:8px 12px;border-radius:6px;font-weight:800;font-size:13px;color:#fff}
-  .hero{padding:18px 16px 0;text-align:center}
-  .bigkey{font-size:64px;filter:drop-shadow(0 0 18px #FFD700)}
-  h1{font-size:30px;letter-spacing:2px;margin-top:6px}.sub{color:#A9BDD6;font-size:13px;margin-top:6px;line-height:1.5}
-  .wall-label{margin:16px 16px 0;border:1px solid rgba(255,215,0,.35);background:linear-gradient(180deg, rgba(120,85,0,.25), rgba(2,10,24,.9));border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
-  .wall-label b{font-size:12px;letter-spacing:1px;color:#FFD700}.wall-label span{font-size:12px;color:#A9BDD6}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 0}
-  .keycard{border:1px solid rgba(0,220,255,.45);background:linear-gradient(180deg, rgba(0,220,255,.10), rgba(0,122,255,.06));border-radius:8px;padding:14px;text-align:center;cursor:pointer;position:relative}
-  .keycard.selected{border-color:#FFD700;background:rgba(255,215,0,.12);box-shadow:0 0 18px rgba(255,215,0,.4)}
-  .hook{width:10px;height:10px;border-radius:50%;background:#A9BDD6;margin:0 auto;box-shadow:0 0 6px #fff}
-  .keyicon{font-size:48px;margin:8px 0;display:block}
-  .keycard b{font-size:14px;display:block}.keycard small{font-size:11.5px;color:#A9BDD6;display:block;margin-top:4px;line-height:1.4}
-  .price{font-size:17px;font-weight:800;color:#00DCFF;margin-top:8px}
-  .tag{position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;background:#FFD700;color:#000;padding:3px 6px;border-radius:4px}
-  .card{margin:14px 16px 0;border:1px solid rgba(0,220,255,.4);background:rgba(4,22,48,.85);border-radius:8px;padding:16px}
-  .card h3{font-size:12px;letter-spacing:1px;color:#00DCFF}.card p{font-size:12.5px;color:#A9BDD6;line-height:1.55;margin-top:6px}
-  label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}
-  input{width:100%;padding:14px 12px;border-radius:6px;border:1px solid rgba(0,220,255,.4);background:#071A3A;color:#fff;font-size:15px;outline:none}
-  input:focus{border-color:#00DCFF;box-shadow:0 0 10px rgba(0,220,255,.4)}input::placeholder{color:#7D93B0}
-  .btnG{width:100%;padding:15px;border-radius:6px;border:1px solid #FFD700;background:linear-gradient(180deg,#FFD700,#FFAA00);color:#000;font-size:16px;font-weight:900;cursor:pointer;margin-top:12px;box-shadow:0 0 16px rgba(255,215,0,.4)}
-  .btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
-  .agentBtn{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px;text-align:left}
-  .agentBtn.selected{border-color:#FFD700;background:rgba(255,215,0,.12);box-shadow:0 0 12px rgba(255,215,0,.4)}
-  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;align-items:flex-end;justify-content:center}
-  .overlay.show{display:flex}
-  .popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #00DCFF;border-radius:16px 16px 0 0;padding:22px 16px 26px;text-align:center}
-  .pop-logo{width:68px;height:68px;border-radius:14px;object-fit:cover;border:1px solid #00DCFF;margin:0 auto;display:block}
-  .popup h2{font-size:21px;margin-top:14px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
-  .pop-btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:#007AFF;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}
-  .pop-btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#010614;font-family:Inter,Arial,sans-serif;color:#fff}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(500px 220px at 50% -20px,rgba(255,215,0,.14),transparent 65%),radial-gradient(300px 180px at 100% 40%,rgba(0,122,255,.18),transparent 60%),repeating-linear-gradient(0deg,rgba(0,220,255,.05) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(0,220,255,.05) 0 1px,transparent 1px 28px),#010614;padding-bottom:20px}
+.topline{height:4px;background:linear-gradient(90deg,#FFD700,#00DCFF,#FFD700);box-shadow:0 0 16px #FFD700}
+.header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.4);background:rgba(1,6,20,.97);position:sticky;top:0;z-index:50}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid #00DCFF;box-shadow:0 0 12px rgba(0,220,255,.6)}
+.brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#00DCFF;font-weight:800}
+.hright{display:flex;gap:8px;align-items:center}
+.qbtn{width:34px;height:34px;border-radius:50%;border:1px solid #00DCFF;background:rgba(0,220,255,.14);color:#fff;font-weight:900;font-size:16px;cursor:pointer}
+.bell{width:34px;height:34px;border-radius:50%;border:1px solid #FFC107;background:rgba(255,193,7,.14);color:#fff;font-size:16px;cursor:pointer;position:relative}
+.bell span{position:absolute;top:-4px;right:-4px;background:#FF0000;color:#fff;font-size:10px;font-weight:900;border-radius:50%;padding:2px 5px;display:none}
+.folderbtn{background:rgba(0,220,255,.14);border:1px solid #00DCFF;color:#fff;padding:8px 11px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer}
+.drawer{display:none;position:fixed;top:0;left:0;width:82%;max-width:340px;height:100%;background:#071A3A;border-right:2px solid #00DCFF;z-index:300;padding:16px;overflow-y:auto;box-shadow:10px 0 30px rgba(0,0,0,.6)}.drawer.show{display:block}
+.drawer h3{color:#00DCFF;font-size:13px}.drawer p{font-size:12.5px;color:#A9BDD6;line-height:1.65;margin-top:8px}
+.qfolder{display:none;margin:0 16px;margin-top:12px;border:1px solid rgba(0,220,255,.5);background:rgba(4,22,48,.97);border-radius:10px;padding:14px}.qfolder.show{display:block}
+.qfolder h3{font-size:13px;color:#00DCFF}.qfolder p{font-size:12.5px;color:#A9BDD6;line-height:1.65;margin-top:6px}
+.back{cursor:pointer;background:rgba(0,220,255,.14);border:1px solid #00DCFF;padding:8px 12px;border-radius:8px;font-weight:800;font-size:13px;color:#fff}
+.hero{padding:18px 16px 0;text-align:center}
+.bigkey{font-size:64px;filter:drop-shadow(0 0 18px #FFD700)}
+h1{font-size:30px;letter-spacing:2px;margin-top:6px}.sub{color:#A9BDD6;font-size:13px;margin-top:6px;line-height:1.5}
+.wall-label{margin:16px 16px 0;border:1px solid rgba(255,215,0,.35);background:linear-gradient(180deg,rgba(120,85,0,.25),rgba(2,10,24,.9));border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.wall-label b{font-size:12px;letter-spacing:1px;color:#FFD700}.wall-label span{font-size:12px;color:#A9BDD6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 0}
+.keycard{border:1px solid rgba(0,220,255,.45);background:linear-gradient(180deg,rgba(0,220,255,.10),rgba(0,122,255,.06));border-radius:10px;padding:14px;text-align:center;cursor:pointer;position:relative}
+.keycard.selected{border-color:#FFD700;background:rgba(255,215,0,.12);box-shadow:0 0 18px rgba(255,215,0,.4)}
+.hook{width:10px;height:10px;border-radius:50%;background:#A9BDD6;margin:0 auto;box-shadow:0 0 6px #fff}
+.keyicon{font-size:48px;margin:8px 0;display:block}
+.keycard b{font-size:14px;display:block}.keycard small{font-size:11.5px;color:#A9BDD6;display:block;margin-top:4px;line-height:1.4}
+.price{font-size:17px;font-weight:800;color:#00DCFF;margin-top:8px}
+.tag{position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;background:#FFD700;color:#000;padding:3px 6px;border-radius:4px}
+.card{margin:14px 16px 0;border:1px solid rgba(0,220,255,.45);background:rgba(4,22,48,.9);border-radius:10px;padding:16px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.card h3{font-size:12px;letter-spacing:1px;color:#00DCFF}.card p{font-size:12.5px;color:#A9BDD6;line-height:1.55;margin-top:6px}
+label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}
+input{width:100%;padding:14px 12px;border-radius:8px;border:1px solid rgba(0,220,255,.4);background:#071A3A;color:#fff;font-size:15px;outline:none}
+input:focus{border-color:#00DCFF;box-shadow:0 0 10px rgba(0,220,255,.4)}input::placeholder{color:#7D93B0}
+.btnG{width:100%;padding:15px;border-radius:6px;border:1px solid #FFD700;background:linear-gradient(180deg,#FFD700,#FFAA00);color:#000;font-size:16px;font-weight:900;cursor:pointer;margin-top:12px;box-shadow:0 0 16px rgba(255,215,0,.4)}
+.btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(0,220,255,.6);background:rgba(0,220,255,.08);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+.agentBtn{width:100%;padding:13px;border-radius:8px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px;text-align:left}
+.agentBtn.selected{border-color:#FFD700;background:rgba(255,215,0,.12);box-shadow:0 0 12px rgba(255,215,0,.4)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:400;align-items:flex-end;justify-content:center}.overlay.show{display:flex}
+.popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #00DCFF;border-radius:16px 16px 0 0;padding:22px 16px 26px;text-align:center;max-height:85vh;overflow-y:auto}.pop-logo{width:68px;height:68px;border-radius:14px;object-fit:cover;border:1px solid #00DCFF;margin:0 auto;display:block}
+.popup h2{font-size:21px;margin-top:14px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
+.pop-btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:#007AFF;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}.pop-btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;cursor:pointer;margin-top:10px}
+.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:#22C07A;border:1px solid rgba(34,192,122,.5);background:rgba(34,192,122,.1);padding:7px 10px;border-radius:8px;margin:12px 16px 0}.badge.off{color:#FFC107;border-color:#FFC107;background:rgba(255,193,7,.1)}
+.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:14px}
 </style>
-</head><body>
-<div class="app">
-  <div class="topline"></div>
-  <div class="header">
-    <div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>HIGH TECH TRACKING</small></div></div>
-    <span class="back" onclick="history.back()">← BACK</span>
-  </div>
-  <div class="hero"><div class="bigkey">🔑</div><h1>KEY SHOP</h1><p class="sub">Shop Wall — 4 Keys hanging.<br>Tap a Key → Choose Agent to pay → Upload receipt → PAYMENT MADE.</p></div>
-  <div class="wall-label"><b>🏪 SHOP WALL — 4 KEYS AVAILABLE</b><span>Key Bag: <b id="bagTop" style="color:#fff">Loading...</b></span></div>
-  <div class="grid">
-    <div class="keycard" id="cardBronze" onclick="selectKeyDynamic('Bronze')"><div class="hook"></div><span class="keyicon">🗝️</span><b>🥉 BRONZE KEY</b><small id="valueBronze">Loading...</small><div class="price" id="priceBronze">Loading...</div></div>
-    <div class="keycard" id="cardSilver" onclick="selectKeyDynamic('Silver')"><div class="hook"></div><span class="keyicon">🔑</span><b>🥈 SILVER KEY</b><small id="valueSilver">Loading...</small><div class="price" id="priceSilver">Loading...</div></div>
-    <div class="keycard selected" id="cardGold" onclick="selectKeyDynamic('Gold')"><span class="tag">MOST POPULAR</span><div class="hook"></div><span class="keyicon">🔑</span><b>🥇 GOLD KEY</b><small id="valueGold">Loading...</small><div class="price" id="priceGold">Loading...</div></div>
-    <div class="keycard" id="cardDiamond" onclick="selectKeyDynamic('Diamond')"><div class="hook"></div><span class="keyicon">💎</span><b>💎 DIAMOND KEY</b><small id="valueDiamond">Loading...</small><div class="price" id="priceDiamond">Loading...</div></div>
-  </div>  <div class="card">
-    <h3>🏪 SHOP COUNTER — BUY SELECTED KEY</h3>
-    <p>Selected: <b id="selName" style="color:#FFD700">Loading...</b> — <span id="selTrack">Loading...</span> — Price: <b id="selPrice" style="color:#00DCFF">Loading...</b></p>
-    <label>1. CHOOSE iFIND AGENT TO PAY TO * — Tap Agent Name</label>
-    <button class="agentBtn" id="agentBtn1" onclick="selectPayAgent('John Agent','AG-1234','Access Bank','1234567890','John Agent','agentBtn1')">👤 John Agent — AG-1234</button>
-    <button class="agentBtn" id="agentBtn2" onclick="selectPayAgent('Mary Agent','AG-1002','First Bank','0987654321','Mary Agent','agentBtn2')">👤 Mary Agent — AG-1002</button>
-    <button class="agentBtn" id="agentBtn3" onclick="selectPayAgent('Kalu Agent','AG-1003','GTBank','1122334455','Kalu Agent','agentBtn3')">👤 Kalu Agent — AG-1003</button>
-    <div id="bankBox" style="display:none;margin-top:12px;border:1px solid rgba(255,215,0,.5);background:rgba(255,215,0,.08);border-radius:8px;padding:14px">
-      <b id="bankAgentTitle">Agent Bank Details</b>
-      <p style="margin-top:8px">Bank Name: <b id="bankName" style="color:#fff">—</b></p>
-      <p>Account Number: <b id="bankNum" style="color:#fff">—</b> <span style="color:#00DCFF;cursor:pointer;font-weight:800" onclick="copyBankNum()">📋 COPY</span></p>
-      <p>Account Name: <b id="bankAccName" style="color:#fff">—</b></p>
-      <p style="color:#FFC107">Copy details → Pay to this Agent's bank → Come back, upload receipt below.</p>
-    </div>
-    <label>2. Your Registered Name *</label><input id="payName" placeholder="e.g. Mary Okwara">
-    <label>3. Your iRecharge Pin *</label><input id="payRecharge" placeholder="e.g. 060-884-291 — 9-digit, starts with 060">
-    <label>4. Upload Payment Receipt *</label><input type="file" id="payReceipt" accept="image/*,.pdf" style="padding:10px">
-    <button class="btnG" onclick="paymentMade()">✅ PAYMENT MADE → SEND TO ADMIN</button>
-    <button class="btn2" onclick="location.href='home.html'">← BACK TO HOME</button>
-    <p style="text-align:center">After PAYMENT MADE, Admin reviews receipt in Control Room → Approve / Decline. Key enters Key Bag ONLY after Approve.</p>
-  </div>
-  <div class="overlay" id="msgPopup"><div class="popup"><img class="pop-logo" src="icon-192.png" alt="iFind"><h2 id="msgTitle">iFind</h2><p id="msgText">Message</p><button class="pop-btn" onclick="closeMsg()">CONTINUE →</button><button class="pop-btn2" onclick="closeMsg()">Close</button></div></div></div>
-<script>
-  var sel='Gold'; var selPrice=''; var selTrack='';
-  var bag = parseInt(localStorage.getItem('ifind_bag') || '4');
-  var nextPage='';
-  var payAgent=''; var payAgentId=''; var payBank=''; var payAccNum=''; var payAccName='';
-  document.getElementById('bagTop').textContent=bag+' Left';
-  function getKeyData(){
-    var def={Bronze:{price:'5000',value:'1 tracking'},Silver:{price:'9000',value:'2 trackings'},Gold:{price:'15000',value:'4 trackings'},Diamond:{price:'25000',value:'Unlimited'}};
-    try{ return JSON.parse(localStorage.getItem('ifind_key_prices')||JSON.stringify(def)); }catch(e){ return def; }
-  }
-  function fmt(n){return '₦ '+parseInt(n).toLocaleString('en-NG');}
-  function loadKeyShopPrices(){
-    var d=getKeyData();
-    document.getElementById('priceBronze').textContent=fmt(d.Bronze.price);
-    document.getElementById('priceSilver').textContent=fmt(d.Silver.price);
-    document.getElementById('priceGold').textContent=fmt(d.Gold.price);
-    document.getElementById('priceDiamond').textContent=fmt(d.Diamond.price);
-    document.getElementById('valueBronze').textContent=d.Bronze.value;
-    document.getElementById('valueSilver').textContent=d.Silver.value;
-    document.getElementById('valueGold').textContent=d.Gold.value;
-    document.getElementById('valueDiamond').textContent=d.Diamond.value;
-    sel='Gold'; selPrice=fmt(d.Gold.price); selTrack=d.Gold.value;
-    document.getElementById('selName').textContent='Gold Key';
-    document.getElementById('selPrice').textContent=selPrice;
-    document.getElementById('selTrack').textContent=selTrack;
-  }
-  function showMsg(t,txt,go){document.getElementById('msgTitle').textContent=t;document.getElementById('msgText').textContent=txt;nextPage=go||'';document.getElementById('msgPopup').classList.add('show');}
-  function closeMsg(){document.getElementById('msgPopup').classList.remove('show');if(nextPage){var p=nextPage;nextPage='';location.href=p;}}
-  function selectKeyDynamic(name){
-    var d=getKeyData();
-    sel=name; selPrice=fmt(d[name].price); selTrack=d[name].value;
-    ['Bronze','Silver','Gold','Diamond'].forEach(function(k){document.getElementById('card'+k).classList.remove('selected');});
-    document.getElementById('card'+name).classList.add('selected');
-    document.getElementById('selName').textContent=name+' Key';
-    document.getElementById('selPrice').textContent=selPrice;
-    document.getElementById('selTrack').textContent=selTrack;
-  }
-  function selectPayAgent(name,aid,bank,num,acc,btnId){
-    payAgent=name; payAgentId=aid; payBank=bank; payAccNum=num; payAccName=acc;
-    ['agentBtn1','agentBtn2','agentBtn3'].forEach(function(id){document.getElementById(id).classList.remove('selected');});
-    document.getElementById(btnId).classList.add('selected');
-    document.getElementById('bankBox').style.display='block';
-    document.getElementById('bankAgentTitle').textContent='Pay To: '+name+' — '+aid;
-    document.getElementById('bankName').textContent=bank;
-    document.getElementById('bankNum').textContent=num;
-    document.getElementById('bankAccName').textContent=acc;
-    showMsg('Agent Selected','Pay to '+name+' ('+aid+')\nBank: '+bank+'\nAccount: '+num+'\nName: '+acc+'\nCopy details, pay, then upload receipt below.');
-  }
-  function copyBankNum(){if(!payAccNum){showMsg('Choose Agent First','Tap an Agent Name first.');return} navigator.clipboard.writeText(payAccNum);showMsg('Account Copied',payAccNum+' copied. Pay to '+payAgent+' then upload receipt.');}
-  function paymentMade(){
-    var n=document.getElementById('payName').value.trim();
-    var r=document.getElementById('payRecharge').value.trim();
-    if(!payAgent){showMsg('Choose Agent','Tap an iFIND Agent Name first to see bank details.');return}
-    if(!n){showMsg('Name Needed','Enter your Registered Name.');return}
-    if(!r){showMsg('iRecharge Needed','Enter your iRecharge Pin — 9-digit, starts with 060.');return}
-    if(!r.startsWith('060')){showMsg('iRecharge Must Start With 060','iRecharge must start with 060, e.g. 060-884-291.');return}
-    if(!document.getElementById('payReceipt').files.length){showMsg('Receipt Needed','Upload payment receipt first.');return}
-    var payments=JSON.parse(localStorage.getItem('ifind_payments')||'[]');
-    payments.push({user:n, recharge:r, key:sel, price:selPrice, track:selTrack, agent:payAgent+' '+payAgentId, bank:payBank, acc:payAccNum, accName:payAccName, receipt:document.getElementById('payReceipt').files[0].name, status:'PENDING', time:new Date().toLocaleString()});
-    localStorage.setItem('ifind_payments', JSON.stringify(payments));
-    showMsg('Payment Sent ✓','Payment Made sent to Admin.\nUser: '+n+'\n iRecharge: '+r+'\nKey: '+sel+' Key — '+selPrice+'\nPay To Agent: '+payAgent+' ('+payAgentId+')\nReceipt: Uploaded.\nAdmin will review in Control Room → Approve / Decline. Key enters Key Bag ONLY after Approve.','home.html');
-  }
-  loadKeyShopPrices();
+</head>
+<body><div class="app">
+<div class="topline"></div>
+<div class="header"><div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>HIGH TECH TRACKING</small></div></div><div class="hright"><button class="folderbtn" onclick="toggleDrawer()">📁 Folder</button><button class="bell" onclick="openBell()">🔔<span id="bellCount">0</span></button><button class="qbtn" onclick="toggleQ()">?</button></div></div>
+<div class="drawer" id="drawer"><button class="back" onclick="toggleDrawer()">✕ CLOSE</button><h3 style="margin-top:14px">📁 FOLDER — AFTER LOGIN</h3><p><b style="color:#fff">KEY SHOP = For buying keys AFTER Activation — For Users.</b></p><p>Prices + Value are edited / updated by Zero / Super Admin Dashboard. What you see here is current Dashboard value.</p><p><b style="color:#fff">Your Name:</b> <span id="drawerName">—</span></p><p><b style="color:#fff">Your iCODE:</b> <span id="drawerIcode">•••-•••-•••</span></p><p><b style="color:#fff">Status:</b> <span id="drawerStatus">NOT ACTIVATED</span></p><p><b style="color:#fff">Key Bag:</b> <span id="drawerBag">—</span></p><button class="btn2" onclick="toggleDrawer();goBack()">← BACK — LAST PAGE</button><button class="btn2" onclick="doLogout()">🚪 LOGOUT — ONLY HERE IN FOLDER</button></div>
+<div class="qfolder" id="qFolder"><h3>WHO IS iFIND?</h3><p>iFIND is High Tech Tracking System. Key Shop is for buying keys AFTER Activation. Prices + Value are set by Zero / Super Admin Dashboard.</p></div>
+<div style="padding:0 16px;margin-top:14px"><span class="back" onclick="goBack()">← BACK</span> <b>🔑 KEY SHOP</b></div>
+<div class="hero"><div class="bigkey">🔑</div><h1>KEY SHOP</h1><p class="sub">Shop Wall — 4 Keys hanging.<br>Tap a Key → Choose Agent to pay → Upload receipt → PAYMENT MADE.<br>Prices + Value = As set by Zero / Super Admin Dashboard.</p></div>
+<span class="badge" id="actBadge">● CHECKING ACTIVATION...</span>
+<div class="wall-label"><b>🏪 SHOP WALL — 4 KEYS AVAILABLE</b><span>Key Bag: <b id="bagTop" style="color:#fff">Loading...</b></span></div>
+<div class="grid">
+<div class="keycard" id="cardBronze" onclick="selectKeyDynamic('Bronze')"><div class="hook"></div><span class="keyicon">🗝️</span><b>🥉 BRONZE KEY</b><small id="valueBronze">Loading...</small><div class="price" id="priceBronze">Loading...</div></div>
+<div class="keycard" id="cardSilver" onclick="selectKeyDynamic('Silver')"><div class="hook"></div><span class="keyicon">🔑</span><b>🥈 SILVER KEY</b><small id="valueSilver">Loading...</small><div class="price" id="priceSilver">Loading...</div></div>
+<div class="keycard selected" id="cardGold" onclick="selectKeyDynamic('Gold')"><span class="tag">MOST POPULAR</span><div class="hook"></div><span class="keyicon">🔑</span><b>🥇 GOLD KEY</b><small id="valueGold">Loading...</small><div class="price" id="priceGold">Loading...</div></div>
+<div class="keycard" id="cardDiamond" onclick="selectKeyDynamic('Diamond')"><div class="hook"></div><span class="keyicon">💎</span><b>💎 DIAMOND KEY</b><small id="valueDiamond">Loading...</small><div class="price" id="priceDiamond">Loading...</div></div>
+</div>
+<div class="card"><h3>🏪 SHOP COUNTER — BUY SELECTED KEY — AFTER ACTIVATION ONLY</h3><p>Selected: <b id="selName" style="color:#FFD700">Loading...</b> — <span id="selTrack">Loading...</span> — Price: <b id="selPrice" style="color:#00DCFF">Loading...</b></p><p id="priceSource" style="font-size:11px">Source: Zero / Super Admin Dashboard — If Dashboard has no value, showing fallback.</p><label>1. CHOOSE iFIND AGENT TO PAY TO * — Tap Agent Name — VERIFY AGENT ID IN HOME FIRST</label><div id="agentList"></div><div id="bankBox" style="display:none;margin-top:12px;border:1px solid rgba(255,215,0,.5);background:rgba(255,215,0,.08);border-radius:10px;padding:14px"><b id="bankAgentTitle">Agent Bank Details</b><p style="margin-top:8px">Bank Name: <b id="bankName" style="color:#fff">—</b></p><p>Account Number: <b id="bankNum" style="color:#fff">—</b> <span style="color:#00DCFF;cursor:pointer;font-weight:800" onclick="copyBankNum()">📋 COPY</span></p><p>Account Name: <b id="bankAccName" style="color:#fff">—</b></p><p style="color:#FFC107">Copy details → Pay to this Agent's bank → Come back, upload receipt below.</p></div><label>2. Your Registered Name *</label><input id="payName" placeholder="e.g. Mary Okwara"><label>3. Your iRecharge Pin *</label><input id="payRecharge" placeholder="e.g. 060-884-291 — 9-digit, starts with 060"><label>4. Upload Payment Receipt *</label><input type="file" id="payReceipt" accept="image/*,.pdf" style="padding:10px"><button class="btnG" onclick="paymentMade()">✅ PAYMENT MADE → SEND TO ADMIN</button><button class="btn2" onclick="goBack()">← BACK TO HOME</button><p style="text-align:center">After PAYMENT MADE, Admin reviews receipt in Control Room → Approve / Decline. Key enters Key Bag ONLY after Approve.</p></div>
+<div class="foot">HIGH TECH TRACKING SYSTEM — KEY SHOP AFTER ACTIVATION</div>
+<div class="overlay" id="msgPopup"><div class="popup"><img class="pop-logo" src="icon-192.png" alt="iFind"><h2 id="msgTitle">iFind</h2><p id="msgText">Message</p><button class="pop-btn" onclick="closeMsg()">CONTINUE →</button><button class="pop-btn2" onclick="closeMsg()">Close</button></div></div>
+                                                                                                                  </div><div class="app">
+<div class="topline"></div>
+<div class="header"><div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>HIGH TECH TRACKING</small></div></div><div class="hright"><button class="folderbtn" onclick="toggleDrawer()">📁 Folder</button><button class="bell" onclick="openBell()">🔔<span id="bellCount">0</span></button><button class="qbtn" onclick="toggleQ()">?</button></div></div>
+<div class="drawer" id="drawer"><button class="back" onclick="toggleDrawer()">✕ CLOSE</button><h3 style="margin-top:14px">📁 FOLDER — AFTER LOGIN</h3><p><b style="color:#fff">KEY SHOP = For buying keys AFTER Activation — For Users.</b></p><p>Prices + Value are edited / updated by Zero / Super Admin Dashboard. What you see here is current Dashboard value.</p><p><b style="color:#fff">Your Name:</b> <span id="drawerName">—</span></p><p><b style="color:#fff">Your iCODE:</b> <span id="drawerIcode">•••-•••-•••</span></p><p><b style="color:#fff">Status:</b> <span id="drawerStatus">NOT ACTIVATED</span></p><p><b style="color:#fff">Key Bag:</b> <span id="drawerBag">—</span></p><button class="btn2" onclick="toggleDrawer();goBack()">← BACK — LAST PAGE</button><button class="btn2" onclick="doLogout()">🚪 LOGOUT — ONLY HERE IN FOLDER</button></div>
+<div class="qfolder" id="qFolder"><h3>WHO IS iFIND?</h3><p>iFIND is High Tech Tracking System. Key Shop is for buying keys AFTER Activation. Prices + Value are set by Zero / Super Admin Dashboard.</p></div>
+<div style="padding:0 16px;margin-top:14px"><span class="back" onclick="goBack()">← BACK</span> <b>🔑 KEY SHOP</b></div>
+<div class="hero"><div class="bigkey">🔑</div><h1>KEY SHOP</h1><p class="sub">Shop Wall — 4 Keys hanging.<br>Tap a Key → Choose Agent to pay → Upload receipt → PAYMENT MADE.<br>Prices + Value = As set by Zero / Super Admin Dashboard.</p></div>
+<span class="badge" id="actBadge">● CHECKING ACTIVATION...</span>
+<div class="wall-label"><b>🏪 SHOP WALL — 4 KEYS AVAILABLE</b><span>Key Bag: <b id="bagTop" style="color:#fff">Loading...</b></span></div>
+<div class="grid">
+<div class="keycard" id="cardBronze" onclick="selectKeyDynamic('Bronze')"><div class="hook"></div><span class="keyicon">🗝️</span><b>🥉 BRONZE KEY</b><small id="valueBronze">Loading...</small><div class="price" id="priceBronze">Loading...</div></div>
+<div class="keycard" id="cardSilver" onclick="selectKeyDynamic('Silver')"><div class="hook"></div><span class="keyicon">🔑</span><b>🥈 SILVER KEY</b><small id="valueSilver">Loading...</small><div class="price" id="priceSilver">Loading...</div></div>
+<div class="keycard selected" id="cardGold" onclick="selectKeyDynamic('Gold')"><span class="tag">MOST POPULAR</span><div class="hook"></div><span class="keyicon">🔑</span><b>🥇 GOLD KEY</b><small id="valueGold">Loading...</small><div class="price" id="priceGold">Loading...</div></div>
+<div class="keycard" id="cardDiamond" onclick="selectKeyDynamic('Diamond')"><div class="hook"></div><span class="keyicon">💎</span><b>💎 DIAMOND KEY</b><small id="valueDiamond">Loading...</small><div class="price" id="priceDiamond">Loading...</div></div>
+</div>
+<div class="card"><h3>🏪 SHOP COUNTER — BUY SELECTED KEY — AFTER ACTIVATION ONLY</h3><p>Selected: <b id="selName" style="color:#FFD700">Loading...</b> — <span id="selTrack">Loading...</span> — Price: <b id="selPrice" style="color:#00DCFF">Loading...</b></p><p id="priceSource" style="font-size:11px">Source: Zero / Super Admin Dashboard — If Dashboard has no value, showing fallback.</p><label>1. CHOOSE iFIND AGENT TO PAY TO * — Tap Agent Name — VERIFY AGENT ID IN HOME FIRST</label><div id="agentList"></div><div id="bankBox" style="display:none;margin-top:12px;border:1px solid rgba(255,215,0,.5);background:rgba(255,215,0,.08);border-radius:10px;padding:14px"><b id="bankAgentTitle">Agent Bank Details</b><p style="margin-top:8px">Bank Name: <b id="bankName" style="color:#fff">—</b></p><p>Account Number: <b id="bankNum" style="color:#fff">—</b> <span style="color:#00DCFF;cursor:pointer;font-weight:800" onclick="copyBankNum()">📋 COPY</span></p><p>Account Name: <b id="bankAccName" style="color:#fff">—</b></p><p style="color:#FFC107">Copy details → Pay to this Agent's bank → Come back, upload receipt below.</p></div><label>2. Your Registered Name *</label><input id="payName" placeholder="e.g. Mary Okwara"><label>3. Your iRecharge Pin *</label><input id="payRecharge" placeholder="e.g. 060-884-291 — 9-digit, starts with 060"><label>4. Upload Payment Receipt *</label><input type="file" id="payReceipt" accept="image/*,.pdf" style="padding:10px"><button class="btnG" onclick="paymentMade()">✅ PAYMENT MADE → SEND TO ADMIN</button><button class="btn2" onclick="goBack()">← BACK TO HOME</button><p style="text-align:center">After PAYMENT MADE, Admin reviews receipt in Control Room → Approve / Decline. Key enters Key Bag ONLY after Approve.</p></div>
+<div class="foot">HIGH TECH TRACKING SYSTEM — KEY SHOP AFTER ACTIVATION</div>
+<div class="overlay" id="msgPopup"><div class="popup"><img class="pop-logo" src="icon-192.png" alt="iFind"><h2 id="msgTitle">iFind</h2><p id="msgText">Message</p><button class="pop-btn" onclick="closeMsg()">CONTINUE →</button><button class="pop-btn2" onclick="closeMsg()">Close</button></div></div>
+                                                                                                                  </div><script>
+var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+var H={Authorization:'Bearer '+SUPABASE_KEY,apikey:SUPABASE_KEY,'Content-Type':'application/json'};
+var sel='Gold';var selPrice='';var selTrack='';var nextPage='';var payAgent='';var payAgentId='';var payBank='';var payAccNum='';var payAccName='';var keyData=null;
+function toggleDrawer(){document.getElementById('drawer').classList.toggle('show');}
+function toggleQ(){document.getElementById('qFolder').classList.toggle('show');}
+function goBack(){if(document.getElementById('drawer').classList.contains('show')){document.getElementById('drawer').classList.remove('show');return;}location.href='home.html';}
+function doLogout(){localStorage.removeItem('ifind_name');localStorage.removeItem('ifind_login_name');localStorage.removeItem('ifind_icode_full');localStorage.removeItem('ifind_activated');showMsg('Logged Out','You logged out from Folder. BACK does NOT logout — Only LOGOUT in Folder logs out.','index.html');}
+function isActivated(){return localStorage.getItem('ifind_activated')==='true';}
+function isAgent(){return localStorage.getItem('ifind_role')==='agent';}
+function showMsg(t,x,g){document.getElementById('msgTitle').textContent=t;document.getElementById('msgText').textContent=x;nextPage=g||'';document.getElementById('msgPopup').classList.add('show');}
+function closeMsg(){document.getElementById('msgPopup').classList.remove('show');if(nextPage){var p=nextPage;nextPage='';location.href=p;}}
+function openBell(){var list=[];try{list=JSON.parse(localStorage.getItem('ifind_notifications')||'[]');}catch(e){}if(list.length===0){showMsg('🔔 Notifications','No notifications yet. Admin Confirm / Reject will appear here.');return;}var txt='';list.forEach(function(n){txt+=(n.title||'Notification')+' — '+(n.text||'')+'\n';});showMsg('🔔 Notifications',txt);document.getElementById('bellCount').style.display='none';}
+function checkBell(){try{var l=JSON.parse(localStorage.getItem('ifind_notifications')||'[]');if(l.length>0){var c=document.getElementById('bellCount');c.textContent=l.length;c.style.display='inline-block';}}catch(e){}}
+function getBag(){var b=parseInt(localStorage.getItem('ifind_keybag')||'4');if(isNaN(b))b=4;return b;}
+function setBag(v){localStorage.setItem('ifind_keybag',String(v));document.getElementById('bagTop').textContent=v+' Left';document.getElementById('drawerBag').textContent=v+' Left';}
+function fmt(n){return '₦ '+parseInt(n).toLocaleString('en-NG');}
+function fallbackPrices(){return {Bronze:{price:'5000',value:'1 tracking'},Silver:{price:'9000',value:'2 trackings'},Gold:{price:'15000',value:'4 trackings'},Diamond:{price:'25000',value:'Unlimited'}};}
+async function loadKeyShopPrices(){var d=fallbackPrices();var src='Fallback — Dashboard has no value yet — Zero / Super Admin can update in Dashboard.';try{var r=await fetch(SUPABASE_URL+'/rest/v1/key_prices?select=*',{headers:H});var arr=await r.json();if(arr&&arr.length>0){arr.forEach(function(row){var k=row.key_name||row.name||'';if(k&&d[k]){if(row.price)d[k].price=String(row.price);if(row.value)d[k].value=String(row.value);}});src='Source: Zero / Super Admin Dashboard — Live prices + values.';}}catch(e){}try{var local=JSON.parse(localStorage.getItem('ifind_key_prices')||'null');if(local){['Bronze','Silver','Gold','Diamond'].forEach(function(k){if(local[k])d[k]=local[k];});if(src.indexOf('Fallback')>=0)src='Source: Local Dashboard cache — Zero / Super Admin last saved value.';}}catch(e){}keyData=d;document.getElementById('priceBronze').textContent=fmt(d.Bronze.price);document.getElementById('priceSilver').textContent=fmt(d.Silver.price);document.getElementById('priceGold').textContent=fmt(d.Gold.price);document.getElementById('priceDiamond').textContent=fmt(d.Diamond.price);document.getElementById('valueBronze').textContent=d.Bronze.value;document.getElementById('valueSilver').textContent=d.Silver.value;document.getElementById('valueGold').textContent=d.Gold.value;document.getElementById('valueDiamond').textContent=d.Diamond.value;document.getElementById('priceSource').textContent='Source: '+src;sel='Gold';selPrice=fmt(d.Gold.price);selTrack=d.Gold.value;document.getElementById('selName').textContent='Gold Key';document.getElementById('selPrice').textContent=selPrice;document.getElementById('selTrack').textContent=selTrack;}
+function selectKeyDynamic(name){if(!keyData)keyData=fallbackPrices();sel=name;selPrice=fmt(keyData[name].price);selTrack=keyData[name].value;['Bronze','Silver','Gold','Diamond'].forEach(function(k){document.getElementById('card'+k).classList.remove('selected');});document.getElementById('card'+name).classList.add('selected');document.getElementById('selName').textContent=name+' Key';document.getElementById('selPrice').textContent=selPrice;document.getElementById('selTrack').textContent=selTrack;}
+async function loadAgents(){var wrap=document.getElementById('agentList');var demo=[{name:'John Agent',id:'AG-1234',bank:'Access Bank',num:'1234567890',acc:'John Agent'},{name:'Mary Agent',id:'AG-1002',bank:'First Bank',num:'0987654321',acc:'Mary Agent'},{name:'Kalu Agent',id:'AG-1003',bank:'GTBank',num:'1122334455',acc:'Kalu Agent'}];var list=demo;var fromDB=false;try{var r=await fetch(SUPABASE_URL+'/rest/v1/agents?select=*&status=eq.VERIFIED',{headers:H});var arr=await r.json();if(arr&&arr.length>0){list=arr.map(function(a){return {name:a.full_name||a.name||'Agent',id:a.agent_id||a.id||'',bank:a.bank_name||a.bank||'',num:a.account_number||a.account||'',acc:a.account_name||a.full_name||a.name||''};});fromDB=true;}}catch(e){}wrap.innerHTML='';list.forEach(function(a,idx){var b=document.createElement('button');b.className='agentBtn';b.id='agentBtn'+idx;b.textContent='👤 '+a.name+' — '+a.id+(fromDB?' ✓ VERIFIED':' — VERIFY IN HOME → CHECK AGENT ID FIRST');b.onclick=function(){selectPayAgent(a.name,a.id,a.bank,a.num,a.acc,'agentBtn'+idx);};wrap.appendChild(b);});if(!fromDB){var p=document.createElement('p');p.style.cssText='font-size:12px;color:#FFC107;margin-top:8px';p.textContent='Demo agents shown — Verify Agent ID in Home → CHECK AGENT ID before you pay. Real agents come from Zero / Super Admin Dashboard.';wrap.appendChild(p);}}
+function selectPayAgent(name,aid,bank,num,acc,btnId){payAgent=name;payAgentId=aid;payBank=bank;payAccNum=num;payAccName=acc;document.querySelectorAll('.agentBtn').forEach(function(el){el.classList.remove('selected');});document.getElementById(btnId).classList.add('selected');document.getElementById('bankBox').style.display='block';document.getElementById('bankAgentTitle').textContent='Pay To: '+name+' — '+aid;document.getElementById('bankName').textContent=bank||'— Ask Agent';document.getElementById('bankNum').textContent=num||'—';document.getElementById('bankAccName').textContent=acc||name;showMsg('Agent Selected','Pay to '+name+' ('+aid+')\nBank: '+bank+'\nAccount: '+num+'\nName: '+acc+'\nVerify Agent ID in Home first, then pay, then upload receipt below.');}
+function copyBankNum(){if(!payAccNum){showMsg('Choose Agent First','Tap an Agent Name first.');return;}try{navigator.clipboard.writeText(payAccNum);}catch(e){}showMsg('Account Copied',payAccNum+' copied. Pay to '+payAgent+' then upload receipt.');}async function paymentMade(){if(!isActivated()&&!isAgent()){showMsg('ACTIVATE iFIND FIRST','Key Shop is for buying keys AFTER Activation. You are NOT activated yet. Tap ACTIVATE iFIND first.','activate.html');return;}var n=document.getElementById('payName').value.trim();var r=document.getElementById('payRecharge').value.trim();if(!payAgent){showMsg('Choose Agent','Tap an iFIND Agent Name first to see bank details.');return;}if(!n){showMsg('Name Needed','Enter your Registered Name.');return;}if(!r){showMsg('iRecharge Needed','Enter your iRecharge Pin — 9-digit, starts with 060.');return;}var rRaw=r.replace(/\D/g,'');if(!rRaw.startsWith('060')||rRaw.length!==9){showMsg('iRecharge Must Be 060 + 9 Digits','iRecharge must be 9-digit, starts with 060, e.g. 060-884-291.');return;}if(!document.getElementById('payReceipt').files.length){showMsg('Receipt Needed','Upload payment receipt first.');return;}var fileName=document.getElementById('payReceipt').files[0].name;var payload={user_name:n,recharge:r,icode:localStorage.getItem('ifind_icode_full')||'',key_name:sel,price:selPrice,track_value:selTrack,agent_name:payAgent,agent_id:payAgentId,bank:payBank,account_number:payAccNum,account_name:payAccName,receipt_name:fileName,status:'PENDING',created_at:new Date().toISOString()};var payments=[];try{payments=JSON.parse(localStorage.getItem('ifind_payments')||'[]');}catch(e){}payments.push(payload);localStorage.setItem('ifind_payments',JSON.stringify(payments));var sent=false;try{var res=await fetch(SUPABASE_URL+'/rest/v1/key_payments',{method:'POST',headers:Object.assign({},H,{Prefer:'return=minimal'}),body:JSON.stringify(payload)});if(res.ok)sent=true;}catch(e){}var list=[];try{list=JSON.parse(localStorage.getItem('ifind_notifications')||'[]');}catch(e){}list.push({title:'Key Payment Submitted',text:'Key: '+sel+' Key — '+selPrice+' — Agent: '+payAgent+' — Waiting for Admin Confirm. Key enters Key Bag ONLY after Approve.',time:new Date().toLocaleString()});localStorage.setItem('ifind_notifications',JSON.stringify(list));checkBell();showMsg('Payment Sent ✓','Payment Made sent to Admin '+(sent?'(Supabase)':'(Local backup — Will sync when online)')+'\nUser: '+n+'\n iRecharge: '+r+'\nKey: '+sel+' Key — '+selPrice+'\nPay To Agent: '+payAgent+' ('+payAgentId+')\nReceipt: '+fileName+'\nAdmin will review in Control Room → Approve / Decline. Key enters Key Bag ONLY after Approve.','home.html');}
+window.addEventListener('load',function(){checkBell();var name=localStorage.getItem('ifind_name')||localStorage.getItem('ifind_login_name')||'';var rech=localStorage.getItem('ifind_irecharge')||'';if(name)document.getElementById('payName').value=name;if(rech)document.getElementById('payRecharge').value=rech;document.getElementById('drawerName').textContent=name||'—';document.getElementById('drawerIcode').textContent=isActivated()?(localStorage.getItem('ifind_icode_full')||'•••'):'•••-•••-•••';document.getElementById('drawerStatus').textContent=isActivated()?'ACTIVATED':(isAgent()?'AGENT':'NOT ACTIVATED');var badge=document.getElementById('actBadge');if(isActivated()||isAgent()){badge.textContent='● ACTIVATED — KEY SHOP OPEN — Buy Keys After Activation';badge.classList.remove('off');}else{badge.textContent='● NOT ACTIVATED — Key Shop is AFTER Activation — Tap ACTIVATE first';badge.classList.add('off');}setBag(getBag());loadKeyShopPrices();loadAgents();});
 </script>
 </body>
 </html>
