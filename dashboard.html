@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iFIND — Dashboard</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#010614">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#010614;color:#fff;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:480px;margin:0 auto}
+.logo{font-size:28px;font-weight:900;letter-spacing:2px}
+.logo span{color:#00e5ff}
+button{padding:10px 14px;border:0;border-radius:10px;background:#ff4444;color:#fff;font-weight:900;cursor:pointer}
+.card{background:#0a1230;border:1px solid #1e3a8a;border-radius:16px;padding:18px;margin:14px auto;max-width:480px}
+.icode{font-size:28px;color:#00e5ff;font-weight:900;letter-spacing:3px;text-align:center}
+.small{font-size:13px;color:#9db4ff;text-align:center}
+.btn{display:block;padding:14px;margin:10px 0;border-radius:10px;font-weight:900;text-decoration:none;text-align:center}
+.blue{background:#00e5ff;color:#010614}
+.dark{background:#010614;color:#fff;border:1px solid #1e3a8a}
+.row{display:flex;gap:10px}
+.row .btn{flex:1}
+.live{color:#22c55e;font-weight:700}
+.off{color:#fbbf24;font-weight:700}
+.msg{text-align:center;font-size:13px;min-height:18px;color:#fbbf24}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">i<span>FIND</span></div><button id="logoutBtn">LOGOUT</button></div>
+<div class="card"><div class="small">Welcome</div><div class="small" id="userEmail" style="color:#fff;font-size:15px">Checking session...</div>
+<div class="small" style="margin-top:10px">Your iCODE</div><div class="icode" id="myIcode">------</div>
+<div class="small" id="myStatus">Status: Checking Supabase...</div>
+<div class="small" id="myLoc" style="margin-top:8px"></div>
+<div class="msg" id="msg"></div></div><div class="card">
+<a class="btn blue" href="locate.html">📍 LOCATE MYSELF — Make Me ALIVE</a>
+<a class="btn dark" href="find.html">🔍 FIND OTHER iCODE</a>
+<div class="row"><a class="btn dark" href="index.html">🏠 Home</a><a class="btn dark" href="legal.html">Legal</a></div>
+</div>
+<div class="card"><div class="small">How iFIND Works — ALIVE</div>
+<p class="small" style="margin-top:8px;line-height:1.6">1. You LOCATE MYSELF → Your lat/lng saves to Supabase<br>2. Friend enters your iCODE in FIND → Sees you LIVE on map<br>3. No Supabase = No Find. No localStorage-only.</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://gxnqphbhscgmzxbxwoj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let myIcode = localStorage.getItem('ifind_icode') || "";async function loadDash(){
+  const { data } = await supabase.auth.getSession();
+  if(!data.session){ window.location.href = "login.html"; return; }
+  const user = data.session.user;
+  document.getElementById('userEmail').textContent = user.email;
+  myIcode = (user.user_metadata && user.user_metadata.icode) ? user.user_metadata.icode : myIcode;
+  if(!myIcode){
+    const { data: rows } = await supabase.from('ifind_locations').select('icode').order('updated_at', { ascending: false }).limit(1);
+    if(rows && rows.length){ myIcode = rows[0].icode; }
+  }
+  document.getElementById('myIcode').textContent = myIcode || "NO iCODE — Signup again";
+  if(myIcode){
+    localStorage.setItem('ifind_icode', myIcode);
+    const { data: loc } = await supabase.from('ifind_locations').select('*').eq('icode', myIcode).single();
+    if(loc){
+      document.getElementById('myStatus').innerHTML = "Status: <span class='" + (loc.status === 'ON' ? "live" : "off") + "'>" + loc.status + "</span> — Last update: " + new Date(loc.updated_at).toLocaleString();
+      document.getElementById('myLoc').textContent = loc.lat && loc.lat !== 0 ? "Last location: " + loc.lat.toFixed(5) + ", " + loc.lng.toFixed(5) + " — " + (loc.address || "") : "Not located yet — Tap LOCATE MYSELF";
+    } else {
+      document.getElementById('myStatus').textContent = "Status: iCODE not found in Supabase — Signup again";
+    }
+  }
+}
+loadDash();
+document.getElementById('logoutBtn').addEventListener('click', async function(){
+  await supabase.auth.signOut();
+  localStorage.removeItem('ifind_user'); localStorage.removeItem('ifind_icode');
+  window.location.href = "login.html";
+});
+</script>
+</body>
+</html>
