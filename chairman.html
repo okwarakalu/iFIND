@@ -24,17 +24,19 @@ button{width:100%;padding:13px;border:0;border-radius:10px;background:#ff3b30;co
 </head>
 <body>
 <div class="logo">i<span>FIND</span> <span style="font-size:13px;color:#ff3b30">CHAIRMAN — SUPREME</span></div>
-<div class="card" id="pinCard" style="text-align:center"><div class="small">Chairman PIN — Default 123456 — Change immediately after first login</div><input type="password" id="chairPin" placeholder="Enter Chairman PIN" maxlength="6"><button id="pinBtn">UNLOCK CHAIRMAN ROOM</button><div class="msg" id="pinMsg"></div></div>
+<div class="card" id="pinCard" style="text-align:center"><div class="small">Chairman PIN — Default 123456 — Change immediately</div><input type="password" id="chairPin" placeholder="Enter Chairman PIN" maxlength="6"><button id="pinBtn">UNLOCK CHAIRMAN ROOM</button><div class="msg" id="pinMsg"></div></div>
 <div id="room" style="display:none">
-<div class="card"><b>💰 TARIFF — CHAIRMAN ONLY — Overrides GM</b><div class="small">Key Price + Subscription Price. GM can only SEE this, cannot change.</div>
+<div class="card"><b>⏳ PENDING APPROVALS — Chairman Final Approval</b><div class="small">Chairman can approve even if GM rejected. Supreme.</div><button id="loadPendingBtn2">LOAD PENDING</button><div id="pendingBox2"></div></div>
+<div class="card"><b>💰 TARIFF — CHAIRMAN ONLY — Overrides GM</b><div class="small">Key Price + Subscription + Agent Tariff.</div>
 <label class="small">Key Price — 1 Key = 1 List Update</label><input type="text" id="tariffKey" value="₦1,000">
 <label class="small">Subscription Price — Monthly</label><input type="text" id="tariffSub" value="₦5,000">
 <label class="small">Agent Package Tariff</label><input type="text" id="tariffAgent" value="₦10,000">
 <button id="saveTariffBtn">SAVE ALL TARIFFS</button><div class="msg" id="tariffMsg"></div></div>
 <div class="card"><b>⏱️ Validity Period — Chairman Overrides GM</b><input type="number" id="validityInput" value="48" min="1" max="720"><button id="saveValidityBtn" style="background:#00e5ff;color:#010614">SAVE VALIDITY</button><div class="msg" id="validMsg"></div></div>
-<div class="card"><b>🔐 RESET ALL PINS — Supreme Power</b><div class="small">Chairman resets GM + Agent + Own PIN. No one resets Chairman.</div>
+<div class="card"><b>🔐 RESET ALL PINS — Supreme Power</b><div class="small">Chairman resets GM + Agent + Own PIN.</div>
 <input type="text" id="newGmPin" placeholder="New GM PIN" maxlength="6"><button id="resetGmBtn">RESET GM PIN</button>
-<input type="text" id="newAgentPin" placeholder="New Agent PIN" maxlength="6"><button id="resetAgentBtn">RESET AGENT PIN</button><div class="card"><b>👥 ALL Registrations + ALL Agents — Supreme View</b><button id="loadUsersBtn">REFRESH ALL USERS FROM SUPABASE</button><div class="small" id="userCount">— users loaded</div><div id="usersBox"></div><div class="small" id="agentsView" style="margin-top:10px"></div><div class="small" id="pkgsView" style="margin-top:6px"></div></div>
+<input type="text" id="newAgentPin" placeholder="New Agent PIN" maxlength="6"><button id="resetAgentBtn">RESET AGENT PIN</button>
+<input type="password" id="newChairPin" placeholder="New Chairman PIN" maxlength="6"><button id="changeChairBtn" style="background:#facc15;color:#010614">CHANGE MY CHAIRMAN PIN</button><div class="msg" id="pinResetMsg"></div></div><div class="card"><b>👥 ALL Registrations + ALL Agents — Supreme View</b><button id="loadUsersBtn">REFRESH ALL USERS FROM SUPABASE</button><div class="small" id="userCount">— users loaded</div><div id="usersBox"></div><div class="small" id="agentsView" style="margin-top:10px"></div><div class="small" id="pkgsView" style="margin-top:6px"></div></div>
 <div class="card"><b>🚨 Emergency</b><button id="lockBtn" style="background:#ef4444">LOCK WHOLE SYSTEM — Stop All Tracking</button><button id="unlockBtn" style="background:#22c55e;color:#010614">UNLOCK SYSTEM</button><div class="msg" id="lockMsg"></div><div class="small" id="lockStatus">System: UNLOCKED</div></div>
 <div class="card"><a class="btn" href="gm.html">→ Open GM Room</a><a class="btn" href="agent-home.html">→ Open Agent Portal</a><a class="btn" href="index.html">← Back to Home</a></div>
 </div>
@@ -52,28 +54,17 @@ document.getElementById('pinBtn').addEventListener('click', function(){
     document.getElementById('tariffAgent').value = localStorage.getItem('ifind_tariff_agent') || "₦10,000";
     document.getElementById('validityInput').value = localStorage.getItem('ifind_validity_hours') || "48";
     document.getElementById('lockStatus').textContent = "System: " + (localStorage.getItem('ifind_system_lock') === "LOCKED" ? "LOCKED" : "UNLOCKED");
-    renderLocal();
+    renderLocal(); renderPending2();
   } else { document.getElementById('pinMsg').textContent = "Wrong Chairman PIN."; }
 });
-document.getElementById('saveTariffBtn').addEventListener('click', function(){
-  localStorage.setItem('ifind_tariff_key', document.getElementById('tariffKey').value);
-  localStorage.setItem('ifind_tariff_sub', document.getElementById('tariffSub').value);
-  localStorage.setItem('ifind_tariff_agent', document.getElementById('tariffAgent').value);
-  document.getElementById('tariffMsg').style.color = "#22c55e"; document.getElementById('tariffMsg').textContent = "Tariffs saved. Dashboard + GM now see new prices.";
-});
-document.getElementById('saveValidityBtn').addEventListener('click', function(){
-  localStorage.setItem('ifind_validity_hours', document.getElementById('validityInput').value);
-  document.getElementById('validMsg').style.color = "#22c55e"; document.getElementById('validMsg').textContent = "Validity saved: " + document.getElementById('validityInput').value + "h. Overrides GM.";
-});
-<input type="password" id="newChairPin" placeholder="New Chairman PIN" maxlength="6"><button id="changeChairBtn" style="background:#facc15;color:#010614">CHANGE MY CHAIRMAN PIN</button><div class="msg" id="pinResetMsg"></div></div>document.getElementById('resetGmBtn').addEventListener('click', function(){ const p = document.getElementById('newGmPin').value.trim(); if(p.length < 4) return; localStorage.setItem('ifind_gm_pin', p); document.getElementById('pinResetMsg').style.color = "#22c55e"; document.getElementById('pinResetMsg').textContent = "GM PIN reset to " + p; });
+function renderPending2(){ const p = JSON.parse(localStorage.getItem('ifind_pending_users') || "[]"); document.getElementById('pendingBox2').innerHTML = p.map(function(u, i){ return "<div class='userBox'><b>" + u.name + "</b> — " + u.account_type + "<br><span class='small'>iCODE: " + u.icode + " | " + u.phone + " | " + u.email + "</span><br><button onclick='approveUser2(" + i + ")' style='background:#22c55e;color:#010614;padding:8px'>CHAIRMAN APPROVE + ACTIVATE</button></div>"; }).join("") || "<div class='small'>No pending.</div>"; }
+async function approveUser2(i){ const p = JSON.parse(localStorage.getItem('ifind_pending_users') || "[]"); const u = p[i]; p.splice(i, 1); localStorage.setItem('ifind_pending_users', JSON.stringify(p)); if(u.icode){ localStorage.setItem('ifind_status_' + u.icode, "ACTIVE"); } try { await supabase.from('ifind_locations').update({ approval_status: "ACTIVE", status: "ACTIVE" }).eq('icode', u.icode); } catch(e){} renderPending2(); alert("Chairman Approved: " + u.name + " — " + u.icode); }
+document.getElementById('loadPendingBtn2').addEventListener('click', renderPending2);
+document.getElementById('saveTariffBtn').addEventListener('click', function(){ localStorage.setItem('ifind_tariff_key', document.getElementById('tariffKey').value); localStorage.setItem('ifind_tariff_sub', document.getElementById('tariffSub').value); localStorage.setItem('ifind_tariff_agent', document.getElementById('tariffAgent').value); document.getElementById('tariffMsg').style.color = "#22c55e"; document.getElementById('tariffMsg').textContent = "Tariffs saved. Dashboard + GM now see new prices."; });
+document.getElementById('saveValidityBtn').addEventListener('click', function(){ localStorage.setItem('ifind_validity_hours', document.getElementById('validityInput').value); document.getElementById('validMsg').style.color = "#22c55e"; document.getElementById('validMsg').textContent = "Validity saved: " + document.getElementById('validityInput').value + "h. Overrides GM."; });document.getElementById('resetGmBtn').addEventListener('click', function(){ const p = document.getElementById('newGmPin').value.trim(); if(p.length < 4) return; localStorage.setItem('ifind_gm_pin', p); document.getElementById('pinResetMsg').style.color = "#22c55e"; document.getElementById('pinResetMsg').textContent = "GM PIN reset to " + p; });
 document.getElementById('resetAgentBtn').addEventListener('click', function(){ const p = document.getElementById('newAgentPin').value.trim(); if(p.length < 4) return; localStorage.setItem('ifind_agent_pin', p); document.getElementById('pinResetMsg').style.color = "#22c55e"; document.getElementById('pinResetMsg').textContent = "Agent PIN reset to " + p; });
 document.getElementById('changeChairBtn').addEventListener('click', function(){ const p = document.getElementById('newChairPin').value.trim(); if(p.length < 4) return; localStorage.setItem('ifind_chair_pin', p); document.getElementById('pinResetMsg').style.color = "#22c55e"; document.getElementById('pinResetMsg').textContent = "Chairman PIN changed. Remember it."; });
-function renderLocal(){
-  const a = JSON.parse(localStorage.getItem('ifind_agents') || "[]");
-  const pk = JSON.parse(localStorage.getItem('ifind_agent_packages') || "[]");
-  document.getElementById('agentsView').innerHTML = "<b>Agents (" + a.length + "):</b><br>" + (a.map(function(x){ return "• " + x.name + " — " + x.phone + " — " + x.status; }).join("<br>") || "None");
-  document.getElementById('pkgsView').innerHTML = "<b>Packages (" + pk.length + "):</b><br>" + (pk.map(function(x){ return "• " + x.name + " — " + x.searches + " searches"; }).join("<br>") || "None");
-}
+function renderLocal(){ const a = JSON.parse(localStorage.getItem('ifind_agents') || "[]"); const pk = JSON.parse(localStorage.getItem('ifind_agent_packages') || "[]"); document.getElementById('agentsView').innerHTML = "<b>Agents (" + a.length + "):</b><br>" + (a.map(function(x){ return "• " + x.name + " — " + x.phone + " — " + x.status; }).join("<br>") || "None"); document.getElementById('pkgsView').innerHTML = "<b>Packages (" + pk.length + "):</b><br>" + (pk.map(function(x){ return "• " + x.name + " — " + x.searches + " searches"; }).join("<br>") || "None"); }
 document.getElementById('lockBtn').addEventListener('click', function(){ localStorage.setItem('ifind_system_lock', "LOCKED"); document.getElementById('lockStatus').textContent = "System: LOCKED"; document.getElementById('lockMsg').textContent = "System LOCKED. Tracking paused."; });
 document.getElementById('unlockBtn').addEventListener('click', function(){ localStorage.setItem('ifind_system_lock', "UNLOCKED"); document.getElementById('lockStatus').textContent = "System: UNLOCKED"; document.getElementById('lockMsg').textContent = "System UNLOCKED."; });
 document.getElementById('loadUsersBtn').addEventListener('click', async function(){
