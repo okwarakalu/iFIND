@@ -1,28 +1,9 @@
-// iFIND — Service Worker — V5.9.3 — Track Your Device. Track Your Paper.
-var CACHE = 'ifind-v593';
-var CORE = [
-  'index.html',
-  'login.html',
-  'register.html',
-  'activate.html',
-  'proof.html',
-  'home.html',
-  'agent-home.html',
-  'locate.html',
-  'keyshop.html',
-  'superadmin.html',
-  'subadmin.html',
-  'manifest.json',
-  'icon-192.png',
-  'icon-512.png'
-];
+var CACHE = 'ifind-v3';
+var CORE = ['index.html','login.html','signup.html','dashboard.html','locate.html','find.html','forgot.html','reset.html','legal.html','manifest.json'];
 self.addEventListener('install', function(e) {
-  e.waitUntil(
-    caches.open(CACHE).then(function(c) { return c.addAll(CORE); }).catch(function() {})
-  );
+  e.waitUntil(caches.open(CACHE).then(function(c) { return c.addAll(CORE); }));
   self.skipWaiting();
-});
-self.addEventListener('activate', function(e) {
+});self.addEventListener('activate', function(e) {
   e.waitUntil(
     caches.keys().then(function(keys) {
       return Promise.all(keys.map(function(k) {
@@ -40,7 +21,8 @@ self.addEventListener('fetch', function(e) {
   if (url.indexOf('nominatim') > -1) return;
   if (url.indexOf('overpass') > -1) return;
   if (url.indexOf('bigdatacloud') > -1) return;
-  e.respondWith(
+  if (url.indexOf('unpkg') > -1) return;
+  if (url.indexOf('jsdelivr') > -1) return;  e.respondWith(
     fetch(e.request).then(function(res) {
       var copy = res.clone();
       caches.open(CACHE).then(function(c) { c.put(e.request, copy); });
