@@ -3,108 +3,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND — Create Account</title>
+<title>iFIND — Sign Up</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#010614">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#010614;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
-.card{width:100%;max-width:420px;background:#0a1230;border:1px solid #1e3a8a;border-radius:16px;padding:24px}
-.logo{text-align:center;font-size:32px;font-weight:900;letter-spacing:2px}
+body{background:#010614;color:#fff;padding:16px;text-align:center}
+.logo{font-size:30px;font-weight:900;letter-spacing:2px}
 .logo span{color:#00e5ff}
-.sub{text-align:center;color:#9db4ff;font-size:13px;margin:6px 0 20px}
-label{font-size:13px;color:#cbd5e1}
-input{width:100%;padding:13px;margin:6px 0 14px;border-radius:10px;border:1px solid #1e3a8a;background:#010614;color:#fff;font-size:16px}
-button{width:100%;padding:14px;border:0;border-radius:10px;background:#00e5ff;color:#010614;font-weight:900;font-size:16px;cursor:pointer}
+.card{background:#0a1230;border:1px solid #1e3a8a;border-radius:16px;padding:20px;margin:16px auto;max-width:480px}
+.small{font-size:13px;color:#9db4ff;line-height:1.6}
+input,select{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #1e3a8a;background:#010614;color:#fff;font-size:16px}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#00e5ff;color:#010614;font-weight:900;font-size:16px;cursor:pointer;margin-top:10px}
 button:disabled{opacity:.6}
-.msg{text-align:center;font-size:13px;min-height:18px;margin-top:12px;color:#fbbf24}
-.links{text-align:center;margin-top:14px;font-size:13px}
-.links a{color:#00e5ff;text-decoration:none}
-.back{text-align:center;margin-top:16px}
-.back a{color:#9db4ff;font-size:13px;text-decoration:none}
-.alive{text-align:center;font-size:12px;color:#22c55e;margin-bottom:10px}
-.icodeBox{text-align:center;background:#010614;border:1px dashed #00e5ff;border-radius:10px;padding:12px;margin:10px 0;display:none}
-.icodeBox b{color:#00e5ff;font-size:20px;letter-spacing:2px}
-#preview{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #00e5ff;display:none;margin:0 auto 10px}
+.btn{display:block;padding:12px;margin:8px 0;border-radius:10px;font-weight:900;text-decoration:none;background:#010614;color:#fff;border:1px solid #1e3a8a}
+.msg{font-size:13px;min-height:20px;color:#fbbf24;margin-top:10px}
+.consent{background:#010614;border:1px solid #1e3a8a;border-radius:10px;padding:12px;margin:10px 0;text-align:left;font-size:13px;line-height:1.6}
+.consent b{color:#00e5ff}
+.typeBox{display:flex;gap:10px;margin:10px 0}
+.typeBox label{flex:1;background:#010614;border:2px solid #1e3a8a;border-radius:12px;padding:12px;cursor:pointer;font-size:14px}
+.typeBox input{display:none}
+.typeBox label.sel{border-color:#00e5ff;background:#0a2a4a}
 </style>
 </head>
 <body>
-<div class="card">
 <div class="logo">i<span>FIND</span></div>
-<div class="sub">Create Account — Get Your iCODE — Save Your Profile</div>
-<div class="alive" id="aliveBox">● Checking Supabase...</div><img id="preview">
-<form id="signupForm">
-<label>Full Name</label>
-<input type="text" id="fullName" placeholder="Your full name" required>
-<label>Email</label>
-<input type="email" id="email" placeholder="you@email.com" required autocomplete="email">
-<label>Password (min 6)</label>
-<input type="password" id="password" placeholder="Create password" required autocomplete="new-password">
-<label>Device Name — e.g. Tecno Spark 10</label>
-<input type="text" id="deviceName" placeholder="Your phone / device name" required>
-<label>Selfie Photo — For FIND to identify you</label>
-<input type="file" id="selfie" accept="image/*" capture="user">
-<button type="submit" id="signupBtn">CREATE ACCOUNT + GET iCODE</button>
-<div class="msg" id="msg"></div>
-</form>
-<div class="icodeBox" id="icodeBox">Your iCODE:<br><b id="icodeText"></b><br><span style="font-size:12px;color:#9db4ff">Share this iCODE — others use it to FIND you.</span></div>
-<div class="links"><a href="login.html">Already have account? Login</a></div>
-<div class="back"><a href="index.html">← Back to Home</a></div>
+<div class="card"><b>CREATE iFIND ACCOUNT</b><div class="small">Step 1: Register → Step 2: Admin Approves → Step 3: iCODE Issued → Activated</div>
+<div class="typeBox">
+<label id="labelPersonal"><input type="radio" name="acct" value="PERSONAL" checked><b>👤 PERSONAL</b><br><span class="small">Track Family & Friends — 12 List</span></label>
+<label id="labelAgent"><input type="radio" name="acct" value="AGENT"><b>🕵️ AGENT</b><br><span class="small">Help Others Track — Agent Portal</span></label>
 </div>
+<input type="text" id="fullName" placeholder="Full Registered Name — exactly as on ID">
+<input type="tel" id="phone" placeholder="Phone Number">
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password — min 6">
+<input type="text" id="deviceName" placeholder="Device Name — e.g. Tecno Spark 10">
+<input type="text" id="deviceType" placeholder="Phone Type — e.g. Android"><div class="consent"><label><input type="checkbox" id="consentBox" style="width:auto"> <b>ONE-TIME CONSENT — I AGREE:</b><br>Anyone I freely give my iCODE + Full Registered Name to is PERMITTED to FIND my location. I understand iFIND will NOT ask me again per search. I can revoke in Dashboard.</label><div class="small" style="margin-top:8px">Proof of permission = Sharing iCODE + Name willingly. Algorithm v3.</div></div>
+<button id="signupBtn">CREATE ACCOUNT — SEND FOR APPROVAL</button><div class="msg" id="msg"></div>
+<div class="small" id="pendingBox" style="display:none;color:#22c55e"></div>
+<a class="btn" href="login.html">Already have account? LOGIN</a><a class="btn" href="index.html">← Home</a></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://gxnqphbhscgmzxbxwoj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const form = document.getElementById('signupForm');
-const msg = document.getElementById('msg');
-const btn = document.getElementById('signupBtn');
+let acct = "PERSONAL";
+document.querySelectorAll('input[name="acct"]').forEach(function(r){
+  r.addEventListener('change', function(){
+    acct = r.value;
+    document.getElementById('labelPersonal').classList.toggle('sel', acct === "PERSONAL");
+    document.getElementById('labelAgent').classList.toggle('sel', acct === "AGENT");
+  });
+});
+document.getElementById('labelPersonal').classList.add('sel');
 function makeIcode(){
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let c = "";
-  for(let i=0;i<6;i++){ c += chars[Math.floor(Math.random()*chars.length)]; }
-  return "IF" + c;
+  let s = "IF"; for(let i=0;i<6;i++){ s += chars.charAt(Math.floor(Math.random()*chars.length)); } return s;
 }
-document.getElementById('selfie').addEventListener('change', function(e){
-  const f = e.target.files[0]; if(!f) return;
-  const url = URL.createObjectURL(f); const p = document.getElementById('preview'); p.src = url; p.style.display = "block";
-});async function checkAlive(){
-  const { data } = await supabase.auth.getSession();
-  if(data.session){ document.getElementById('aliveBox').textContent = "● Already logged in — Redirecting..."; setTimeout(function(){ window.location.href = "dashboard.html"; }, 800); }
-  else { document.getElementById('aliveBox').textContent = "● SYSTEM ALIVE — Connected to Supabase"; }
-}
-checkAlive();
-form.addEventListener('submit', async function(e){
-  e.preventDefault();
+document.getElementById('signupBtn').addEventListener('click', async function(){
   const name = document.getElementById('fullName').value.trim();
+  const phone = document.getElementById('phone').value.trim();
   const email = document.getElementById('email').value.trim();
-  const password = document.getElementById('password').value;
-  const deviceName = document.getElementById('deviceName').value.trim();
-  const selfieFile = document.getElementById('selfie').files[0];
-  if(!name || !email || password.length < 6 || !deviceName){ msg.textContent = "Fill all fields. Password min 6."; return; }
-  btn.disabled = true; btn.textContent = "CREATING..."; msg.textContent = "";
+  const pass = document.getElementById('password').value;
+  const devName = document.getElementById('deviceName').value.trim();
+  const devType = document.getElementById('deviceType').value.trim();
+  const msg = document.getElementById('msg');
+  if(!name || !phone || !email || !pass || !devName){ msg.textContent = "Fill ALL fields."; return; }
+  if(!document.getElementById('consentBox').checked){ msg.textContent = "Tick ONE-TIME CONSENT to continue. Without consent, iFIND cannot work."; return; }
+  if(pass.length < 6){ msg.textContent = "Password min 6."; return; }
+  msg.textContent = "Creating account — Sending for Approval...";
   const icode = makeIcode();
-  const deviceType = navigator.userAgent || "Unknown device";
-  const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { full_name: name, icode: icode, device_name: deviceName, device_type: deviceType } } });
-  if(error){ msg.textContent = error.message; btn.disabled = false; btn.textContent = "CREATE ACCOUNT + GET iCODE"; return; }
-  let photoUrl = "";
-  if(selfieFile){
-    btn.textContent = "UPLOADING SELFIE...";
-    const fileName = icode + "_" + Date.now() + ".jpg";
-    const { error: upErr } = await supabase.storage.from('ifind_photos').upload(fileName, selfieFile);
-    if(!upErr){
-      const { data: pub } = supabase.storage.from('ifind_photos').getPublicUrl(fileName);
-      photoUrl = pub.publicUrl;
-    }
-  }
-  const { error: locErr } = await supabase.from('ifind_locations').insert([{ icode: icode, user_name: name, full_name: name, device_name: deviceName, device_type: deviceType, photo_url: photoUrl, lat: 0, lng: 0, status: 'OFF', address: 'Not located yet' }]);
-  if(locErr){ msg.textContent = "Account created, but profile save failed: " + locErr.message; btn.disabled = false; btn.textContent = "CREATE ACCOUNT + GET iCODE"; return; }
-  localStorage.setItem('ifind_icode', icode);
-  localStorage.setItem('ifind_user', JSON.stringify({ email: email, name: name, icode: icode, device_name: deviceName, photo_url: photoUrl }));
-  document.getElementById('icodeText').textContent = icode;
-  document.getElementById('icodeBox').style.display = "block";
-  msg.style.color = "#22c55e"; msg.textContent = "Account ALIVE! Profile + iCODE saved. Redirecting...";
-  setTimeout(function(){ window.location.href = "dashboard.html"; }, 1500);
+  const { data, error } = await supabase.auth.signUp({ email: email, password: pass, options: { data: { full_name: name, phone: phone, icode: icode, account_type: acct, device_name: devName, device_type: devType, consent: "YES", status: "PENDING" } } });
+  if(error){ msg.textContent = "Error: " + error.message; return; }  localStorage.setItem('ifind_icode', icode);
+  localStorage.setItem('ifind_name', name);
+  localStorage.setItem('ifind_account_type', acct);
+  localStorage.setItem('ifind_status', "PENDING");
+  const pend = JSON.parse(localStorage.getItem('ifind_pending_users') || "[]");
+  pend.push({ name: name, phone: phone, email: email, icode: icode, account_type: acct, device_name: devName, device_type: devType, status: "PENDING", time: new Date().toLocaleString() });
+  localStorage.setItem('ifind_pending_users', JSON.stringify(pend));
+  try { await supabase.from('ifind_locations').insert([{ icode: icode, full_name: name, user_name: name, device_name: devName, device_type: devType, status: "PENDING", lat: 0, lng: 0, address: "Pending Approval" }]); } catch(e){}
+  const pb = document.getElementById('pendingBox'); pb.style.display = "block";
+  pb.innerHTML = "✅ Registered as <b>" + acct + "</b> — Status: <b>PENDING APPROVAL</b><br>Your iCODE (keep private): <b style='color:#00e5ff;font-size:20px;letter-spacing:2px'>" + icode + "</b><br>Admin will approve → Then you can LOGIN. Do NOT share iCODE until activated.";
+  msg.style.color = "#22c55e"; msg.textContent = "Account sent for approval. Wait for Admin.";
+  setTimeout(function(){ window.location.href = "login.html"; }, 4000);
 });
 </script>
 </body>
