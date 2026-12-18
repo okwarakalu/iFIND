@@ -33,11 +33,13 @@ button:disabled{opacity:.6}
 .profileName{text-align:center;font-size:19px;font-weight:900}
 .count{font-size:13px;color:#22c55e}
 .freeBox{background:#010614;border:1px dashed #22c55e;border-radius:10px;padding:12px;margin:10px 0}
+.lockBanner{background:#ef4444;color:#fff;font-weight:900;padding:12px;border-radius:10px;margin:10px auto;max-width:520px;display:none}
 </style>
 </head>
 <body>
 <div class="logo">i<span>FIND</span></div>
-<div class="card"><div class="small">Your iCODE — Share only with Family you permit</div><div class="icode" id="myIcode">------</div><div class="small" id="userEmail">Checking session...</div><div class="small" id="myName"></div></div>
+<div class="lockBanner" id="lockBanner">🚨 SYSTEM LOCKED by Chairman — Tracking Paused</div>
+<div class="card"><div class="small">Your iCODE — Share only with Family you permit</div><div class="icode" id="myIcode">------</div><div class="small" id="userEmail">Checking session...</div><div class="small" id="myName"></div><div class="small" id="statusBox">Status: Checking...</div></div>
 <div class="card"><b>🎁 FREE TRACK — Algorithm v3</b><div class="freeBox"><div id="freeInfo">Free Tracks Left: 1</div><div class="small" id="freeTimer">Next Free Track: NOW — Use it</div><div class="small" id="keyInfo">Keys: 0 | Subscription: OFF</div></div><button class="keyBtn" id="buyKeyBtn">🔑 BUY KEY FROM KEYSHOP</button><div class="small" id="tariffInfo">Key Price: Loading... — Set by Chairman</div><div class="msg" id="keyMsg"></div></div>
 <div class="card"><b>👨‍👩‍👧 Family & Friends List</b><div class="small">Add only people who gave you iCODE + Full Name. Adding needs Subscription or Key. 1 Key = 1 List Update.</div><div class="count" id="countBox">0 / 12 used</div>
 <input type="text" id="fName" placeholder="Full Registered Name — exactly as they registered">
@@ -53,6 +55,7 @@ const SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let myIcode = localStorage.getItem('ifind_icode') || "";
 let map = null; let marker = null;
+function isLocked(){ return localStorage.getItem('ifind_system_lock') === "LOCKED"; }
 function validityHours(){ return parseInt(localStorage.getItem('ifind_validity_hours') || "48"); }
 function tariffKey(){ return localStorage.getItem('ifind_tariff_key') || "₦1,000"; }
 function getKeys(){ return parseInt(localStorage.getItem('ifind_keys_' + myIcode) || "0"); }
@@ -62,6 +65,7 @@ function getFreeNext(){ return parseInt(localStorage.getItem('ifind_free_next_' 
 function getList(){ return JSON.parse(localStorage.getItem('ifind_family_' + myIcode) || "[]"); }
 function saveList(l){ localStorage.setItem('ifind_family_' + myIcode, JSON.stringify(l)); }
 function updateFreeUI(){
+  if(isLocked()){ document.getElementById('lockBanner').style.display = "block"; } else { document.getElementById('lockBanner').style.display = "none"; }
   const now = Date.now(); const next = getFreeNext();
   const freeLeft = now >= next ? 1 : 0;
   document.getElementById('freeInfo').textContent = "Free Tracks Left: " + freeLeft + " / 1";
@@ -79,6 +83,7 @@ async function checkSession(){
   document.getElementById('myIcode').textContent = myIcode || "NO iCODE";
   const n = localStorage.getItem('ifind_name') || (data.session.user.user_metadata && data.session.user.user_metadata.full_name) || "";
   if(n) document.getElementById('myName').textContent = n;
+  document.getElementById('statusBox').textContent = "Status: " + (localStorage.getItem('ifind_status') || "ACTIVE") + " | Account: " + (localStorage.getItem('ifind_account_type') || "PERSONAL");
   renderList(); updateFreeUI(); setInterval(updateFreeUI, 60000);
 }
 checkSession();
@@ -95,9 +100,11 @@ function renderList(){
 }
 function delFriend(i){ const l = getList(); l.splice(i, 1); saveList(l); renderList(); }
 document.getElementById('buyKeyBtn').addEventListener('click', function(){
+  if(isLocked()){ document.getElementById('keyMsg').textContent = "SYSTEM LOCKED by Chairman — KeyShop paused."; return; }
   const k = getKeys() + 1; setKeys(k); updateFreeUI();
   document.getElementById('keyMsg').style.color = "#22c55e"; document.getElementById('keyMsg').textContent = "Demo KeyShop: +1 Key added. Price " + tariffKey() + ". Connect real payment later in Chairman Room.";
 });document.getElementById('addBtn').addEventListener('click', function(){
+  if(isLocked()){ document.getElementById('msg').textContent = "SYSTEM LOCKED by Chairman — Cannot add Family now."; return; }
   const name = document.getElementById('fName').value.trim();
   const code = document.getElementById('fIcode').value.trim().toUpperCase();
   const msg = document.getElementById('msg');
@@ -113,6 +120,7 @@ document.getElementById('buyKeyBtn').addEventListener('click', function(){
   msg.style.color = "#22c55e"; msg.textContent = "Saved — 1 Key used. You can now TRACK " + name;
 });
 async function trackNow(code, savedName){
+  if(isLocked()){ document.getElementById('msg').textContent = "SYSTEM LOCKED by Chairman — Tracking paused. Contact Admin."; return; }
   const msg = document.getElementById('msg');
   const list = getList();
   if(!list.find(function(x){ return x.icode === code; })){ msg.textContent = "Not in your Family List — Cannot track. Add them first."; return; }
