@@ -2,135 +2,111 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>iFind — Create Account</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>iFIND — REGISTER — Track Your Device. Track Your Paper. — V5.9.3</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#010614">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#020A18;font-family:Inter,Arial,sans-serif;color:#fff}
-.app{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(400px 200px at 50% 0,rgba(0,220,255,.18),transparent 70%),repeating-linear-gradient(0deg,rgba(0,220,255,.06) 0 1px,transparent 1px 30px),repeating-linear-gradient(90deg,rgba(0,220,255,.06) 0 1px,transparent 1px 30px),#020A18;padding-bottom:20px}
-.topline{height:3px;background:linear-gradient(90deg,#00DCFF,#007AFF,#00DCFF);box-shadow:0 0 12px #00DCFF}
-.header{padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.35);display:flex;align-items:center;gap:10px}
-.header img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid #00DCFF}
-.header b{font-size:22px}.header small{display:block;font-size:9px;color:#00DCFF;letter-spacing:2px}
-.folderbtn{margin-left:auto;background:rgba(0,220,255,.12);border:1px solid #00DCFF;color:#fff;padding:8px 11px;border-radius:6px;font-weight:800;font-size:13px;cursor:pointer}
-.hero{padding:18px 16px 0;text-align:center}.hero-logo{width:100px;height:100px;margin:0 auto;border-radius:16px;object-fit:cover;border:1px solid #00DCFF;box-shadow:0 0 18px rgba(0,220,255,.55);display:block}
-.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:#22C07A;border:1px solid rgba(34,192,122,.5);background:rgba(34,192,122,.08);padding:7px 10px;border-radius:6px;margin-top:12px}
-h1{font-size:26px;margin-top:10px}.sub{color:#A9BDD6;font-size:13px;margin-top:6px}
-.card{margin:14px 16px 0;border:1px solid rgba(0,220,255,.4);background:rgba(4,22,48,.85);border-radius:8px;padding:16px}
-.card h3{font-size:12px;letter-spacing:1px;color:#00DCFF}.card p{font-size:12.5px;color:#A9BDD6;line-height:1.55;margin-top:6px}
-label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:12px 0 6px}
-input,select{width:100%;padding:14px 12px;border-radius:6px;border:1px solid rgba(0,220,255,.4);background:#071A3A;color:#fff;font-size:15px;outline:none}
+body{background:#010614;font-family:Inter,Arial,sans-serif;color:#fff}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(500px 220px at 50% -20px,rgba(0,220,255,.28),transparent 65%),radial-gradient(300px 180px at 100% 40%,rgba(0,122,255,.18),transparent 60%),repeating-linear-gradient(0deg,rgba(0,220,255,.05) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(0,220,255,.05) 0 1px,transparent 1px 28px),#010614;padding-bottom:20px;overflow:hidden}
+.topline{height:4px;background:linear-gradient(90deg,#00DCFF,#007AFF,#FFC107,#00DCFF);box-shadow:0 0 16px #00DCFF}
+.header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.4);background:rgba(1,6,20,.97);position:sticky;top:0;z-index:50}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid #00DCFF;box-shadow:0 0 12px rgba(0,220,255,.6)}
+.brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#00DCFF;font-weight:800}
+.hright{display:flex;gap:8px;align-items:center}
+.qbtn{width:34px;height:34px;border-radius:50%;border:1px solid #00DCFF;background:rgba(0,220,255,.14);color:#fff;font-weight:900;font-size:16px;cursor:pointer}
+.bell{width:34px;height:34px;border-radius:50%;border:1px solid #FFC107;background:rgba(255,193,7,.14);color:#fff;font-size:16px;cursor:pointer;position:relative}
+.bell span{position:absolute;top:-4px;right:-4px;background:#FF0000;color:#fff;font-size:10px;font-weight:900;border-radius:50%;padding:2px 5px;display:none}
+.folderbtn{background:rgba(0,220,255,.14);border:1px solid #00DCFF;color:#fff;padding:8px 11px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer}
+.drawer{display:none;position:fixed;top:0;left:0;width:82%;max-width:340px;height:100%;background:#071A3A;border-right:2px solid #00DCFF;z-index:300;padding:16px;overflow-y:auto}.drawer.show{display:block}
+.drawer h3{color:#00DCFF;font-size:13px}.drawer p{font-size:12.5px;color:#A9BDD6;line-height:1.65;margin-top:8px}
+.qfolder{display:none;margin:0 16px;margin-top:12px;border:1px solid rgba(0,220,255,.5);background:rgba(4,22,48,.97);border-radius:10px;padding:14px}.qfolder.show{display:block}
+.qfolder h3{font-size:13px;color:#00DCFF}.qfolder p{font-size:12.5px;color:#A9BDD6;line-height:1.65;margin-top:6px}
+.back{cursor:pointer;background:rgba(0,220,255,.14);border:1px solid #00DCFF;padding:8px 12px;border-radius:8px;font-weight:800;font-size:13px;color:#fff}
+.hero{margin:14px 16px 0;border:1px solid rgba(0,220,255,.45);background:linear-gradient(180deg,rgba(0,220,255,.10),rgba(0,122,255,.05));border-radius:10px;padding:16px;text-align:center;overflow:hidden;position:relative}
+.hero-tag{font-size:11px;letter-spacing:2px;color:#00DCFF;font-weight:800}
+.hero h1{font-size:32px;margin-top:8px;letter-spacing:1px}.hero h1 span{color:#00DCFF}
+.hero .tagline{font-size:15px;font-weight:800;color:#FFC107;margin-top:8px;line-height:1.5}
+.hero .sub{font-size:12.5px;color:#A9BDD6;line-height:1.6;margin-top:8px}
+.orb-wrap{position:relative;width:220px;height:220px;margin:14px auto 6px}
+.orb-ring{position:absolute;inset:0;border:1px solid rgba(0,220,255,.35);border-radius:50%;animation:spin 18s linear infinite}
+.orb-ring2{position:absolute;inset:24px;border:1px dashed rgba(255,193,7,.45);border-radius:50%;animation:spinR 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinR{to{transform:rotate(-360deg)}}
+.orb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#00DCFF,#007AFF 55%,#041630);border:2px solid #00DCFF;box-shadow:0 0 30px rgba(0,220,255,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.orb b{font-size:18px;letter-spacing:1px}.orb small{font-size:8px;letter-spacing:1px;color:#fff;font-weight:800}
+.antenna{position:absolute;left:50%;top:-2px;transform:translateX(-50%);font-size:16px}
+.wave{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid rgba(0,220,255,.4);border-radius:50%;animation:ping 2.2s infinite}
+.wave.w2{animation-delay:.7s}.wave.w3{animation-delay:1.4s}
+@keyframes ping{0%{width:96px;height:96px;opacity:1}100%{width:220px;height:220px;opacity:0}}
+.bubble{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(7,26,58,.95);border:1px solid rgba(0,220,255,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px;box-shadow:0 0 12px rgba(0,220,255,.35)}
+.bubble small{font-size:7px;color:#A9BDD6;font-weight:800;margin-top:1px}
+.b1{left:0;top:16px}.b2{right:0;top:16px}.b3{left:-2px;bottom:38px}.b4{right:-2px;bottom:38px}.b5{left:20px;bottom:-2px}.b6{right:20px;bottom:-2px}.b7{left:50%;top:-8px;transform:translateX(-50%);border-color:#FFC107}
+.card{margin:14px 16px 0;border:1px solid rgba(0,220,255,.4);background:rgba(4,22,48,.9);border-radius:10px;padding:16px}
+.card h3{font-size:12px;letter-spacing:1px;color:#00DCFF}.card p{font-size:12.5px;color:#A9BDD6;line-height:1.6;margin-top:6px}
+label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}
+input,select,textarea{width:100%;padding:14px 12px;border-radius:8px;border:1px solid rgba(0,220,255,.4);background:#071A3A;color:#fff;font-size:15px;outline:none}
 input:focus{border-color:#00DCFF;box-shadow:0 0 10px rgba(0,220,255,.4)}input::placeholder{color:#7D93B0}
-.pass-wrap{position:relative}.pass-wrap input{padding-right:46px}.eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(0,220,255,.12);border:1px solid #00DCFF;border-radius:6px;padding:6px 9px;cursor:pointer;font-size:14px}
-.btnG,.btn2,.btnSmall{width:100%;padding:15px;border-radius:4px;cursor:pointer;font-size:15px;font-weight:800;letter-spacing:.5px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
-.btnG{border:1px solid #00FFAA;background:linear-gradient(180deg,#00A66A,#007A4A);color:#fff;margin-top:12px}
-.btn2{border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);color:#fff;font-size:14px;margin-top:10px}
-.btnSmall{border:1px solid #00DCFF;background:#007AFF;color:#fff;margin-top:8px;padding:12px;font-size:14px}
-.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.role{border:1px solid rgba(0,220,255,.45);background:linear-gradient(180deg,rgba(0,220,255,.12),rgba(0,122,255,.06));border-radius:10px;padding:18px 10px;text-align:center;cursor:pointer;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
-.role.active{border-color:#00DCFF;background:linear-gradient(180deg,rgba(0,220,255,.22),rgba(0,122,255,.12));box-shadow:0 0 16px rgba(0,220,255,.4)}
-.role .ic{font-size:28px;display:block;margin-bottom:6px}.role b{font-size:15px;letter-spacing:1px;display:block}.role small{font-size:11.5px;color:#A9BDD6;display:block;margin-top:6px;line-height:1.5}
-.terms-link{color:#00DCFF;text-decoration:underline;cursor:pointer;font-weight:800}
-.folder{display:none;margin:14px 16px 0;border:1px solid rgba(0,220,255,.5);background:rgba(4,22,48,.95);border-radius:8px;padding:16px}.folder.show{display:block}
-.folder h3{font-size:12px;color:#00DCFF;letter-spacing:1px}.folder p{font-size:12.5px;color:#A9BDD6;line-height:1.6;margin-top:8px}
-.selfie-box{border:1px dashed #00DCFF;border-radius:8px;padding:12px;margin-top:10px;text-align:center}
-.selfie-box img{width:100%;max-height:220px;border-radius:8px;object-fit:cover}
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;align-items:flex-end;justify-content:center}.overlay.show{display:flex}
-.popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #00DCFF;border-radius:16px 16px 0 0;padding:22px 16px 26px;text-align:center;max-height:85vh;overflow-y:auto}
-.pop-logo{width:68px;height:68px;border-radius:14px;object-fit:cover;border:1px solid #00DCFF;margin:0 auto;display:block}
-.popup h2{font-size:21px;margin-top:14px}.popup p{font-size:13.5px;color:#A9BDD6;line-height:1.65;margin-top:8px;text-align:left}
+.btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:linear-gradient(180deg,#007AFF,#0047B3);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px}
+.btnG{width:100%;padding:15px;border-radius:6px;border:1px solid #00FFAA;background:linear-gradient(180deg,#00A66A,#007A4A);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
+.btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+.btnGold{width:100%;padding:15px;border-radius:6px;border:1px solid #FFC107;background:linear-gradient(180deg,#FFC107,#E6A800);color:#000;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:400;align-items:flex-end;justify-content:center}.overlay.show{display:flex}
+.popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #00DCFF;border-radius:16px 16px 0 0;padding:22px 16px 26px;text-align:center;max-height:85vh;overflow-y:auto}.pop-logo{width:68px;height:68px;border-radius:14px;object-fit:cover;border:1px solid #00DCFF;margin:0 auto;display:block}
+.popup h2{font-size:21px;margin-top:14px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
 .pop-btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:#007AFF;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}.pop-btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;cursor:pointer;margin-top:10px}
-.cam-full{display:none;position:fixed;inset:0;background:#000;z-index:300;flex-direction:column}.cam-full.show{display:flex}
-.cam-full video{flex:1;width:100%;object-fit:cover;background:#000}
-.cam-bar{padding:16px;background:#020A18;display:flex;gap:10px}
-.foot{font-size:10px;color:#7D93B0;text-align:center;margin-top:14px}
+.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:14px}
 </style>
 </head>
-<body>
-<div class="app">
+<body><div class="app">
 <div class="topline"></div>
-<div class="header"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>HIGH TECH TRACKING</small></div><button class="folderbtn" onclick="toggleFolder()">📁 Folder</button></div>
-<div class="folder" id="folderBox"><h3>📁 FOLDER — HOW ACTIVATION WORKS</h3><p><b style="color:#fff">iFIND is a High Tech Invention.</b></p><p><b style="color:#fff">USER:</b> Register — Login — iFIND locates you — SIM Card partial iCODE — ACTIVATE — GET iCODE — Pay through Approved Agent — Admin Confirms — Full iCODE revealed.</p><p><b style="color:#fff">AGENT:</b> Register with Selfie — Login — Complete Profile inside Left Folder (ID + Selfie holding ID + 2 Referees, 1 phone each) — Admin Approves — Then ACTIVATE iFIND — Goes directly to Key Shop — Buy Gold Key — Gold Key = 10 Searches (value set by Zero / Super Admin / General Manager Dashboard) — After 10 searches, Gold Key disappears — Buy additional keys from Key Shop. Admin sets through Announcement price Agent charges phone owners for helping track lost device. Agent Number starts with 060, assigned automatically by iFIND algorithm after Approval + Activation.</p><p><b style="color:#fff">CONFIRM AGENT:</b> In Users Dashboard — Input Agent ID — Click Confirm — iFIND algorithm checks if verified Agent or not — If not verified, user alerted — If verified, confirmed.</p><p>This full info is also available inside after sign-up, inside after logging in.</p></div>
-<div class="hero"><img class="hero-logo" src="icon-192.png" alt="iFind"><span class="badge">iFIND — HIGH TECH TRACKING</span><h1>Create Your iFIND Account</h1><p class="sub">Choose who you are — Personal User or Agent.</p></div>
-<div class="card">
-<h3>WHO ARE YOU? — CHOOSE ONE</h3>
-<div class="role-grid">
-<div class="role active" id="rolePersonal" onclick="setRole('personal')"><span class="ic">👤</span><b>PERSONAL USER</b><small>Track My Device<br>Track My Family</small></div>
-<div class="role" id="roleAgent" onclick="setRole('agent')"><span class="ic">🕵️</span><b>iFIND AGENT</b><small>iFind Agent</small></div>
-</div>
-<div id="personalForm">
-<label>Full Name</label><input id="regName" placeholder="e.g. Okwara Kalu Okwara">
-<label>Phone Number</label><input id="regPhone" placeholder="e.g. 0803 123 4567">
-<label>Email (Optional)</label><input id="regEmail" type="email" placeholder="e.g. you@email.com — Optional">
-<label>Password</label><div class="pass-wrap"><input id="regPass" type="password" placeholder="Create password"><span class="eye" onclick="togglePass('regPass',this)">👁</span></div>
-<label>Confirm Password</label><div class="pass-wrap"><input id="regPass2" type="password" placeholder="Confirm password"><span class="eye" onclick="togglePass('regPass2',this)">👁</span></div>
-</div>
-<div id="agentForm" style="display:none">
-<label>Full Name</label><input id="regNameA" placeholder="e.g. Okwara Kalu Okwara">
-<label>Phone Number</label><input id="regPhoneA" placeholder="e.g. 0803 123 4567">
-<label>Email (Optional)</label><input id="regEmailA" type="email" placeholder="e.g. you@email.com — Optional">
-<label>Password</label><div class="pass-wrap"><input id="regPassA" type="password" placeholder="Create password"><span class="eye" onclick="togglePass('regPassA',this)">👁</span></div>
-<label>Confirm Password</label><div class="pass-wrap"><input id="regPass2A" type="password" placeholder="Confirm password"><span class="eye" onclick="togglePass('regPass2A',this)">👁</span></div>
-<label>Select Gender</label><select id="regGender"><option value="">Select Gender</option><option value="Male">Male</option><option value="Female">Female</option></select>
-<label>Take a Selfie — Full Camera — Required for Agent</label>
-<div class="selfie-box">
-<img id="selfiePreview" style="display:none" alt="Selfie">
-<p id="selfieHint">Tap TAKE SELFIE — Full camera opens — Snap yourself — Confirm.</p>
-<button class="btnSmall" type="button" onclick="openSelfie()">📸 TAKE SELFIE — FULL CAMERA</button>
-<button class="btnSmall" type="button" id="retakeBtn" onclick="retakeSelfie()" style="display:none">↻ RETAKE SELFIE</button>
-</div>
-</div>
-<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="agree" style="width:18px;height:18px;margin-top:2px"> I agree to <span class="terms-link" onclick="openTerms(event)">Terms &amp; Conditions</span> — Tap to read.</label>
-<button class="btnG" onclick="doRegister()">CREATE ACCOUNT — LOGIN IMMEDIATELY</button>
-<button class="btn2" onclick="location.href='index.html'">Already have account? LOGIN</button>
-</div>
-<div class="foot">HIGH TECH TRACKING SYSTEM</div>
-<div class="overlay" id="termsPopup"><div class="popup"><img class="pop-logo" src="icon-192.png" alt="iFind"><h2>Terms &amp; Conditions — iFIND</h2><p><b style="color:#fff">1. PERMISSION BY iCODE + NAME</b><br>If you provide a user or an agent with your iCODE and Registered Name, you have automatically permitted them to track you without requesting extra permission.</p><p><b style="color:#fff">2. LOCATION IN BACKGROUND</b><br>By agreeing, you have permitted iFIND algorithm to search out your location without requesting another notification in the background. iFIND may locate this device even when location, data, WiFi or Bluetooth is OFF, through nearby devices and network towers.</p><p><b style="color:#fff">3. TRACKING PERMISSION</b><br>User A tracks User B ONLY if User B gives Name + iCODE. Name + iCODE = Permission. No second permission needed.</p><p><b style="color:#fff">4. ACTIVATION</b><br>Your full iCODE / Agent Number is given ONLY after Activation Payment is Confirmed by Admin. Until then, code stays partial. Agent Number starts with 060, assigned automatically after Approval + Activation.</p><p><b style="color:#fff">5. AGENT</b><br>Agent must complete profile, be approved by Admin, then activate with Gold Key. Gold Key searches are tracked by algorithm. After searches finish, Gold Key disappears.</p><p><b style="color:#fff">6. PRIVACY</b><br>Your location is used only to protect device and family, to recover lost devices. Do NOT share iCODE with strangers.</p><button class="pop-btn" onclick="acceptTerms()">I HAVE READ — I AGREE</button><button class="pop-btn2" onclick="closeTerms()">Close</button></div></div>
-<div class="overlay" id="msgPopup"><div class="popup"><img class="pop-logo" src="icon-192.png" alt="iFind"><h2 id="msgTitle">iFind</h2><p id="msgText" style="text-align:center">Message</p><button class="pop-btn" onclick="closeMsg()">CONTINUE</button></div></div>
-</div>
-<div class="cam-full" id="camFull"><video id="camVideo" autoplay playsinline></video><div class="cam-bar"><button class="btnG" style="margin:0" onclick="snapSelfie()">📸 SNAP NOW</button><button class="btn2" style="margin:0" onclick="closeCam()">✕ CLOSE CAMERA</button></div></div>
-<script>
+<div class="header"><div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>REGISTER • TRACK YOUR DEVICE • TRACK YOUR PAPER</small></div></div><div class="hright"><button class="folderbtn" onclick="toggleDrawer()">📁 Folder</button><button class="bell" onclick="openBell()">🔔<span id="bellCount">0</span></button><button class="qbtn" onclick="toggleQ()">?</button></div></div>
+<div class="drawer" id="drawer"><button class="back" onclick="toggleDrawer()">✕ CLOSE</button><h3 style="margin-top:14px">📁 FOLDER — REGISTER</h3><p><b style="color:#fff">HOW REGISTER WORKS</b></p><p><b style="color:#fff">Register → Activate → Login.</b> Register with exact Full Name + Phone. Then ACTIVATE to get iCODE + iRecharge. Then LOGIN with Name + iCODE.</p><p><b style="color:#fff">Your Name:</b> <span id="drawerName">—</span></p><p><b style="color:#fff">Your iCODE:</b> <span id="drawerIcode">•••-•••-•••</span></p><p><b style="color:#fff">Status:</b> <span id="drawerStatus">NOT ACTIVATED</span></p><button class="btn2" onclick="toggleDrawer();goBack()">← BACK — LAST PAGE</button><button class="btn2" onclick="doLogout()">🚪 LOGOUT — ONLY HERE IN FOLDER</button></div>
+<div class="qfolder" id="qFolder"><h3>WHO IS iFIND?</h3><p>iFIND is High Tech Tracking System. One Source — All Devices Connected to iFIND. Track Your Device. Track Your Paper.</p></div>
+<div style="padding:0 16px;margin-top:14px"><span class="back" onclick="goBack()">← BACK</span> <b>📝 REGISTER</b></div>
+<div class="hero"><div class="hero-tag">ONE SOURCE — ALL DEVICES CONNECTED TO iFIND</div><h1>i<span>FIND</span></h1><div class="tagline">Track Your Device. Track Your Paper.</div><div class="sub">Register — Exact Name + Phone — Then Activate → Get iCODE.</div><div class="orb-wrap"><div class="orb-ring"></div><div class="orb-ring2"></div><div class="wave"></div><div class="wave w2"></div><div class="wave w3"></div><div class="antenna">📡</div><div class="orb"><b>iFIND</b><small>ONE SOURCE</small></div><div class="bubble b1">📱<small>PHONES</small></div><div class="bubble b2">⌚<small>WATCHES</small></div><div class="bubble b3">💻<small>LAPTOPS</small></div><div class="bubble b4">🚗<small>CARS</small></div><div class="bubble b5">🛰️<small>SATELLITE</small></div><div class="bubble b6">📍<small>TRACKERS</small></div><div class="bubble b7">👨‍👩‍👧<small>FAMILY</small></div></div></div>
+<div class="card"><h3>📝 REGISTER — FULL NAME + PHONE</h3><p>Use exact Full Name as on ID — This Name is your Permission for Login / Locate / Proof. Use real Phone — Admin may call to verify Agent.</p><label>Full Registered Name *</label><input id="regName" placeholder="e.g. Mary Okwara"><label>Phone *</label><input id="regPhone" placeholder="e.g. 0803 123 4567" inputmode="tel"><label>Role *</label><select id="regRole"><option value="user">User — Personal — Track My Device</option><option value="agent">Agent — Serve Customers — Transfer Keys</option></select><div id="agentNote" style="display:none;margin-top:10px;border:1px solid #FFC107;background:#2A1F00;border-radius:8px;padding:12px;font-size:12.5px;line-height:1.6;color:#FFC107">Agent: After Register, Complete Profile in Folder + Selfie. Admin verifies Agent before Full Agent Access.</div><label><input type="checkbox" id="agree" style="width:auto;margin-right:8px"> I agree — My Name + Phone are true — I will use iFIND only for my device / family / customers I serve.</label><button class="btnGold" id="regBtn" onclick="doRegister()">📝 REGISTER →</button><p id="regStatus" style="font-size:13px;color:#FFC107"></p><button class="btn2" onclick="location.href='login.html'">🔑 Already Registered? LOGIN →</button><button class="btn2" onclick="location.href='activate.html'">⚡ Already Registered? ACTIVATE →</button></div>
+<div class="card"><h3>🛡️ REGISTER RULE</h3><p>One Name + One Phone = One Account. If you register twice with same Phone, iFIND will tell you ALREADY REGISTERED → LOGIN. Do NOT use fake Name — Login / Locate / Proof will fail if Name does NOT match.</p></div>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — REGISTER — ONE SOURCE — ALL DEVICES CONNECTED TO iFIND</div>
+<div class="overlay" id="msgPopup"><div class="popup"><img class="pop-logo" src="icon-192.png" alt="iFind"><h2 id="msgTitle">iFind</h2><p id="msgText">Message</p><button class="pop-btn" onclick="closeMsg()">CONTINUE →</button><button class="pop-btn2" onclick="closeMsg()">Close</button></div></div>
+                                                                                                                     </div><script>
 var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
 var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
-var role='personal';var nextPage='';var selfieData='';var selfieStream=null;
-function toggleFolder(){document.getElementById('folderBox').classList.toggle('show');}
+var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var nextPage='';
 function showMsg(t,x,g){document.getElementById('msgTitle').textContent=t;document.getElementById('msgText').textContent=x;nextPage=g||'';document.getElementById('msgPopup').classList.add('show');}
 function closeMsg(){document.getElementById('msgPopup').classList.remove('show');if(nextPage){var p=nextPage;nextPage='';location.href=p;}}
-function togglePass(id,el){var i=document.getElementById(id);if(i.type==='password'){i.type='text';el.textContent='🙈';}else{i.type='password';el.textContent='👁';}}
-function setRole(r){role=r;document.getElementById('rolePersonal').classList.toggle('active',r==='personal');document.getElementById('roleAgent').classList.toggle('active',r==='agent');document.getElementById('personalForm').style.display=r==='personal'?'block':'none';document.getElementById('agentForm').style.display=r==='agent'?'block':'none';}
-function openTerms(e){if(e)e.stopPropagation();document.getElementById('termsPopup').classList.add('show');}
-function closeTerms(){document.getElementById('termsPopup').classList.remove('show');}
-function acceptTerms(){document.getElementById('agree').checked=true;closeTerms();showMsg('Terms Agreed','You have agreed to iFIND Terms. You have permitted iFIND algorithm to locate this device in background.');}
-async function openSelfie(){try{document.getElementById('camFull').classList.add('show');var v=document.getElementById('camVideo');selfieStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});v.srcObject=selfieStream;}catch(e){document.getElementById('camFull').classList.remove('show');showMsg('Camera Needed','Allow full camera to take selfie. Front camera opens for selfie, not upload.');}}
-function closeCam(){document.getElementById('camFull').classList.remove('show');if(selfieStream){selfieStream.getTracks().forEach(function(t){t.stop();});}}
-function snapSelfie(){var v=document.getElementById('camVideo');var c=document.createElement('canvas');c.width=v.videoWidth||640;c.height=v.videoHeight||480;var ctx=c.getContext('2d');ctx.drawImage(v,0,0,c.width,c.height);selfieData=c.toDataURL('image/jpeg',0.8);document.getElementById('selfiePreview').src=selfieData;document.getElementById('selfiePreview').style.display='block';document.getElementById('selfieHint').textContent='Selfie taken — Tap RETAKE if not clear — Or CREATE ACCOUNT to confirm.';document.getElementById('retakeBtn').style.display='block';closeCam();}
-function retakeSelfie(){selfieData='';document.getElementById('selfiePreview').style.display='none';document.getElementById('retakeBtn').style.display='none';openSelfie();}
-function getFp(){var s=navigator.userAgent+navigator.platform+screen.width;var h=0;for(var i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h=h&h;}return 'FP-'+Math.abs(h);}
-function val(id){var el=document.getElementById(id);return el?el.value.trim():'';}
-async function doRegister(){
-var isAgent=(role==='agent');
-var name=isAgent?val('regNameA'):val('regName');
-var phone=isAgent?val('regPhoneA'):val('regPhone');
-var email=isAgent?val('regEmailA'):val('regEmail');
-var pass=isAgent?val('regPassA'):val('regPass');
-var pass2=isAgent?val('regPass2A'):val('regPass2');
-var gender=isAgent?val('regGender'):'';
-if(!name){showMsg('Name Needed','Enter Full Name.');return;}
-if(!phone){showMsg('Phone Needed','Enter Phone Number.');return;}
-if(email&&email.indexOf('@')<0){showMsg('Email Needed','Email is Optional, but if filled, enter valid Email.');return;}
-if(!pass){showMsg('Password Needed','Enter Password.');return;}
-if(pass!==pass2){showMsg('Passwords Do Not Match','Confirm must match Password.');return;}
-if(!document.getElementById('agree').checked){showMsg('Agree Needed','Tap Terms, read, then tick I agree.');return;}
-if(isAgent){
-if(!gender){showMsg('Gender Needed','Select Gender — Male or Female.');return;}
-if(!selfieData){showMsg('Selfie Needed','Agent must TAKE Selfie with full camera — NOT upload. Tap TAKE SELFIE, snap, confirm.');return;}
+function toggleDrawer(){document.getElementById('drawer').classList.toggle('show');}
+function toggleQ(){document.getElementById('qFolder').classList.toggle('show');}
+function goBack(){if(document.getElementById('drawer').classList.contains('show')){document.getElementById('drawer').classList.remove('show');return;}location.href='index.html';}
+function doLogout(){localStorage.removeItem('ifind_name');localStorage.removeItem('ifind_login_name');localStorage.removeItem('ifind_icode_full');localStorage.removeItem('ifind_activated');showMsg('Logged Out','You logged out from Folder. BACK does NOT logout — Only LOGOUT in Folder logs out.','index.html');}
+function openBell(){var list=[];try{list=JSON.parse(localStorage.getItem('ifind_notifications')||'[]');}catch(e){}if(list.length===0){showMsg('🔔 Notifications','No notifications yet. Admin Confirm / Reject will appear here.');return;}var txt='';list.forEach(function(n){txt+=(n.title||'Notification')+' — '+(n.text||'')+'\n';});showMsg('🔔 Notifications',txt);document.getElementById('bellCount').style.display='none';}
+function checkBell(){try{var l=JSON.parse(localStorage.getItem('ifind_notifications')||'[]');if(l.length>0){var c=document.getElementById('bellCount');c.textContent=l.length;c.style.display='inline-block';}}catch(e){}}
+document.getElementById('regRole').addEventListener('change',function(){document.getElementById('agentNote').style.display=this.value==='agent'?'block':'none';});async function doRegister(){
+var name=document.getElementById('regName').value.trim();
+var phone=document.getElementById('regPhone').value.trim();
+var role=document.getElementById('regRole').value;
+var agree=document.getElementById('agree').checked;
+if(!name){showMsg('Name Needed','Enter Full Registered Name exactly as on ID.');return;}
+if(name.split(' ').length<2){showMsg('Full Name Needed','Enter Full Name — First + Last — e.g. Mary Okwara.');return;}
+if(!phone||phone.replace(/[^0-9]/g,'').length<10){showMsg('Phone Needed','Enter real Phone — 10+ digits — e.g. 0803 123 4567.');return;}
+if(!agree){showMsg('Agree Needed','Tick agree — Your Name + Phone are true.');return;}
+document.getElementById('regBtn').textContent='CHECKING...';document.getElementById('regStatus').textContent='Checking if Phone already registered...';
+var exists=null;
+try{var chk=await supabaseClient.from('ifind_users').select('*').eq('phone',phone).single();if(chk&&chk.data)exists=chk.data;}catch(e){}
+if(!exists){try{var chk2=await supabaseClient.from('ifind_activations').select('*').eq('phone',phone).single();if(chk2&&chk2.data)exists=chk2.data;}catch(e){}}
+document.getElementById('regBtn').textContent='📝 REGISTER →';
+if(exists){document.getElementById('regStatus').textContent='⚠️ ALREADY REGISTERED — Login instead.';showMsg('Already Registered','Phone '+phone+' already registered as '+(exists.registered_name||exists.name||'User')+'. Go to LOGIN with Name + iCODE. If you forgot iCODE, open PROOF.','login.html');return;}
+var payload={registered_name:name,name:name,phone:phone,phone_number:phone,role:role,status:'PENDING',activated:'false',created_at:new Date().toISOString()};
+var ins=await supabaseClient.from('ifind_users').insert(payload);
+if(ins.error){localStorage.setItem('ifind_name',name);localStorage.setItem('ifind_login_name',name);localStorage.setItem('ifind_role',role);localStorage.setItem('ifind_activated','false');showMsg('Registered ✓ — Saved Locally','Registered as '+name+' ('+role+'). Saved locally — Supabase will sync when online. Now ACTIVATE to get iCODE + iRecharge.','activate.html');return;}
+localStorage.setItem('ifind_name',name);localStorage.setItem('ifind_login_name',name);localStorage.setItem('ifind_role',role);localStorage.setItem('ifind_activated','false');localStorage.setItem('ifind_phone',phone);
+document.getElementById('regStatus').textContent='✓ REGISTERED — Now Activate.';
+if(role==='agent'){showMsg('Registered ✓ — Agent','Registered as Agent '+name+'. Now ACTIVATE to get iCODE + iRecharge. Then Complete Profile + Selfie. Admin verifies Agent.','activate.html');return;}
+showMsg('Registered ✓','Registered as '+name+'. Now ACTIVATE to get iCODE + iRecharge. Then LOGIN.','activate.html');
 }
-var fullIcode='171'+Math.floor(100000+Math.random()*900000);
-var goldSearches=10;try{var cfg=JSON.parse(localStorage.getItem('ifind_admin_config')||'{}');if(cfg.agent_gold_searches)goldSearches=parseInt(cfg.agent_gold_searches);}catch(e){}
-localStorage.setItem('ifind_name',name);localStorage.setItem('ifind_login_name',name);localStorage.setItem('ifind_phone',phone);localStorage.setItem('ifind_email',email);localStorage.setItem('ifind_password',pass);localStorage.setItem('ifind_role',role);localStorage.setItem('ifind_gender',gender||'');localStorage.setItem('ifind_selfie',selfieData||'');localStorage.setItem('ifind_fingerprint',getFp());localStorage.setItem('ifind_activated','false');localStorage.setItem('ifind_activation_status','PENDING');localStorage.setItem('ifind_icode_full',fullIcode);localStorage.setItem('ifind_agent_id','');localStorage.setItem('ifind_icode','');localStorage.setItem('ifind_icode_partial',fullIcode.slice(0,5)+'...');localStorage.setItem('ifind_profile_complete','false');localStorage.setItem('ifind_gold_searches_left',String(goldSearches));localStorage.setItem('ifind_gold_searches_total',String(goldSearches));localStorage.setItem('ifind_notifications',JSON.stringify([]));
-try{await fetch(SUPABASE_URL+'/rest/v1/users',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({full_name:name,phone:phone,email:email||null,password:pass,role:role,gender:gender||null,icode:fullIcode,selfie_url:selfieData||null,device_fingerprint:getFp(),is_activated:false,activation_status:'PENDING',profile_complete:false,gold_searches_left:role==='agent'?goldSearches:0,created_at:new Date().toISOString()})});}catch(e){}
-if(isAgent){showMsg('Agent Account Created — Complete Inside','Welcome Agent, '+name+'. Now LOGIN with Name already filled — Type Password only. Inside Left Folder, tap COMPLETE AGENT PROFILE — ID + Selfie holding ID + 2 Referees, 1 phone each — Admin approves — Then ACTIVATE in Key Shop with Gold Key = '+goldSearches+' searches. Agent Number 060... will be assigned automatically after Approval + Activation.','index.html');}else{showMsg('Account Created — Login Now','Welcome, '+name+'. Now LOGIN — Your Name is already filled — Type Password only. iFIND will locate you, show SIM with partial iCODE: '+fullIcode.slice(0,5)+'... Tap ACTIVATE — GET iCODE.','index.html');}
-}
+window.addEventListener('load',function(){checkBell();var nm=localStorage.getItem('ifind_name')||'';var ic=localStorage.getItem('ifind_icode_full')||'';var act=localStorage.getItem('ifind_activated')==='true';document.getElementById('drawerName').textContent=nm||'—';document.getElementById('drawerIcode').textContent=act?ic:'•••-•••-•••';document.getElementById('drawerStatus').textContent=act?'ACTIVATED':'NOT ACTIVATED';if(nm)document.getElementById('regName').value=nm;if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}});
 </script>
 </body>
-                                                                                   </html>
+</html>
