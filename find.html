@@ -22,14 +22,17 @@ button:disabled{opacity:.6}
 #map{height:320px;border-radius:12px;margin-top:12px;display:none}
 .result{text-align:left;line-height:1.7;font-size:14px}
 .live{color:#22c55e;font-weight:700}
+.profilePic{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #00e5ff;display:block;margin:0 auto 10px}
+.profileName{text-align:center;font-size:20px;font-weight:900}
+.auto{font-size:12px;color:#22c55e;margin-top:6px}
 </style>
 </head>
 <body>
 <div class="logo">i<span>FIND</span></div>
 <div class="card"><div class="small">Enter the iCODE of the person / device you want to FIND</div>
 <input type="text" id="searchIcode" placeholder="IFXXXXXX" maxlength="8">
-<button id="findBtn">🔍 FIND NOW</button><div class="msg" id="msg"></div></div>
-<div class="card" id="resultCard" style="display:none"><div class="result" id="resultBox"></div><div id="map"></div>
+<button id="findBtn">🔍 FIND NOW</button><div class="msg" id="msg"></div><div class="auto" id="autoBox"></div></div>
+<div class="card" id="resultCard" style="display:none"><img id="profilePic" class="profilePic" style="display:none"><div class="profileName" id="profileName"></div><div class="result" id="resultBox"></div><div id="map"></div>
 <a class="btn" id="dirBtn" href="#" target="_blank" style="display:none">🧭 GET DIRECTIONS</a></div><div class="card"><a class="btn" href="dashboard.html">← Back to Dashboard</a><a class="btn" href="locate.html">📍 LOCATE MYSELF</a></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -38,33 +41,50 @@ const SUPABASE_URL = "https://gxnqphbhscgmzxbxwoj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let map = null; let marker = null;
+let lastCode = ""; let autoTimer = null;
 async function checkSession(){
   const { data } = await supabase.auth.getSession();
   if(!data.session){ window.location.href = "login.html"; return; }
 }
-checkSession();document.getElementById('findBtn').addEventListener('click', async function(){
-  const code = document.getElementById('searchIcode').value.trim().toUpperCase();
+checkSession();
+function startAutoRefresh(){
+  if(autoTimer) clearInterval(autoTimer);
+  document.getElementById('autoBox').textContent = "● AUTO-REFRESH ON — Updating every 15 sec — LIVE";
+  autoTimer = setInterval(function(){ if(lastCode){ doFind(true); } }, 15000);
+}
+async function doFind(isAuto){  const code = (document.getElementById('searchIcode').value.trim().toUpperCase()) || lastCode;
   const msg = document.getElementById('msg');
   const btn = document.getElementById('findBtn');
   if(!code){ msg.textContent = "Enter an iCODE first."; return; }
-  btn.disabled = true; btn.textContent = "SEARCHING SUPABASE..."; msg.textContent = "";
-  document.getElementById('resultCard').style.display = "none";
+  lastCode = code;
+  if(!isAuto){ btn.disabled = true; btn.textContent = "SEARCHING SUPABASE..."; msg.textContent = ""; }
   const { data, error } = await supabase.from('ifind_locations').select('*').eq('icode', code).single();
-  if(error || !data){ msg.textContent = "iCODE not found in Supabase. Check code or ask them to LOCATE MYSELF first."; btn.disabled = false; btn.textContent = "🔍 FIND NOW"; return; }
-  if(!data.lat || data.lat === 0){ msg.textContent = "iCODE found, but " + (data.user_name || "user") + " has not LOCATED yet. Ask them to tap LOCATE MYSELF."; btn.disabled = false; btn.textContent = "🔍 FIND NOW"; return; }
+  if(error || !data){ msg.textContent = "iCODE not found in Supabase. Ask them to LOCATE MYSELF first."; btn.disabled = false; btn.textContent = "🔍 FIND NOW"; return; }
+  if(!data.lat || data.lat === 0){
+    document.getElementById('resultCard').style.display = "block";
+    document.getElementById('profileName').textContent = (data.full_name || data.user_name || "User");
+    document.getElementById('resultBox').innerHTML = "<b>iCODE:</b> " + data.icode + "<br><b>Device:</b> " + (data.device_name || "Not provided") + " — " + (data.device_type || "") + "<br><b>Status:</b> Not located yet — Ask them to tap LOCATE MYSELF.";
+    const pic = document.getElementById('profilePic'); if(data.photo_url){ pic.src = data.photo_url; pic.style.display = "block"; } else { pic.style.display = "none"; }
+    msg.textContent = "iCODE found, but not located yet.";
+    btn.disabled = false; btn.textContent = "🔍 FIND NOW"; return;
+  }
   document.getElementById('resultCard').style.display = "block";
   const when = data.updated_at ? new Date(data.updated_at).toLocaleString() : "Unknown";
-  document.getElementById('resultBox').innerHTML = "<span class='live'>● FOUND ALIVE</span><br><b>Name:</b> " + (data.user_name || "Unknown") + "<br><b>iCODE:</b> " + data.icode + "<br><b>Status:</b> " + data.status + "<br><b>Address:</b> " + (data.address || "") + "<br><b>Lat / Lng:</b> " + data.lat.toFixed(5) + ", " + data.lng.toFixed(5) + "<br><b>Last Update:</b> " + when;
+  document.getElementById('profileName').textContent = (data.full_name || data.user_name || "User");
+  const pic2 = document.getElementById('profilePic'); if(data.photo_url){ pic2.src = data.photo_url; pic2.style.display = "block"; } else { pic2.style.display = "none"; }
+  document.getElementById('resultBox').innerHTML = "<b>iCODE:</b> " + data.icode + "<br><b>Full Name:</b> " + (data.full_name || data.user_name || "") + "<br><b>Device Name:</b> " + (data.device_name || "Not provided") + "<br><b>Phone Type / Version:</b> " + (data.device_type || "Not provided") + "<br><b>Status:</b> " + data.status + "<br><b>Address:</b> " + (data.address || "") + "<br><b>Lat / Lng:</b> " + data.lat.toFixed(5) + ", " + data.lng.toFixed(5) + "<br><b>Last Update:</b> " + when;
   const mapEl = document.getElementById('map'); mapEl.style.display = "block";
   if(!map){ map = L.map('map').setView([data.lat, data.lng], 15); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(map); }
   else { map.setView([data.lat, data.lng], 15); }
   if(marker) map.removeLayer(marker);
-  marker = L.marker([data.lat, data.lng]).addTo(map).bindPopup((data.user_name || "") + " — " + (data.address || "")).openPopup();
+  marker = L.marker([data.lat, data.lng]).addTo(map).bindPopup((data.full_name || data.user_name || "") + " — " + (data.address || "")).openPopup();
   setTimeout(function(){ map.invalidateSize(); }, 300);
   const dir = document.getElementById('dirBtn'); dir.style.display = "block"; dir.href = "https://www.google.com/maps/dir/?api=1&destination=" + data.lat + "," + data.lng;
   msg.style.color = "#22c55e"; msg.textContent = "Found in Supabase — LIVE.";
   btn.disabled = false; btn.textContent = "🔍 FIND NOW";
-});
+  startAutoRefresh();
+}
+document.getElementById('findBtn').addEventListener('click', function(){ doFind(false); });
 </script>
 </body>
 </html>
