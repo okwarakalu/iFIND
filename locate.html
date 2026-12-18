@@ -20,6 +20,7 @@ button:disabled{opacity:.6}
 .msg{font-size:13px;min-height:18px;color:#fbbf24;margin-top:10px}
 .live{color:#22c55e;font-weight:700}
 input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #1e3a8a;background:#010614;color:#fff}
+.keep{margin-top:10px;font-size:14px}
 </style>
 </head>
 <body>
@@ -29,6 +30,7 @@ input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #
 <div class="small">Your Name (shown to finder)</div>
 <input type="text" id="userName" placeholder="Your name">
 <button id="locateBtn">📍 LOCATE MYSELF NOW</button>
+<div class="keep"><label><input type="checkbox" id="keepAlive" style="width:auto"> Keep Me Alive — Auto-update every 60 sec</label></div>
 <div class="msg" id="msg"></div>
 <div class="small" id="locResult" style="margin-top:10px;line-height:1.6"></div>
 </div><div class="card"><a class="btn" href="dashboard.html">← Back to Dashboard</a><a class="btn" href="find.html">🔍 FIND OTHER iCODE</a></div>
@@ -38,7 +40,7 @@ const SUPABASE_URL = "https://gxnqphbhscgmzxbxwoj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let myIcode = localStorage.getItem('ifind_icode') || "";
-let myEmail = "";
+let myEmail = ""; let keepTimer = null;
 async function checkSession(){
   const { data } = await supabase.auth.getSession();
   if(!data.session){ window.location.href = "login.html"; return; }
@@ -49,29 +51,64 @@ async function checkSession(){
   const savedName = localStorage.getItem('ifind_name') || (data.session.user.user_metadata && data.session.user.user_metadata.full_name) || "";
   if(savedName) document.getElementById('userName').value = savedName;
 }
-checkSession();document.getElementById('locateBtn').addEventListener('click', function(){
+checkSession();
+async function saveToSupabase(lat, lng, acc, address, name){
+  const { error } = await supabase.from('ifind_locations').upsert([{ icode: myIcode, user_name: name, lat: lat, lng: lng, accuracy: acc, address: address, status: 'ON', updated_at: new Date().toISOString() }], { onConflict: 'icode' });
+  return error;
+}
+async function flushQueue(){
+  const q = JSON.parse(localStorage.getItem('ifind_queue') || "[]");
+  if(!q.length) return;
+  for(let item of q){
+    const err = await saveToSupabase(item.lat, item.lng, item.acc, item.address, item.name);
+    if(err) return;
+  }
+  localStorage.setItem('ifind_queue', "[]");
+  document.getElementById('msg').style.color = "#22c55e"; document.getElementById('msg').textContent = "Offline locations sent to Supabase — Now LIVE.";
+}
+window.addEventListener('online', flushQueue);async function doLocate(isAuto){
   const name = document.getElementById('userName').value.trim();
   const msg = document.getElementById('msg');
   const btn = document.getElementById('locateBtn');
   if(!myIcode){ msg.textContent = "No iCODE — Signup again."; return; }
   if(!name){ msg.textContent = "Enter your name first."; return; }
   localStorage.setItem('ifind_name', name);
-  if(!navigator.geolocation){ msg.textContent = "GPS not supported on this device."; return; }
-  btn.disabled = true; btn.textContent = "GETTING GPS..."; msg.textContent = "Allow location permission...";
+  if(!navigator.geolocation){ msg.textContent = "GPS not supported."; return; }
+  if(!isAuto){ btn.disabled = true; btn.textContent = "GETTING GPS..."; }
+  msg.textContent = "Getting GPS...";
   navigator.geolocation.getCurrentPosition(async function(pos){
     const lat = pos.coords.latitude; const lng = pos.coords.longitude; const acc = pos.coords.accuracy;
     let address = "GPS: " + lat.toFixed(5) + ", " + lng.toFixed(5);
-    try{
-      const r = await fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat=" + lat + "&lon=" + lng, { headers: { "Accept": "application/json" } });
-      const j = await r.json(); if(j.display_name) address = j.display_name;
-    }catch(e){}
-    const { error } = await supabase.from('ifind_locations').upsert([{ icode: myIcode, user_name: name, lat: lat, lng: lng, accuracy: acc, address: address, status: 'ON', updated_at: new Date().toISOString() }], { onConflict: 'icode' });
-    if(error){ msg.textContent = "Save failed: " + error.message; btn.disabled = false; btn.textContent = "📍 LOCATE MYSELF NOW"; return; }
+    try{ const r = await fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat=" + lat + "&lon=" + lng); const j = await r.json(); if(j.display_name) address = j.display_name; }catch(e){}
+    if(!navigator.onLine){
+      const q = JSON.parse(localStorage.getItem('ifind_queue') || "[]");
+      q.push({ lat: lat, lng: lng, acc: acc, address: address, name: name, time: Date.now() });
+      localStorage.setItem('ifind_queue', JSON.stringify(q));
+      document.getElementById('locResult').innerHTML = "<span style='color:#fbbf24'>● OFFLINE — Location queued. Will send when back online.</span><br>" + address;
+      msg.textContent = "Offline — Queued, not lost.";
+      if(!isAuto){ btn.disabled = false; btn.textContent = "📍 LOCATE MYSELF NOW"; }
+      return;
+    }
+    const error = await saveToSupabase(lat, lng, acc, address, name);
+    if(error){ msg.textContent = "Save failed: " + error.message; if(!isAuto){ btn.disabled = false; btn.textContent = "📍 LOCATE MYSELF NOW"; } return; }
     document.getElementById('locResult').innerHTML = "<span class='live'>● YOU ARE NOW ALIVE IN SUPABASE</span><br>" + address + "<br>Lat: " + lat.toFixed(5) + " — Lng: " + lng.toFixed(5) + " — Accuracy: " + Math.round(acc) + "m";
     msg.style.color = "#22c55e"; msg.textContent = "Saved! Anyone with your iCODE can FIND you now.";
-    btn.disabled = false; btn.textContent = "📍 UPDATE MY LOCATION AGAIN";
-  }, function(err){ msg.textContent = "GPS failed: " + err.message + " — Allow location in browser."; btn.disabled = false; btn.textContent = "📍 LOCATE MYSELF NOW"; }, { enableHighAccuracy: true, timeout: 15000 });
+    if(!isAuto){ btn.disabled = false; btn.textContent = "📍 UPDATE MY LOCATION AGAIN"; }
+    flushQueue();
+  }, function(err){ msg.textContent = "GPS failed: " + err.message; if(!isAuto){ btn.disabled = false; btn.textContent = "📍 LOCATE MYSELF NOW"; } }, { enableHighAccuracy: true, timeout: 15000 });
+}
+document.getElementById('locateBtn').addEventListener('click', function(){ doLocate(false); });
+document.getElementById('keepAlive').addEventListener('change', function(){
+  if(this.checked){
+    doLocate(true);
+    keepTimer = setInterval(function(){ doLocate(true); }, 60000);
+    document.getElementById('msg').textContent = "Keep Me Alive ON — Auto-update every 60 sec.";
+  } else {
+    if(keepTimer) clearInterval(keepTimer);
+    document.getElementById('msg').textContent = "Keep Me Alive OFF.";
+  }
 });
+flushQueue();
 </script>
 </body>
 </html>
