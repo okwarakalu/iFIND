@@ -22,12 +22,14 @@ button:disabled{opacity:.6}
 .links a{color:#00e5ff;text-decoration:none}
 .back{text-align:center;margin-top:16px}
 .back a{color:#9db4ff;font-size:13px;text-decoration:none}
+.alive{text-align:center;font-size:12px;color:#22c55e;margin-bottom:10px}
 </style>
 </head>
 <body>
 <div class="card">
 <div class="logo">i<span>FIND</span></div>
-<div class="sub">Track Your Device. Track Your Paper.</div><form id="loginForm">
+<div class="sub">Track Your Device. Track Your Paper.</div>
+<div class="alive" id="aliveBox">● Checking Supabase session...</div><form id="loginForm">
 <label>Email</label>
 <input type="email" id="email" placeholder="you@email.com" required autocomplete="email">
 <label>Password</label>
@@ -48,7 +50,19 @@ const SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const form = document.getElementById('loginForm');
 const msg = document.getElementById('msg');
-const btn = document.getElementById('loginBtn');form.addEventListener('submit', async function(e){
+const btn = document.getElementById('loginBtn');
+const aliveBox = document.getElementById('aliveBox');async function checkAlive(){
+  const { data } = await supabase.auth.getSession();
+  if(data.session){
+    aliveBox.textContent = "● Already logged in as " + data.session.user.email + " — Redirecting to Dashboard...";
+    localStorage.setItem('ifind_user', JSON.stringify(data.session.user));
+    setTimeout(function(){ window.location.href = "dashboard.html"; }, 800);
+  } else {
+    aliveBox.textContent = "● SYSTEM ALIVE — Connected to Supabase";
+  }
+}
+checkAlive();
+form.addEventListener('submit', async function(e){
   e.preventDefault();
   const email = document.getElementById('email').value.trim();
   const password = document.getElementById('password').value;
@@ -56,7 +70,9 @@ const btn = document.getElementById('loginBtn');form.addEventListener('submit', 
   btn.disabled = true; btn.textContent = "LOGGING IN..."; msg.textContent = "";
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
   if(error){ msg.textContent = error.message; btn.disabled = false; btn.textContent = "LOGIN"; return; }
-  localStorage.setItem('ifind_user', JSON.stringify(data.user));
+  const { data: verify } = await supabase.auth.getSession();
+  if(!verify.session){ msg.textContent = "Login failed — session not created. Try again."; btn.disabled = false; btn.textContent = "LOGIN"; return; }
+  localStorage.setItem('ifind_user', JSON.stringify(verify.session.user));
   msg.style.color = "#22c55e"; msg.textContent = "Login successful. Redirecting...";
   setTimeout(function(){ window.location.href = "dashboard.html"; }, 800);
 });
