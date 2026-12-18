@@ -2,122 +2,144 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFind — Proof Screen</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>iFIND — PROOF — Track Your Device. Track Your Paper. — V5.9.3</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#007AFF">
+<meta name="theme-color" content="#010614">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#020A18;font-family:Inter, Arial, sans-serif;color:#fff}
-  .app{max-width:430px;margin:0 auto;min-height:100vh;
-    background:linear-gradient(180deg, rgba(2,10,24,.88), rgba(2,10,24,.92)),
-    repeating-linear-gradient(0deg, rgba(0,122,255,.07) 0 1px, transparent 1px 28px),
-    repeating-linear-gradient(90deg, rgba(0,122,255,.07) 0 1px, transparent 1px 28px),
-    radial-gradient(500px 300px at 50% -50px, rgba(0,122,255,.35), transparent 70%), #020A18;
-    padding-bottom:24px}
-  .topline{height:3px;background:linear-gradient(90deg,#007AFF,#00D4FF,#007AFF)}
-  .header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid rgba(0,122,255,.25);background:rgba(4,22,48,.85)}
-  .brand{display:flex;align-items:center;gap:11px}
-  .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid rgba(0,122,255,.5)}
-  .brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#8AB4E8;font-weight:700}
-  .back{color:#fff;text-decoration:none;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.3);padding:7px 11px;border-radius:8px}  .hero{padding:20px 20px 0;text-align:center}
-  .hero-logo{width:80px;height:80px;margin:0 auto;border-radius:16px;object-fit:cover;border:2px solid rgba(0,122,255,.6);display:block}
-  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.2px;color:#22C07A;border:1px solid rgba(34,192,122,.45);background:rgba(34,192,122,.10);padding:8px 12px;border-radius:999px;margin-top:12px}
-  h1{font-size:26px;margin-top:10px}.sub{color:#A9BDD6;font-size:13.5px;line-height:1.55;margin-top:8px}
-  .search{margin:16px 20px 0;border:1px solid rgba(0,122,255,.4);background:rgba(4,28,60,.8);border-radius:12px;padding:14px;text-align:center}
-  .search b{font-size:14px}.search p{font-size:12.5px;color:#A9BDD6;margin-top:4px}
-  .bar{height:8px;background:#0A2A5A;border-radius:999px;margin-top:10px;overflow:hidden}
-  .fill{height:100%;width:0%;background:linear-gradient(90deg,#007AFF,#00D4FF);transition:width .3s}
-  .card{margin:14px 20px 0;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:12px;padding:16px}
-  .card h3{font-size:12px;letter-spacing:1.2px;color:#6BB6FF}
-  .row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px}
-  .row:last-child{border-bottom:0}.row span{color:#A9BDD6}.row b{text-align:right}
-  .btn{width:100%;padding:16px;border-radius:10px;border:0;background:#00A66A;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:14px}
-  .btn2{width:100%;padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
-  .note{text-align:center;font-size:12px;color:#A9BDD6;margin-top:12px;line-height:1.6;padding:0 20px}
-  /* DESIGNED IFIND POPUP - NO BROWSER ALERT */
-  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99;align-items:flex-end;justify-content:center}
-  .overlay.show{display:flex}
-  .popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #00C07A;border-radius:20px 20px 0 0;padding:22px 20px 26px;text-align:center;animation:up .3s ease}
-  @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
-  .pop-logo{width:68px;height:68px;border-radius:16px;object-fit:cover;border:2px solid rgba(0,192,122,.6);margin:0 auto;display:block}
-  .tick{width:56px;height:56px;margin:14px auto 0;background:#00C07A;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900}
-  .popup h2{font-size:21px;margin-top:12px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
-  .pop-btn{width:100%;padding:15px;border-radius:10px;border:0;background:#00A66A;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#010614;font-family:Inter,Arial,sans-serif;color:#fff}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(500px 220px at 50% -20px,rgba(0,220,255,.28),transparent 65%),radial-gradient(300px 180px at 100% 40%,rgba(0,122,255,.18),transparent 60%),repeating-linear-gradient(0deg,rgba(0,220,255,.05) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(0,220,255,.05) 0 1px,transparent 1px 28px),#010614;padding-bottom:20px;overflow:hidden}
+.topline{height:4px;background:linear-gradient(90deg,#00DCFF,#007AFF,#FFC107,#00DCFF);box-shadow:0 0 16px #00DCFF}
+.header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.4);background:rgba(1,6,20,.97);position:sticky;top:0;z-index:50}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid #00DCFF;box-shadow:0 0 12px rgba(0,220,255,.6)}
+.brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#00DCFF;font-weight:800}
+.hright{display:flex;gap:8px;align-items:center}
+.qbtn{width:34px;height:34px;border-radius:50%;border:1px solid #00DCFF;background:rgba(0,220,255,.14);color:#fff;font-weight:900;font-size:16px;cursor:pointer}
+.bell{width:34px;height:34px;border-radius:50%;border:1px solid #FFC107;background:rgba(255,193,7,.14);color:#fff;font-size:16px;cursor:pointer;position:relative}
+.bell span{position:absolute;top:-4px;right:-4px;background:#FF0000;color:#fff;font-size:10px;font-weight:900;border-radius:50%;padding:2px 5px;display:none}
+.folderbtn{background:rgba(0,220,255,.14);border:1px solid #00DCFF;color:#fff;padding:8px 11px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer}
+.drawer{display:none;position:fixed;top:0;left:0;width:82%;max-width:340px;height:100%;background:#071A3A;border-right:2px solid #00DCFF;z-index:300;padding:16px;overflow-y:auto}.drawer.show{display:block}
+.drawer h3{color:#00DCFF;font-size:13px}.drawer p{font-size:12.5px;color:#A9BDD6;line-height:1.65;margin-top:8px}
+.qfolder{display:none;margin:0 16px;margin-top:12px;border:1px solid rgba(0,220,255,.5);background:rgba(4,22,48,.97);border-radius:10px;padding:14px}.qfolder.show{display:block}
+.qfolder h3{font-size:13px;color:#00DCFF}.qfolder p{font-size:12.5px;color:#A9BDD6;line-height:1.65;margin-top:6px}
+.back{cursor:pointer;background:rgba(0,220,255,.14);border:1px solid #00DCFF;padding:8px 12px;border-radius:8px;font-weight:800;font-size:13px;color:#fff}
+.hero{margin:14px 16px 0;border:1px solid rgba(0,220,255,.45);background:linear-gradient(180deg,rgba(0,220,255,.10),rgba(0,122,255,.05));border-radius:10px;padding:16px;text-align:center;overflow:hidden;position:relative}
+.hero-tag{font-size:11px;letter-spacing:2px;color:#00DCFF;font-weight:800}
+.hero h1{font-size:32px;margin-top:8px;letter-spacing:1px}.hero h1 span{color:#00DCFF}
+.hero .tagline{font-size:15px;font-weight:800;color:#FFC107;margin-top:8px;line-height:1.5}
+.hero .sub{font-size:12.5px;color:#A9BDD6;line-height:1.6;margin-top:8px}
+.orb-wrap{position:relative;width:220px;height:220px;margin:14px auto 6px}
+.orb-ring{position:absolute;inset:0;border:1px solid rgba(0,220,255,.35);border-radius:50%;animation:spin 18s linear infinite}
+.orb-ring2{position:absolute;inset:24px;border:1px dashed rgba(255,193,7,.45);border-radius:50%;animation:spinR 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinR{to{transform:rotate(-360deg)}}
+.orb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#00DCFF,#007AFF 55%,#041630);border:2px solid #00DCFF;box-shadow:0 0 30px rgba(0,220,255,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.orb b{font-size:18px;letter-spacing:1px}.orb small{font-size:8px;letter-spacing:1px;color:#fff;font-weight:800}
+.antenna{position:absolute;left:50%;top:-2px;transform:translateX(-50%);font-size:16px}
+.wave{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid rgba(0,220,255,.4);border-radius:50%;animation:ping 2.2s infinite}
+.wave.w2{animation-delay:.7s}.wave.w3{animation-delay:1.4s}
+@keyframes ping{0%{width:96px;height:96px;opacity:1}100%{width:220px;height:220px;opacity:0}}
+.bubble{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(7,26,58,.95);border:1px solid rgba(0,220,255,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px;box-shadow:0 0 12px rgba(0,220,255,.35)}
+.bubble small{font-size:7px;color:#A9BDD6;font-weight:800;margin-top:1px}
+.b1{left:0;top:16px}.b2{right:0;top:16px}.b3{left:-2px;bottom:38px}.b4{right:-2px;bottom:38px}.b5{left:20px;bottom:-2px}.b6{right:20px;bottom:-2px}.b7{left:50%;top:-8px;transform:translateX(-50%);border-color:#FFC107}
+.card{margin:14px 16px 0;border:1px solid rgba(0,220,255,.4);background:rgba(4,22,48,.9);border-radius:10px;padding:16px}
+.card h3{font-size:12px;letter-spacing:1px;color:#00DCFF}.card p{font-size:12.5px;color:#A9BDD6;line-height:1.6;margin-top:6px}
+label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}
+input,select,textarea{width:100%;padding:14px 12px;border-radius:8px;border:1px solid rgba(0,220,255,.4);background:#071A3A;color:#fff;font-size:15px;outline:none}
+input:focus{border-color:#00DCFF;box-shadow:0 0 10px rgba(0,220,255,.4)}input::placeholder{color:#7D93B0}
+.btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:linear-gradient(180deg,#007AFF,#0047B3);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px}
+.btnG{width:100%;padding:15px;border-radius:6px;border:1px solid #00FFAA;background:linear-gradient(180deg,#00A66A,#007A4A);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
+.btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
+.btnGold{width:100%;padding:15px;border-radius:6px;border:1px solid #FFC107;background:linear-gradient(180deg,#FFC107,#E6A800);color:#000;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
+.proofBox{display:none;margin-top:12px;border:1px solid #00FF88;background:#002A1A;border-radius:10px;padding:14px;font-size:13px;line-height:1.7}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:400;align-items:flex-end;justify-content:center}.overlay.show{display:flex}
+.popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #00DCFF;border-radius:16px 16px 0 0;padding:22px 16px 26px;text-align:center;max-height:85vh;overflow-y:auto}.pop-logo{width:68px;height:68px;border-radius:14px;object-fit:cover;border:1px solid #00DCFF;margin:0 auto;display:block}
+.popup h2{font-size:21px;margin-top:14px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
+.pop-btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:#007AFF;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}.pop-btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;cursor:pointer;margin-top:10px}
+.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:14px}
 </style>
 </head>
-<body>
-<div class="app">
-  <div class="topline"></div>
-  <div class="header">
-    <div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>HIGH TECH TRACKING</small></div></div>
-    <a class="back" href="login.html">← Back</a>
-  </div>
-  <div class="hero">
-    <img class="hero-logo" src="icon-192.png" alt="iFind">
-    <span class="badge">● PROOF — TRACKING IS ACTIVE</span>
-    <h1>iFind Found Your Phone</h1>
-    <p class="sub">This is proof iFind can truly track this phone. Confirm it is your phone, then Activate.</p>
-  </div>
-  <div class="search">
-    <b id="searchText">iFind is locating your phone...</b>
-    <p id="searchSub">Searching via IMEI + Token + GPS...</p>
-    <div class="bar"><div class="fill" id="fill"></div></div>
-    <p id="pct" style="margin-top:8px;font-weight:800">0%</p>
-  </div>  <div class="card" id="detailsCard" style="opacity:.35">
-    <h3>REGISTERED PHONE DETAILS FOUND</h3>
-    <div class="row"><span>Phone Name</span><b id="dName">—</b></div>
-    <div class="row"><span>Phone Type</span><b id="dType">—</b></div>
-    <div class="row"><span>Country</span><b id="dCountry">—</b></div>
-    <div class="row"><span>State</span><b id="dState">—</b></div>
-    <div class="row"><span>Location / Area</span><b id="dArea">—</b></div>
-    <div class="row"><span>Precise Location</span><b id="dPrecise">—</b></div>
-    <div class="row"><span>Direction</span><b id="dDir">—</b></div>
-    <div class="row"><span>Status</span><b style="color:#22C07A" id="dStatus">Searching...</b></div>
-  </div>
-  <div style="padding:0 20px">
-    <button class="btn" id="confirmBtn" onclick="confirmPhone()" disabled>✓ CONFIRM — YES, THIS IS MY PHONE</button>
-    <button class="btn2" onclick="location.href='login.html'">This is NOT my phone</button>
-  </div>
-  <div class="note">After CONFIRM, you go to Activate by buying Key.<br>Every new registration + login shows this Proof Screen.</div>
-  <!-- DESIGNED CONFIRMATION POPUP -->
-  <div class="overlay" id="confirmPopup">
-    <div class="popup">
-      <img class="pop-logo" src="icon-192.png" alt="iFind">
-      <div class="tick">✓</div>
-      <h2>Confirmed!</h2>
-      <p><b style="color:#fff">iFind can truly track this phone.</b><br>Proof accepted. Your phone is verified.<br>Now go to Activate by buying Key.</p>
-      <button class="pop-btn" onclick="goActivate()">CONTINUE TO ACTIVATE →</button>
-    </div>
-  </div></div>
-<script>
-  var pct=0;
-  var t=setInterval(function(){
-    pct+=7; if(pct>100)pct=100;
-    document.getElementById('fill').style.width=pct+'%';
-    document.getElementById('pct').textContent=pct+'%';
-    if(pct>=100){
-      clearInterval(t);
-      document.getElementById('searchText').textContent='Phone Found — 100%';
-      document.getElementById('searchSub').textContent='Details below are from your registered phone.';
-      document.getElementById('detailsCard').style.opacity='1';
-      document.getElementById('dName').textContent='Tecno Spark 10';
-      document.getElementById('dType').textContent='Android';
-      document.getElementById('dCountry').textContent='Nigeria';
-      document.getElementById('dState').textContent='FCT Abuja';
-      document.getElementById('dArea').textContent='Wuse 2, Abuja';
-      document.getElementById('dPrecise').textContent='Exact + Approximate';
-      document.getElementById('dDir').textContent='Showing on map';
-      document.getElementById('dStatus').textContent='TRACKING ACTIVE';
-      document.getElementById('confirmBtn').disabled=false;
-    }
-  },120);
-  function confirmPhone(){
-    document.getElementById('confirmPopup').classList.add('show');
-  }
-  function goActivate(){
-    location.href='keyshop.html';
-  }
+<body><div class="app">
+<div class="topline"></div>
+<div class="header"><div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>PROOF • TRACK YOUR DEVICE • TRACK YOUR PAPER</small></div></div><div class="hright"><button class="folderbtn" onclick="toggleDrawer()">📁 Folder</button><button class="bell" onclick="openBell()">🔔<span id="bellCount">0</span></button><button class="qbtn" onclick="toggleQ()">?</button></div></div>
+<div class="drawer" id="drawer"><button class="back" onclick="toggleDrawer()">✕ CLOSE</button><h3 style="margin-top:14px">📁 FOLDER — PROOF</h3><p><b style="color:#fff">HOW PROOF WORKS</b></p><p><b style="color:#fff">Name + Phone / iRecharge = Proof.</b> Enter Registered Name + Phone or iRecharge. iFIND checks Supabase. If Name matches, iFIND shows your iCODE + iRecharge. If Name mismatch, iFIND shows NOTHING.</p><p><b style="color:#fff">Your Name:</b> <span id="drawerName">—</span></p><p><b style="color:#fff">Your iCODE:</b> <span id="drawerIcode">•••-•••-•••</span></p><p><b style="color:#fff">Status:</b> <span id="drawerStatus">NOT ACTIVATED</span></p><button class="btn2" onclick="toggleDrawer();goBack()">← BACK — LAST PAGE</button><button class="btn2" onclick="doLogout()">🚪 LOGOUT — ONLY HERE IN FOLDER</button></div>
+<div class="qfolder" id="qFolder"><h3>WHO IS iFIND?</h3><p>iFIND is High Tech Tracking System. One Source — All Devices Connected to iFIND. Track Your Device. Track Your Paper.</p></div>
+<div style="padding:0 16px;margin-top:14px"><span class="back" onclick="goBack()">← BACK</span> <b>🧾 PROOF — RECOVER iCODE</b></div>
+<div class="hero"><div class="hero-tag">ONE SOURCE — ALL DEVICES CONNECTED TO iFIND</div><h1>i<span>FIND</span></h1><div class="tagline">Track Your Device. Track Your Paper.</div><div class="sub">Proof — Forgot iCODE? Recover it here — Name must match.</div><div class="orb-wrap"><div class="orb-ring"></div><div class="orb-ring2"></div><div class="wave"></div><div class="wave w2"></div><div class="wave w3"></div><div class="antenna">📡</div><div class="orb"><b>iFIND</b><small>ONE SOURCE</small></div><div class="bubble b1">📱<small>PHONES</small></div><div class="bubble b2">⌚<small>WATCHES</small></div><div class="bubble b3">💻<small>LAPTOPS</small></div><div class="bubble b4">🚗<small>CARS</small></div><div class="bubble b5">🛰️<small>SATELLITE</small></div><div class="bubble b6">📍<small>TRACKERS</small></div><div class="bubble b7">👨‍👩‍👧<small>FAMILY</small></div></div></div>
+<div class="card"><h3>🧾 PROOF — RECOVER iCODE + iRECHARGE</h3><p>Enter Registered Name + Phone OR iRecharge. Name must match record exactly. If Name mismatch, iFIND will NOT show iCODE.</p><label>Registered Name *</label><input id="proofName" placeholder="e.g. Mary Okwara"><label>Phone * — Or iRecharge below</label><input id="proofPhone" placeholder="e.g. 0803..."><label>iRecharge — If you know it — 060-XXX-XXX</label><input id="proofRecharge" placeholder="e.g. 060-884-291"><button class="btnG" id="proofBtn" onclick="doProof()">🧾 SHOW MY PROOF →</button><p id="proofStatus" style="font-size:13px;color:#FFC107"></p><div class="proofBox" id="proofBox"></div><button class="btn" id="proofLoginBtn" style="display:none" onclick="goLogin()">🔑 LOGIN WITH THIS iCODE →</button><button class="btn2" onclick="location.href='login.html'">← BACK TO LOGIN</button><button class="btn2" onclick="location.href='register.html'">📝 No Record? REGISTER →</button><button class="btn2" onclick="location.href='activate.html'">⚡ Not Activated? ACTIVATE →</button></div>
+<div class="card"><h3>🛡️ PROOF RULE</h3><p>Proof protects you. Stranger knows your Phone but NOT your exact Registered Name → Gets NOTHING. Stranger knows your Name but NOT Phone / iRecharge → Gets NOTHING. Both must match.</p></div>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — PROOF — ONE SOURCE — ALL DEVICES CONNECTED TO iFIND</div>
+<div class="overlay" id="msgPopup"><div class="popup"><img class="pop-logo" src="icon-192.png" alt="iFind"><h2 id="msgTitle">iFind</h2><p id="msgText">Message</p><button class="pop-btn" onclick="closeMsg()">CONTINUE →</button><button class="pop-btn2" onclick="closeMsg()">Close</button></div></div><div class="app">
+<div class="topline"></div>
+<div class="header"><div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>PROOF • TRACK YOUR DEVICE • TRACK YOUR PAPER</small></div></div><div class="hright"><button class="folderbtn" onclick="toggleDrawer()">📁 Folder</button><button class="bell" onclick="openBell()">🔔<span id="bellCount">0</span></button><button class="qbtn" onclick="toggleQ()">?</button></div></div>
+<div class="drawer" id="drawer"><button class="back" onclick="toggleDrawer()">✕ CLOSE</button><h3 style="margin-top:14px">📁 FOLDER — PROOF</h3><p><b style="color:#fff">HOW PROOF WORKS</b></p><p><b style="color:#fff">Name + Phone / iRecharge = Proof.</b> Enter Registered Name + Phone or iRecharge. iFIND checks Supabase. If Name matches, iFIND shows your iCODE + iRecharge. If Name mismatch, iFIND shows NOTHING.</p><p><b style="color:#fff">Your Name:</b> <span id="drawerName">—</span></p><p><b style="color:#fff">Your iCODE:</b> <span id="drawerIcode">•••-•••-•••</span></p><p><b style="color:#fff">Status:</b> <span id="drawerStatus">NOT ACTIVATED</span></p><button class="btn2" onclick="toggleDrawer();goBack()">← BACK — LAST PAGE</button><button class="btn2" onclick="doLogout()">🚪 LOGOUT — ONLY HERE IN FOLDER</button></div>
+<div class="qfolder" id="qFolder"><h3>WHO IS iFIND?</h3><p>iFIND is High Tech Tracking System. One Source — All Devices Connected to iFIND. Track Your Device. Track Your Paper.</p></div>
+<div style="padding:0 16px;margin-top:14px"><span class="back" onclick="goBack()">← BACK</span> <b>🧾 PROOF — RECOVER iCODE</b></div>
+<div class="hero"><div class="hero-tag">ONE SOURCE — ALL DEVICES CONNECTED TO iFIND</div><h1>i<span>FIND</span></h1><div class="tagline">Track Your Device. Track Your Paper.</div><div class="sub">Proof — Forgot iCODE? Recover it here — Name must match.</div><div class="orb-wrap"><div class="orb-ring"></div><div class="orb-ring2"></div><div class="wave"></div><div class="wave w2"></div><div class="wave w3"></div><div class="antenna">📡</div><div class="orb"><b>iFIND</b><small>ONE SOURCE</small></div><div class="bubble b1">📱<small>PHONES</small></div><div class="bubble b2">⌚<small>WATCHES</small></div><div class="bubble b3">💻<small>LAPTOPS</small></div><div class="bubble b4">🚗<small>CARS</small></div><div class="bubble b5">🛰️<small>SATELLITE</small></div><div class="bubble b6">📍<small>TRACKERS</small></div><div class="bubble b7">👨‍👩‍👧<small>FAMILY</small></div></div></div>
+<div class="card"><h3>🧾 PROOF — RECOVER iCODE + iRECHARGE</h3><p>Enter Registered Name + Phone OR iRecharge. Name must match record exactly. If Name mismatch, iFIND will NOT show iCODE.</p><label>Registered Name *</label><input id="proofName" placeholder="e.g. Mary Okwara"><label>Phone * — Or iRecharge below</label><input id="proofPhone" placeholder="e.g. 0803..."><label>iRecharge — If you know it — 060-XXX-XXX</label><input id="proofRecharge" placeholder="e.g. 060-884-291"><button class="btnG" id="proofBtn" onclick="doProof()">🧾 SHOW MY PROOF →</button><p id="proofStatus" style="font-size:13px;color:#FFC107"></p><div class="proofBox" id="proofBox"></div><button class="btn" id="proofLoginBtn" style="display:none" onclick="goLogin()">🔑 LOGIN WITH THIS iCODE →</button><button class="btn2" onclick="location.href='login.html'">← BACK TO LOGIN</button><button class="btn2" onclick="location.href='register.html'">📝 No Record? REGISTER →</button><button class="btn2" onclick="location.href='activate.html'">⚡ Not Activated? ACTIVATE →</button></div>
+<div class="card"><h3>🛡️ PROOF RULE</h3><p>Proof protects you. Stranger knows your Phone but NOT your exact Registered Name → Gets NOTHING. Stranger knows your Name but NOT Phone / iRecharge → Gets NOTHING. Both must match.</p></div>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — PROOF — ONE SOURCE — ALL DEVICES CONNECTED TO iFIND</div>
+<div class="overlay" id="msgPopup"><div class="popup"><img class="pop-logo" src="icon-192.png" alt="iFind"><h2 id="msgTitle">iFind</h2><p id="msgText">Message</p><button class="pop-btn" onclick="closeMsg()">CONTINUE →</button><button class="pop-btn2" onclick="closeMsg()">Close</button></div></div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        </div><script>
+var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var nextPage='';var foundIcode='';
+function showMsg(t,x,g){document.getElementById('msgTitle').textContent=t;document.getElementById('msgText').textContent=x;nextPage=g||'';document.getElementById('msgPopup').classList.add('show');}
+function closeMsg(){document.getElementById('msgPopup').classList.remove('show');if(nextPage){var p=nextPage;nextPage='';location.href=p;}}
+function toggleDrawer(){document.getElementById('drawer').classList.toggle('show');}
+function toggleQ(){document.getElementById('qFolder').classList.toggle('show');}
+function goBack(){if(document.getElementById('drawer').classList.contains('show')){document.getElementById('drawer').classList.remove('show');return;}location.href='login.html';}
+function doLogout(){localStorage.removeItem('ifind_name');localStorage.removeItem('ifind_login_name');localStorage.removeItem('ifind_icode_full');localStorage.removeItem('ifind_activated');showMsg('Logged Out','You logged out from Folder. BACK does NOT logout — Only LOGOUT in Folder logs out.','index.html');}
+function openBell(){var list=[];try{list=JSON.parse(localStorage.getItem('ifind_notifications')||'[]');}catch(e){}if(list.length===0){showMsg('🔔 Notifications','No notifications yet. Admin Confirm / Reject will appear here.');return;}var txt='';list.forEach(function(n){txt+=(n.title||'Notification')+' — '+(n.text||'')+'\n';});showMsg('🔔 Notifications',txt);document.getElementById('bellCount').style.display='none';}
+function checkBell(){try{var l=JSON.parse(localStorage.getItem('ifind_notifications')||'[]');if(l.length>0){var c=document.getElementById('bellCount');c.textContent=l.length;c.style.display='inline-block';}}catch(e){}}
+function normName(s){return (s||'').trim().toLowerCase().replace(/\s+/g,' ');}
+function normPhone(s){return (s||'').replace(/[^0-9]/g,'');}
+function goLogin(){if(foundIcode){localStorage.setItem('ifind_icode_full',foundIcode);}location.href='login.html';}async function doProof(){
+var name=document.getElementById('proofName').value.trim();
+var phone=document.getElementById('proofPhone').value.trim();
+var recharge=document.getElementById('proofRecharge').value.trim();
+if(!name){showMsg('Name Needed','Enter Registered Name exactly as on registration.');return;}
+if(!phone&&!recharge){showMsg('Phone or iRecharge Needed','Enter Phone OR iRecharge — One of them + Name = Proof.');return;}
+document.getElementById('proofBtn').textContent='CHECKING...';document.getElementById('proofStatus').textContent='Checking Name + Phone / iRecharge in Supabase...';
+var found=null;
+var tables=['ifind_activations','ifind_users','ifind_locations'];
+for(var ti=0;ti<tables.length;ti++){
+try{
+var q=supabaseClient.from(tables[ti]).select('*');
+if(recharge) q=q.eq('irecharge',recharge);
+else if(phone) q=q.eq('phone',phone);
+var r=await q.single();if(r&&r.data){found=r.data;break;}
+}catch(e){}
+if(found) break;
+if(!found&&recharge){
+try{var q2=supabaseClient.from(tables[ti]).select('*').eq('irecharge_code',recharge).single();if(q2&&q2.data){found=q2.data;break;}}catch(e){}
+}
+if(!found&&phone){
+try{var q3=supabaseClient.from(tables[ti]).select('*').eq('phone_number',phone).single();if(q3&&q3.data){found=q3.data;break;}}catch(e){}
+}
+}
+if(!found){
+var localName=localStorage.getItem('ifind_name')||'';var localCode=localStorage.getItem('ifind_icode_full')||'';var localRe=localStorage.getItem('ifind_irecharge_full')||'';
+if(localCode&&normName(localName)===normName(name)&&(recharge&&localRe===recharge||phone)){found={name:localName,icode:localCode,irecharge:localRe};}
+}
+document.getElementById('proofBtn').textContent='🧾 SHOW MY PROOF →';
+if(!found){document.getElementById('proofStatus').textContent='✕ NOT FOUND — Check Name + Phone / iRecharge or REGISTER.';document.getElementById('proofBox').style.display='none';document.getElementById('proofLoginBtn').style.display='none';showMsg('Not Found','No record for that Phone / iRecharge. Check inputs or REGISTER / ACTIVATE first.','register.html');return;}
+var recName=found.registered_name||found.name||found.user_name||found.full_name||'';
+if(recName&&normName(recName)!==normName(name)){document.getElementById('proofStatus').textContent='⚠️ NAME MISMATCH — Proof NOT shown.';document.getElementById('proofBox').style.display='none';document.getElementById('proofLoginBtn').style.display='none';showMsg('Name Mismatch','Record Name: '+recName+' does not match '+name+'. Proof NOT shown. Use exact Registered Name.');return;}
+var icode=found.icode||found.icode_full||localStorage.getItem('ifind_icode_full')||'—';
+var ire=found.irecharge||found.irecharge_code||localStorage.getItem('ifind_irecharge_full')||'—';
+foundIcode=icode;
+localStorage.setItem('ifind_name',recName||name);localStorage.setItem('ifind_icode_full',icode);if(ire!=='—')localStorage.setItem('ifind_irecharge_full',ire);
+document.getElementById('proofStatus').textContent='✓ PROOF FOUND — Your iCODE is below.';
+var box=document.getElementById('proofBox');box.style.display='block';box.innerHTML='<b style="color:#00FF88;font-size:15px">✓ PROOF — '+ (recName||name) +'</b><br><b style="color:#fff">iCODE: '+icode+'</b><br><b style="color:#fff">iRecharge: '+ire+'</b><br>Status: <b>'+(found.status||found.activated||'ACTIVATED')+'</b><br><small>Copy iCODE → LOGIN → Enter Home. Keep iCODE secret. Name + iCODE = Permission.</small>';
+document.getElementById('proofLoginBtn').style.display='block';
+try{navigator.clipboard.writeText(icode);}catch(e){}
+showMsg('Proof Found ✓','Your iCODE: '+icode+' — iRecharge: '+ire+' — Copied. Tap LOGIN WITH THIS iCODE.');
+}
+window.addEventListener('load',function(){checkBell();var nm=localStorage.getItem('ifind_name')||'';var ic=localStorage.getItem('ifind_icode_full')||'';var act=localStorage.getItem('ifind_activated')==='true';document.getElementById('drawerName').textContent=nm||'—';document.getElementById('drawerIcode').textContent=act?ic:'•••-•••-•••';document.getElementById('drawerStatus').textContent=act?'ACTIVATED':'NOT ACTIVATED';if(nm)document.getElementById('proofName').value=nm;if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}});
 </script>
 </body>
 </html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         </div>
