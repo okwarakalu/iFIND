@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iFIND — Create Account</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#010614">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#010614;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.card{width:100%;max-width:400px;background:#0a1230;border:1px solid #1e3a8a;border-radius:16px;padding:24px}
+.logo{text-align:center;font-size:32px;font-weight:900;letter-spacing:2px}
+.logo span{color:#00e5ff}
+.sub{text-align:center;color:#9db4ff;font-size:13px;margin:6px 0 20px}
+label{font-size:13px;color:#cbd5e1}
+input{width:100%;padding:13px;margin:6px 0 14px;border-radius:10px;border:1px solid #1e3a8a;background:#010614;color:#fff;font-size:16px}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#00e5ff;color:#010614;font-weight:900;font-size:16px;cursor:pointer}
+button:disabled{opacity:.6}
+.msg{text-align:center;font-size:13px;min-height:18px;margin-top:12px;color:#fbbf24}
+.links{text-align:center;margin-top:14px;font-size:13px}
+.links a{color:#00e5ff;text-decoration:none}
+.back{text-align:center;margin-top:16px}
+.back a{color:#9db4ff;font-size:13px;text-decoration:none}
+.alive{text-align:center;font-size:12px;color:#22c55e;margin-bottom:10px}
+.icodeBox{text-align:center;background:#010614;border:1px dashed #00e5ff;border-radius:10px;padding:12px;margin:10px 0;display:none}
+.icodeBox b{color:#00e5ff;font-size:20px;letter-spacing:2px}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="logo">i<span>FIND</span></div>
+<div class="sub">Create Your iFIND Account — Get Your iCODE</div>
+<div class="alive" id="aliveBox">● Checking Supabase...</div><form id="signupForm">
+<label>Full Name</label>
+<input type="text" id="fullName" placeholder="Your full name" required>
+<label>Email</label>
+<input type="email" id="email" placeholder="you@email.com" required autocomplete="email">
+<label>Password (min 6)</label>
+<input type="password" id="password" placeholder="Create password" required autocomplete="new-password">
+<button type="submit" id="signupBtn">CREATE ACCOUNT + GET iCODE</button>
+<div class="msg" id="msg"></div>
+</form>
+<div class="icodeBox" id="icodeBox">Your iCODE:<br><b id="icodeText"></b><br><span style="font-size:12px;color:#9db4ff">Share this iCODE — others use it to FIND you.</span></div>
+<div class="links"><a href="login.html">Already have account? Login</a></div>
+<div class="back"><a href="index.html">← Back to Home</a></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://gxnqphbhscgmzxbxwoj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const form = document.getElementById('signupForm');
+const msg = document.getElementById('msg');
+const btn = document.getElementById('signupBtn');
+function makeIcode(){
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let c = "";
+  for(let i=0;i<6;i++){ c += chars[Math.floor(Math.random()*chars.length)]; }
+  return "IF" + c;
+}async function checkAlive(){
+  const { data } = await supabase.auth.getSession();
+  if(data.session){ document.getElementById('aliveBox').textContent = "● Already logged in as " + data.session.user.email + " — Redirecting..."; setTimeout(function(){ window.location.href = "dashboard.html"; }, 800); }
+  else { document.getElementById('aliveBox').textContent = "● SYSTEM ALIVE — Connected to Supabase"; }
+}
+checkAlive();
+form.addEventListener('submit', async function(e){
+  e.preventDefault();
+  const name = document.getElementById('fullName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  if(!name || !email || password.length < 6){ msg.textContent = "Fill all fields. Password min 6."; return; }
+  btn.disabled = true; btn.textContent = "CREATING..."; msg.textContent = "";
+  const icode = makeIcode();
+  const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { full_name: name, icode: icode } } });
+  if(error){ msg.textContent = error.message; btn.disabled = false; btn.textContent = "CREATE ACCOUNT + GET iCODE"; return; }
+  const { error: locErr } = await supabase.from('ifind_locations').insert([{ icode: icode, user_name: name, lat: 0, lng: 0, status: 'OFF', address: 'Not located yet' }]);
+  if(locErr){ msg.textContent = "Account created, but iCODE save failed: " + locErr.message; btn.disabled = false; btn.textContent = "CREATE ACCOUNT + GET iCODE"; return; }
+  localStorage.setItem('ifind_icode', icode);
+  localStorage.setItem('ifind_user', JSON.stringify({ email: email, name: name, icode: icode }));
+  document.getElementById('icodeText').textContent = icode;
+  document.getElementById('icodeBox').style.display = "block";
+  msg.style.color = "#22c55e"; msg.textContent = "Account ALIVE! Your iCODE saved to Supabase. Redirecting...";
+  setTimeout(function(){ window.location.href = "dashboard.html"; }, 1500);
+});
+</script>
+</body>
+</html>
