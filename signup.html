@@ -9,7 +9,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#010614;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
-.card{width:100%;max-width:400px;background:#0a1230;border:1px solid #1e3a8a;border-radius:16px;padding:24px}
+.card{width:100%;max-width:420px;background:#0a1230;border:1px solid #1e3a8a;border-radius:16px;padding:24px}
 .logo{text-align:center;font-size:32px;font-weight:900;letter-spacing:2px}
 .logo span{color:#00e5ff}
 .sub{text-align:center;color:#9db4ff;font-size:13px;margin:6px 0 20px}
@@ -25,19 +25,25 @@ button:disabled{opacity:.6}
 .alive{text-align:center;font-size:12px;color:#22c55e;margin-bottom:10px}
 .icodeBox{text-align:center;background:#010614;border:1px dashed #00e5ff;border-radius:10px;padding:12px;margin:10px 0;display:none}
 .icodeBox b{color:#00e5ff;font-size:20px;letter-spacing:2px}
+#preview{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #00e5ff;display:none;margin:0 auto 10px}
 </style>
 </head>
 <body>
 <div class="card">
 <div class="logo">i<span>FIND</span></div>
-<div class="sub">Create Your iFIND Account — Get Your iCODE</div>
-<div class="alive" id="aliveBox">● Checking Supabase...</div><form id="signupForm">
+<div class="sub">Create Account — Get Your iCODE — Save Your Profile</div>
+<div class="alive" id="aliveBox">● Checking Supabase...</div><img id="preview">
+<form id="signupForm">
 <label>Full Name</label>
 <input type="text" id="fullName" placeholder="Your full name" required>
 <label>Email</label>
 <input type="email" id="email" placeholder="you@email.com" required autocomplete="email">
 <label>Password (min 6)</label>
 <input type="password" id="password" placeholder="Create password" required autocomplete="new-password">
+<label>Device Name — e.g. Tecno Spark 10</label>
+<input type="text" id="deviceName" placeholder="Your phone / device name" required>
+<label>Selfie Photo — For FIND to identify you</label>
+<input type="file" id="selfie" accept="image/*" capture="user">
 <button type="submit" id="signupBtn">CREATE ACCOUNT + GET iCODE</button>
 <div class="msg" id="msg"></div>
 </form>
@@ -58,9 +64,13 @@ function makeIcode(){
   let c = "";
   for(let i=0;i<6;i++){ c += chars[Math.floor(Math.random()*chars.length)]; }
   return "IF" + c;
-}async function checkAlive(){
+}
+document.getElementById('selfie').addEventListener('change', function(e){
+  const f = e.target.files[0]; if(!f) return;
+  const url = URL.createObjectURL(f); const p = document.getElementById('preview'); p.src = url; p.style.display = "block";
+});async function checkAlive(){
   const { data } = await supabase.auth.getSession();
-  if(data.session){ document.getElementById('aliveBox').textContent = "● Already logged in as " + data.session.user.email + " — Redirecting..."; setTimeout(function(){ window.location.href = "dashboard.html"; }, 800); }
+  if(data.session){ document.getElementById('aliveBox').textContent = "● Already logged in — Redirecting..."; setTimeout(function(){ window.location.href = "dashboard.html"; }, 800); }
   else { document.getElementById('aliveBox').textContent = "● SYSTEM ALIVE — Connected to Supabase"; }
 }
 checkAlive();
@@ -69,18 +79,31 @@ form.addEventListener('submit', async function(e){
   const name = document.getElementById('fullName').value.trim();
   const email = document.getElementById('email').value.trim();
   const password = document.getElementById('password').value;
-  if(!name || !email || password.length < 6){ msg.textContent = "Fill all fields. Password min 6."; return; }
+  const deviceName = document.getElementById('deviceName').value.trim();
+  const selfieFile = document.getElementById('selfie').files[0];
+  if(!name || !email || password.length < 6 || !deviceName){ msg.textContent = "Fill all fields. Password min 6."; return; }
   btn.disabled = true; btn.textContent = "CREATING..."; msg.textContent = "";
   const icode = makeIcode();
-  const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { full_name: name, icode: icode } } });
+  const deviceType = navigator.userAgent || "Unknown device";
+  const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { full_name: name, icode: icode, device_name: deviceName, device_type: deviceType } } });
   if(error){ msg.textContent = error.message; btn.disabled = false; btn.textContent = "CREATE ACCOUNT + GET iCODE"; return; }
-  const { error: locErr } = await supabase.from('ifind_locations').insert([{ icode: icode, user_name: name, lat: 0, lng: 0, status: 'OFF', address: 'Not located yet' }]);
-  if(locErr){ msg.textContent = "Account created, but iCODE save failed: " + locErr.message; btn.disabled = false; btn.textContent = "CREATE ACCOUNT + GET iCODE"; return; }
+  let photoUrl = "";
+  if(selfieFile){
+    btn.textContent = "UPLOADING SELFIE...";
+    const fileName = icode + "_" + Date.now() + ".jpg";
+    const { error: upErr } = await supabase.storage.from('ifind_photos').upload(fileName, selfieFile);
+    if(!upErr){
+      const { data: pub } = supabase.storage.from('ifind_photos').getPublicUrl(fileName);
+      photoUrl = pub.publicUrl;
+    }
+  }
+  const { error: locErr } = await supabase.from('ifind_locations').insert([{ icode: icode, user_name: name, full_name: name, device_name: deviceName, device_type: deviceType, photo_url: photoUrl, lat: 0, lng: 0, status: 'OFF', address: 'Not located yet' }]);
+  if(locErr){ msg.textContent = "Account created, but profile save failed: " + locErr.message; btn.disabled = false; btn.textContent = "CREATE ACCOUNT + GET iCODE"; return; }
   localStorage.setItem('ifind_icode', icode);
-  localStorage.setItem('ifind_user', JSON.stringify({ email: email, name: name, icode: icode }));
+  localStorage.setItem('ifind_user', JSON.stringify({ email: email, name: name, icode: icode, device_name: deviceName, photo_url: photoUrl }));
   document.getElementById('icodeText').textContent = icode;
   document.getElementById('icodeBox').style.display = "block";
-  msg.style.color = "#22c55e"; msg.textContent = "Account ALIVE! Your iCODE saved to Supabase. Redirecting...";
+  msg.style.color = "#22c55e"; msg.textContent = "Account ALIVE! Profile + iCODE saved. Redirecting...";
   setTimeout(function(){ window.location.href = "dashboard.html"; }, 1500);
 });
 </script>
