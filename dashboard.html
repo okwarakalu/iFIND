@@ -26,20 +26,23 @@ button:disabled{opacity:.6}
 .friend span{color:#9db4ff;font-size:13px}
 .trackBtn{background:#22c55e;color:#010614;margin-top:8px;padding:10px}
 .delBtn{background:#ef4444;color:#fff;margin-top:6px;padding:8px;font-size:13px}
+.keyBtn{background:#facc15;color:#010614}
 #map{height:280px;border-radius:12px;margin-top:12px;display:none}
 .result{text-align:left;line-height:1.7;font-size:14px}
 .profilePic{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #00e5ff;display:block;margin:0 auto 8px}
 .profileName{text-align:center;font-size:19px;font-weight:900}
 .count{font-size:13px;color:#22c55e}
+.freeBox{background:#010614;border:1px dashed #22c55e;border-radius:10px;padding:12px;margin:10px 0}
 </style>
 </head>
 <body>
 <div class="logo">i<span>FIND</span></div>
 <div class="card"><div class="small">Your iCODE — Share only with Family you permit</div><div class="icode" id="myIcode">------</div><div class="small" id="userEmail">Checking session...</div><div class="small" id="myName"></div></div>
-<div class="card"><b>👨‍👩‍👧 Family & Friends List</b><div class="small">Add only people who gave you their iCODE + Full Name. That giving = permission.</div><div class="count" id="countBox">0 / 12 used</div>
+<div class="card"><b>🎁 FREE TRACK — Algorithm v3</b><div class="freeBox"><div id="freeInfo">Free Tracks Left: 1</div><div class="small" id="freeTimer">Next Free Track: NOW — Use it</div><div class="small" id="keyInfo">Keys: 0 | Subscription: OFF</div></div><button class="keyBtn" id="buyKeyBtn">🔑 BUY KEY FROM KEYSHOP</button><div class="small" id="tariffInfo">Key Price: Loading... — Set by Chairman</div><div class="msg" id="keyMsg"></div></div>
+<div class="card"><b>👨‍👩‍👧 Family & Friends List</b><div class="small">Add only people who gave you iCODE + Full Name. Adding needs Subscription or Key. 1 Key = 1 List Update.</div><div class="count" id="countBox">0 / 12 used</div>
 <input type="text" id="fName" placeholder="Full Registered Name — exactly as they registered">
 <input type="text" id="fIcode" class="code" placeholder="IFXXXXXX" maxlength="8">
-<button id="addBtn">+ ADD TO FAMILY LIST</button><div class="msg" id="msg"></div></div><div class="card"><div id="friendList"></div><div class="small" id="emptyBox">No Family yet. Add your first 1 of 12.</div></div>
+<button id="addBtn">+ ADD TO FAMILY LIST — NEEDS KEY / SUB</button><div class="msg" id="msg"></div></div><div class="card"><div id="friendList"></div><div class="small" id="emptyBox">No Family yet. Buy Key to add your first 1 of 12.</div></div>
 <div class="card" id="resultCard" style="display:none"><img id="profilePic" class="profilePic" style="display:none"><div class="profileName" id="profileName"></div><div class="result" id="resultBox"></div><div id="map"></div><a class="btn" id="dirBtn" href="#" target="_blank" style="display:none">🧭 GET DIRECTIONS</a></div>
 <div class="card"><a class="btn" href="locate.html">📍 LOCATE MYSELF</a><a class="btn" href="find.html">🔍 FIND OTHER iCODE</a><button id="logoutBtn" style="background:#ef4444;color:#fff">LOGOUT</button></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -50,8 +53,24 @@ const SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let myIcode = localStorage.getItem('ifind_icode') || "";
 let map = null; let marker = null;
+function validityHours(){ return parseInt(localStorage.getItem('ifind_validity_hours') || "48"); }
+function tariffKey(){ return localStorage.getItem('ifind_tariff_key') || "₦1,000"; }
+function getKeys(){ return parseInt(localStorage.getItem('ifind_keys_' + myIcode) || "0"); }
+function setKeys(n){ localStorage.setItem('ifind_keys_' + myIcode, String(n)); }
+function isSub(){ return localStorage.getItem('ifind_sub_' + myIcode) === "ON"; }
+function getFreeNext(){ return parseInt(localStorage.getItem('ifind_free_next_' + myIcode) || "0"); }
 function getList(){ return JSON.parse(localStorage.getItem('ifind_family_' + myIcode) || "[]"); }
 function saveList(l){ localStorage.setItem('ifind_family_' + myIcode, JSON.stringify(l)); }
+function updateFreeUI(){
+  const now = Date.now(); const next = getFreeNext();
+  const freeLeft = now >= next ? 1 : 0;
+  document.getElementById('freeInfo').textContent = "Free Tracks Left: " + freeLeft + " / 1";
+  if(freeLeft === 1){ document.getElementById('freeTimer').textContent = "Next Free Track: NOW — Use it"; }
+  else { const diff = next - now; const h = Math.floor(diff/3600000); const m = Math.floor((diff%3600000)/60000); document.getElementById('freeTimer').textContent = "Next Free Track in: " + h + "h " + m + "m — Validity: " + validityHours() + "h (Set by GM / Chairman)"; }
+  document.getElementById('keyInfo').textContent = "Keys: " + getKeys() + " | Subscription: " + (isSub() ? "ON" : "OFF");
+  document.getElementById('tariffInfo').textContent = "Key Price: " + tariffKey() + " — Set by Chairman Only | 1 Key = 1 List Update";
+  return freeLeft;
+}
 async function checkSession(){
   const { data } = await supabase.auth.getSession();
   if(!data.session){ window.location.href = "login.html"; return; }
@@ -60,7 +79,7 @@ async function checkSession(){
   document.getElementById('myIcode').textContent = myIcode || "NO iCODE";
   const n = localStorage.getItem('ifind_name') || (data.session.user.user_metadata && data.session.user.user_metadata.full_name) || "";
   if(n) document.getElementById('myName').textContent = n;
-  renderList();
+  renderList(); updateFreeUI(); setInterval(updateFreeUI, 60000);
 }
 checkSession();
 function renderList(){
@@ -70,11 +89,15 @@ function renderList(){
   const box = document.getElementById('friendList'); box.innerHTML = "";
   list.forEach(function(f, i){
     const d = document.createElement('div'); d.className = "friend";
-    d.innerHTML = "<b>" + f.name + "</b><br><span>" + f.icode + "</span><button class='trackBtn' onclick='trackNow(\"" + f.icode + "\",\"" + f.name.replace(/\"/g, "") + "\")'>📍 TRACK NOW</button><button class='delBtn' onclick='delFriend(" + i + ")'>Remove</button>";
+    d.innerHTML = "<b>" + f.name + "</b><br><span>" + f.icode + "</span><button class='trackBtn' onclick='trackNow(\"" + f.icode + "\",\"" + f.name.replace(/\"/g, "") + "\")'>📍 TRACK NOW — FREE / KEY</button><button class='delBtn' onclick='delFriend(" + i + ")'>Remove — Needs Key / Sub to re-add</button>";
     box.appendChild(d);
   });
 }
-function delFriend(i){ const l = getList(); l.splice(i, 1); saveList(l); renderList(); }document.getElementById('addBtn').addEventListener('click', function(){
+function delFriend(i){ const l = getList(); l.splice(i, 1); saveList(l); renderList(); }
+document.getElementById('buyKeyBtn').addEventListener('click', function(){
+  const k = getKeys() + 1; setKeys(k); updateFreeUI();
+  document.getElementById('keyMsg').style.color = "#22c55e"; document.getElementById('keyMsg').textContent = "Demo KeyShop: +1 Key added. Price " + tariffKey() + ". Connect real payment later in Chairman Room.";
+});document.getElementById('addBtn').addEventListener('click', function(){
   const name = document.getElementById('fName').value.trim();
   const code = document.getElementById('fIcode').value.trim().toUpperCase();
   const msg = document.getElementById('msg');
@@ -82,20 +105,29 @@ function delFriend(i){ const l = getList(); l.splice(i, 1); saveList(l); renderL
   const list = getList();
   if(list.length >= 12){ msg.textContent = "Limit reached — 12 max. Remove one first."; return; }
   if(list.find(function(x){ return x.icode === code; })){ msg.textContent = "Already in your list."; return; }
+  if(!isSub() && getKeys() <= 0){ msg.style.color = "#fbbf24"; msg.textContent = "LOCKED — Buy Key from KeyShop or Subscribe to add Family."; return; }
+  if(!isSub()){ setKeys(getKeys() - 1); }
   list.push({ name: name, icode: code });
-  saveList(list); renderList();
+  saveList(list); renderList(); updateFreeUI();
   document.getElementById('fName').value = ""; document.getElementById('fIcode').value = "";
-  msg.style.color = "#22c55e"; msg.textContent = "Saved. You can now TRACK " + name;
+  msg.style.color = "#22c55e"; msg.textContent = "Saved — 1 Key used. You can now TRACK " + name;
 });
 async function trackNow(code, savedName){
   const msg = document.getElementById('msg');
   const list = getList();
   if(!list.find(function(x){ return x.icode === code; })){ msg.textContent = "Not in your Family List — Cannot track. Add them first."; return; }
+  const now = Date.now(); const next = getFreeNext();
+  let usedFree = false;
+  if(now >= next){ usedFree = true; }
+  else if(!isSub() && getKeys() <= 0){ msg.textContent = "Free Track used. Next Free in " + Math.floor((next-now)/3600000) + "h. Buy Key or wait."; return; }
   msg.textContent = "Tracking " + savedName + " — Checking Supabase...";
   const { data, error } = await supabase.from('ifind_locations').select('*').eq('icode', code).single();
   if(error || !data){ msg.textContent = "iCODE not found in Supabase."; return; }
-  if((data.full_name || data.user_name || "").toLowerCase() !== savedName.toLowerCase()){ msg.textContent = "Name does not match registered name for this iCODE. Check spelling."; return; }
-  if(!data.lat || data.lat === 0){ msg.textContent = savedName + " found, but not located yet."; document.getElementById('resultCard').style.display = "block"; document.getElementById('profileName').textContent = data.full_name || data.user_name; document.getElementById('resultBox').innerHTML = "<b>Device:</b> " + (data.device_name || "") + "<br><b>Status:</b> Not located yet"; const p = document.getElementById('profilePic'); if(data.photo_url){ p.src = data.photo_url; p.style.display = "block"; } return; }
+  if((data.full_name || data.user_name || "").toLowerCase() !== savedName.toLowerCase()){ msg.textContent = "Name does not match registered name for this iCODE."; return; }
+  if(usedFree){ localStorage.setItem('ifind_free_next_' + myIcode, String(now + validityHours()*3600000)); }
+  else if(!isSub()){ setKeys(getKeys() - 1); }
+  updateFreeUI();
+  if(!data.lat || data.lat === 0){ document.getElementById('resultCard').style.display = "block"; document.getElementById('profileName').textContent = data.full_name || data.user_name; document.getElementById('resultBox').innerHTML = "<b>Device:</b> " + (data.device_name || "") + "<br><b>Status:</b> Not located yet"; const p = document.getElementById('profilePic'); if(data.photo_url){ p.src = data.photo_url; p.style.display = "block"; } return; }
   document.getElementById('resultCard').style.display = "block";
   document.getElementById('profileName').textContent = data.full_name || data.user_name;
   const pic = document.getElementById('profilePic'); if(data.photo_url){ pic.src = data.photo_url; pic.style.display = "block"; } else { pic.style.display = "none"; }
@@ -107,7 +139,7 @@ async function trackNow(code, savedName){
   marker = L.marker([data.lat, data.lng]).addTo(map).bindPopup((data.full_name || "") + " — " + (data.address || "")).openPopup();
   setTimeout(function(){ map.invalidateSize(); }, 300);
   const dir = document.getElementById('dirBtn'); dir.style.display = "block"; dir.href = "https://www.google.com/maps/dir/?api=1&destination=" + data.lat + "," + data.lng;
-  msg.style.color = "#22c55e"; msg.textContent = "TRACKED — LIVE from Supabase.";
+  msg.style.color = "#22c55e"; msg.textContent = usedFree ? "TRACKED — FREE Track used. Next Free in " + validityHours() + "h." : "TRACKED — 1 Key used.";
 }
 document.getElementById('logoutBtn').addEventListener('click', async function(){ await supabase.auth.signOut(); localStorage.removeItem('ifind_icode'); window.location.href = "login.html"; });
 </script>
