@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iFIND — Find Other iCODE</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#010614">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#010614;color:#fff;padding:16px;text-align:center}
+.logo{font-size:28px;font-weight:900;letter-spacing:2px}
+.logo span{color:#00e5ff}
+.card{background:#0a1230;border:1px solid #1e3a8a;border-radius:16px;padding:18px;margin:14px auto;max-width:520px}
+.small{font-size:13px;color:#9db4ff}
+input{width:100%;padding:14px;margin:10px 0;border-radius:10px;border:1px solid #1e3a8a;background:#010614;color:#fff;font-size:18px;text-align:center;letter-spacing:2px;text-transform:uppercase}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#00e5ff;color:#010614;font-weight:900;font-size:16px;cursor:pointer}
+button:disabled{opacity:.6}
+.btn{display:block;padding:13px;margin:10px 0;border-radius:10px;font-weight:900;text-decoration:none;background:#010614;color:#fff;border:1px solid #1e3a8a}
+.msg{font-size:13px;min-height:18px;color:#fbbf24;margin-top:10px}
+#map{height:320px;border-radius:12px;margin-top:12px;display:none}
+.result{text-align:left;line-height:1.7;font-size:14px}
+.live{color:#22c55e;font-weight:700}
+</style>
+</head>
+<body>
+<div class="logo">i<span>FIND</span></div>
+<div class="card"><div class="small">Enter the iCODE of the person / device you want to FIND</div>
+<input type="text" id="searchIcode" placeholder="IFXXXXXX" maxlength="8">
+<button id="findBtn">🔍 FIND NOW</button><div class="msg" id="msg"></div></div>
+<div class="card" id="resultCard" style="display:none"><div class="result" id="resultBox"></div><div id="map"></div>
+<a class="btn" id="dirBtn" href="#" target="_blank" style="display:none">🧭 GET DIRECTIONS</a></div><div class="card"><a class="btn" href="dashboard.html">← Back to Dashboard</a><a class="btn" href="locate.html">📍 LOCATE MYSELF</a></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://gxnqphbhscgmzxbxwoj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let map = null; let marker = null;
+async function checkSession(){
+  const { data } = await supabase.auth.getSession();
+  if(!data.session){ window.location.href = "login.html"; return; }
+}
+checkSession();document.getElementById('findBtn').addEventListener('click', async function(){
+  const code = document.getElementById('searchIcode').value.trim().toUpperCase();
+  const msg = document.getElementById('msg');
+  const btn = document.getElementById('findBtn');
+  if(!code){ msg.textContent = "Enter an iCODE first."; return; }
+  btn.disabled = true; btn.textContent = "SEARCHING SUPABASE..."; msg.textContent = "";
+  document.getElementById('resultCard').style.display = "none";
+  const { data, error } = await supabase.from('ifind_locations').select('*').eq('icode', code).single();
+  if(error || !data){ msg.textContent = "iCODE not found in Supabase. Check code or ask them to LOCATE MYSELF first."; btn.disabled = false; btn.textContent = "🔍 FIND NOW"; return; }
+  if(!data.lat || data.lat === 0){ msg.textContent = "iCODE found, but " + (data.user_name || "user") + " has not LOCATED yet. Ask them to tap LOCATE MYSELF."; btn.disabled = false; btn.textContent = "🔍 FIND NOW"; return; }
+  document.getElementById('resultCard').style.display = "block";
+  const when = data.updated_at ? new Date(data.updated_at).toLocaleString() : "Unknown";
+  document.getElementById('resultBox').innerHTML = "<span class='live'>● FOUND ALIVE</span><br><b>Name:</b> " + (data.user_name || "Unknown") + "<br><b>iCODE:</b> " + data.icode + "<br><b>Status:</b> " + data.status + "<br><b>Address:</b> " + (data.address || "") + "<br><b>Lat / Lng:</b> " + data.lat.toFixed(5) + ", " + data.lng.toFixed(5) + "<br><b>Last Update:</b> " + when;
+  const mapEl = document.getElementById('map'); mapEl.style.display = "block";
+  if(!map){ map = L.map('map').setView([data.lat, data.lng], 15); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(map); }
+  else { map.setView([data.lat, data.lng], 15); }
+  if(marker) map.removeLayer(marker);
+  marker = L.marker([data.lat, data.lng]).addTo(map).bindPopup((data.user_name || "") + " — " + (data.address || "")).openPopup();
+  setTimeout(function(){ map.invalidateSize(); }, 300);
+  const dir = document.getElementById('dirBtn'); dir.style.display = "block"; dir.href = "https://www.google.com/maps/dir/?api=1&destination=" + data.lat + "," + data.lng;
+  msg.style.color = "#22c55e"; msg.textContent = "Found in Supabase — LIVE.";
+  btn.disabled = false; btn.textContent = "🔍 FIND NOW";
+});
+</script>
+</body>
+</html>
