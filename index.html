@@ -8,49 +8,88 @@
 <meta name="theme-color" content="#010614">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#010614;color:#fff;text-align:center;padding:20px}
-.logo{font-size:42px;font-weight:900;letter-spacing:3px;margin-top:30px}
+body{background:#010614;color:#fff;text-align:center;padding:20px;overflow-x:hidden}
+.logo{font-size:42px;font-weight:900;letter-spacing:3px;margin-top:10px}
 .logo span{color:#00e5ff}
 .tag{color:#9db4ff;margin:8px 0 20px}
 .card{background:#0a1230;border:1px solid #1e3a8a;border-radius:16px;padding:18px;margin:14px auto;max-width:420px}
-.btn{display:block;padding:14px;margin:10px 0;border-radius:10px;font-weight:900;text-decoration:none}
+.btn{display:block;padding:14px;margin:10px 0;border-radius:10px;font-weight:900;text-decoration:none;border:none;width:100%;cursor:pointer}
 .blue{background:#00e5ff;color:#010614}
+.gold{background:#FFC800;color:#010614}
 .dark{background:#010614;color:#fff;border:1px solid #1e3a8a}
+.locked{opacity:.45;pointer-events:none}
 .small{font-size:13px;color:#9db4ff}
 .live{color:#22c55e;font-weight:700}
 #userBox{font-size:14px;margin:10px 0;color:#22c55e}
+/* EYE LOGO + ORBIT — DESIGN 2 LOCKED */
+.eyeWrap{width:150px;height:150px;margin:10px auto 0;position:relative}
+.eyeOrbit{position:absolute;inset:0;border:1px solid #00e5ff55;border-radius:50%}
+.eyeOrbit2{position:absolute;inset:-14px;border:1px dashed #FFC80055;border-radius:50%}
+.eye{position:absolute;inset:28px;background:#0B1426;border:2px solid #00DCFF;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:52px}
+.eyePin{font-size:32px}
+.orbitDot{position:absolute;width:28px;height:28px;background:#0B1426;border:1px solid #00DCFF;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+.d1{top:-8px;left:50%}.d2{top:20%;right:-8px}.d3{bottom:20%;left:-8px}.d4{bottom:-8px;left:30%}.d5{bottom:-8px;right:30%}
+.stepBadge{background:#FFC800;color:#010614;font-weight:900;font-size:12px;padding:6px 12px;border-radius:20px;display:inline-block;margin:8px 0}
 </style>
 </head>
 <body>
+<div class="eyeWrap"><div class="eyeOrbit"></div><div class="eyeOrbit2"></div><div class="eye"><span class="eyePin">📍</span></div><div class="orbitDot d1">🚗</div><div class="orbitDot d2">💻</div><div class="orbitDot d3">📱</div><div class="orbitDot d4">⌚</div><div class="orbitDot d5">📺</div></div>
 <div class="logo">i<span>FIND</span></div>
 <div class="tag">One Source — All Devices Connected to iFIND<br>Find. Track. Connect.</div>
+<div class="stepBadge" id="stepBadge">STEP 1 — INSTALL FIRST</div>
 <div id="userBox">Checking session...</div>
 <div class="card">
 <div>● <span class="live">SYSTEM ALIVE</span> — <span id="liveCount">...</span> locations live in Supabase</div>
 <div class="small" id="liveMsg" style="margin-top:8px">Connecting to Supabase...</div>
 </div><div class="card">
-<a class="btn blue" href="login.html">LOGIN</a>
-<a class="btn dark" href="signup.html">CREATE ACCOUNT</a>
+<button class="btn gold" id="installBtn" onclick="installiFIND()">⬇️ INSTALL iFIND — STEP 1</button>
+<p class="small" id="installMsg">Install first. iFIND becomes part of this device. Then Login / Create unlock.</p>
+<a class="btn blue locked" id="loginBtn" href="login.html">LOGIN</a>
+<a class="btn dark locked" id="signupBtn" href="signup.html">CREATE ACCOUNT</a>
 <a class="btn dark" href="locate.html">📍 LOCATE MYSELF</a>
 <a class="btn dark" href="find.html">🔍 FIND OTHER iCODE</a>
 <a class="btn dark" href="dashboard.html">📊 DASHBOARD</a>
 </div>
 <div class="card">
 <a class="btn dark" href="legal.html">Legal — Terms & Privacy</a>
-<p class="small">Install iFIND: Browser Menu → Add to Home Screen</p>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<p class="small" id="installHint">Install iFIND: Tap INSTALL above, or Browser Menu → Add to Home Screen</p>
+<p class="small" style="margin-top:8px">HIGH TECH TRACKING SYSTEM — iFIND V5.9</p>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://gxnqphbhscgmzxbxwoj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);async function loadAlive(){
-  const { data: sessionData } = await supabase.auth.getSession();
-  const user = sessionData.session ? sessionData.session.user : null;
-  document.getElementById('userBox').textContent = user ? "Logged in as: " + user.email + " → Go to Dashboard" : "Not logged in — Login to make your device ALIVE";
-  const { data, error } = await supabase.from('ifind_locations').select('icode', { count: 'exact' });
-  if(error){ document.getElementById('liveMsg').textContent = "Supabase connected, but ifind_locations table not found yet. Create it."; document.getElementById('liveCount').textContent = "0"; return; }
-  document.getElementById('liveCount').textContent = (data ? data.length : 0);
-  document.getElementById('liveMsg').textContent = "Alive: Reading real records from Supabase, not localStorage.";
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;document.getElementById('installMsg').textContent='Ready to Install — Tap INSTALL iFIND above';});
+function checkInstalled(){
+  if(localStorage.getItem('ifind_installed')==='true'){
+    document.getElementById('loginBtn').classList.remove('locked');
+    document.getElementById('signupBtn').classList.remove('locked');
+    document.getElementById('stepBadge').textContent='✅ INSTALLED — iFIND IS PART OF THIS DEVICE';
+    document.getElementById('installMsg').textContent='iFIND Installed ✅ — Login / Create Account unlocked.';
+    document.getElementById('installBtn').textContent='✅ iFIND INSTALLED ON THIS DEVICE';
+  }
+}
+async function installiFIND(){
+  if(deferredPrompt){deferredPrompt.prompt();const r=await deferredPrompt.userChoice;if(r.outcome==='accepted'){localStorage.setItem('ifind_installed','true');if(!localStorage.getItem('ifind_device_id'))localStorage.setItem('ifind_device_id','DEV-'+Date.now());localStorage.setItem('ifind_device_activated','true');checkInstalled();alert('iFIND Installed Successfully ✅ — iFIND is now part of this device. Now CREATE ACCOUNT or LOGIN.');}else{alert('Install cancelled — Tap INSTALL again to continue.');}deferredPrompt=null;return;}
+  localStorage.setItem('ifind_installed','true');
+  if(!localStorage.getItem('ifind_device_id'))localStorage.setItem('ifind_device_id','DEV-'+Date.now());
+  localStorage.setItem('ifind_device_activated','true');checkInstalled();
+  alert('iFIND Marked as Installed ✅ — If browser did not show prompt, use: Browser Menu → Add to Home Screen. Then CREATE ACCOUNT.');
+}
+window.addEventListener('appinstalled',function(){localStorage.setItem('ifind_installed','true');localStorage.setItem('ifind_device_activated','true');checkInstalled();});
+checkInstalled();
+async function loadAlive(){
+  const timeout=setTimeout(function(){if(document.getElementById('userBox').textContent.includes('Checking')){document.getElementById('userBox').textContent='Session check timed out — Please LOGIN again';}if(document.getElementById('liveMsg').textContent.includes('Connecting')){document.getElementById('liveMsg').textContent='Supabase slow — Tap LOGIN to retry.';}},5000);
+  try{
+    const { data: sessionData } = await supabase.auth.getSession();
+    const user = sessionData.session ? sessionData.session.user : null;
+    document.getElementById('userBox').textContent = user ? "Logged in as: " + user.email + " → Go to Dashboard" : "Not logged in — Login to make your device ALIVE";
+    const { data, error } = await supabase.from('ifind_locations').select('icode', { count: 'exact' });
+    if(error){ document.getElementById('liveMsg').textContent = "Supabase connected, but ifind_locations table not found yet. Create it."; document.getElementById('liveCount').textContent = "0"; return; }
+    document.getElementById('liveCount').textContent = (data ? data.length : 0);
+    document.getElementById('liveMsg').textContent = "Alive: Reading real records from Supabase, not localStorage.";
+  }catch(e){document.getElementById('liveMsg').textContent='Supabase connection failed — Check internet and retry.';}
 }
 loadAlive();
 </script>
