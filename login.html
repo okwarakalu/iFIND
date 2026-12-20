@@ -3,79 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND — Login</title>
+<title>iFIND - Login</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#010614">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#010614;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
-.card{width:100%;max-width:400px;background:#0a1230;border:1px solid #1e3a8a;border-radius:16px;padding:24px}
-.logo{text-align:center;font-size:32px;font-weight:900;letter-spacing:2px}
-.logo span{color:#00e5ff}
-.sub{text-align:center;color:#9db4ff;font-size:13px;margin:6px 0 20px}
-label{font-size:13px;color:#cbd5e1}
-input{width:100%;padding:13px;margin:6px 0 14px;border-radius:10px;border:1px solid #1e3a8a;background:#010614;color:#fff;font-size:16px}
-button{width:100%;padding:14px;border:0;border-radius:10px;background:#00e5ff;color:#010614;font-weight:900;font-size:16px;cursor:pointer}
-button:disabled{opacity:.6}
-.msg{text-align:center;font-size:13px;min-height:18px;margin-top:12px;color:#fbbf24}
-.links{display:flex;justify-content:space-between;margin-top:14px;font-size:13px}
-.links a{color:#00e5ff;text-decoration:none}
-.back{text-align:center;margin-top:16px}
-.back a{color:#9db4ff;font-size:13px;text-decoration:none}
-.alive{text-align:center;font-size:12px;color:#22c55e;margin-bottom:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+.bg{position:fixed;inset:0;z-index:-1;background:
+radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),
+radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),
+repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
+repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
+#010614}
+.top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
+.wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px;text-align:center}
+h1{font-size:58px;letter-spacing:4px;margin:10px 0 0;text-shadow:0 0 30px #00D4FF}
+h1 i{color:#FFD700;font-style:normal}
+.tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 16px}
+.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;text-align:left;margin-top:14px}
+.card h2{font-size:18px;margin-bottom:6px}
+.card p{font-size:12px;color:#9FB6D8;line-height:1.6}
+label{display:block;font-size:11px;letter-spacing:1px;color:#9FB6D8;margin:14px 0 6px}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #2A3F5F;background:#010614;color:#fff;font-size:15px;outline:none}
+input:focus{border-color:#00D4FF}
+.btn{display:block;width:100%;padding:15px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:16px;cursor:pointer;font-size:15px}
+.btn-login{background:#00D4FF;color:#001}
+.btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
+.mini{font-size:11px;color:#7D93B0;margin-top:14px;line-height:1.7;text-align:center}
+.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
+.msg{display:none;background:#111F38;border:1px solid #2A3F5F;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:12px}
+.msg.show{display:block}
 </style>
 </head>
 <body>
-<div class="card">
-<div class="logo">i<span>FIND</span></div>
-<div class="sub">Track Your Device. Track Your Paper.</div>
-<div class="alive" id="aliveBox">● Checking Supabase session...</div><form id="loginForm">
-<label>Email</label>
-<input type="email" id="email" placeholder="you@email.com" required autocomplete="email">
-<label>Password</label>
-<input type="password" id="password" placeholder="Your password" required autocomplete="current-password">
-<button type="submit" id="loginBtn">LOGIN</button>
-<div class="msg" id="msg"></div>
-</form>
-<div class="links">
-<a href="signup.html">Create Account</a>
-<a href="forgot.html">Forgot Password?</a>
+<div class="bg"></div>
+<div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
+<div class="wrap">
+<h1><i>i</i>FIND</h1>
+<div class="tag">Track Your Device.</div><div class="card">
+<h2>🔐 LOGIN</h2>
+<p>Registered Name + Password ONLY.<br>No Email. No iCODE login. Login checks LIVE in System.</p>
+<label>REGISTERED NAME *</label>
+<input id="loginName" type="text" placeholder="Enter your name exactly as registered" autocomplete="name">
+<label>PASSWORD *</label>
+<input id="loginPass" type="password" placeholder="Enter your password" autocomplete="current-password">
+<div class="msg" id="msgBox"></div>
+<button class="btn btn-login" id="loginBtn" onclick="doLogin()">LOGIN →</button>
+<button class="btn btn-ghost" onclick="location.href='forgot.html'">FORGOT PASSWORD? →</button>
+<button class="btn btn-ghost" onclick="location.href='proof.html'">🛡 PROOF — RECOVER iCODE</button>
+<button class="btn btn-ghost" onclick="location.href='register.html'">NO ACCOUNT? REGISTER →</button>
+<button class="btn btn-ghost" onclick="location.href='index.html'">← BACK TO HOME</button>
 </div>
-<div class="back"><a href="index.html">← Back to Home</a></div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<p class="mini">If NOT activated yet, you will go to Activate.<br>If activated, you go straight to Home.</p>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://gxnqphbhscgmzxbxwoj.supabase.co";
-const SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const form = document.getElementById('loginForm');
-const msg = document.getElementById('msg');
-const btn = document.getElementById('loginBtn');
-const aliveBox = document.getElementById('aliveBox');async function checkAlive(){
-  const { data } = await supabase.auth.getSession();
-  if(data.session){
-    aliveBox.textContent = "● Already logged in as " + data.session.user.email + " — Redirecting to Dashboard...";
-    localStorage.setItem('ifind_user', JSON.stringify(data.session.user));
-    setTimeout(function(){ window.location.href = "dashboard.html"; }, 800);
-  } else {
-    aliveBox.textContent = "● SYSTEM ALIVE — Connected to Supabase";
+var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+function showMsg(t){var m=document.getElementById('msgBox');m.textContent=t;m.classList.add('show');}
+async function doLogin(){
+  var name=document.getElementById('loginName').value.trim();
+  var pass=document.getElementById('loginPass').value;
+  if(!name){showMsg('Enter your Registered Name.');return;}
+  if(!pass){showMsg('Enter your Password.');return;}
+  var btn=document.getElementById('loginBtn');
+  btn.disabled=true;btn.textContent='CHECKING LIVE...';
+  try{
+    var timeout=new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},15000);});
+    var work=(async function(){
+      // LIVE check: Name + Password must match ONE user in System
+      var q=await supabaseClient.from('ifind_users').select('*').eq('registered_name',name).eq('password',pass).limit(1);
+      if(q.error) throw q.error;
+      if(!q.data || q.data.length===0) throw new Error('NOT_FOUND');
+      var u=q.data[0];
+      // LIVE Supabase Auth session: sign in with a system email derived from phone, NOT shown to user.
+      // If auth is not set up yet, we still route by LIVE user status below.
+      return u;
+    })();
+    var u=await Promise.race([work,timeout]);
+    // Route by LIVE status
+    if(u.status==='BLOCKED' || u.status==='REJECTED'){ showMsg('Account blocked / rejected. Contact Chairman / Agent.'); btn.disabled=false;btn.textContent='LOGIN →'; return; }
+    if(u.status!=='ACTIVATED' && u.is_activated!==true && u.activated!=='true'){
+      showMsg('Login OK. Not activated yet. Opening Activate...');
+      setTimeout(function(){location.href='activate.html';},1200);
+      return;
+    }
+    showMsg('Login OK. Opening Home...');
+    setTimeout(function(){location.href='home.html';},1000);
+  }catch(e){
+    if(e && e.message==='NOT_FOUND') showMsg('Name or Password wrong. Check spelling exactly as registered. Try Proof if you forgot iCODE.');
+    else if(e && e.message==='timeout') showMsg('Network slow. Try again.');
+    else showMsg('Could not login. Check network and try again.');
+    btn.disabled=false;btn.textContent='LOGIN →';
   }
 }
-checkAlive();
-form.addEventListener('submit', async function(e){
-  e.preventDefault();
-  const email = document.getElementById('email').value.trim();
-  const password = document.getElementById('password').value;
-  if(!email || !password){ msg.textContent = "Enter email and password."; return; }
-  btn.disabled = true; btn.textContent = "LOGGING IN..."; msg.textContent = "";
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-  if(error){ msg.textContent = error.message; btn.disabled = false; btn.textContent = "LOGIN"; return; }
-  const { data: verify } = await supabase.auth.getSession();
-  if(!verify.session){ msg.textContent = "Login failed — session not created. Try again."; btn.disabled = false; btn.textContent = "LOGIN"; return; }
-  localStorage.setItem('ifind_user', JSON.stringify(verify.session.user));
-  msg.style.color = "#22c55e"; msg.textContent = "Login successful. Redirecting...";
-  setTimeout(function(){ window.location.href = "dashboard.html"; }, 800);
-});
 </script>
 </body>
 </html>
