@@ -3,112 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND — Locate Myself</title>
+<title>iFIND - Locate Myself</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#010614">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#010614;color:#fff;padding:16px;text-align:center}
-.logo{font-size:28px;font-weight:900;letter-spacing:2px}
-.logo span{color:#00e5ff}
-.card{background:#0a1230;border:1px solid #1e3a8a;border-radius:16px;padding:18px;margin:14px auto;max-width:480px}
-.icode{font-size:26px;color:#00e5ff;font-weight:900;letter-spacing:3px}
-.small{font-size:13px;color:#9db4ff}
-button{width:100%;padding:14px;border:0;border-radius:10px;background:#00e5ff;color:#010614;font-weight:900;font-size:16px;cursor:pointer;margin-top:10px}
-button:disabled{opacity:.6}
-.btn{display:block;padding:13px;margin:10px 0;border-radius:10px;font-weight:900;text-decoration:none;background:#010614;color:#fff;border:1px solid #1e3a8a}
-.msg{font-size:13px;min-height:18px;color:#fbbf24;margin-top:10px}
-.live{color:#22c55e;font-weight:700}
-input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #1e3a8a;background:#010614;color:#fff}
-.keep{margin-top:10px;font-size:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+.bg{position:fixed;inset:0;z-index:-1;background:
+radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),
+radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),
+repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
+repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
+#010614}
+.top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
+.wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px;text-align:center}
+h1{font-size:52px;letter-spacing:4px;margin:8px 0 0;text-shadow:0 0 30px #00D4FF}
+h1 i{color:#FFD700;font-style:normal}
+.tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 14px}
+.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:16px;text-align:left;margin-top:14px}
+.card h2{font-size:16px;margin-bottom:8px}
+.card p{font-size:12px;color:#9FB6D8;line-height:1.6}
+label{display:block;font-size:11px;letter-spacing:1px;color:#9FB6D8;margin:14px 0 6px}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #2A3F5F;background:#010614;color:#fff;font-size:15px;outline:none}
+input:focus{border-color:#00D4FF}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px}
+.btn-go{background:#00D4FF;color:#001}
+.btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
+.btn-red{background:transparent;color:#FF6B6B;border:2px solid #FF6B6B}
+.mini{font-size:11px;color:#7D93B0;margin-top:14px;line-height:1.7;text-align:center}
+.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
+.msg{display:none;background:#111F38;border:1px solid #2A3F5F;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:12px}
+.msg.show{display:block}
+.mapbox{height:260px;background:#001A2E;border:1px solid #1E2F4D;border-radius:12px;margin-top:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:13px;line-height:1.7;color:#CDE8FF}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1E2F4D;font-size:13px}
+.row:last-child{border-bottom:0}
+.row b{color:#FFD700}
 </style>
 </head>
 <body>
-<div class="logo">i<span>FIND</span></div>
-<div class="card"><div class="small">Your iCODE</div><div class="icode" id="myIcode">------</div><div class="small" id="userEmail">Checking session...</div></div>
-<div class="card">
-<div class="small">Your Name (shown to finder)</div>
-<input type="text" id="userName" placeholder="Your name">
-<button id="locateBtn">📍 LOCATE MYSELF NOW</button>
-<div class="keep"><label><input type="checkbox" id="keepAlive" style="width:auto"> Keep Me Alive — Auto-update every 60 sec</label></div>
-<div class="msg" id="msg"></div>
-<div class="small" id="locResult" style="margin-top:10px;line-height:1.6"></div>
-</div><div class="card"><a class="btn" href="dashboard.html">← Back to Dashboard</a><a class="btn" href="find.html">🔍 FIND OTHER iCODE</a></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div class="bg"></div>
+<div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
+<div class="wrap">
+<h1><i>i</i>FIND</h1>
+<div class="tag">Track Your Device.</div><div class="card">
+<h2>📍 LOCATE MYSELF</h2>
+<p>Wake this device. Share LIVE location to System for 60 sec updates.<br>Only YOU can wake YOUR device with YOUR Name + iCODE.</p>
+<label>REGISTERED NAME *</label>
+<input id="locName" type="text" placeholder="Name exactly as registered">
+<label>YOUR iCODE *</label>
+<input id="locIcode" type="text" placeholder="9 digits, starts 171" maxlength="9">
+<div class="msg" id="msgBox"></div>
+<div class="row"><span>Status</span><b id="locStatus">— IDLE</b></div>
+<div class="row"><span>Latitude</span><b id="locLat">—</b></div>
+<div class="row"><span>Longitude</span><b id="locLng">—</b></div>
+<div class="row"><span>Accuracy</span><b id="locAcc">—</b></div>
+<div class="row"><span>Last Update</span><b id="locTime">—</b></div>
+<div class="mapbox" id="mapBox">📍 MAP — Waiting for Wake...<br>Tap WAKE + SHARE LOCATION below.<br>Allow Location permission in browser.</div>
+<button class="btn btn-go" id="wakeBtn" onclick="wakeMe()">▶ WAKE + SHARE LOCATION</button>
+<button class="btn btn-red" id="stopBtn" onclick="stopMe()" style="display:none">■ STOP SHARING</button>
+<button class="btn btn-ghost" onclick="location.href='home.html'">← BACK TO HOME</button>
+</div>
+<p class="mini">Location updates every 60 seconds while awake.<br>Stop Sharing = System stops receiving your location.</p>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://gxnqphbhscgmzxbxwoj.supabase.co";
-const SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let myIcode = localStorage.getItem('ifind_icode') || "";
-let myEmail = ""; let keepTimer = null;
-async function checkSession(){
-  const { data } = await supabase.auth.getSession();
-  if(!data.session){ window.location.href = "login.html"; return; }
-  myEmail = data.session.user.email;
-  document.getElementById('userEmail').textContent = myEmail;
-  if(!myIcode && data.session.user.user_metadata && data.session.user.user_metadata.icode){ myIcode = data.session.user.user_metadata.icode; localStorage.setItem('ifind_icode', myIcode); }
-  document.getElementById('myIcode').textContent = myIcode || "NO iCODE";
-  const savedName = localStorage.getItem('ifind_name') || (data.session.user.user_metadata && data.session.user.user_metadata.full_name) || "";
-  if(savedName) document.getElementById('userName').value = savedName;
+var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var wakeTimer=null; var currentUser=null;
+function showMsg(t){var m=document.getElementById('msgBox');m.textContent=t;m.classList.add('show');}
+function setStatus(t){document.getElementById('locStatus').textContent=t;}
+async function wakeMe(){
+  var name=document.getElementById('locName').value.trim();
+  var icode=document.getElementById('locIcode').value.trim();
+  if(!name){showMsg('Enter your Registered Name.');return;}
+  if(icode.length!==9||icode.indexOf('171')!==0){showMsg('iCODE must be 9 digits, starts 171.');return;}
+  if(!navigator.geolocation){showMsg('This device does not support Location.');return;}
+  try{
+    var q=await supabaseClient.from('ifind_users').select('*').eq('registered_name',name).eq('icode',icode).limit(1);
+    if(!q.data||q.data.length===0){showMsg('Name + iCODE do not match. Cannot wake.');return;}
+    currentUser=q.data[0];
+    if(currentUser.status!=='ACTIVATED' && currentUser.is_activated!==true && currentUser.activated!=='true'){showMsg('Not activated yet. Go to Activate first.');return;}
+    setStatus('● WAKING...');
+    showMsg('Permission check: Allow Location when browser asks.');
+    navigator.geolocation.getCurrentPosition(function(pos){
+      sendLocation(pos);
+      document.getElementById('wakeBtn').style.display='none';
+      document.getElementById('stopBtn').style.display='block';
+      setStatus('● AWAKE — SHARING LIVE');
+      // 60 sec update
+      wakeTimer=setInterval(function(){
+        navigator.geolocation.getCurrentPosition(function(p){sendLocation(p);},function(){}, {enableHighAccuracy:true, timeout:10000});
+      },60000);
+    }, function(err){ setStatus('— DENIED'); showMsg('Location permission denied. Allow Location in browser settings and try again.'); }, {enableHighAccuracy:true, timeout:15000});
+  }catch(e){showMsg('Could not wake. Check network and try again.');}
 }
-checkSession();
-async function saveToSupabase(lat, lng, acc, address, name){
-  const { error } = await supabase.from('ifind_locations').upsert([{ icode: myIcode, user_name: name, lat: lat, lng: lng, accuracy: acc, address: address, status: 'ON', updated_at: new Date().toISOString() }], { onConflict: 'icode' });
-  return error;
+async function sendLocation(pos){
+  var lat=pos.coords.latitude, lng=pos.coords.longitude, acc=pos.coords.accuracy;
+  document.getElementById('locLat').textContent=lat.toFixed(6);
+  document.getElementById('locLng').textContent=lng.toFixed(6);
+  document.getElementById('locAcc').textContent=Math.round(acc)+' m';
+  document.getElementById('locTime').textContent=new Date().toLocaleTimeString();
+  document.getElementById('mapBox').innerHTML='📍 YOU ARE HERE<br>Lat: '+lat.toFixed(6)+'<br>Lng: '+lng.toFixed(6)+'<br>Accuracy: '+Math.round(acc)+' m<br><a href="https://www.google.com/maps?q='+lat+','+lng+'" target="_blank" style="color:#FFD700">Open in Google Maps →</a>';
+  try{
+    await supabaseClient.from('ifind_locations').upsert([{
+      icode:currentUser.icode, name:currentUser.registered_name,
+      lat:lat, lng:lng, accuracy:acc, updated_at:new Date().toISOString()
+    }], {onConflict:'icode'});
+  }catch(e){}
 }
-async function flushQueue(){
-  const q = JSON.parse(localStorage.getItem('ifind_queue') || "[]");
-  if(!q.length) return;
-  for(let item of q){
-    const err = await saveToSupabase(item.lat, item.lng, item.acc, item.address, item.name);
-    if(err) return;
-  }
-  localStorage.setItem('ifind_queue', "[]");
-  document.getElementById('msg').style.color = "#22c55e"; document.getElementById('msg').textContent = "Offline locations sent to Supabase — Now LIVE.";
+function stopMe(){
+  if(wakeTimer) clearInterval(wakeTimer);
+  wakeTimer=null; setStatus('— STOPPED');
+  document.getElementById('wakeBtn').style.display='block';
+  document.getElementById('stopBtn').style.display='none';
+  showMsg('Stopped sharing. System will no longer receive your location.');
 }
-window.addEventListener('online', flushQueue);async function doLocate(isAuto){
-  const name = document.getElementById('userName').value.trim();
-  const msg = document.getElementById('msg');
-  const btn = document.getElementById('locateBtn');
-  if(!myIcode){ msg.textContent = "No iCODE — Signup again."; return; }
-  if(!name){ msg.textContent = "Enter your name first."; return; }
-  localStorage.setItem('ifind_name', name);
-  if(!navigator.geolocation){ msg.textContent = "GPS not supported."; return; }
-  if(!isAuto){ btn.disabled = true; btn.textContent = "GETTING GPS..."; }
-  msg.textContent = "Getting GPS...";
-  navigator.geolocation.getCurrentPosition(async function(pos){
-    const lat = pos.coords.latitude; const lng = pos.coords.longitude; const acc = pos.coords.accuracy;
-    let address = "GPS: " + lat.toFixed(5) + ", " + lng.toFixed(5);
-    try{ const r = await fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat=" + lat + "&lon=" + lng); const j = await r.json(); if(j.display_name) address = j.display_name; }catch(e){}
-    if(!navigator.onLine){
-      const q = JSON.parse(localStorage.getItem('ifind_queue') || "[]");
-      q.push({ lat: lat, lng: lng, acc: acc, address: address, name: name, time: Date.now() });
-      localStorage.setItem('ifind_queue', JSON.stringify(q));
-      document.getElementById('locResult').innerHTML = "<span style='color:#fbbf24'>● OFFLINE — Location queued. Will send when back online.</span><br>" + address;
-      msg.textContent = "Offline — Queued, not lost.";
-      if(!isAuto){ btn.disabled = false; btn.textContent = "📍 LOCATE MYSELF NOW"; }
-      return;
-    }
-    const error = await saveToSupabase(lat, lng, acc, address, name);
-    if(error){ msg.textContent = "Save failed: " + error.message; if(!isAuto){ btn.disabled = false; btn.textContent = "📍 LOCATE MYSELF NOW"; } return; }
-    document.getElementById('locResult').innerHTML = "<span class='live'>● YOU ARE NOW ALIVE IN SUPABASE</span><br>" + address + "<br>Lat: " + lat.toFixed(5) + " — Lng: " + lng.toFixed(5) + " — Accuracy: " + Math.round(acc) + "m";
-    msg.style.color = "#22c55e"; msg.textContent = "Saved! Anyone with your iCODE can FIND you now.";
-    if(!isAuto){ btn.disabled = false; btn.textContent = "📍 UPDATE MY LOCATION AGAIN"; }
-    flushQueue();
-  }, function(err){ msg.textContent = "GPS failed: " + err.message; if(!isAuto){ btn.disabled = false; btn.textContent = "📍 LOCATE MYSELF NOW"; } }, { enableHighAccuracy: true, timeout: 15000 });
-}
-document.getElementById('locateBtn').addEventListener('click', function(){ doLocate(false); });
-document.getElementById('keepAlive').addEventListener('change', function(){
-  if(this.checked){
-    doLocate(true);
-    keepTimer = setInterval(function(){ doLocate(true); }, 60000);
-    document.getElementById('msg').textContent = "Keep Me Alive ON — Auto-update every 60 sec.";
-  } else {
-    if(keepTimer) clearInterval(keepTimer);
-    document.getElementById('msg').textContent = "Keep Me Alive OFF.";
-  }
-});
-flushQueue();
 </script>
 </body>
 </html>
