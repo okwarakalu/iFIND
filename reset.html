@@ -3,61 +3,100 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND — Reset Password</title>
+<title>iFIND - Reset Password</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#010614">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#010614;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
-.card{width:100%;max-width:400px;background:#0a1230;border:1px solid #1e3a8a;border-radius:16px;padding:24px}
-.logo{text-align:center;font-size:32px;font-weight:900;letter-spacing:2px}
-.logo span{color:#00e5ff}
-.sub{text-align:center;color:#9db4ff;font-size:13px;margin:6px 0 20px}
-label{font-size:13px;color:#cbd5e1}
-input{width:100%;padding:13px;margin:6px 0 14px;border-radius:10px;border:1px solid #1e3a8a;background:#010614;color:#fff;font-size:16px}
-button{width:100%;padding:14px;border:0;border-radius:10px;background:#00e5ff;color:#010614;font-weight:900;font-size:16px;cursor:pointer}
-button:disabled{opacity:.6}
-.msg{text-align:center;font-size:13px;min-height:18px;margin-top:12px;color:#fbbf24}
-.links{text-align:center;margin-top:14px;font-size:13px}
-.links a{color:#00e5ff;text-decoration:none}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+.bg{position:fixed;inset:0;z-index:-1;background:
+radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),
+radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),
+repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
+repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
+#010614}
+.top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
+.wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px;text-align:center}
+h1{font-size:58px;letter-spacing:4px;margin:10px 0 0;text-shadow:0 0 30px #00D4FF}
+h1 i{color:#FFD700;font-style:normal}
+.tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 16px}
+.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;text-align:left;margin-top:14px}
+.card h2{font-size:18px;margin-bottom:6px}
+.card p{font-size:12px;color:#9FB6D8;line-height:1.6}
+label{display:block;font-size:11px;letter-spacing:1px;color:#9FB6D8;margin:14px 0 6px}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #2A3F5F;background:#010614;color:#fff;font-size:15px;outline:none}
+input:focus{border-color:#00D4FF}
+.btn{display:block;width:100%;padding:15px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:16px;cursor:pointer;font-size:15px}
+.btn-go{background:#00D4FF;color:#001}
+.btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
+.mini{font-size:11px;color:#7D93B0;margin-top:14px;line-height:1.7;text-align:center}
+.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
+.msg{display:none;background:#111F38;border:1px solid #2A3F5F;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:12px}
+.msg.show{display:block}
 </style>
 </head>
 <body>
-<div class="card">
-<div class="logo">i<span>FIND</span></div>
-<div class="sub">Set Your New Password</div><form id="resetForm">
-<label>New Password (min 6)</label>
-<input type="password" id="newPass" placeholder="New password" required>
-<label>Confirm New Password</label>
-<input type="password" id="confirmPass" placeholder="Confirm new password" required>
-<button type="submit" id="resetBtn">UPDATE PASSWORD</button>
-<div class="msg" id="msg"></div>
-</form>
-<div class="links"><a href="login.html">Back to Login</a></div>
+<div class="bg"></div>
+<div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
+<div class="wrap">
+<h1><i>i</i>FIND</h1>
+<div class="tag">Track Your Device.</div><div class="card">
+<h2>🔐 RESET PASSWORD — SET NEW</h2>
+<p>Proof already verified in Forgot page.<br>Reset re-checks LIVE. Set New Password below.</p>
+<p id="resetWho" style="color:#FFD700">Checking proof...</p>
+<label>NEW PASSWORD *</label>
+<input id="newPass" type="password" placeholder="New password, min 6 characters" autocomplete="new-password">
+<label>CONFIRM NEW PASSWORD *</label>
+<input id="newPass2" type="password" placeholder="Confirm new password" autocomplete="new-password">
+<div class="msg" id="msgBox"></div>
+<button class="btn btn-go" id="resetBtn" onclick="doReset()">SET NEW PASSWORD →</button>
+<button class="btn btn-ghost" onclick="location.href='login.html'">BACK TO LOGIN →</button>
+<button class="btn btn-ghost" onclick="location.href='forgot.html'">← BACK TO FORGOT</button>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<p class="mini">After reset, Login with Name + NEW Password.<br>Old password stops working immediately.</p>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://gxnqphbhscgmzxbxwoj.supabase.co";
-const SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const msg = document.getElementById('msg');async function checkRecovery(){
-  const { data } = await supabase.auth.getSession();
-  if(!data.session){ msg.textContent = "Reset link invalid or expired. Request a new link from Forgot page."; }
+var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+function showMsg(t){var m=document.getElementById('msgBox');m.textContent=t;m.classList.add('show');}
+function getParam(k){var u=new URLSearchParams(window.location.search);return u.get(k)||'';}
+var resetName=getParam('name'); var resetIcode=getParam('icode'); var resetPhone=getParam('phone');
+if(resetName && resetIcode){
+  document.getElementById('resetWho').textContent='Resetting for: '+resetName+' • iCODE: '+resetIcode;
+} else {
+  document.getElementById('resetWho').textContent='No proof found. Go to Forgot first.';
+  showMsg('Open Reset from Forgot page after Proof. Direct open is blocked.');
 }
-checkRecovery();
-document.getElementById('resetForm').addEventListener('submit', async function(e){
-  e.preventDefault();
-  const p1 = document.getElementById('newPass').value;
-  const p2 = document.getElementById('confirmPass').value;
-  const btn = document.getElementById('resetBtn');
-  if(p1.length < 6){ msg.textContent = "Password min 6 characters."; return; }
-  if(p1 !== p2){ msg.textContent = "Passwords do not match."; return; }
-  btn.disabled = true; btn.textContent = "UPDATING..."; msg.textContent = "";
-  const { error } = await supabase.auth.updateUser({ password: p1 });
-  if(error){ msg.textContent = error.message; btn.disabled = false; btn.textContent = "UPDATE PASSWORD"; return; }
-  msg.style.color = "#22c55e"; msg.textContent = "Password updated! Redirecting to Login...";
-  setTimeout(function(){ window.location.href = "login.html"; }, 1200);
-});
+async function doReset(){
+  if(!resetName || !resetIcode){showMsg('No proof found. Go to Forgot first.');return;}
+  var p1=document.getElementById('newPass').value;
+  var p2=document.getElementById('newPass2').value;
+  if(!p1||p1.length<6){showMsg('New Password must be at least 6 characters.');return;}
+  if(p1!==p2){showMsg('Passwords do not match.');return;}
+  var btn=document.getElementById('resetBtn');
+  btn.disabled=true;btn.textContent='SAVING LIVE...';
+  try{
+    var timeout=new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},15000);});
+    var work=(async function(){
+      // Re-check Proof LIVE: Name + Phone + iCODE must still match
+      var q=await supabaseClient.from('ifind_users').select('*').eq('registered_name',resetName).eq('phone',resetPhone).eq('icode',resetIcode).limit(1);
+      if(q.error) throw q.error;
+      if(!q.data||q.data.length===0) throw new Error('NOT_FOUND');
+      var upd=await supabaseClient.from('ifind_users').update({password:p1}).eq('icode',resetIcode).eq('registered_name',resetName);
+      if(upd.error) throw upd.error;
+    })();
+    await Promise.race([work,timeout]);
+    showMsg('Password reset LIVE. Now Login with Name + NEW Password.');
+    setTimeout(function(){location.href='login.html';},1800);
+  }catch(e){
+    if(e && e.message==='NOT_FOUND') showMsg('Proof failed on re-check. Go to Forgot and verify again.');
+    else if(e && e.message==='timeout') showMsg('Network slow. Try again.');
+    else showMsg('Could not reset. Try again.');
+    btn.disabled=false;btn.textContent='SET NEW PASSWORD →';
+  }
+}
 </script>
 </body>
 </html>
