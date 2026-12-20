@@ -3,87 +3,146 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND — Agent Search Portal</title>
+<title>iFIND - Agent Home</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#010614">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#010614;color:#fff;padding:16px;text-align:center}
-.logo{font-size:28px;font-weight:900;letter-spacing:2px}
-.logo span{color:#00e5ff}
-.card{background:#0a1230;border:1px solid #1e3a8a;border-radius:16px;padding:18px;margin:14px auto;max-width:520px}
-.small{font-size:13px;color:#9db4ff}
-input{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid #1e3a8a;background:#010614;color:#fff;font-size:16px}
-input.code{text-transform:uppercase;letter-spacing:2px;text-align:center}
-button{width:100%;padding:14px;border:0;border-radius:10px;background:#00e5ff;color:#010614;font-weight:900;font-size:16px;cursor:pointer;margin-top:8px}
-button:disabled{opacity:.6}
-.btn{display:block;padding:13px;margin:10px 0;border-radius:10px;font-weight:900;text-decoration:none;background:#010614;color:#fff;border:1px solid #1e3a8a}
-.msg{font-size:13px;min-height:18px;color:#fbbf24;margin-top:10px}
-#map{height:280px;border-radius:12px;margin-top:12px;display:none}
-.result{text-align:left;line-height:1.7;font-size:14px}
-.profilePic{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #00e5ff;display:block;margin:0 auto 10px}
-.profileName{text-align:center;font-size:20px;font-weight:900}
-.pinBox{background:#010614;border:1px dashed #00e5ff;border-radius:10px;padding:12px;margin:10px 0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+.bg{position:fixed;inset:0;z-index:-1;background:
+radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),
+radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),
+repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
+repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
+#010614}
+.top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
+.wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px;text-align:center}
+h1{font-size:52px;letter-spacing:4px;margin:8px 0 0;text-shadow:0 0 30px #00D4FF}
+h1 i{color:#FFD700;font-style:normal}
+.tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 14px}
+.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:16px;text-align:left;margin-top:14px}
+.card h2{font-size:16px;margin-bottom:8px}
+.card p{font-size:12px;color:#9FB6D8;line-height:1.6}
+label{display:block;font-size:11px;letter-spacing:1px;color:#9FB6D8;margin:14px 0 6px}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #2A3F5F;background:#010614;color:#fff;font-size:15px;outline:none}
+input:focus{border-color:#00D4FF}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px}
+.btn-go{background:#00D4FF;color:#001}
+.btn-gold{background:#FFD700;color:#001}
+.btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
+.btn-red{background:transparent;color:#FF6B6B;border:2px solid #FF6B6B}
+.mini{font-size:11px;color:#7D93B0;margin-top:14px;line-height:1.7;text-align:center}
+.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
+.msg{display:none;background:#111F38;border:1px solid #2A3F5F;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:12px}
+.msg.show{display:block}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1E2F4D;font-size:13px}
+.row:last-child{border-bottom:0}
+.row b{color:#FFD700}
+.mapbox{min-height:180px;background:#001A2E;border:1px solid #1E2F4D;border-radius:12px;margin-top:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:13px;line-height:1.7;color:#CDE8FF}
 </style>
 </head>
 <body>
-<div class="logo">i<span>FIND</span> <span style="font-size:14px;color:#22c55e">AGENT</span></div>
-<div class="card" id="pinCard"><div class="small">Agent PIN — Default 123456 — Change on first login</div><input type="password" id="agentPin" placeholder="Enter Agent PIN" maxlength="6"><button id="pinBtn">UNLOCK AGENT PORTAL</button><div class="msg" id="pinMsg"></div></div>
-<div id="portal" style="display:none">
-<div class="card"><div class="small">Owner freely gave you: iCODE + Full Name + Device Name = Permission to Track</div>
-<input type="text" id="ownerName" placeholder="Owner Full Registered Name">
-<input type="text" id="ownerIcode" class="code" placeholder="IFXXXXXX" maxlength="8">
-<input type="text" id="ownerDevice" placeholder="Owner Device Name — e.g. Tecno Spark 10">
-<button id="trackBtn">📍 TRACK THIS DEVICE NOW</button><div class="msg" id="msg"></div><div class="small" id="searchCount"></div></div><div class="card" id="resultCard" style="display:none"><img id="profilePic" class="profilePic" style="display:none"><div class="profileName" id="profileName"></div><div class="result" id="resultBox"></div><div id="map"></div><a class="btn" id="dirBtn" href="#" target="_blank" style="display:none">🧭 GET DIRECTIONS</a></div>
-<div class="card"><b style="font-size:14px">My Recent Searches — This Device</b><div id="historyBox" class="small" style="text-align:left;line-height:1.7"></div></div>
-<div class="card"><a class="btn" href="index.html">← Back to Home</a></div>
+<div class="bg"></div>
+<div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
+<div class="wrap">
+<h1><i>i</i>FIND</h1>
+<div class="tag">Track Your Device.</div><div class="card">
+<h2>👥 AGENT — PORTAL</h2>
+<p>Agent = Name + iCODE ONLY. NO Device Name.<br>Agent PIN is set by Chairman. NO default PIN.</p>
+<label>AGENT NAME *</label>
+<input id="agentName" type="text" placeholder="Agent name exactly as registered">
+<label>AGENT iCODE *</label>
+<input id="agentIcode" type="text" placeholder="9 digits, starts 171" maxlength="9">
+<label>AGENT PIN *</label>
+<input id="agentPin" type="password" placeholder="PIN given by Chairman" maxlength="6" inputmode="numeric">
+<div class="msg" id="msgBox"></div>
+<button class="btn btn-go" id="agentLoginBtn" onclick="agentLogin()">AGENT LOGIN →</button>
+<div id="agentBox" style="display:none">
+<div class="row"><span>Agent</span><b id="aName">—</b></div>
+<div class="row"><span>iCODE</span><b id="aIcode">—</b></div>
+<div class="row"><span>Status</span><b id="aStatus">—</b></div>
+<div class="row"><span>Keys in Bag</span><b id="aKeys">—</b></div>
+<label style="margin-top:16px">TRACK USER — USER NAME *</label>
+<input id="trackUserName" type="text" placeholder="User name to track">
+<label>TRACK USER — USER iCODE *</label>
+<input id="trackUserIcode" type="text" placeholder="9 digits, starts 171" maxlength="9">
+<button class="btn btn-gold" id="trackBtn" onclick="agentTrack()">🔎 TRACK USER →</button>
+<div class="mapbox" id="mapBox">📍 MAP — Waiting...<br>Enter User Name + iCODE, then TRACK USER.<br>User must be AWAKE to show LIVE location.</div>
+<button class="btn btn-ghost" onclick="location.href='keyshop.html'">🔑 KEYSHOP — ORDER KEYS</button>
 </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</div>
+<button class="btn btn-red" onclick="location.href='index.html'">🚪 LOGOUT — BACK TO HOME</button>
+<p class="mini">Agent CANNOT set Prices. Prices ONLY Chairman.<br>Agent CANNOT Verify / Block alone. Recommend to Chairman.</p>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://gxnqphbhscgmzxbxwoj.supabase.co";
-const SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let map = null; let marker = null;
-function getPin(){ return localStorage.getItem('ifind_agent_pin') || "123456"; }
-function getHistory(){ return JSON.parse(localStorage.getItem('ifind_agent_history') || "[]"); }
-function renderHistory(){
-  const h = getHistory();
-  document.getElementById('searchCount').textContent = "Searches on this device: " + h.length;
-  document.getElementById('historyBox').innerHTML = h.slice(-5).reverse().map(function(x){ return "• " + x.name + " — " + x.icode + " — " + x.time; }).join("<br>") || "No searches yet.";
+var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var currentAgent=null;
+function showMsg(t){var m=document.getElementById('msgBox');m.textContent=t;m.classList.add('show');}
+async function agentLogin(){
+  var name=document.getElementById('agentName').value.trim();
+  var icode=document.getElementById('agentIcode').value.trim();
+  var pin=document.getElementById('agentPin').value.trim();
+  if(!name){showMsg('Enter Agent Name.');return;}
+  if(icode.length!==9||icode.indexOf('171')!==0){showMsg('Agent iCODE must be 9 digits, starts 171.');return;}
+  if(!pin){showMsg('Enter Agent PIN given by Chairman. No default PIN.');return;}
+  var btn=document.getElementById('agentLoginBtn');
+  btn.disabled=true;btn.textContent='CHECKING LIVE...';
+  try{
+    var timeout=new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},15000);});
+    var work=(async function(){
+      var q=await supabaseClient.from('ifind_users').select('*').eq('registered_name',name).eq('icode',icode).eq('role','agent').limit(1);
+      if(q.error) throw q.error;
+      if(!q.data||q.data.length===0) throw new Error('NOT_FOUND');
+      var a=q.data[0];
+      // PIN checked LIVE in System. NO 123456 default anywhere.
+      if(String(a.agent_pin||'')!==String(pin)) throw new Error('WRONG_PIN');
+      if(a.status==='BLOCKED') throw new Error('BLOCKED');
+      return a;
+    })();
+    var a=await Promise.race([work,timeout]);
+    currentAgent=a;
+    document.getElementById('aName').textContent=a.registered_name;
+    document.getElementById('aIcode').textContent=a.icode;
+    document.getElementById('aStatus').textContent=a.status||'—';
+    document.getElementById('aKeys').textContent=(a.keys_in_bag||0)+' keys';
+    document.getElementById('agentBox').style.display='block';
+    showMsg('Agent Login OK. You can now Track Users.');
+    btn.textContent='LOGGED IN ✓';
+  }catch(e){
+    if(e && e.message==='NOT_FOUND') showMsg('Agent NOT FOUND. Name + iCODE + Role must match an Agent.');
+    else if(e && e.message==='WRONG_PIN') showMsg('Wrong PIN. Ask Chairman for your PIN.');
+    else if(e && e.message==='BLOCKED') showMsg('Agent BLOCKED. Contact Chairman.');
+    else if(e && e.message==='timeout') showMsg('Network slow. Try again.');
+    else showMsg('Could not login. Try again.');
+    btn.disabled=false;btn.textContent='AGENT LOGIN →';
+  }
 }
-document.getElementById('pinBtn').addEventListener('click', function(){
-  const p = document.getElementById('agentPin').value.trim();
-  if(p === getPin()){ document.getElementById('pinCard').style.display = "none"; document.getElementById('portal').style.display = "block"; renderHistory(); }
-  else { document.getElementById('pinMsg').textContent = "Wrong PIN. Ask GM / Chairman to reset."; }
-});document.getElementById('trackBtn').addEventListener('click', async function(){
-  const name = document.getElementById('ownerName').value.trim();
-  const code = document.getElementById('ownerIcode').value.trim().toUpperCase();
-  const device = document.getElementById('ownerDevice').value.trim();
-  const msg = document.getElementById('msg');
-  if(!name || !code || !device){ msg.textContent = "Enter ALL 3: Name + iCODE + Device Name. All 3 = Permission."; return; }
-  msg.textContent = "Tracking — Checking Supabase...";
-  const { data, error } = await supabase.from('ifind_locations').select('*').eq('icode', code).single();
-  if(error || !data){ msg.textContent = "iCODE not found."; return; }
-  if((data.full_name || data.user_name || "").toLowerCase() !== name.toLowerCase()){ msg.textContent = "Name does not match registered name."; return; }
-  if((data.device_name || "").toLowerCase() !== device.toLowerCase()){ msg.textContent = "Device Name does not match. Ask owner to confirm exact Device Name."; return; }
-  const h = getHistory(); h.push({ name: name, icode: code, device: device, time: new Date().toLocaleString() }); localStorage.setItem('ifind_agent_history', JSON.stringify(h)); renderHistory();
-  if(!data.lat || data.lat === 0){ document.getElementById('resultCard').style.display = "block"; document.getElementById('profileName').textContent = data.full_name || data.user_name; document.getElementById('resultBox').innerHTML = "<b>Status:</b> Not located yet — Ask owner to tap LOCATE MYSELF."; const p0 = document.getElementById('profilePic'); if(data.photo_url){ p0.src = data.photo_url; p0.style.display = "block"; } msg.textContent = "Found, but not located yet."; return; }
-  document.getElementById('resultCard').style.display = "block";
-  document.getElementById('profileName').textContent = data.full_name || data.user_name;
-  const pic = document.getElementById('profilePic'); if(data.photo_url){ pic.src = data.photo_url; pic.style.display = "block"; } else { pic.style.display = "none"; }
-  const when = data.updated_at ? new Date(data.updated_at).toLocaleString() : "Unknown";
-  document.getElementById('resultBox').innerHTML = "<b>iCODE:</b> " + data.icode + "<br><b>Full Name:</b> " + (data.full_name || "") + "<br><b>Device:</b> " + (data.device_name || "") + " — " + (data.device_type || "") + "<br><b>Status:</b> " + data.status + "<br><b>Address:</b> " + (data.address || "") + "<br><b>Lat / Lng:</b> " + data.lat.toFixed(5) + ", " + data.lng.toFixed(5) + "<br><b>Last Update:</b> " + when;
-  const mapEl = document.getElementById('map'); mapEl.style.display = "block";
-  if(!map){ map = L.map('map').setView([data.lat, data.lng], 15); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(map); } else { map.setView([data.lat, data.lng], 15); }
-  if(marker) map.removeLayer(marker);
-  marker = L.marker([data.lat, data.lng]).addTo(map).bindPopup((data.full_name || "") + " — " + (data.address || "")).openPopup();
-  setTimeout(function(){ map.invalidateSize(); }, 300);
-  const dir = document.getElementById('dirBtn'); dir.style.display = "block"; dir.href = "https://www.google.com/maps/dir/?api=1&destination=" + data.lat + "," + data.lng;
-  msg.style.color = "#22c55e"; msg.textContent = "TRACKED — Permission verified by 3 keys.";
-});
-renderHistory();
+async function agentTrack(){
+  if(!currentAgent){showMsg('Login as Agent first.');return;}
+  var un=document.getElementById('trackUserName').value.trim();
+  var ui=document.getElementById('trackUserIcode').value.trim();
+  if(!un){showMsg('Enter User Name to track.');return;}
+  if(ui.length!==9||ui.indexOf('171')!==0){showMsg('User iCODE must be 9 digits, starts 171.');return;}
+  var btn=document.getElementById('trackBtn');
+  btn.disabled=true;btn.textContent='SEARCHING LIVE...';
+  try{
+    var p=await supabaseClient.from('ifind_users').select('*').eq('registered_name',un).eq('icode',ui).limit(1);
+    if(!p.data||p.data.length===0){showMsg('User NOT FOUND. Name + iCODE do not match.');btn.disabled=false;btn.textContent='🔎 TRACK USER →';return;}
+    var loc=await supabaseClient.from('ifind_locations').select('*').eq('icode',ui).limit(1);
+    if(loc.data&&loc.data[0]){
+      var l=loc.data[0];
+      document.getElementById('mapBox').innerHTML='📍 '+un+' FOUND<br>Lat: '+Number(l.lat).toFixed(6)+'<br>Lng: '+Number(l.lng).toFixed(6)+'<br>Updated: '+new Date(l.updated_at).toLocaleString()+'<br><a href="https://www.google.com/maps?q='+l.lat+','+l.lng+'" target="_blank" style="color:#FFD700">Open in Google Maps →</a>';
+      showMsg('User found LIVE.');
+    } else {
+      document.getElementById('mapBox').innerHTML='📍 '+un+' EXISTS, but NOT AWAKE.<br>Ask user to open Locate Myself → WAKE.';
+      showMsg('User exists, but NOT awake.');
+    }
+    btn.disabled=false;btn.textContent='🔎 TRACK USER →';
+  }catch(e){showMsg('Could not track. Try again.');btn.disabled=false;btn.textContent='🔎 TRACK USER →';}
+}
 </script>
 </body>
 </html>
