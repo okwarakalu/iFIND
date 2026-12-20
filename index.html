@@ -38,13 +38,14 @@ h1 i{color:#FFD700;font-style:normal}
 <div class="pills"><span class="pill">📱 PHONE</span><span class="pill">⌚ WATCH</span><span class="pill">🚗 CAR</span><span class="pill">💻 LAPTOP</span><span class="pill">📍 TRACKER</span></div>
 <h1><i>i</i>FIND</h1>
 <div class="tag">Track Your Device.</div><div class="card">
-<p style="text-align:center">Find Your Phone. Find Your People. Find Peace.<br>Permission Only Tracking PWA.</p>
-<!-- INSTALL BUTTON — ALWAYS VISIBLE -->
+<p style="text-align:center">Find Your Phone. Find Your People. Find Peace.<br>Permission Only Tracking PWA.<br><b style="color:#FFD700">STEP 1: INSTALL iFIND → STEP 2: OPEN APP → STEP 3: REGISTER</b></p>
 <button class="btn btn-install" id="installBtn" onclick="installIFIND()">⬇️ INSTALL iFIND</button>
 <p id="installHint" class="mini" style="margin-top:8px">Tap INSTALL iFIND to add iFIND to your Home Screen.<br>If no popup: Tap ⋮ Menu → Add to Home screen / Install app.</p>
-<button class="btn btn-go" onclick="location.href='register.html'">REGISTER →</button>
-<button class="btn btn-ghost" onclick="location.href='login.html'">LOGIN →</button>
-<button class="btn btn-ghost" onclick="location.href='proof.html'">🛡️ PROOF — RECOVER iCODE →</button>
+<div id="lockBox" style="background:#3A0A0A;border:1px solid #FF4444;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;line-height:1.7;text-align:center">🔒 <b>INSTALL FIRST TO UNLOCK</b><br>No Installation = No Registration. No Login.<br>iFIND works when installed. Online registration without installation is useless.<br>iFIND is NOT activated until after installation.</div>
+<button class="btn btn-go" id="registerBtn" onclick="goRegister()" disabled style="opacity:.4">🔒 REGISTER — LOCKED — INSTALL FIRST</button>
+<button class="btn btn-ghost" id="loginBtn" onclick="goLogin()" disabled style="opacity:.4">🔒 LOGIN — LOCKED — INSTALL FIRST</button>
+<button class="btn btn-ghost" id="proofBtn" onclick="goProof()" disabled style="opacity:.4">🔒 PROOF — LOCKED — INSTALL FIRST</button>
+<button class="btn btn-ghost" id="checkInstallBtn" onclick="checkInstalled()" style="display:none">🔄 I HAVE INSTALLED — CHECK AGAIN →</button>
 <div class="grid">
 <div class="box"><b>📱 PHONE</b><p>Lost? Find it fast.</p></div>
 <div class="box"><b>⌚ WATCH</b><p>Always connected.</p></div>
@@ -55,41 +56,41 @@ h1 i{color:#FFD700;font-style:normal}
 </div>
 <div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3<br>Your Devices. One App. Total Control.</div>
 </div><script>
-var deferredPrompt=null;
-var installBtn=document.getElementById('installBtn');
-var installHint=document.getElementById('installHint');
-// If already installed as App — show INSTALLED
-if(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone){
-  installBtn.textContent='✅ iFIND INSTALLED — OPEN APP';
-  installHint.textContent='iFIND is installed on your Home Screen. Install + Accept = ALL Permission.';
+function isInstalled(){
+  return (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone || localStorage.getItem('ifind_installed')==='yes');
 }
+function unlockAll(){
+  document.getElementById('lockBox').style.display='none';
+  var r=document.getElementById('registerBtn'); r.disabled=false; r.style.opacity='1'; r.textContent='REGISTER →';
+  var l=document.getElementById('loginBtn'); l.disabled=false; l.style.opacity='1'; l.textContent='LOGIN →';
+  var p=document.getElementById('proofBtn'); p.disabled=false; p.style.opacity='1'; p.textContent='🛡️ PROOF — RECOVER iCODE →';
+  document.getElementById('checkInstallBtn').style.display='none';
+  document.getElementById('installBtn').textContent='✅ iFIND INSTALLED — OPEN APP';
+  document.getElementById('installHint').textContent='Installed. Open iFIND App from Home Screen, then Register.';
+}
+function lockAll(){ document.getElementById('checkInstallBtn').style.display='block'; }
+function goRegister(){ if(!isInstalled()){alert('INSTALL iFIND FIRST. No Installation = No Registration.');return;} location.href='register.html'; }
+function goLogin(){ if(!isInstalled()){alert('INSTALL iFIND FIRST. No Installation = No Login.');return;} location.href='login.html'; }
+function goProof(){ if(!isInstalled()){alert('INSTALL iFIND FIRST.');return;} location.href='proof.html'; }
+function checkInstalled(){ if(isInstalled()){ unlockAll(); alert('iFIND Installed — Register Unlocked.'); } else { alert('Not installed yet. Tap INSTALL iFIND, or ⋮ Menu → Add to Home screen, then tap CHECK AGAIN.'); } }
+if(isInstalled()){ unlockAll(); } else { lockAll(); }
+var deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',function(e){
-  e.preventDefault();
-  deferredPrompt=e;
-  installBtn.textContent='⬇️ INSTALL iFIND — TAP TO INSTALL';
-  installBtn.style.display='block';
+  e.preventDefault(); deferredPrompt=e;
+  document.getElementById('installBtn').textContent='⬇️ INSTALL iFIND — TAP TO INSTALL';
 });
 async function installIFIND(){
-  if(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone){
-    alert('iFIND is already installed. Open it from your Home Screen.');
-    return;
-  }
+  if(isInstalled()){ alert('iFIND is already installed. Open it from your Home Screen.'); return; }
   if(deferredPrompt){
     deferredPrompt.prompt();
     var choice=await deferredPrompt.userChoice;
-    if(choice.outcome==='accepted'){
-      installBtn.textContent='✅ iFIND INSTALLED — OPEN APP';
-      installHint.textContent='Installed. Now Register — Tick Legal — Install + Accept = ALL Permission.';
-    }
+    if(choice.outcome==='accepted'){ localStorage.setItem('ifind_installed','yes'); unlockAll(); }
     deferredPrompt=null;
   } else {
-    alert('Tap ⋮ Menu (top right) → Add to Home screen / Install app.\n\nIf you are on iPhone Safari: Tap Share → Add to Home Screen.');
+    alert('Tap ⋮ Menu (top right) → Add to Home screen / Install app.\n\nIf you are on iPhone Safari: Tap Share → Add to Home Screen.\n\nAfter installing, open iFIND App from Home Screen, then tap CHECK AGAIN.');
   }
 }
-window.addEventListener('appinstalled',function(){
-  installBtn.textContent='✅ iFIND INSTALLED — OPEN APP';
-  installHint.textContent='Installed. Now Register — Tick Legal.';
-});
+window.addEventListener('appinstalled',function(){ localStorage.setItem('ifind_installed','yes'); unlockAll(); });
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
 </script>
 </body>
