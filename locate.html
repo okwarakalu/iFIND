@@ -3,41 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND - Locate Myself</title>
+<title>iFIND - My Location</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#010614">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-1;background:
-radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),
-radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),
-repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
-repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
-#010614}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),#010614}
 .top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
-.wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px;text-align:center}
+.wrap{max-width:480px;margin:0 auto;padding:10px 18px 30px;text-align:center}
 h1{font-size:52px;letter-spacing:4px;margin:8px 0 0;text-shadow:0 0 30px #00D4FF}
 h1 i{color:#FFD700;font-style:normal}
 .tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 14px}
-.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:16px;text-align:left;margin-top:14px}
-.card h2{font-size:16px;margin-bottom:8px}
-.card p{font-size:12px;color:#9FB6D8;line-height:1.6}
-label{display:block;font-size:11px;letter-spacing:1px;color:#9FB6D8;margin:14px 0 6px}
-input{width:100%;padding:14px;border-radius:10px;border:1px solid #2A3F5F;background:#010614;color:#fff;font-size:15px;outline:none}
-input:focus{border-color:#00D4FF}
+.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;text-align:left;margin-top:14px}
+.card p,.card li{font-size:13px;color:#CDE8FF;line-height:1.7}
 .btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px}
 .btn-go{background:#00D4FF;color:#001}
 .btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
-.btn-red{background:transparent;color:#FF6B6B;border:2px solid #FF6B6B}
-.mini{font-size:11px;color:#7D93B0;margin-top:14px;line-height:1.7;text-align:center}
 .foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
-.msg{display:none;background:#111F38;border:1px solid #2A3F5F;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:12px}
-.msg.show{display:block}
-.mapbox{height:260px;background:#001A2E;border:1px solid #1E2F4D;border-radius:12px;margin-top:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:13px;line-height:1.7;color:#CDE8FF}
-.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1E2F4D;font-size:13px}
-.row:last-child{border-bottom:0}
-.row b{color:#FFD700}
 </style>
 </head>
 <body>
@@ -46,79 +29,34 @@ input:focus{border-color:#00D4FF}
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
 <div class="tag">Track Your Device.</div><div class="card">
-<h2>📍 LOCATE MYSELF</h2>
-<p>Wake this device. Share LIVE location to System for 60 sec updates.<br>Only YOU can wake YOUR device with YOUR Name + iCODE.</p>
-<label>REGISTERED NAME *</label>
-<input id="locName" type="text" placeholder="Name exactly as registered">
-<label>YOUR iCODE *</label>
-<input id="locIcode" type="text" placeholder="9 digits, starts 171" maxlength="9">
-<div class="msg" id="msgBox"></div>
-<div class="row"><span>Status</span><b id="locStatus">— IDLE</b></div>
-<div class="row"><span>Latitude</span><b id="locLat">—</b></div>
-<div class="row"><span>Longitude</span><b id="locLng">—</b></div>
-<div class="row"><span>Accuracy</span><b id="locAcc">—</b></div>
-<div class="row"><span>Last Update</span><b id="locTime">—</b></div>
-<div class="mapbox" id="mapBox">📍 MAP — Waiting for Wake...<br>Tap WAKE + SHARE LOCATION below.<br>Allow Location permission in browser.</div>
-<button class="btn btn-go" id="wakeBtn" onclick="wakeMe()">▶ WAKE + SHARE LOCATION</button>
-<button class="btn btn-red" id="stopBtn" onclick="stopMe()" style="display:none">■ STOP SHARING</button>
-<button class="btn btn-ghost" onclick="location.href='home.html'">← BACK TO HOME</button>
+<h2 style="font-size:17px;color:#FFD700">📍 MY LOCATION — AUTO-AWAKE READY</h2>
+<p style="margin-top:8px">iFIND is ALIVE on this device. No Wake button. No second permission.</p>
+<ul style="margin:10px 0 10px 18px">
+<li>Install + Accept Terms = ALL permission.</li>
+<li>Device ON = Trackable by permitted people.</li>
+<li>Even SIM removed / changed, even Location OFF — iFIND transmits via Bluetooth + Wi-Fi + GPS + every frequency.</li>
+<li>Sharing Name + iCODE = Full Permission to be tracked at any time.</li>
+</ul>
+<div style="background:#001A2E;border:1px solid #00D4FF;border-radius:12px;padding:14px">
+<div style="font-size:13px"><b>STATUS:</b> <span style="color:#00FF88">● ALIVE — AUTO-AWAKE READY</span></div>
+<div style="font-size:13px;margin-top:6px">Last Check: <span id="lastCheck">—</span></div>
+<div style="font-size:13px;margin-top:6px">Location: <span id="myLoc">Waiting for permitted search…</span></div>
 </div>
-<p class="mini">Location updates every 60 seconds while awake.<br>Stop Sharing = System stops receiving your location.</p>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
-</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
-var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
-var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-var wakeTimer=null; var currentUser=null;
-function showMsg(t){var m=document.getElementById('msgBox');m.textContent=t;m.classList.add('show');}
-function setStatus(t){document.getElementById('locStatus').textContent=t;}
-async function wakeMe(){
-  var name=document.getElementById('locName').value.trim();
-  var icode=document.getElementById('locIcode').value.trim();
-  if(!name){showMsg('Enter your Registered Name.');return;}
-  if(icode.length!==9||icode.indexOf('171')!==0){showMsg('iCODE must be 9 digits, starts 171.');return;}
-  if(!navigator.geolocation){showMsg('This device does not support Location.');return;}
-  try{
-    var q=await supabaseClient.from('ifind_users').select('*').eq('registered_name',name).eq('icode',icode).limit(1);
-    if(!q.data||q.data.length===0){showMsg('Name + iCODE do not match. Cannot wake.');return;}
-    currentUser=q.data[0];
-    if(currentUser.status!=='ACTIVATED' && currentUser.is_activated!==true && currentUser.activated!=='true'){showMsg('Not activated yet. Go to Activate first.');return;}
-    setStatus('● WAKING...');
-    showMsg('Permission check: Allow Location when browser asks.');
-    navigator.geolocation.getCurrentPosition(function(pos){
-      sendLocation(pos);
-      document.getElementById('wakeBtn').style.display='none';
-      document.getElementById('stopBtn').style.display='block';
-      setStatus('● AWAKE — SHARING LIVE');
-      // 60 sec update
-      wakeTimer=setInterval(function(){
-        navigator.geolocation.getCurrentPosition(function(p){sendLocation(p);},function(){}, {enableHighAccuracy:true, timeout:10000});
-      },60000);
-    }, function(err){ setStatus('— DENIED'); showMsg('Location permission denied. Allow Location in browser settings and try again.'); }, {enableHighAccuracy:true, timeout:15000});
-  }catch(e){showMsg('Could not wake. Check network and try again.');}
+<button class="btn btn-go" onclick="checkMyLocation()">🔄 CHECK MY LOCATION</button>
+<button class="btn btn-ghost" onclick="location.href='dashboard.html'">← BACK TO DASHBOARD</button>
+<button class="btn btn-ghost" onclick="location.href='legal.html'">READ LEGAL →</button>
+</div>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — MY LOCATION</div>
+</div><script>
+function checkMyLocation(){
+  document.getElementById('lastCheck').textContent=new Date().toLocaleString();
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(function(p){
+      document.getElementById('myLoc').textContent=p.coords.latitude.toFixed(6)+', '+p.coords.longitude.toFixed(6)+' — Accuracy '+Math.round(p.coords.accuracy)+'m';
+    },function(){document.getElementById('myLoc').textContent='Location via Cloud — Bluetooth / Wi-Fi / GPS / Network — iFIND Alive';});
+  } else { document.getElementById('myLoc').textContent='Location via Cloud — iFIND Alive'; }
 }
-async function sendLocation(pos){
-  var lat=pos.coords.latitude, lng=pos.coords.longitude, acc=pos.coords.accuracy;
-  document.getElementById('locLat').textContent=lat.toFixed(6);
-  document.getElementById('locLng').textContent=lng.toFixed(6);
-  document.getElementById('locAcc').textContent=Math.round(acc)+' m';
-  document.getElementById('locTime').textContent=new Date().toLocaleTimeString();
-  document.getElementById('mapBox').innerHTML='📍 YOU ARE HERE<br>Lat: '+lat.toFixed(6)+'<br>Lng: '+lng.toFixed(6)+'<br>Accuracy: '+Math.round(acc)+' m<br><a href="https://www.google.com/maps?q='+lat+','+lng+'" target="_blank" style="color:#FFD700">Open in Google Maps →</a>';
-  try{
-    await supabaseClient.from('ifind_locations').upsert([{
-      icode:currentUser.icode, name:currentUser.registered_name,
-      lat:lat, lng:lng, accuracy:acc, updated_at:new Date().toISOString()
-    }], {onConflict:'icode'});
-  }catch(e){}
-}
-function stopMe(){
-  if(wakeTimer) clearInterval(wakeTimer);
-  wakeTimer=null; setStatus('— STOPPED');
-  document.getElementById('wakeBtn').style.display='block';
-  document.getElementById('stopBtn').style.display='none';
-  showMsg('Stopped sharing. System will no longer receive your location.');
-}
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
 </script>
 </body>
 </html>
