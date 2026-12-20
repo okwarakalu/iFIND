@@ -9,31 +9,19 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-1;background:
-radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),
-radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),
-repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
-repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
-#010614}
-.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
-.wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px;text-align:center}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),#010614}
+.top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
+.wrap{max-width:480px;margin:0 auto;padding:10px 18px 30px;text-align:center}
 h1{font-size:52px;letter-spacing:4px;margin:8px 0 0;text-shadow:0 0 30px #00D4FF}
 h1 i{color:#FFD700;font-style:normal}
 .tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 14px}
-.hero{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:16px;text-align:left}
-.hero b{color:#FFD700}
-.hero p{font-size:12px;color:#9FB6D8;line-height:1.6;margin-top:6px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.gcard{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:14px;padding:16px;text-align:left;cursor:pointer}
-.gcard b{font-size:15px}
-.gcard small{display:block;font-size:11px;color:#9FB6D8;margin-top:6px;line-height:1.5}
-.gcard.full{grid-column:1/-1}
+.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;text-align:left;margin-top:14px}
+.card p,.card li{font-size:13px;color:#CDE8FF;line-height:1.7}
 .btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px}
+.btn-go{background:#00D4FF;color:#001}
+.btn-gold{background:#FFD700;color:#001}
 .btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
-.btn-red{background:transparent;color:#FF6B6B;border:2px solid #FF6B6B}
-.mini{font-size:11px;color:#7D93B0;margin-top:14px;line-height:1.7;text-align:center}
 .foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
-.badge{display:inline-block;background:#001A2E;border:1px solid #00D4FF;padding:6px 10px;border-radius:20px;font-size:11px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -41,47 +29,25 @@ h1 i{color:#FFD700;font-style:normal}
 <div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
-<div class="tag">Track Your Device.</div>
-<div class="hero">
-<b>🏠 HOME — MAIN CONTROL</b>
-<p>One Source — All Devices Connected to iFIND.<br>Track Lost Device. Track Family. Locate Yourself.</p>
-<span class="badge" id="homeStatus">● CHECKING LIVE STATUS...</span>
-</div><div class="grid">
-<div class="gcard full" onclick="location.href='locate.html'"><b>📍 LOCATE MYSELF</b><small>Wake + Live Location • 60 sec update</small></div>
-<div class="gcard" onclick="location.href='find.html'"><b>🔎 FIND OTHER</b><small>Name + iCODE → Track permitted person</small></div>
-<div class="gcard" onclick="location.href='dashboard.html'"><b>📊 DASHBOARD</b><small>My iCODE • Keys • Family List</small></div>
-<div class="gcard" onclick="location.href='keyshop.html'"><b>🔑 KEYSHOP</b><small>Buy Gold / Silver / Bronze / Diamond</small></div>
-<div class="gcard" onclick="location.href='activate.html'"><b>⚡ ACTIVATE</b><small>Pay via Agent + Receipt</small></div>
-<div class="gcard" onclick="location.href='proof.html'"><b>🛡 PROOF</b><small>Recover iCODE</small></div>
-<div class="gcard full" onclick="location.href='legal.html'"><b>📄 LEGAL — PRIVACY + TERMS</b><small>Permission Only Tracking</small></div>
+<div class="tag">Track Your Device.</div><div class="card">
+<h2 style="font-size:17px;color:#FFD700">🏠 WELCOME TO iFIND</h2>
+<p style="margin-top:8px">Find Your Phone. Find Your People. Find Peace.<br>Permission Only Tracking. Install + Accept = ALL Permission. iFIND is Alive.</p>
+<ul style="margin:10px 0 10px 18px">
+<li>Search Name + iCODE = Auto-Awake + Transmit.</li>
+<li>No Wake. No second permission. No NOT AWAKE.</li>
+<li>Device ON = Trackable, even SIM removed / changed, even Location OFF.</li>
+<li>Delete = Revoke. Delete = FREE.</li>
+</ul>
+<button class="btn btn-go" onclick="location.href='register.html'">📝 CREATE ACCOUNT →</button>
+<button class="btn btn-gold" onclick="location.href='login.html'">🔑 LOGIN →</button>
+<button class="btn btn-ghost" onclick="location.href='find.html'">🔍 FIND PERSON — AUTO-AWAKE →</button>
+<button class="btn btn-ghost" onclick="location.href='locate.html'">📍 MY LOCATION — AUTO-AWAKE READY →</button>
+<button class="btn btn-ghost" onclick="location.href='activation.html'">⚡ ACTIVATION →</button>
+<button class="btn btn-ghost" onclick="location.href='legal.html'">📄 READ LEGAL →</button>
 </div>
-<button class="btn btn-ghost" onclick="location.href='login.html'">LOGIN — DIFFERENT ACCOUNT</button>
-<button class="btn btn-red" onclick="doLogout()">🚪 LOGOUT</button>
-<p class="mini">Permission Only: You can ONLY track a person who gave you Name + iCODE.<br>No Name + iCODE = No Tracking.</p>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
-</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
-var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
-var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-async function checkStatus(){
-  try{
-    var r=await supabaseClient.auth.getSession();
-    if(!r || !r.data || !r.data.session){
-      document.getElementById('homeStatus').textContent='● NOT LOGGED IN — Go to Login';
-      return;
-    }
-    // LIVE status is checked per-page by Name + session. Home itself does NOT store identity in localStorage.
-    document.getElementById('homeStatus').textContent='● LIVE SESSION — READY TO TRACK';
-  }catch(e){
-    document.getElementById('homeStatus').textContent='● OFFLINE — Check network';
-  }
-}
-async function doLogout(){
-  try{ await supabaseClient.auth.signOut(); }catch(e){}
-  location.href='index.html';
-}
-checkStatus();
+<p style="font-size:11px;color:#7D93B0;margin-top:14px;line-height:1.7;text-align:center">Sharing Name + iCODE = Full Permission to be tracked at any time.<br>Install + Accept Terms = ALL permission iFIND needs.</p>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — HOME</div>
+</div><script>
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
 </script>
 </body>
