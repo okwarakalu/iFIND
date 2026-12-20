@@ -2,132 +2,147 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>iFIND — KEY SHOP — Track Your Device. Track Your Paper. — V5.9.3</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iFIND - KeyShop</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#010614">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#010614;font-family:Inter,Arial,sans-serif;color:#fff}
-.app{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(500px 220px at 50% -20px,rgba(0,220,255,.28),transparent 65%),radial-gradient(300px 180px at 100% 40%,rgba(255,193,7,.14),transparent 60%),repeating-linear-gradient(0deg,rgba(0,220,255,.05) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(0,220,255,.05) 0 1px,transparent 1px 28px),#010614;padding-bottom:20px;overflow:hidden}
-.topline{height:4px;background:linear-gradient(90deg,#FFC107,#00DCFF,#FFC107);box-shadow:0 0 16px #FFC107}
-.header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.4);background:rgba(1,6,20,.97);position:sticky;top:0;z-index:50}
-.brand{display:flex;align-items:center;gap:10px}.brand img{width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid #00DCFF;box-shadow:0 0 12px rgba(0,220,255,.6)}
-.brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#00DCFF;font-weight:800}
-.hright{display:flex;gap:8px;align-items:center}
-.qbtn{width:34px;height:34px;border-radius:50%;border:1px solid #00DCFF;background:rgba(0,220,255,.14);color:#fff;font-weight:900;font-size:16px;cursor:pointer}
-.bell{width:34px;height:34px;border-radius:50%;border:1px solid #FFC107;background:rgba(255,193,7,.14);color:#fff;font-size:16px;cursor:pointer;position:relative}
-.bell span{position:absolute;top:-4px;right:-4px;background:#FF0000;color:#fff;font-size:10px;font-weight:900;border-radius:50%;padding:2px 5px;display:none}
-.folderbtn{background:rgba(0,220,255,.14);border:1px solid #00DCFF;color:#fff;padding:8px 11px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer}
-.drawer{display:none;position:fixed;top:0;left:0;width:82%;max-width:340px;height:100%;background:#071A3A;border-right:2px solid #00DCFF;z-index:300;padding:16px;overflow-y:auto}.drawer.show{display:block}
-.drawer h3{color:#00DCFF;font-size:13px}.drawer p{font-size:12.5px;color:#A9BDD6;line-height:1.65;margin-top:8px}
-.qfolder{display:none;margin:0 16px;margin-top:12px;border:1px solid rgba(0,220,255,.5);background:rgba(4,22,48,.97);border-radius:10px;padding:14px}.qfolder.show{display:block}
-.qfolder h3{font-size:13px;color:#00DCFF}.qfolder p{font-size:12.5px;color:#A9BDD6;line-height:1.65;margin-top:6px}
-.back{cursor:pointer;background:rgba(0,220,255,.14);border:1px solid #00DCFF;padding:8px 12px;border-radius:8px;font-weight:800;font-size:13px;color:#fff}
-.hero{margin:14px 16px 0;border:1px solid rgba(0,220,255,.45);background:linear-gradient(180deg,rgba(0,220,255,.10),rgba(0,122,255,.05));border-radius:10px;padding:16px;text-align:center;overflow:hidden}
-.hero-tag{font-size:11px;letter-spacing:2px;color:#00DCFF;font-weight:800}
-.hero h1{font-size:28px;margin-top:8px}.hero h1 span{color:#FFC107}
-.hero .tagline{font-size:14px;font-weight:800;color:#FFC107;margin-top:8px}
-.hero .sub{font-size:12.5px;color:#A9BDD6;line-height:1.6;margin-top:8px}
-.orb-wrap{position:relative;width:200px;height:200px;margin:12px auto 6px}
-.orb-ring{position:absolute;inset:0;border:1px solid rgba(0,220,255,.35);border-radius:50%;animation:spin 18s linear infinite}
-.orb-ring2{position:absolute;inset:22px;border:1px dashed rgba(255,193,7,.45);border-radius:50%;animation:spinR 24s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinR{to{transform:rotate(-360deg)}}
-.orb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFC107,#FF8800 55%,#041630);border:2px solid #FFC107;box-shadow:0 0 30px rgba(255,193,7,.8);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.orb b{font-size:16px}.orb small{font-size:8px;letter-spacing:1px;color:#fff;font-weight:800}
-.antenna{position:absolute;left:50%;top:-2px;transform:translateX(-50%);font-size:15px}
-.wave{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid rgba(255,193,7,.4);border-radius:50%;animation:ping 2.2s infinite}
-.wave.w2{animation-delay:.7s}.wave.w3{animation-delay:1.4s}
-@keyframes ping{0%{width:88px;height:88px;opacity:1}100%{width:200px;height:200px;opacity:0}}
-.bubble{position:absolute;width:40px;height:40px;border-radius:50%;background:rgba(7,26,58,.95);border:1px solid rgba(0,220,255,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px}
-.bubble small{font-size:7px;color:#A9BDD6;font-weight:800}
-.b1{left:0;top:14px}.b2{right:0;top:14px}.b3{left:-2px;bottom:34px}.b4{right:-2px;bottom:34px}.b5{left:18px;bottom:-2px}.b6{right:18px;bottom:-2px}.b7{left:50%;top:-8px;transform:translateX(-50%);border-color:#FFC107}
-.topinfo{padding:12px 16px 0;display:flex;justify-content:space-between;align-items:center}
-.topinfo small{font-size:11px;letter-spacing:1px;color:#00DCFF;font-weight:800}
-.keybag-display{font-size:12px;font-weight:800;color:#fff;background:rgba(255,193,7,.14);border:1px solid #FFC107;padding:6px 10px;border-radius:999px}
-.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:#22C07A;border:1px solid rgba(34,192,122,.5);background:rgba(34,192,122,.1);padding:7px 10px;border-radius:8px;margin:12px 16px 0}.badge.off{color:#FFC107;border-color:#FFC107;background:rgba(255,193,7,.1)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px 0}
-.gcard{border:1px solid rgba(0,220,255,.45);background:linear-gradient(180deg,rgba(0,220,255,.10),rgba(0,122,255,.06));border-radius:8px;padding:16px;text-align:center;cursor:pointer}
-.gcard b{font-size:14px;display:block}.gcard small{font-size:11.5px;color:#A9BDD6;display:block;margin-top:4px;line-height:1.4}.gcard .big{font-size:18px;margin-top:8px;font-weight:800;color:#FFC107}
-.gcard.gold{border-color:#FFC107;background:linear-gradient(180deg,rgba(255,193,7,.18),rgba(255,136,0,.08))}
-.full{grid-column:1/-1}
-.card{margin:14px 16px 0;border:1px solid rgba(0,220,255,.4);background:rgba(4,22,48,.9);border-radius:10px;padding:16px}
-.card h3{font-size:12px;letter-spacing:1px;color:#00DCFF}.card p{font-size:12.5px;color:#A9BDD6;line-height:1.55;margin-top:6px}
-label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}
-input,select,textarea{width:100%;padding:14px 12px;border-radius:8px;border:1px solid rgba(0,220,255,.4);background:#071A3A;color:#fff;font-size:15px;outline:none}
-input:focus{border-color:#00DCFF;box-shadow:0 0 10px rgba(0,220,255,.4)}
-.btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:linear-gradient(180deg,#007AFF,#0047B3);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px}
-.btnG{width:100%;padding:15px;border-radius:6px;border:1px solid #00FFAA;background:linear-gradient(180deg,#00A66A,#007A4A);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
-.btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
-.btnGold{width:100%;padding:15px;border-radius:6px;border:1px solid #FFC107;background:linear-gradient(180deg,#FFC107,#E6A800);color:#000;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:400;align-items:flex-end;justify-content:center}.overlay.show{display:flex}
-.popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #FFC107;border-radius:16px 16px 0 0;padding:22px 16px 26px;text-align:center;max-height:85vh;overflow-y:auto}.pop-logo{width:68px;height:68px;border-radius:14px;object-fit:cover;border:1px solid #FFC107;margin:0 auto;display:block}
-.popup h2{font-size:21px;margin-top:14px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
-.pop-btn{width:100%;padding:15px;border-radius:6px;border:1px solid #FFC107;background:#FFC107;color:#000;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}.pop-btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;cursor:pointer;margin-top:10px}
-.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+.bg{position:fixed;inset:0;z-index:-1;background:
+radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),
+radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),
+repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
+repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
+#010614}
+.top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
+.wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px;text-align:center}
+h1{font-size:52px;letter-spacing:4px;margin:8px 0 0;text-shadow:0 0 30px #00D4FF}
+h1 i{color:#FFD700;font-style:normal}
+.tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 14px}
+.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:16px;text-align:left;margin-top:14px}
+.card h2{font-size:16px;margin-bottom:8px}
+.card p{font-size:12px;color:#9FB6D8;line-height:1.6}
+label{display:block;font-size:11px;letter-spacing:1px;color:#9FB6D8;margin:14px 0 6px}
+input,select{width:100%;padding:14px;border-radius:10px;border:1px solid #2A3F5F;background:#010614;color:#fff;font-size:15px;outline:none}
+input:focus,select:focus{border-color:#00D4FF}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px}
+.btn-go{background:#00D4FF;color:#001}
+.btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
+.mini{font-size:11px;color:#7D93B0;margin-top:14px;line-height:1.7;text-align:center}
+.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
+.msg{display:none;background:#111F38;border:1px solid #2A3F5F;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:12px}
+.msg.show{display:block}
+.keygrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.key{border:1px solid #2A3F5F;border-radius:12px;padding:12px;cursor:pointer;text-align:center;font-size:12px;line-height:1.6}
+.key.sel{border-color:#FFD700;background:#1A1400}
+.key b{font-size:15px;color:#FFD700}
+.preview{max-width:100%;border-radius:10px;margin-top:10px;display:none}
 </style>
 </head>
-<body><div class="app">
-<div class="topline"></div>
-<div class="header"><div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>KEY SHOP • TRACK YOUR DEVICE • TRACK YOUR PAPER</small></div></div><div class="hright"><button class="folderbtn" onclick="toggleDrawer()">📁 Folder</button><button class="bell" onclick="openBell()">🔔<span id="bellCount">0</span></button><button class="qbtn" onclick="toggleQ()">?</button></div></div>
-<div class="drawer" id="drawer"><button class="back" onclick="toggleDrawer()">✕ CLOSE</button><h3 style="margin-top:14px">📁 FOLDER — KEY SHOP</h3><p><b style="color:#fff">HOW KEYS WORK</b></p><p><b style="color:#fff">Gold Key = 4 trackings.</b> 1 tracking = 1 Wake + Live Location. Buy Key → Pay via Agent → Upload Receipt → Admin Confirms → Key enters your Key Bag. Use Key → Track.</p><p><b style="color:#fff">Your Name:</b> <span id="drawerName">—</span></p><p><b style="color:#fff">Your iCODE:</b> <span id="drawerIcode">•••-•••-•••</span></p><p><b style="color:#fff">Your iRecharge:</b> <span id="drawerRecharge">•••-•••-•••</span></p><p><b style="color:#fff">Status:</b> <span id="drawerStatus">NOT ACTIVATED</span></p><button class="btn2" onclick="toggleDrawer();goBack()">← BACK — LAST PAGE</button><button class="btn2" onclick="doLogout()">🚪 LOGOUT — ONLY HERE IN FOLDER</button></div>
-<div class="qfolder" id="qFolder"><h3>WHO IS iFIND?</h3><p>iFIND is High Tech Tracking System. One Source — All Devices Connected to iFIND. Track Your Device. Track Your Paper.</p></div>
-<div style="padding:0 16px;margin-top:14px"><span class="back" onclick="goBack()">← BACK</span> <b>🔑 KEY SHOP</b></div>
-<div class="topinfo"><small>KEY SHOP • <span id="topName">—</span></small><span class="keybag-display">🎒 Key Bag: <span id="bagTop">0 Keys</span></span></div>
-<span class="badge" id="actBadge">● CHECKING ACTIVATION...</span>
-<button class="btnGold" id="actBtn" style="margin:12px 16px 0;width:calc(100% - 32px);display:none" onclick="location.href='activate.html'">⚡ ACTIVATE iFIND — GET iCODE</button>
-<div class="hero"><div class="hero-tag">ONE SOURCE — ALL DEVICES CONNECTED TO iFIND</div><h1>KEY <span>SHOP</span></h1><div class="tagline">Track Your Device. Track Your Paper.</div><div class="sub">Buy Key → Admin Confirms → Key enters your Bag → Track.</div><div class="orb-wrap"><div class="orb-ring"></div><div class="orb-ring2"></div><div class="wave"></div><div class="wave w2"></div><div class="wave w3"></div><div class="antenna">📡</div><div class="orb"><b>🔑</b><small>KEY SHOP</small></div><div class="bubble b1">📱<small>PHONES</small></div><div class="bubble b2">⌚<small>WATCHES</small></div><div class="bubble b3">💻<small>LAPTOPS</small></div><div class="bubble b4">🚗<small>CARS</small></div><div class="bubble b5">🛰️<small>SATELLITE</small></div><div class="bubble b6">📍<small>TRACKERS</small></div><div class="bubble b7">👨‍👩‍👧<small>FAMILY</small></div></div></div>
-<div class="grid">
-<div class="gcard gold full" onclick="selectKey('Gold Key',4)"><b>🥇 GOLD KEY — BEST</b><small>4 trackings — 4 Wake + Live Locations</small><div class="big">GOLD — 4 TRACKINGS →</div><small>Price: As set by Super Admin</small></div>
-<div class="gcard" onclick="selectKey('Silver Key',2)"><b>🥈 SILVER KEY</b><small>2 trackings</small><div class="big">SILVER →</div><small>Price: As set by Super Admin</small></div>
-<div class="gcard" onclick="selectKey('Bronze Key',1)"><b>🥉 BRONZE KEY</b><small>1 tracking</small><div class="big">BRONZE →</div><small>Price: As set by Super Admin</small></div>
-<div class="gcard full" onclick="selectKey('Diamond Key',10)"><b>💎 DIAMOND KEY</b><small>10 trackings — For Agents / Families</small><div class="big">DIAMOND — 10 TRACKINGS →</div><small>Price: As set by Super Admin</small></div>
+<body>
+<div class="bg"></div>
+<div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
+<div class="wrap">
+<h1><i>i</i>FIND</h1>
+<div class="tag">Track Your Device.</div><div class="card">
+<h2>🔑 KEYSHOP — BUY KEYS</h2>
+<p>Keys = Trackings. Buy via Agent + Receipt.<br>Chairman / Admin confirms → Keys enter your Bag.</p>
+<div class="keygrid">
+<div class="key" id="keyBronze" onclick="pickKey('Bronze')"><b>🥉 BRONZE</b><br>1 Tracking<br><span id="priceBronze">—</span></div>
+<div class="key" id="keySilver" onclick="pickKey('Silver')"><b>🥈 SILVER</b><br>2 Trackings<br><span id="priceSilver">—</span></div>
+<div class="key" id="keyGold" onclick="pickKey('Gold')"><b>🥇 GOLD</b><br>4 Trackings<br><span id="priceGold">—</span></div>
+<div class="key" id="keyDiamond" onclick="pickKey('Diamond')"><b>💎 DIAMOND</b><br>10 Trackings<br><span id="priceDiamond">—</span></div>
 </div>
-<div class="card"><h3>🛒 BUY KEY — PAY VIA AGENT + UPLOAD RECEIPT</h3><p>Choose Key above, then Pay via Approved Agent, then Upload Receipt. Admin Confirms → Key enters your Bag. Price as set by Super Admin — NOT hardcoded.</p><label>Selected Key *</label><input id="selKey" value="Gold Key — 4 trackings" readonly><label>Choose Approved Agent</label><select id="agentSelect"><option value="">— Loading Approved Agents... —</option></select><label>Amount Paid (₦) — As Agent told you</label><input id="payAmount" placeholder="e.g. 5000" inputmode="numeric"><label>Receipt Photo</label><input id="receiptFile" type="file" accept="image/*"><p id="receiptPreview" style="font-size:12px;margin-top:8px"></p><img id="receiptImg" style="display:none;width:100%;border-radius:8px;margin-top:10px;border:1px solid #FFC107" alt="Receipt"><button class="btnGold" id="buyBtn" onclick="buyKey()">🛒 BUY KEY → SUBMIT FOR ADMIN CONFIRM</button><p id="buyStatus" style="font-size:13px;color:#FFC107"></p></div>
-<div class="card"><h3>🎒 MY KEY BAG</h3><p id="bagDetail">No keys yet — Buy a Key above. Keys show here after Admin Confirms.</p><button class="btnG" onclick="location.href='locate.html'">📍 USE KEY → LOCATE iCODE</button><button class="btn2" onclick="location.href='home.html'">← BACK TO HOME</button></div>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — KEY SHOP</div>
-<div class="overlay" id="msgPopup"><div class="popup"><img class="pop-logo" src="icon-192.png" alt="iFind"><h2 id="msgTitle">iFind</h2><p id="msgText">Message</p><button class="pop-btn" onclick="closeMsg()">CONTINUE →</button><button class="pop-btn2" onclick="closeMsg()">Close</button></div></div>
-  </div><script>
+<label>YOUR REGISTERED NAME *</label>
+<input id="keyName" type="text" placeholder="Name exactly as registered">
+<label>YOUR iCODE *</label>
+<input id="keyIcode" type="text" placeholder="9 digits, starts 171" maxlength="9">
+<label>KEY SELECTED *</label>
+<input id="keyType" type="text" placeholder="Tap a Key above" readonly>
+<label>QUANTITY *</label>
+<input id="keyQty" type="number" value="1" min="1" max="10">
+<label>AGENT NAME / AGENT iCODE *</label>
+<input id="keyAgent" type="text" placeholder="Agent who collected payment">
+<label>AMOUNT PAID (₦) *</label>
+<input id="keyAmount" type="number" placeholder="Total amount paid">
+<label>RECEIPT PHOTO *</label>
+<input id="receiptFile" type="file" accept="image/*">
+<img id="receiptPreview" class="preview" alt="Receipt preview">
+<div class="msg" id="msgBox"></div>
+<button class="btn btn-go" id="orderBtn" onclick="doOrder()">ORDER KEY →</button>
+<button class="btn btn-ghost" onclick="location.href='home.html'">← BACK TO HOME</button>
+</div>
+<p class="mini">Prices are LIVE from System, set by Chairman ONLY.<br>No price in System = Ask Agent / Chairman.</p>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
 var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
 var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-var nextPage='';var selKeyName='Gold Key';var selTrackings=4;var receiptData='';
-var myName=localStorage.getItem('ifind_name')||localStorage.getItem('ifind_login_name')||'';var myIcode=localStorage.getItem('ifind_icode_full')||'';var myRecharge=localStorage.getItem('ifind_irecharge_full')||'';
-function showMsg(t,x,g){document.getElementById('msgTitle').textContent=t;document.getElementById('msgText').textContent=x;nextPage=g||'';document.getElementById('msgPopup').classList.add('show');}
-function closeMsg(){document.getElementById('msgPopup').classList.remove('show');if(nextPage){var p=nextPage;nextPage='';location.href=p;}}
-function toggleDrawer(){document.getElementById('drawer').classList.toggle('show');}
-function toggleQ(){document.getElementById('qFolder').classList.toggle('show');}
-function isActivated(){return localStorage.getItem('ifind_activated')==='true';}
-function requireActivate(){if(isActivated())return true;showMsg('ACTIVATE iFIND FIRST','Key Shop works AFTER Activation. You can see Keys, but you cannot buy until you ACTIVATE iFIND.','activate.html');return false;}
-function doLogout(){localStorage.removeItem('ifind_name');localStorage.removeItem('ifind_login_name');localStorage.removeItem('ifind_icode_full');localStorage.removeItem('ifind_activated');showMsg('Logged Out','You logged out from Folder. BACK does NOT logout — Only LOGOUT in Folder logs out.','index.html');}
-function openBell(){var list=[];try{list=JSON.parse(localStorage.getItem('ifind_notifications')||'[]');}catch(e){}if(list.length===0){showMsg('🔔 Notifications','No notifications yet. Admin Confirm / Reject will appear here.');return;}var txt='';list.forEach(function(n){txt+=(n.title||'Notification')+' — '+(n.text||'')+'\n';});showMsg('🔔 Notifications',txt);document.getElementById('bellCount').style.display='none';}
-function checkBell(){try{var l=JSON.parse(localStorage.getItem('ifind_notifications')||'[]');if(l.length>0){var c=document.getElementById('bellCount');c.textContent=l.length;c.style.display='inline-block';}}catch(e){}}
-function goBack(){if(document.getElementById('drawer').classList.contains('show')){document.getElementById('drawer').classList.remove('show');return;}location.href='home.html';}
-function selectKey(name,tr){if(!requireActivate())return;selKeyName=name;selTrackings=tr;document.getElementById('selKey').value=name+' — '+tr+' trackings';showMsg(name+' Selected',name+' — '+tr+' trackings selected. Now Pay via Agent + Upload Receipt below. Price as set by Super Admin.');}
-async function loadAgents(){var sel=document.getElementById('agentSelect');try{var r=await supabaseClient.from('ifind_users').select('*').eq('role','agent');var list=(r&&r.data)?r.data:[STRIPPED] value="">— Choose Approved Agent —</option>';if(list.length===0){sel.innerHTML='<option value="">— No Approved Agents Yet — Ask Admin —</option>';return;}list.forEach(function(a){var o=document.createElement('option');o.value=(a.registered_name||a.name||'Agent');o.textContent=(a.registered_name||a.name||'Agent')+' — '+(a.phone||'');sel.appendChild(o);});}catch(e){sel.innerHTML='<option value="">— Could not load Agents — Ask Admin —</option>';}}
-document.getElementById('receiptFile').addEventListener('change',function(){var f=this.files[0];if(!f)return;document.getElementById('receiptPreview').textContent='Selected: '+f.name;var rd=new FileReader();rd.onload=function(e){receiptData=e.target.result;var img=document.getElementById('receiptImg');img.src=receiptData;img.style.display='block';};rd.readAsDataURL(f);});async function buyKey(){
-if(!requireActivate())return;
-var agent=document.getElementById('agentSelect').value;var amt=document.getElementById('payAmount').value.trim();var file=document.getElementById('receiptFile').files[0];
-if(!agent){showMsg('Agent Needed','Choose Approved Agent.');return;}
-if(!amt){showMsg('Amount Needed','Enter Amount Paid.');return;}
-if(!file||!receiptData){showMsg('Receipt Needed','Upload Receipt Photo — Photo itself, NOT just name.');return;}
-if(!myIcode){showMsg('Login First','LOGIN FIRST to get iCODE, then Buy Key.','login.html');return;}
-document.getElementById('buyBtn').textContent='UPLOADING...';
-try{await supabaseClient.from('ifind_key_orders').insert({user_name:myName,icode:myIcode,irecharge:myRecharge,key_type:selKeyName,trackings:selTrackings,agent:agent,amount:amt,receipt_name:file.name,receipt_data:receiptData,status:'PENDING',created_at:new Date().toISOString()});}catch(e){}
-document.getElementById('buyBtn').textContent='🛒 BUY KEY → SUBMIT FOR ADMIN CONFIRM';
-var list=[];try{list=JSON.parse(localStorage.getItem('ifind_notifications')||'[]');}catch(e){}list.push({title:'Key Order Submitted',text:selKeyName+' order submitted. Waiting for Admin Confirm.',time:new Date().toLocaleString()});localStorage.setItem('ifind_notifications',JSON.stringify(list));checkBell();
-document.getElementById('buyStatus').textContent='✓ Order Submitted — Waiting for Admin Confirm — Key will enter Bag after Confirm.';
-showMsg('Order Submitted ⏳',selKeyName+' — '+selTrackings+' trackings — Order submitted for Admin Confirm. Key enters Bag after Admin Confirms. Check Bell for reply.');
-loadBag();
+var receiptData='';
+function showMsg(t){var m=document.getElementById('msgBox');m.textContent=t;m.classList.add('show');}
+function pickKey(k){
+  document.getElementById('keyType').value=k;
+  ['Bronze','Silver','Gold','Diamond'].forEach(function(x){
+    document.getElementById('key'+x).classList.remove('sel');
+  });
+  document.getElementById('key'+k).classList.add('sel');
 }
-async function loadBag(){
-var saved=0;try{saved=parseInt(localStorage.getItem('ifind_key_bag')||'0');}catch(e){}
-document.getElementById('bagTop').textContent=saved+' Keys';
-document.getElementById('bagDetail').textContent=saved>0?('You have '+saved+' Keys in Bag. Use them in LOCATE.'):'No keys yet — Buy a Key above. Keys show here after Admin Confirms.';
-try{var r=await supabaseClient.from('ifind_key_orders').select('*').eq('icode',myIcode).eq('status','CONFIRMED');if(r&&r.data){var total=0;r.data.forEach(function(o){total+=parseInt(o.trackings||1);});if(total>0){document.getElementById('bagTop').textContent=total+' Keys';localStorage.setItem('ifind_key_bag',String(total));document.getElementById('bagDetail').textContent='You have '+total+' Keys in Bag — Confirmed by Admin. Use them in LOCATE.';}}}catch(e){}
+document.getElementById('receiptFile').addEventListener('change',function(e){
+  var f=e.target.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(ev){ receiptData=ev.target.result; var p=document.getElementById('receiptPreview'); p.src=receiptData; p.style.display='block'; };
+  r.readAsDataURL(f);
+});
+async function loadPrices(){
+  try{
+    var p=await supabaseClient.from('ifind_prices').select('*').limit(1).single();
+    if(p && p.data){
+      if(p.data.bronze) document.getElementById('priceBronze').textContent='₦'+p.data.bronze;
+      if(p.data.silver) document.getElementById('priceSilver').textContent='₦'+p.data.silver;
+      if(p.data.gold) document.getElementById('priceGold').textContent='₦'+p.data.gold;
+      if(p.data.diamond) document.getElementById('priceDiamond').textContent='₦'+p.data.diamond;
+    }
+  }catch(e){}
 }
-window.addEventListener('load',function(){checkBell();loadAgents();loadBag();document.getElementById('topName').textContent=myName||'—';document.getElementById('drawerName').textContent=myName||'—';document.getElementById('drawerIcode').textContent=isActivated()?myIcode:'•••-•••-•••';document.getElementById('drawerRecharge').textContent=isActivated()?myRecharge:'•••-•••-•••';document.getElementById('drawerStatus').textContent=isActivated()?'ACTIVATED':'NOT ACTIVATED';var badge=document.getElementById('actBadge');if(isActivated()){badge.textContent='● ACTIVATED — KEY SHOP OPEN';badge.classList.remove('off');document.getElementById('actBtn').style.display='none';}else{badge.textContent='● NOT ACTIVATED — Key Shop is AFTER Activation — Tap ACTIVATE first';badge.classList.add('off');document.getElementById('actBtn').style.display='block';}if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}});
+loadPrices();
+async function doOrder(){
+  var name=document.getElementById('keyName').value.trim();
+  var icode=document.getElementById('keyIcode').value.trim();
+  var type=document.getElementById('keyType').value.trim();
+  var qty=parseInt(document.getElementById('keyQty').value||'1',10);
+  var agent=document.getElementById('keyAgent').value.trim();
+  var amount=document.getElementById('keyAmount').value.trim();
+  if(!name){showMsg('Enter your Registered Name.');return;}
+  if(icode.length!==9||icode.indexOf('171')!==0){showMsg('iCODE must be 9 digits, starts 171.');return;}
+  if(!type){showMsg('Tap a Key above to select.');return;}
+  if(!agent){showMsg('Enter Agent Name / Agent iCODE.');return;}
+  if(!amount){showMsg('Enter Amount Paid.');return;}
+  if(!receiptData){showMsg('Upload Receipt Photo. No photo = No key.');return;}
+  var btn=document.getElementById('orderBtn');
+  btn.disabled=true;btn.textContent='SUBMITTING...';
+  try{
+    var timeout=new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},20000);});
+    var work=(async function(){
+      var q=await supabaseClient.from('ifind_users').select('*').eq('registered_name',name).eq('icode',icode).limit(1);
+      if(!q.data||q.data.length===0) throw new Error('NOT_FOUND');
+      var ins=await supabaseClient.from('ifind_key_orders').insert([{
+        user_name:name, icode:icode, key_type:type, quantity:qty, trackings:qty,
+        agent_name:agent, amount:amount, receipt_data:receiptData, status:'PENDING'
+      }]);
+      if(ins.error) throw ins.error;
+    })();
+    await Promise.race([work,timeout]);
+    showMsg('Key Order submitted. Status: PENDING. Wait for Chairman / Admin to Confirm → Keys enter Bag.');
+    btn.textContent='ORDERED — PENDING ✓';
+  }catch(e){
+    if(e && e.message==='NOT_FOUND') showMsg('Name + iCODE not found. Check spelling and iCODE.');
+    else if(e && e.message==='timeout') showMsg('Network slow. Try again.');
+    else showMsg('Could not submit order. Try again.');
+    btn.disabled=false;btn.textContent='ORDER KEY →';
+  }
+}
 </script>
 </body>
 </html>
