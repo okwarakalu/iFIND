@@ -3,95 +3,125 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND — Track Your Device. Track Your Paper.</title>
+<title>iFIND - Track Your Device.</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#010614">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#010614;color:#fff;text-align:center;padding:20px;overflow-x:hidden}
-.logo{font-size:42px;font-weight:900;letter-spacing:3px;margin-top:10px}
-.logo span{color:#00e5ff}
-.tag{color:#9db4ff;margin:8px 0 20px}
-.card{background:#0a1230;border:1px solid #1e3a8a;border-radius:16px;padding:18px;margin:14px auto;max-width:420px}
-.btn{display:block;padding:14px;margin:10px 0;border-radius:10px;font-weight:900;text-decoration:none;border:none;width:100%;cursor:pointer}
-.blue{background:#00e5ff;color:#010614}
-.gold{background:#FFC800;color:#010614}
-.dark{background:#010614;color:#fff;border:1px solid #1e3a8a}
-.locked{opacity:.45;pointer-events:none}
-.small{font-size:13px;color:#9db4ff}
-.live{color:#22c55e;font-weight:700}
-#userBox{font-size:14px;margin:10px 0;color:#22c55e}
-/* EYE LOGO + ORBIT — DESIGN 2 LOCKED */
-.eyeWrap{width:150px;height:150px;margin:10px auto 0;position:relative}
-.eyeOrbit{position:absolute;inset:0;border:1px solid #00e5ff55;border-radius:50%}
-.eyeOrbit2{position:absolute;inset:-14px;border:1px dashed #FFC80055;border-radius:50%}
-.eye{position:absolute;inset:28px;background:#0B1426;border:2px solid #00DCFF;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:52px}
-.eyePin{font-size:32px}
-.orbitDot{position:absolute;width:28px;height:28px;background:#0B1426;border:1px solid #00DCFF;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
-.d1{top:-8px;left:50%}.d2{top:20%;right:-8px}.d3{bottom:20%;left:-8px}.d4{bottom:-8px;left:30%}.d5{bottom:-8px;right:30%}
-.stepBadge{background:#FFC800;color:#010614;font-weight:900;font-size:12px;padding:6px 12px;border-radius:20px;display:inline-block;margin:8px 0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:
+radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),
+radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),
+radial-gradient(circle at 50% 55%, rgba(0,212,255,.18), transparent 45%),
+repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
+repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
+#010614}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
+.logo{font-weight:900;letter-spacing:2px}
+.logo b{color:#00D4FF}
+.sat{border:1px solid #2A3F5F;padding:6px 10px;border-radius:20px}
+.wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px;text-align:center}
+.devices{display:flex;justify-content:space-between;margin:18px 0 0;font-size:11px;color:#FFD700;gap:6px;flex-wrap:wrap}
+.devices span{border:1px solid #FFD70066;padding:8px;border-radius:10px;background:#00000055}
+h1{font-size:74px;letter-spacing:4px;margin:14px 0 0;text-shadow:0 0 30px #00D4FF,0 0 60px #00D4FF55}
+h1 i{color:#FFD700;font-style:normal}
+.tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 18px}
+.sub{color:#9FB6D8;font-size:13px;line-height:1.6}
+.btn{display:block;width:100%;padding:15px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:15px}
+.btn-reg{background:#00D4FF;color:#001}
+.btn-login{background:transparent;color:#FFD700;border:2px solid #FFD700}
+.btn-proof{background:transparent;color:#FFD700;border:2px solid #FFD700}
+.btn-install{background:#FFD700;color:#001}
+.btn-track{background:#00D4FF;color:#001}
+.btn-dash{background:#111F38;color:#fff;border:1px solid #2A3F5F}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px;text-align:left}
+.card{background:#0A1528CC;border:1px solid #1E2F4D;border-radius:12px;padding:12px;font-size:12px;line-height:1.5}
+.card b{color:#FFD700}
+.mini{font-size:11px;color:#7D93B0;margin-top:16px;line-height:1.7}
+.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
+#installedBox{display:none}
+#browserBox{display:block}
 </style>
 </head>
 <body>
-<div class="eyeWrap"><div class="eyeOrbit"></div><div class="eyeOrbit2"></div><div class="eye"><span class="eyePin">📍</span></div><div class="orbitDot d1">🚗</div><div class="orbitDot d2">💻</div><div class="orbitDot d3">📱</div><div class="orbitDot d4">⌚</div><div class="orbitDot d5">📺</div></div>
-<div class="logo">i<span>FIND</span></div>
-<div class="tag">One Source — All Devices Connected to iFIND<br>Find. Track. Connect.</div>
-<div class="stepBadge" id="stepBadge">STEP 1 — INSTALL FIRST</div>
-<div id="userBox">Checking session...</div>
-<div class="card">
-<div>● <span class="live">SYSTEM ALIVE</span> — <span id="liveCount">...</span> locations live in Supabase</div>
-<div class="small" id="liveMsg" style="margin-top:8px">Connecting to Supabase...</div>
-</div><div class="card">
-<button class="btn gold" id="installBtn" onclick="installiFIND()">⬇️ INSTALL iFIND — STEP 1</button>
-<p class="small" id="installMsg">Install first. iFIND becomes part of this device. Then Login / Create unlock.</p>
-<a class="btn blue locked" id="loginBtn" href="login.html">LOGIN</a>
-<a class="btn dark locked" id="signupBtn" href="signup.html">CREATE ACCOUNT</a>
-<a class="btn dark" href="locate.html">📍 LOCATE MYSELF</a>
-<a class="btn dark" href="find.html">🔍 FIND OTHER iCODE</a>
-<a class="btn dark" href="dashboard.html">📊 DASHBOARD</a>
+<div class="bg"></div>
+<div class="top"><div class="logo">📍 <b>iFIND</b> <span style="font-weight:400;font-size:10px">FIND ANYTHING. ANYWHERE.</span></div><div class="sat">🛰 SAT-LINK ACTIVE</div></div>
+<div class="wrap">
+<div class="devices"><span>📱 PHONE</span><span>⌚ WATCH</span><span>🚗 CAR</span><span>💻 LAPTOP</span><span>📡 TRACKER</span></div>
+<h1><i>i</i>FIND</h1>
+<div class="tag">Track Your Device.</div>
+<p class="sub">Find Your Phone. Find Your People. Find Peace.<br>Permission Only Tracking PWA.</p><!-- YET TO INSTALL -->
+<div id="browserBox">
+<button class="btn btn-reg" onclick="location.href='register.html'">REGISTER</button>
+<button class="btn btn-login" onclick="location.href='login.html'">LOGIN</button>
+<button class="btn btn-proof" onclick="location.href='proof.html'">🛡 PROOF — RECOVER iCODE</button>
+<button class="btn btn-install" id="installBtn" style="display:none">⬇ INSTALL iFIND — FREE</button>
+<p class="mini" id="installNote" style="display:none">Quick Install • iOS &amp; Android • Add to Home Screen</p>
+<div class="cards">
+<div class="card"><b>📱 PHONE</b><br>Lost? Find it fast.</div>
+<div class="card"><b>⌚ WATCH</b><br>Always connected.</div>
+<div class="card"><b>🚗 CAR</b><br>Know where it is.</div>
 </div>
-<div class="card">
-<a class="btn dark" href="legal.html">Legal — Terms & Privacy</a>
-<p class="small" id="installHint">Install iFIND: Tap INSTALL above, or Browser Menu → Add to Home Screen</p>
-<p class="small" style="margin-top:8px">HIGH TECH TRACKING SYSTEM — iFIND V5.9</p>
+<p class="mini"><b style="color:#fff">NEVER LOSE WHAT MATTERS MOST</b><br>Live Radar • Instant Alerts • Private &amp; Secure<br>One Source — All Devices Connected to iFIND</p>
+</div>
+
+<!-- ALREADY INSTALLED -->
+<div id="installedBox">
+<p class="sub">Welcome Back.<br><span id="sessionText">Checking LIVE session...</span></p>
+<button class="btn btn-track" onclick="goApp('home.html')">📍 TRACK NOW</button>
+<button class="btn btn-dash" onclick="goApp('dashboard.html')">DASHBOARD →</button>
+<button class="btn btn-login" onclick="location.href='login.html'">LOGIN — DIFFERENT ACCOUNT</button>
+</div>
+
+<p class="mini"><a href="legal.html" style="color:#9FB6D8">PRIVACY</a> | <a href="legal.html" style="color:#9FB6D8">TERMS</a> | <a href="legal.html" style="color:#9FB6D8">SUPPORT</a></p>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3<br>Your Devices. One App. Total Control.</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://gxnqphbhscgmzxbxwoj.supabase.co";
-const SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;document.getElementById('installMsg').textContent='Ready to Install — Tap INSTALL iFIND above';});
-function checkInstalled(){
-  if(localStorage.getItem('ifind_installed')==='true'){
-    document.getElementById('loginBtn').classList.remove('locked');
-    document.getElementById('signupBtn').classList.remove('locked');
-    document.getElementById('stepBadge').textContent='✅ INSTALLED — iFIND IS PART OF THIS DEVICE';
-    document.getElementById('installMsg').textContent='iFIND Installed ✅ — Login / Create Account unlocked.';
-    document.getElementById('installBtn').textContent='✅ iFIND INSTALLED ON THIS DEVICE';
+var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var deferredPrompt=null;
+var isInstalled = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+function showInstalled(){
+  document.getElementById('browserBox').style.display='none';
+  document.getElementById('installedBox').style.display='block';
+}
+function showBrowser(){
+  document.getElementById('browserBox').style.display='block';
+  document.getElementById('installedBox').style.display='none';
+}
+function goApp(page){
+  supabaseClient.auth.getSession().then(function(r){
+    if(r && r.data && r.data.session){ location.href=page; }
+    else { location.href='login.html'; }
+  }).catch(function(){ location.href='login.html'; });
+}
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault(); deferredPrompt=e;
+  if(!isInstalled){
+    var b=document.getElementById('installBtn');
+    b.style.display='block';
+    document.getElementById('installNote').style.display='block';
   }
+});
+document.getElementById('installBtn').addEventListener('click', async function(){
+  if(deferredPrompt){ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; }
+  else { alert('Tap Share / Menu → Add to Home Screen to install iFIND.'); }
+});
+if(isInstalled){
+  showInstalled();
+  supabaseClient.auth.getSession().then(function(r){
+    if(r && r.data && r.data.session){
+      document.getElementById('sessionText').textContent='Session found. Opening Home...';
+      setTimeout(function(){ location.href='home.html'; }, 1000);
+    } else {
+      document.getElementById('sessionText').textContent='No live session. Login to continue.';
+    }
+  }).catch(function(){ document.getElementById('sessionText').textContent='No live session. Login to continue.'; });
+} else {
+  showBrowser();
 }
-async function installiFIND(){
-  if(deferredPrompt){deferredPrompt.prompt();const r=await deferredPrompt.userChoice;if(r.outcome==='accepted'){localStorage.setItem('ifind_installed','true');if(!localStorage.getItem('ifind_device_id'))localStorage.setItem('ifind_device_id','DEV-'+Date.now());localStorage.setItem('ifind_device_activated','true');checkInstalled();alert('iFIND Installed Successfully ✅ — iFIND is now part of this device. Now CREATE ACCOUNT or LOGIN.');}else{alert('Install cancelled — Tap INSTALL again to continue.');}deferredPrompt=null;return;}
-  localStorage.setItem('ifind_installed','true');
-  if(!localStorage.getItem('ifind_device_id'))localStorage.setItem('ifind_device_id','DEV-'+Date.now());
-  localStorage.setItem('ifind_device_activated','true');checkInstalled();
-  alert('iFIND Marked as Installed ✅ — If browser did not show prompt, use: Browser Menu → Add to Home Screen. Then CREATE ACCOUNT.');
-}
-window.addEventListener('appinstalled',function(){localStorage.setItem('ifind_installed','true');localStorage.setItem('ifind_device_activated','true');checkInstalled();});
-checkInstalled();
-async function loadAlive(){
-  const timeout=setTimeout(function(){if(document.getElementById('userBox').textContent.includes('Checking')){document.getElementById('userBox').textContent='Session check timed out — Please LOGIN again';}if(document.getElementById('liveMsg').textContent.includes('Connecting')){document.getElementById('liveMsg').textContent='Supabase slow — Tap LOGIN to retry.';}},5000);
-  try{
-    const { data: sessionData } = await supabase.auth.getSession();
-    const user = sessionData.session ? sessionData.session.user : null;
-    document.getElementById('userBox').textContent = user ? "Logged in as: " + user.email + " → Go to Dashboard" : "Not logged in — Login to make your device ALIVE";
-    const { data, error } = await supabase.from('ifind_locations').select('icode', { count: 'exact' });
-    if(error){ document.getElementById('liveMsg').textContent = "Supabase connected, but ifind_locations table not found yet. Create it."; document.getElementById('liveCount').textContent = "0"; return; }
-    document.getElementById('liveCount').textContent = (data ? data.length : 0);
-    document.getElementById('liveMsg').textContent = "Alive: Reading real records from Supabase, not localStorage.";
-  }catch(e){document.getElementById('liveMsg').textContent='Supabase connection failed — Check internet and retry.';}
-}
-loadAlive();
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
 </script>
 </body>
 </html>
