@@ -2,132 +2,87 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>iFIND — HOME — Track Your Device. Track Your Paper. — V5.9.3</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iFIND - Home</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#010614">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#010614;font-family:Inter,Arial,sans-serif;color:#fff}
-.app{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(500px 220px at 50% -20px,rgba(0,220,255,.28),transparent 65%),radial-gradient(300px 180px at 100% 40%,rgba(0,122,255,.18),transparent 60%),repeating-linear-gradient(0deg,rgba(0,220,255,.05) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(0,220,255,.05) 0 1px,transparent 1px 28px),#010614;padding-bottom:20px;overflow:hidden}
-.topline{height:4px;background:linear-gradient(90deg,#00DCFF,#007AFF,#FFC107,#00DCFF);box-shadow:0 0 16px #00DCFF}
-.header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.4);background:rgba(1,6,20,.97);position:sticky;top:0;z-index:50}
-.brand{display:flex;align-items:center;gap:10px}.brand img{width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid #00DCFF;box-shadow:0 0 12px rgba(0,220,255,.6)}
-.brand b{font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#00DCFF;font-weight:800}
-.hright{display:flex;gap:8px;align-items:center}
-.qbtn{width:34px;height:34px;border-radius:50%;border:1px solid #00DCFF;background:rgba(0,220,255,.14);color:#fff;font-weight:900;font-size:16px;cursor:pointer}
-.bell{width:34px;height:34px;border-radius:50%;border:1px solid #FFC107;background:rgba(255,193,7,.14);color:#fff;font-size:16px;cursor:pointer;position:relative}
-.bell span{position:absolute;top:-4px;right:-4px;background:#FF0000;color:#fff;font-size:10px;font-weight:900;border-radius:50%;padding:2px 5px;display:none}
-.folderbtn{background:rgba(0,220,255,.14);border:1px solid #00DCFF;color:#fff;padding:8px 11px;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer}
-.drawer{display:none;position:fixed;top:0;left:0;width:82%;max-width:340px;height:100%;background:#071A3A;border-right:2px solid #00DCFF;z-index:300;padding:16px;overflow-y:auto}.drawer.show{display:block}
-.drawer h3{color:#00DCFF;font-size:13px}.drawer p{font-size:12.5px;color:#A9BDD6;line-height:1.65;margin-top:8px}
-.qfolder{display:none;margin:0 16px;margin-top:12px;border:1px solid rgba(0,220,255,.5);background:rgba(4,22,48,.97);border-radius:10px;padding:14px}.qfolder.show{display:block}
-.qfolder h3{font-size:13px;color:#00DCFF}.qfolder p{font-size:12.5px;color:#A9BDD6;line-height:1.65;margin-top:6px}
-.back{cursor:pointer;background:rgba(0,220,255,.14);border:1px solid #00DCFF;padding:8px 12px;border-radius:8px;font-weight:800;font-size:13px;color:#fff}
-.hero{margin:14px 16px 0;border:1px solid rgba(0,220,255,.45);background:linear-gradient(180deg,rgba(0,220,255,.10),rgba(0,122,255,.05));border-radius:10px;padding:16px;text-align:center;overflow:hidden}
-.hero-tag{font-size:11px;letter-spacing:2px;color:#00DCFF;font-weight:800}
-.hero h1{font-size:28px;margin-top:8px}.hero h1 span{color:#00DCFF}
-.hero .tagline{font-size:14px;font-weight:800;color:#FFC107;margin-top:8px}
-.hero .sub{font-size:12.5px;color:#A9BDD6;line-height:1.6;margin-top:8px}
-.orb-wrap{position:relative;width:200px;height:200px;margin:12px auto 6px}
-.orb-ring{position:absolute;inset:0;border:1px solid rgba(0,220,255,.35);border-radius:50%;animation:spin 18s linear infinite}
-.orb-ring2{position:absolute;inset:22px;border:1px dashed rgba(255,193,7,.45);border-radius:50%;animation:spinR 24s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinR{to{transform:rotate(-360deg)}}
-.orb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#00DCFF,#007AFF 55%,#041630);border:2px solid #00DCFF;box-shadow:0 0 30px rgba(0,220,255,.8);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.orb b{font-size:16px}.orb small{font-size:8px;letter-spacing:1px;color:#fff;font-weight:800}
-.antenna{position:absolute;left:50%;top:-2px;transform:translateX(-50%);font-size:15px}
-.wave{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid rgba(0,220,255,.4);border-radius:50%;animation:ping 2.2s infinite}
-.wave.w2{animation-delay:.7s}.wave.w3{animation-delay:1.4s}
-@keyframes ping{0%{width:88px;height:88px;opacity:1}100%{width:200px;height:200px;opacity:0}}
-.bubble{position:absolute;width:40px;height:40px;border-radius:50%;background:rgba(7,26,58,.95);border:1px solid rgba(0,220,255,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px}
-.bubble small{font-size:7px;color:#A9BDD6;font-weight:800}
-.b1{left:0;top:14px}.b2{right:0;top:14px}.b3{left:-2px;bottom:34px}.b4{right:-2px;bottom:34px}.b5{left:18px;bottom:-2px}.b6{right:18px;bottom:-2px}.b7{left:50%;top:-8px;transform:translateX(-50%);border-color:#FFC107}
-.topinfo{padding:12px 16px 0;display:flex;justify-content:space-between;align-items:center}
-.topinfo small{font-size:11px;letter-spacing:1px;color:#00DCFF;font-weight:800}
-.keybag-display{font-size:12px;font-weight:800;color:#fff;background:rgba(0,220,255,.12);border:1px solid #00DCFF;padding:6px 10px;border-radius:999px}
-.trackline{margin:10px 16px 0;border:1px solid rgba(0,220,255,.45);background:linear-gradient(180deg,rgba(0,220,255,.10),rgba(0,122,255,.06));border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-.trackline b{font-size:13px}.trackline small{display:block;font-size:11px;color:#A9BDD6;margin-top:2px}.trackline .val{font-size:16px;font-weight:800;color:#00DCFF;letter-spacing:1px}
-.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:#22C07A;border:1px solid rgba(34,192,122,.5);background:rgba(34,192,122,.1);padding:7px 10px;border-radius:8px;margin:12px 16px 0}.badge.off{color:#FFC107;border-color:#FFC107;background:rgba(255,193,7,.1)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px 0}
-.gcard{border:1px solid rgba(0,220,255,.45);background:linear-gradient(180deg,rgba(0,220,255,.10),rgba(0,122,255,.06));border-radius:8px;padding:16px;text-align:center;cursor:pointer}
-.gcard b{font-size:14px;display:block}.gcard small{font-size:11.5px;color:#A9BDD6;display:block;margin-top:4px;line-height:1.4}.gcard .big{font-size:18px;margin-top:8px;font-weight:800;color:#00DCFF}
-.full{grid-column:1/-1}
-.card{margin:14px 16px 0;border:1px solid rgba(0,220,255,.4);background:rgba(4,22,48,.9);border-radius:10px;padding:16px}
-.card h3{font-size:12px;letter-spacing:1px;color:#00DCFF}.card p{font-size:12.5px;color:#A9BDD6;line-height:1.55;margin-top:6px}
-label{font-size:12.5px;font-weight:700;color:#B9CDEA;display:block;margin:10px 0 6px}
-input,select,textarea{width:100%;padding:14px 12px;border-radius:8px;border:1px solid rgba(0,220,255,.4);background:#071A3A;color:#fff;font-size:15px;outline:none}
-input:focus{border-color:#00DCFF;box-shadow:0 0 10px rgba(0,220,255,.4)}
-.btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:linear-gradient(180deg,#007AFF,#0047B3);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px}
-.btnG{width:100%;padding:15px;border-radius:6px;border:1px solid #00FFAA;background:linear-gradient(180deg,#00A66A,#007A4A);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
-.btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.08);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:10px}
-.btnGold{width:100%;padding:15px;border-radius:6px;border:1px solid #FFC107;background:linear-gradient(180deg,#FFC107,#E6A800);color:#000;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
-.btnRed{width:100%;padding:15px;border-radius:6px;border:none;background:linear-gradient(90deg,#FF4444,#FF8800);color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
-.portal{display:none;position:fixed;inset:0;background:#010614;z-index:100;overflow-y:auto;padding-bottom:30px}.portal.show{display:block}
-.portal-top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(0,220,255,.4);background:rgba(1,6,20,.98);position:sticky;top:0;z-index:10}
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:400;align-items:flex-end;justify-content:center}.overlay.show{display:flex}
-.popup{width:100%;max-width:430px;background:#071A3A;border-top:3px solid #00DCFF;border-radius:16px 16px 0 0;padding:22px 16px 26px;text-align:center;max-height:85vh;overflow-y:auto}.pop-logo{width:68px;height:68px;border-radius:14px;object-fit:cover;border:1px solid #00DCFF;margin:0 auto;display:block}
-.popup h2{font-size:21px;margin-top:14px}.popup p{font-size:14px;color:#A9BDD6;line-height:1.6;margin-top:8px}
-.pop-btn{width:100%;padding:15px;border-radius:6px;border:1px solid #00DCFF;background:#007AFF;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px}.pop-btn2{width:100%;padding:13px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;cursor:pointer;margin-top:10px}
-.liveBox{margin-top:10px;border:1px solid #00FF88;background:#002A1A;border-radius:8px;padding:12px;font-size:13px;line-height:1.6;display:none}
-.mapWrap{width:100%;overflow:hidden;border-radius:10px;border:1px solid #00DCFF;margin-top:12px}#mapHome{height:260px;width:100%}
-.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+.bg{position:fixed;inset:0;z-index:-1;background:
+radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),
+radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),
+repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
+repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
+#010614}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
+.wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px;text-align:center}
+h1{font-size:52px;letter-spacing:4px;margin:8px 0 0;text-shadow:0 0 30px #00D4FF}
+h1 i{color:#FFD700;font-style:normal}
+.tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 14px}
+.hero{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:16px;text-align:left}
+.hero b{color:#FFD700}
+.hero p{font-size:12px;color:#9FB6D8;line-height:1.6;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.gcard{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:14px;padding:16px;text-align:left;cursor:pointer}
+.gcard b{font-size:15px}
+.gcard small{display:block;font-size:11px;color:#9FB6D8;margin-top:6px;line-height:1.5}
+.gcard.full{grid-column:1/-1}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px}
+.btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
+.btn-red{background:transparent;color:#FF6B6B;border:2px solid #FF6B6B}
+.mini{font-size:11px;color:#7D93B0;margin-top:14px;line-height:1.7;text-align:center}
+.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
+.badge{display:inline-block;background:#001A2E;border:1px solid #00D4FF;padding:6px 10px;border-radius:20px;font-size:11px;margin-top:8px}
 </style>
 </head>
-<body><div class="app">
-<div class="topline"></div>
-<div class="header"><div class="brand"><img src="icon-192.png" alt="iFind"><div><b>iFind</b><small>HOME • TRACK YOUR DEVICE • TRACK YOUR PAPER</small></div></div><div class="hright"><button class="folderbtn" onclick="toggleDrawer()">📁 Folder</button><button class="bell" onclick="openBell()">🔔<span id="bellCount">0</span></button><button class="qbtn" onclick="toggleQ()">?</button></div></div>
-<div class="drawer" id="drawer"><button class="back" onclick="toggleDrawer()">✕ CLOSE</button><h3 style="margin-top:14px">📁 FOLDER — AFTER LOGIN</h3><p><b style="color:#fff">HOW HOME WORKS</b></p><p><b style="color:#fff">LOCATE:</b> Calling Self — iCODE + Name = Permission — Device wakes itself, sends live location.</p><p><b style="color:#fff">FIND LOST:</b> Name + iCODE = Permission — Sends WAKE — Device wakes, sends live.</p><p><b style="color:#fff">Your Name:</b> <span id="drawerName">—</span></p><p><b style="color:#fff">Your iCODE:</b> <span id="drawerIcode">•••-•••-•••</span></p><p><b style="color:#fff">Your iRecharge:</b> <span id="drawerRecharge">•••-•••-•••</span></p><p><b style="color:#fff">Status:</b> <span id="drawerStatus">NOT ACTIVATED</span></p><button class="btn2" onclick="toggleDrawer();goBack()">← BACK — LAST PAGE</button><button class="btn2" onclick="doLogout()">🚪 LOGOUT — ONLY HERE IN FOLDER</button></div>
-<div class="qfolder" id="qFolder"><h3>WHO IS iFIND?</h3><p>iFIND is High Tech Tracking System. One Source — All Devices Connected to iFIND. Track Your Device. Track Your Paper.</p></div>
-<div style="padding:0 16px;margin-top:14px"><span class="back" onclick="goBack()">← BACK</span> <b>🏠 HOME — USER</b></div>
-<div class="topinfo"><small>HOME — USER • <span id="topName">—</span></small><span class="keybag-display">🎒 Key Bag: <span id="bagTop">0 Keys</span></span></div>
-<div class="trackline" onclick="toggleTrackLine('icode')"><div><b>🪪 MY iCODE — FOR TRACKING</b><small>Tap line → Show + Copy • Tap again → Close</small></div><div class="val" id="icodeLine">•••-•••-•••</div></div>
-<div class="trackline" onclick="toggleTrackLine('recharge')"><div><b>🔁 MY iRECHARGE — FOR KEY TRANSFER</b><small>Tap line → Show + Copy • Tap again → Close</small></div><div class="val" id="rechargeLine">•••-•••-•••</div></div>
-<span class="badge" id="actBadge">● CHECKING ACTIVATION...</span>
-<button class="btnGold" id="actBtn" style="margin:12px 16px 0;width:calc(100% - 32px);display:none" onclick="location.href='activate.html'">⚡ ACTIVATE iFIND — GET iCODE</button>
-<div class="hero"><div class="hero-tag">ONE SOURCE — ALL DEVICES CONNECTED TO iFIND</div><h1>Welcome, <span id="heroName">—</span></h1><div class="tagline">Track Your Device. Track Your Paper.</div><div class="sub">Find. Track. Connect. Everything that matters, in one place.</div><div class="orb-wrap"><div class="orb-ring"></div><div class="orb-ring2"></div><div class="wave"></div><div class="wave w2"></div><div class="wave w3"></div><div class="antenna">📡</div><div class="orb"><b>iFIND</b><small>ONE SOURCE</small></div><div class="bubble b1">📱<small>PHONES</small></div><div class="bubble b2">⌚<small>WATCHES</small></div><div class="bubble b3">💻<small>LAPTOPS</small></div><div class="bubble b4">🚗<small>CARS</small></div><div class="bubble b5">🛰️<small>SATELLITE</small></div><div class="bubble b6">📍<small>TRACKERS</small></div><div class="bubble b7">👨‍👩‍👧<small>FAMILY</small></div></div></div>
-<div class="grid">
-<div class="gcard full" style="border-color:#FF4444" onclick="guardPortal('lostPortal')"><b>🚨 FIND LOST DEVICE</b><small>Name + iCode = Permission — Wake + Live</small><div class="big">🚨 SEARCH →</div></div>
-<div class="gcard" onclick="location.href='locate.html'"><b>📍 LOCATE iCODE</b><small>Locate Myself + Find Other</small><div class="big">LOCATE →</div></div>
-<div class="gcard" onclick="guardPortal('familyPortal')"><b>👨‍👩‍👧 FAMILY TRACK</b><small>Track Family Members</small><div class="big">FAMILY →</div></div>
-<div class="gcard" onclick="location.href='keyshop.html'"><b>🔑 KEY SHOP</b><small>Gold Key = 4 trackings</small><div class="big">KEY SHOP →</div></div>
-<div class="gcard" onclick="guardPortal('paperPortal')"><b>📄 TRACK MY PAPER</b><small>Track Your Paper</small><div class="big">PAPER →</div></div>
+<body>
+<div class="bg"></div>
+<div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
+<div class="wrap">
+<h1><i>i</i>FIND</h1>
+<div class="tag">Track Your Device.</div>
+<div class="hero">
+<b>🏠 HOME — MAIN CONTROL</b>
+<p>One Source — All Devices Connected to iFIND.<br>Track Lost Device. Track Family. Locate Yourself.</p>
+<span class="badge" id="homeStatus">● CHECKING LIVE STATUS...</span>
+</div><div class="grid">
+<div class="gcard full" onclick="location.href='locate.html'"><b>📍 LOCATE MYSELF</b><small>Wake + Live Location • 60 sec update</small></div>
+<div class="gcard" onclick="location.href='find.html'"><b>🔎 FIND OTHER</b><small>Name + iCODE → Track permitted person</small></div>
+<div class="gcard" onclick="location.href='dashboard.html'"><b>📊 DASHBOARD</b><small>My iCODE • Keys • Family List</small></div>
+<div class="gcard" onclick="location.href='keyshop.html'"><b>🔑 KEYSHOP</b><small>Buy Gold / Silver / Bronze / Diamond</small></div>
+<div class="gcard" onclick="location.href='activate.html'"><b>⚡ ACTIVATE</b><small>Pay via Agent + Receipt</small></div>
+<div class="gcard" onclick="location.href='proof.html'"><b>🛡 PROOF</b><small>Recover iCODE</small></div>
+<div class="gcard full" onclick="location.href='legal.html'"><b>📄 LEGAL — PRIVACY + TERMS</b><small>Permission Only Tracking</small></div>
 </div>
-<div class="portal" id="lostPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>🚨 FIND LOST DEVICE</b></div><div style="padding:16px"><div class="card"><h3>🚨 FIND LOST DEVICE — NAME + iCODE = PERMISSION</h3><p>Enter Victim Registered Name + iCODE. iFIND wakes device, returns live location + phone details. If Name mismatch, iFIND will NOT return location.</p><label>Registered Name *</label><input id="lostName" placeholder="e.g. Mary Okwara"><label>iCODE *</label><input id="lostCode" placeholder="e.g. 171-482-907"><button class="btnG" onclick="findLost()">🚨 WAKE + FIND →</button><div id="lostResult" class="liveBox"></div><div class="mapWrap" id="lostMapWrap" style="display:none"><div id="mapHome"></div></div><button class="btn2" id="lostDirBtn" style="display:none" onclick="showLostDir()">🧭 DIRECTIONS — INSIDE iFIND → DECODED REAL ADDRESS</button><div id="lostDirBox" style="display:none;margin-top:10px;border:1px solid rgba(0,220,255,.5);background:rgba(0,220,255,.06);border-radius:10px;padding:12px;font-size:13px;line-height:1.7"></div></div></div></div>
-<div class="portal" id="familyPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>👨‍👩‍👧 FAMILY TRACK</b></div><div style="padding:16px"><div class="card"><h3>FAMILY TRACK — NAME + iCODE</h3><p>Family member gives you Name + iCODE. You enter both. Name + iCODE = Permission. Wake + Live.</p><label>Family Member Name *</label><input id="famName" placeholder="e.g. Son Name"><label>Family Member iCODE *</label><input id="famCode" placeholder="e.g. 171-..."><button class="btnG" onclick="trackFamily()">👨‍👩‍👧 TRACK FAMILY MEMBER →</button><div id="famResult" class="liveBox"></div></div></div></div>
-<div class="portal" id="paperPortal"><div class="portal-top"><span class="back" onclick="goBack()">← BACK</span><b>📄 TRACK MY PAPER</b></div><div style="padding:16px"><div class="card"><h3>📄 TRACK YOUR PAPER</h3><p>Track Your Device. Track Your Paper. Enter Paper Code / Paper Name. iFIND shows Paper location / status from Supabase.</p><label>Paper Code / Name *</label><input id="paperCode" placeholder="e.g. Paper Code"><button class="btnG" onclick="trackPaper()">📄 TRACK PAPER →</button><div id="paperResult" class="liveBox"></div></div></div></div>
-<div class="card"><h3>🛡️ WHY iFIND?</h3><p><b style="color:#fff">GPS-Only. No IP Guessing. No Fake Location.</b><br>Live Beacon Every 3s — Moves &gt;5m — Last Precise Pin Before Switch-Off — Decoded Real Address INSIDE — No Google Maps app.</p></div>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — HOME</div>
-<div class="overlay" id="msgPopup"><div class="popup"><img class="pop-logo" src="icon-192.png" alt="iFind"><h2 id="msgTitle">iFind</h2><p id="msgText">Message</p><button class="pop-btn" onclick="closeMsg()">CONTINUE →</button><button class="pop-btn2" onclick="closeMsg()">Close</button></div></div>
-                                                                                                                                                                          </div><script>
+<button class="btn btn-ghost" onclick="location.href='login.html'">LOGIN — DIFFERENT ACCOUNT</button>
+<button class="btn btn-red" onclick="doLogout()">🚪 LOGOUT</button>
+<p class="mini">Permission Only: You can ONLY track a person who gave you Name + iCODE.<br>No Name + iCODE = No Tracking.</p>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
 var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
 var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-var nextPage='';var stack=[];var icodeShown=false;var rechargeShown=false;var lostLat=0;var lostLng=0;var lostInfo=null;var mapHome=null;
-var myName=localStorage.getItem('ifind_name')||localStorage.getItem('ifind_login_name')||'';var myIcode=localStorage.getItem('ifind_icode_full')||'';var myRecharge=localStorage.getItem('ifind_irecharge_full')||'';
-function showMsg(t,x,g){document.getElementById('msgTitle').textContent=t;document.getElementById('msgText').textContent=x;nextPage=g||'';document.getElementById('msgPopup').classList.add('show');}
-function closeMsg(){document.getElementById('msgPopup').classList.remove('show');if(nextPage){var p=nextPage;nextPage='';location.href=p;}}
-function toggleDrawer(){document.getElementById('drawer').classList.toggle('show');}
-function toggleQ(){document.getElementById('qFolder').classList.toggle('show');}
-function isActivated(){return localStorage.getItem('ifind_activated')==='true';}
-function requireActivate(){if(isActivated())return true;showMsg('ACTIVATE iFIND FIRST','Home tasks work AFTER Activation. You can see options, but you cannot perform any task until you ACTIVATE iFIND.','activate.html');return false;}
-function doLogout(){localStorage.removeItem('ifind_name');localStorage.removeItem('ifind_login_name');localStorage.removeItem('ifind_icode_full');localStorage.removeItem('ifind_activated');showMsg('Logged Out','You logged out from Folder. BACK does NOT logout — Only LOGOUT in Folder logs out.','index.html');}
-function openBell(){var list=[];try{list=JSON.parse(localStorage.getItem('ifind_notifications')||'[]');}catch(e){}if(list.length===0){showMsg('🔔 Notifications','No notifications yet. Admin Confirm / Reject will appear here.');return;}var txt='';list.forEach(function(n){txt+=(n.title||'Notification')+' — '+(n.text||'')+'\n';});showMsg('🔔 Notifications',txt);document.getElementById('bellCount').style.display='none';}
-function checkBell(){try{var l=JSON.parse(localStorage.getItem('ifind_notifications')||'[]');if(l.length>0){var c=document.getElementById('bellCount');c.textContent=l.length;c.style.display='inline-block';}}catch(e){}}
-function openPortal(id){var cur=document.querySelector('.portal.show');if(cur){stack.push(cur.id);}document.getElementById(id).classList.add('show');window.scrollTo(0,0);try{history.pushState({portal:id},'');}catch(e){}}
-function guardPortal(id){if(!requireActivate())return;openPortal(id);}
-function goBack(){var cur=document.querySelector('.portal.show');if(cur){cur.classList.remove('show');}if(stack.length>0){var prev=stack.pop();document.getElementById(prev).classList.add('show');return;}if(document.getElementById('drawer').classList.contains('show')){document.getElementById('drawer').classList.remove('show');return;}location.href='index.html';}
-window.addEventListener('popstate',function(){var cur=document.querySelector('.portal.show');if(cur){cur.classList.remove('show');}if(stack.length>0){var prev=stack.pop();document.getElementById(prev).classList.add('show');}});
-function toggleTrackLine(which){if(!requireActivate())return;if(which==='icode'){if(!myIcode){showMsg('iCODE Needed','Login first — Your iCODE comes from Login / Proof.');return;}icodeShown=!icodeShown;document.getElementById('icodeLine').textContent=icodeShown?myIcode:'•••-•••-•••';if(icodeShown){try{navigator.clipboard.writeText(myIcode);}catch(e){}showMsg('iCODE Copied',myIcode+' copied. Tap line again to close / hide.');}}else{if(!myRecharge){showMsg('iRecharge Needed','Activate first — Your iRecharge comes from Activation.');return;}rechargeShown=!rechargeShown;document.getElementById('rechargeLine').textContent=rechargeShown?myRecharge:'•••-•••-•••';if(rechargeShown){try{navigator.clipboard.writeText(myRecharge);}catch(e){}showMsg('iRECHARGE Copied',myRecharge+' copied. Tap line again to close / hide.');}}}
-function encodeOLC(lat,lng){var CH="23456789CFGHJMPQRVWX";lat=Math.max(-90,Math.min(90,lat));lng=((lng+180)%360+360)%360-180;var la=Math.floor((lat+90)*8000),lo=Math.floor((lng+180)*8000);var c="";for(var i=0;i<5;i++){c=CH.charAt(lo%20)+c;lo=Math.floor(lo/20);c=CH.charAt(la%20)+c;la=Math.floor(la/20);}return c.substring(0,4)+'+'+c.substring(4,8);}
-function formatLive(d,name){var ageMin=(Date.now()-new Date(d.updated_at).getTime())/60000;var ageTxt=ageMin<1?'LIVE NOW — '+Math.round(ageMin*60)+' seconds ago':ageMin<60?'Last seen '+Math.round(ageMin)+' mins ago — May be OFFLINE':'OFFLINE — Last precise pin '+Math.round(ageMin/60)+' hours ago — Device may be switched off';var plus=encodeOLC(d.lat,d.lng);var accTxt=d.accuracy?Math.round(d.accuracy)+'m':'-';var prec=d.accuracy<=10?'EXACT — House-level':d.accuracy<=30?'EXACT — House-level':d.accuracy<=60?'GOOD — Street-level':d.accuracy<=150?'APPROXIMATE — Do NOT claim exact house':'TOO WIDE';return {ageTxt:ageTxt,plus:plus,accTxt:accTxt,prec:prec,html:'<b>'+name+' — '+ageTxt+'</b><br>'+(d.address||'')+'<br>'+(d.town||'')+', '+(d.state||'')+', '+(d.country||'')+' | Street: '+(d.street||'-')+'<br>GPS: '+d.lat+', '+d.lng+' | Accuracy: '+accTxt+' | '+prec+'<br>Plus Code: '+plus+'<br>Phone: '+(d.device_id||'-')+' | Battery: '+(d.battery_pct!=null?d.battery_pct+'%':'-')+'<br>Status: '+(ageMin<1?'LIVE NOW':'LAST PRECISE PIN BEFORE SWITCH-OFF')};}async function findLost(){if(!requireActivate())return;var name=document.getElementById('lostName').value.trim();var code=document.getElementById('lostCode').value.trim();if(!name){showMsg('Name Needed','Enter Registered Name exactly as on registration.');return;}if(!code){showMsg('iCODE Needed','Enter iCODE — e.g. 171-482-907');return;}var box=document.getElementById('lostResult');box.style.display='block';box.innerHTML='Waking '+name+' ('+code+') — Sending wake — Name + iCODE = Permission...';try{await supabaseClient.from('ifind_locations').update({wake_requested:new Date().toISOString()}).eq('icode',code);}catch(e){}var res=await supabaseClient.from('ifind_locations').select('*').eq('icode',code).single();if(res.error||!res.data){box.innerHTML='No live record yet for '+name+' ('+code+'). Wake stored — Device will send location the moment it comes online.';showMsg('Wake Stored — Offline','No record for '+code+'. Wake stored. Device will send location when online.');return;}var d=res.data;lostLat=d.lat;lostLng=d.lng;lostInfo=d;if(d.registered_name&&d.registered_name.toLowerCase()!==name.toLowerCase()){box.innerHTML='⚠️ NAME MISMATCH — Record shows: '+(d.registered_name||'—')+' — You entered: '+name+'. iFIND will NOT return full location.';showMsg('Name Mismatch','Record Name: '+(d.registered_name||'—')+' does not match '+name+'.');return;}var f=formatLive(d,name);box.innerHTML=f.html;document.getElementById('lostMapWrap').style.display='block';try{if(!mapHome){mapHome=L.map('mapHome',{scrollWheelZoom:false}).setView([d.lat,d.lng],17);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(mapHome);}else{mapHome.setView([d.lat,d.lng],17);}L.marker([d.lat,d.lng]).addTo(mapHome);L.circle([d.lat,d.lng],{radius:d.accuracy||20,color:'#00DCFF',fillOpacity:0.18}).addTo(mapHome);setTimeout(function(){mapHome.invalidateSize();},300);}catch(e){}document.getElementById('lostDirBtn').style.display='block';showMsg('DEVICE FOUND — '+name,(d.address||'')+'\nPlus: '+f.plus+'\nAccuracy: '+f.accTxt+' — '+f.prec+'\n'+f.ageTxt);}
-function showLostDir(){if(!lostLat){showMsg('Search First','Search lost device first.');return;}var b=document.getElementById('lostDirBox');b.style.display='block';b.innerHTML='<b>🧭 DIRECTIONS — INSIDE iFIND — DECODED</b><br>From: <b>Nearest Known Place — Auto</b><br>To: <b>'+(lostInfo?lostInfo.address:'Device Pin')+'</b><br>Plus Code: <b>'+encodeOLC(lostLat,lostLng)+'</b><br>GPS: <b>'+lostLat+', '+lostLng+'</b><br>Steps: <b>Start at nearest known place → Follow line on map → Arrive at Device Pin</b><br><small>iFIND decoded coords INSIDE — No Google Maps app.</small>';}
-async function trackFamily(){if(!requireActivate())return;var name=document.getElementById('famName').value.trim();var code=document.getElementById('famCode').value.trim();if(!name||!code){showMsg('Name + iCODE Needed','Enter Family Member Name + iCODE.');return;}var box=document.getElementById('famResult');box.style.display='block';box.innerHTML='Waking '+name+' — Sending wake...';try{await supabaseClient.from('ifind_locations').update({wake_requested:new Date().toISOString()}).eq('icode',code);}catch(e){}var res=await supabaseClient.from('ifind_locations').select('*').eq('icode',code).single();if(res.error||!res.data){box.innerHTML='No live record yet for '+name+'. Wake stored — Device will send location when online.';showMsg('Wake Stored — Offline','Wake sent to '+name+'. No record yet.');return;}var d=res.data;if(d.registered_name&&d.registered_name.toLowerCase()!==name.toLowerCase()){box.innerHTML='⚠️ NAME MISMATCH — Record shows: '+(d.registered_name||'—');showMsg('Name Mismatch','Record Name does not match.');return;}var f=formatLive(d,name);box.innerHTML=f.html;showMsg('FAMILY FOUND — '+name,(d.address||'')+'\nPlus: '+f.plus+'\n'+f.ageTxt);}
-async function trackPaper(){if(!requireActivate())return;var c=document.getElementById('paperCode').value.trim();if(!c){showMsg('Paper Code Needed','Enter Paper Code / Name.');return;}var box=document.getElementById('paperResult');box.style.display='block';box.innerHTML='Searching Paper '+c+' in Supabase...';try{var r=await supabaseClient.from('ifind_papers').select('*').eq('code',c).single();if(r&&r.data){var d=r.data;box.innerHTML='<b>📄 PAPER FOUND — '+c+'</b><br>Status: '+(d.status||'—')+'<br>Location: '+(d.location||d.address||'—')+'<br>Owner: '+(d.owner||d.user_name||'—');showMsg('Paper Found ✓','Paper '+c+' — '+(d.status||''));return;}}catch(e){}box.innerHTML='Paper '+c+' — NOT FOUND in Supabase yet. Ask Admin to register Paper. Track Your Paper works after Admin registers Paper code.';showMsg('Paper Not Found','Paper '+c+' not found. Ask Admin to register Paper.');}
-async function loadHome(){var saved=0;try{saved=parseInt(localStorage.getItem('ifind_key_bag')||'0');}catch(e){}document.getElementById('bagTop').textContent=saved+' Keys';try{var tr=await supabaseClient.from('ifind_transfers').select('*').eq('user_irecharge',myRecharge);if(tr&&tr.data) {document.getElementById('bagTop').textContent=tr.data.length+' Keys';localStorage.setItem('ifind_key_bag',String(tr.data.length));}}catch(e){}}
-window.addEventListener('load',function(){checkBell();document.getElementById('topName').textContent=myName||'—';document.getElementById('heroName').textContent=myName||'—';document.getElementById('drawerName').textContent=myName||'—';document.getElementById('drawerIcode').textContent=isActivated()?myIcode:'•••-•••-•••';document.getElementById('drawerRecharge').textContent=isActivated()?myRecharge:'•••-•••-•••';document.getElementById('drawerStatus').textContent=isActivated()?'ACTIVATED':'NOT ACTIVATED';var badge=document.getElementById('actBadge');if(isActivated()){badge.textContent='● ACTIVATED — HOME OPEN — '+ (myName||'User');badge.classList.remove('off');document.getElementById('actBtn').style.display='none';}else{badge.textContent='● NOT ACTIVATED — Home tasks are AFTER Activation — Tap ACTIVATE first';badge.classList.add('off');document.getElementById('actBtn').style.display='block';}loadHome();if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}});
+async function checkStatus(){
+  try{
+    var r=await supabaseClient.auth.getSession();
+    if(!r || !r.data || !r.data.session){
+      document.getElementById('homeStatus').textContent='● NOT LOGGED IN — Go to Login';
+      return;
+    }
+    // LIVE status is checked per-page by Name + session. Home itself does NOT store identity in localStorage.
+    document.getElementById('homeStatus').textContent='● LIVE SESSION — READY TO TRACK';
+  }catch(e){
+    document.getElementById('homeStatus').textContent='● OFFLINE — Check network';
+  }
+}
+async function doLogout(){
+  try{ await supabaseClient.auth.signOut(); }catch(e){}
+  location.href='index.html';
+}
+checkStatus();
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
 </script>
 </body>
 </html>
