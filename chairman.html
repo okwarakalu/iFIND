@@ -3,78 +3,174 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND — Chairman Control Room</title>
+<title>iFIND - Chairman</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#010614">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#010614;color:#fff;padding:16px;text-align:center}
-.logo{font-size:26px;font-weight:900;letter-spacing:2px}
-.logo span{color:#ff3b30}
-.card{background:#0a1230;border:1px solid #ff3b30;border-radius:16px;padding:18px;margin:14px auto;max-width:560px;text-align:left}
-.small{font-size:13px;color:#9db4ff}
-input{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid #1e3a8a;background:#010614;color:#fff;font-size:16px}
-button{width:100%;padding:13px;border:0;border-radius:10px;background:#ff3b30;color:#fff;font-weight:900;font-size:15px;cursor:pointer;margin-top:8px}
-.btn{display:block;padding:12px;margin:8px 0;border-radius:10px;font-weight:900;text-decoration:none;background:#010614;color:#fff;border:1px solid #1e3a8a;text-align:center}
-.msg{font-size:13px;min-height:18px;color:#fbbf24;margin-top:8px;text-align:center}
-.userBox{background:#010614;border:1px solid #1e3a8a;border-radius:12px;padding:12px;margin:8px 0}
-.tag{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:900;background:#22c55e;color:#010614}
-.tagOff{background:#64748b;color:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+.bg{position:fixed;inset:0;z-index:-1;background:
+radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),
+radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),
+repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
+repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
+#010614}
+.top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
+.wrap{max-width:560px;margin:0 auto;padding:10px 18px 30px;text-align:center}
+h1{font-size:48px;letter-spacing:3px;margin:8px 0 0;text-shadow:0 0 30px #FFD700}
+h1 i{color:#00D4FF;font-style:normal}
+.tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 14px}
+.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:16px;text-align:left;margin-top:14px}
+.card h2{font-size:16px;margin-bottom:8px}
+.card p{font-size:12px;color:#9FB6D8;line-height:1.6}
+label{display:block;font-size:11px;letter-spacing:1px;color:#9FB6D8;margin:14px 0 6px}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #2A3F5F;background:#010614;color:#fff;font-size:15px;outline:none}
+input:focus{border-color:#FFD700}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px}
+.btn-gold{background:#FFD700;color:#001}
+.btn-go{background:#00D4FF;color:#001}
+.btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
+.btn-red{background:transparent;color:#FF6B6B;border:2px solid #FF6B6B}
+.btn-green{background:transparent;color:#2ECC71;border:2px solid #2ECC71}
+.mini{font-size:11px;color:#7D93B0;margin-top:14px;line-height:1.7;text-align:center}
+.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
+.msg{display:none;background:#111F38;border:1px solid #2A3F5F;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:12px}
+.msg.show{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.gcard{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:14px;padding:16px;text-align:left;cursor:pointer}
+.gcard b{font-size:15px}
+.gcard small{display:block;font-size:11px;color:#9FB6D8;margin-top:6px;line-height:1.5}
+.gcard.full{grid-column:1/-1}
+.item{background:#010614;border:1px solid #1E2F4D;border-radius:10px;padding:12px;margin-top:10px;font-size:13px;line-height:1.6}
+.item img{max-width:100%;border-radius:8px;margin-top:8px}
+.portal{display:none}
+.portal.show{display:block}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1E2F4D;font-size:13px}
+.row:last-child{border-bottom:0}
+.row b{color:#FFD700}
 </style>
 </head>
 <body>
-<div class="logo">i<span>FIND</span> <span style="font-size:13px;color:#ff3b30">CHAIRMAN — SUPREME</span></div>
-<div class="card" id="pinCard" style="text-align:center"><div class="small">Chairman PIN — Default 123456 — Change immediately</div><input type="password" id="chairPin" placeholder="Enter Chairman PIN" maxlength="6"><button id="pinBtn">UNLOCK CHAIRMAN ROOM</button><div class="msg" id="pinMsg"></div></div>
-<div id="room" style="display:none">
-<div class="card"><b>⏳ PENDING APPROVALS — Chairman Final Approval</b><div class="small">Chairman can approve even if GM rejected. Supreme.</div><button id="loadPendingBtn2">LOAD PENDING</button><div id="pendingBox2"></div></div>
-<div class="card"><b>💰 TARIFF — CHAIRMAN ONLY — Overrides GM</b><div class="small">Key Price + Subscription + Agent Tariff.</div>
-<label class="small">Key Price — 1 Key = 1 List Update</label><input type="text" id="tariffKey" value="₦1,000">
-<label class="small">Subscription Price — Monthly</label><input type="text" id="tariffSub" value="₦5,000">
-<label class="small">Agent Package Tariff</label><input type="text" id="tariffAgent" value="₦10,000">
-<button id="saveTariffBtn">SAVE ALL TARIFFS</button><div class="msg" id="tariffMsg"></div></div>
-<div class="card"><b>⏱️ Validity Period — Chairman Overrides GM</b><input type="number" id="validityInput" value="48" min="1" max="720"><button id="saveValidityBtn" style="background:#00e5ff;color:#010614">SAVE VALIDITY</button><div class="msg" id="validMsg"></div></div>
-<div class="card"><b>🔐 RESET ALL PINS — Supreme Power</b><div class="small">Chairman resets GM + Agent + Own PIN.</div>
-<input type="text" id="newGmPin" placeholder="New GM PIN" maxlength="6"><button id="resetGmBtn">RESET GM PIN</button>
-<input type="text" id="newAgentPin" placeholder="New Agent PIN" maxlength="6"><button id="resetAgentBtn">RESET AGENT PIN</button>
-<input type="password" id="newChairPin" placeholder="New Chairman PIN" maxlength="6"><button id="changeChairBtn" style="background:#facc15;color:#010614">CHANGE MY CHAIRMAN PIN</button><div class="msg" id="pinResetMsg"></div></div><div class="card"><b>👥 ALL Registrations + ALL Agents — Supreme View</b><button id="loadUsersBtn">REFRESH ALL USERS FROM SUPABASE</button><div class="small" id="userCount">— users loaded</div><div id="usersBox"></div><div class="small" id="agentsView" style="margin-top:10px"></div><div class="small" id="pkgsView" style="margin-top:6px"></div></div>
-<div class="card"><b>🚨 Emergency</b><button id="lockBtn" style="background:#ef4444">LOCK WHOLE SYSTEM — Stop All Tracking</button><button id="unlockBtn" style="background:#22c55e;color:#010614">UNLOCK SYSTEM</button><div class="msg" id="lockMsg"></div><div class="small" id="lockStatus">System: UNLOCKED</div></div>
-<div class="card"><a class="btn" href="gm.html">→ Open GM Room</a><a class="btn" href="agent-home.html">→ Open Agent Portal</a><a class="btn" href="index.html">← Back to Home</a></div>
+<div class="bg"></div>
+<div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
+<div class="wrap">
+<h1><i>i</i>FIND</h1>
+<div class="tag">Track Your Device.</div>
+<div id="loginBox" class="card">
+<h2>👑 CHAIRMAN — SUPREME — LOGIN</h2>
+<p>Chairman = Super Admin merged. ONE Supreme Room.<br>Chairman Name + iCODE + PIN. NO default PIN.</p>
+<label>CHAIRMAN NAME *</label>
+<input id="chName" type="text" placeholder="Chairman name exactly as registered">
+<label>CHAIRMAN iCODE *</label>
+<input id="chIcode" type="text" placeholder="9 digits, starts 171" maxlength="9">
+<label>CHAIRMAN PIN *</label>
+<input id="chPin" type="password" placeholder="PIN set in System" maxlength="6" inputmode="numeric">
+<div class="msg" id="msgBox"></div>
+<button class="btn btn-gold" id="chLoginBtn" onclick="chairmanLogin()">👑 CHAIRMAN LOGIN →</button>
+<button class="btn btn-ghost" onclick="location.href='index.html'">← BACK TO HOME</button>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div id="mainBox" style="display:none">
+<div class="card"><b>👑 CHAIRMAN — SUPREME CONTROL ROOM</b><p>Supreme — Approvals, Tariffs, Validity, PIN Resets, Lock System. Real data — No fake numbers.</p><span style="display:inline-block;background:#001A2E;border:1px solid #FFD700;padding:6px 10px;border-radius:20px;font-size:11px;margin-top:8px" id="chBadge">● CHAIRMAN — LOGGED IN</span></div>
+<div class="grid">
+<div class="gcard full" onclick="showPortal('actPortal')"><b>⚡ ACTIVATIONS — PENDING</b><small>Receipt Photo + Confirm / Reject</small><div><b id="actCount">0 Pending</b></div></div>
+<div class="gcard" onclick="showPortal('keyPortal')"><b>🔑 KEY ORDERS</b><small>Confirm → Keys enter Bag</small><div><b id="keyCount">0 Pending</b></div></div>
+<div class="gcard" onclick="showPortal('agentPortal')"><b>👥 AGENTS</b><small>Verify / Block Agents</small><div><b id="agentCount">0 Agents</b></div></div>
+<div class="gcard" onclick="showPortal('userPortal')"><b>👤 USERS</b><small>All Users</small><div><b id="userCount">0 Users</b></div></div>
+<div class="gcard" onclick="showPortal('transferPortal')"><b>🔁 TRANSFERS</b><small>Agent → User Keys</small><div><b id="transCount">0 Transfers</b></div></div>
+<div class="gcard" onclick="showPortal('pricePortal')"><b>💰 PRICES — TARIFFS</b><small>Chairman ONLY — Set Prices</small><div><b>SET PRICES →</b></div></div>
+<div class="gcard full" onclick="showPortal('feedbackPortal')"><b>📁 FEEDBACK</b><small>From Users + Agents</small><div><b id="fbCount">0 Feedback</b></div></div>
+</div>
+<button class="btn btn-ghost" onclick="showPortal('pinPortal')">🔐 PIN RESETS — AGENT / GM / SUB ADMIN</button>
+<button class="btn btn-red" onclick="doLogout()">🚪 LOGOUT</button>
+</div><div id="actPortal" class="portal card"><h2>⚡ ACTIVATIONS — PENDING</h2><div id="actList"></div><button class="btn btn-ghost" onclick="hidePortals()">← BACK</button><button class="btn btn-go" onclick="loadAll()">🔄 REFRESH</button></div>
+<div id="keyPortal" class="portal card"><h2>🔑 KEY ORDERS — PENDING</h2><div id="keyList"></div><button class="btn btn-ghost" onclick="hidePortals()">← BACK</button><button class="btn btn-go" onclick="loadAll()">🔄 REFRESH</button></div>
+<div id="agentPortal" class="portal card"><h2>👥 AGENTS — VERIFY / BLOCK</h2><div id="agentList"></div><button class="btn btn-ghost" onclick="hidePortals()">← BACK</button><button class="btn btn-go" onclick="loadAll()">🔄 REFRESH</button></div>
+<div id="userPortal" class="portal card"><h2>👤 USERS — ALL</h2><div id="userList"></div><button class="btn btn-ghost" onclick="hidePortals()">← BACK</button><button class="btn btn-go" onclick="loadAll()">🔄 REFRESH</button></div>
+<div id="transferPortal" class="portal card"><h2>🔁 TRANSFERS — AGENT → USER</h2><div id="transList"></div><button class="btn btn-ghost" onclick="hidePortals()">← BACK</button><button class="btn btn-go" onclick="loadAll()">🔄 REFRESH</button></div>
+<div id="pricePortal" class="portal card"><h2>💰 PRICES — CHAIRMAN ONLY</h2><p>Set LIVE Tariffs. These prices show in Activate + KeyShop instantly.</p>
+<label>Gold Key — 4 trackings (₦)</label><input id="pGold" type="number" placeholder="e.g. 8000">
+<label>Silver Key — 2 trackings (₦)</label><input id="pSilver" type="number" placeholder="e.g. 4500">
+<label>Bronze Key — 1 tracking (₦)</label><input id="pBronze" type="number" placeholder="e.g. 2500">
+<label>Diamond Key — 10 trackings (₦)</label><input id="pDiamond" type="number" placeholder="e.g. 18000">
+<label>Activation (₦)</label><input id="pAct" type="number" placeholder="e.g. 5000">
+<label>Validity Default — Hours</label><input id="pValidity" type="number" value="48" placeholder="48">
+<button class="btn btn-gold" onclick="savePrices()">💾 SAVE PRICES LIVE →</button>
+<button class="btn btn-ghost" onclick="hidePortals()">← BACK</button></div>
+<div id="feedbackPortal" class="portal card"><h2>📁 FEEDBACK</h2><div id="fbList"></div><button class="btn btn-ghost" onclick="hidePortals()">← BACK</button><button class="btn btn-go" onclick="loadAll()">🔄 REFRESH</button></div>
+<div id="pinPortal" class="portal card"><h2>🔐 PIN RESETS</h2><p>Reset PIN for Agent / GM / Sub Admin. Chairman ONLY.</p>
+<label>PERSON NAME *</label><input id="pinName" type="text" placeholder="Name exactly as registered">
+<label>PERSON iCODE *</label><input id="pinIcode" type="text" placeholder="9 digits, starts 171" maxlength="9">
+<label>NEW PIN (6 digits) *</label><input id="pinNew" type="password" placeholder="New 6-digit PIN" maxlength="6" inputmode="numeric">
+<button class="btn btn-gold" onclick="resetPin()">RESET PIN LIVE →</button>
+<button class="btn btn-ghost" onclick="hidePortals()">← BACK</button></div>
+<p class="mini">Chairman = Supreme. GM = Separate Room. Sub Admin = Helper to Chairman.<br>Delete = FREE. Validity default 48h.</p>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — CHAIRMAN</div>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://gxnqphbhscgmzxbxwoj.supabase.co";
-const SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-function getChairPin(){ return localStorage.getItem('ifind_chair_pin') || "123456"; }
-document.getElementById('pinBtn').addEventListener('click', function(){
-  if(document.getElementById('chairPin').value.trim() === getChairPin()){
-    document.getElementById('pinCard').style.display = "none"; document.getElementById('room').style.display = "block";
-    document.getElementById('tariffKey').value = localStorage.getItem('ifind_tariff_key') || "₦1,000";
-    document.getElementById('tariffSub').value = localStorage.getItem('ifind_tariff_sub') || "₦5,000";
-    document.getElementById('tariffAgent').value = localStorage.getItem('ifind_tariff_agent') || "₦10,000";
-    document.getElementById('validityInput').value = localStorage.getItem('ifind_validity_hours') || "48";
-    document.getElementById('lockStatus').textContent = "System: " + (localStorage.getItem('ifind_system_lock') === "LOCKED" ? "LOCKED" : "UNLOCKED");
-    renderLocal(); renderPending2();
-  } else { document.getElementById('pinMsg').textContent = "Wrong Chairman PIN."; }
-});
-function renderPending2(){ const p = JSON.parse(localStorage.getItem('ifind_pending_users') || "[]"); document.getElementById('pendingBox2').innerHTML = p.map(function(u, i){ return "<div class='userBox'><b>" + u.name + "</b> — " + u.account_type + "<br><span class='small'>iCODE: " + u.icode + " | " + u.phone + " | " + u.email + "</span><br><button onclick='approveUser2(" + i + ")' style='background:#22c55e;color:#010614;padding:8px'>CHAIRMAN APPROVE + ACTIVATE</button></div>"; }).join("") || "<div class='small'>No pending.</div>"; }
-async function approveUser2(i){ const p = JSON.parse(localStorage.getItem('ifind_pending_users') || "[]"); const u = p[i]; p.splice(i, 1); localStorage.setItem('ifind_pending_users', JSON.stringify(p)); if(u.icode){ localStorage.setItem('ifind_status_' + u.icode, "ACTIVE"); } try { await supabase.from('ifind_locations').update({ approval_status: "ACTIVE", status: "ACTIVE" }).eq('icode', u.icode); } catch(e){} renderPending2(); alert("Chairman Approved: " + u.name + " — " + u.icode); }
-document.getElementById('loadPendingBtn2').addEventListener('click', renderPending2);
-document.getElementById('saveTariffBtn').addEventListener('click', function(){ localStorage.setItem('ifind_tariff_key', document.getElementById('tariffKey').value); localStorage.setItem('ifind_tariff_sub', document.getElementById('tariffSub').value); localStorage.setItem('ifind_tariff_agent', document.getElementById('tariffAgent').value); document.getElementById('tariffMsg').style.color = "#22c55e"; document.getElementById('tariffMsg').textContent = "Tariffs saved. Dashboard + GM now see new prices."; });
-document.getElementById('saveValidityBtn').addEventListener('click', function(){ localStorage.setItem('ifind_validity_hours', document.getElementById('validityInput').value); document.getElementById('validMsg').style.color = "#22c55e"; document.getElementById('validMsg').textContent = "Validity saved: " + document.getElementById('validityInput').value + "h. Overrides GM."; });document.getElementById('resetGmBtn').addEventListener('click', function(){ const p = document.getElementById('newGmPin').value.trim(); if(p.length < 4) return; localStorage.setItem('ifind_gm_pin', p); document.getElementById('pinResetMsg').style.color = "#22c55e"; document.getElementById('pinResetMsg').textContent = "GM PIN reset to " + p; });
-document.getElementById('resetAgentBtn').addEventListener('click', function(){ const p = document.getElementById('newAgentPin').value.trim(); if(p.length < 4) return; localStorage.setItem('ifind_agent_pin', p); document.getElementById('pinResetMsg').style.color = "#22c55e"; document.getElementById('pinResetMsg').textContent = "Agent PIN reset to " + p; });
-document.getElementById('changeChairBtn').addEventListener('click', function(){ const p = document.getElementById('newChairPin').value.trim(); if(p.length < 4) return; localStorage.setItem('ifind_chair_pin', p); document.getElementById('pinResetMsg').style.color = "#22c55e"; document.getElementById('pinResetMsg').textContent = "Chairman PIN changed. Remember it."; });
-function renderLocal(){ const a = JSON.parse(localStorage.getItem('ifind_agents') || "[]"); const pk = JSON.parse(localStorage.getItem('ifind_agent_packages') || "[]"); document.getElementById('agentsView').innerHTML = "<b>Agents (" + a.length + "):</b><br>" + (a.map(function(x){ return "• " + x.name + " — " + x.phone + " — " + x.status; }).join("<br>") || "None"); document.getElementById('pkgsView').innerHTML = "<b>Packages (" + pk.length + "):</b><br>" + (pk.map(function(x){ return "• " + x.name + " — " + x.searches + " searches"; }).join("<br>") || "None"); }
-document.getElementById('lockBtn').addEventListener('click', function(){ localStorage.setItem('ifind_system_lock', "LOCKED"); document.getElementById('lockStatus').textContent = "System: LOCKED"; document.getElementById('lockMsg').textContent = "System LOCKED. Tracking paused."; });
-document.getElementById('unlockBtn').addEventListener('click', function(){ localStorage.setItem('ifind_system_lock', "UNLOCKED"); document.getElementById('lockStatus').textContent = "System: UNLOCKED"; document.getElementById('lockMsg').textContent = "System UNLOCKED."; });
-document.getElementById('loadUsersBtn').addEventListener('click', async function(){
-  document.getElementById('userCount').textContent = "Loading...";
-  const { data, error } = await supabase.from('ifind_locations').select('*').order('updated_at', { ascending: false }).limit(100);
-  if(error){ document.getElementById('userCount').textContent = "Error: " + error.message; return; }
-  document.getElementById('userCount').textContent = data.length + " users loaded";
-  document.getElementById('usersBox').innerHTML = data.map(function(u){ const when = u.updated_at ? new Date(u.updated_at).toLocaleString() : "Never"; const on = u.status === "ON"; return "<div class='userBox'><b>" + (u.full_name || u.user_name || "No Name") + "</b> <span class='tag " + (on ? "" : "tagOff") + "'>" + (u.status || "OFF") + "</span><br><span class='small'>iCODE: " + u.icode + " | Device: " + (u.device_name || "") + "<br>Location: " + (u.address || "Not located") + "<br>Last: " + when + "</span></div>"; }).join("") || "<div class='small'>No users yet.</div>";
-  renderLocal();
-});
+var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var currentChairman=null;
+function showMsg(t){var m=document.getElementById('msgBox');m.textContent=t;m.classList.add('show');}
+function esc(s){return String(s||'').replace(/</g,'&lt;');}
+function showPortal(id){document.querySelectorAll('.portal').forEach(function(p){p.classList.remove('show');});document.getElementById(id).classList.add('show');window.scrollTo(0,0);}
+function hidePortals(){document.querySelectorAll('.portal').forEach(function(p){p.classList.remove('show');});}
+async function chairmanLogin(){
+  var name=document.getElementById('chName').value.trim();
+  var icode=document.getElementById('chIcode').value.trim();
+  var pin=document.getElementById('chPin').value.trim();
+  if(!name){showMsg('Enter Chairman Name.');return;}
+  if(icode.length!==9||icode.indexOf('171')!==0){showMsg('Chairman iCODE must be 9 digits, starts 171.');return;}
+  if(!pin){showMsg('Enter Chairman PIN. No default PIN.');return;}
+  var btn=document.getElementById('chLoginBtn');btn.disabled=true;btn.textContent='CHECKING LIVE...';
+  try{
+    var q=await supabaseClient.from('ifind_users').select('*').eq('registered_name',name).eq('icode',icode).eq('role','chairman').limit(1);
+    if(!q.data||q.data.length===0) throw new Error('NOT_FOUND');
+    var u=q.data[0];
+    if(String(u.chairman_pin||u.agent_pin||'')!==String(pin)) throw new Error('WRONG_PIN');
+    currentChairman=u;
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('mainBox').style.display='block';
+    document.getElementById('chBadge').textContent='● CHAIRMAN — '+u.registered_name+' — LOGGED IN';
+    loadAll(); loadPrices();
+  }catch(e){
+    if(e && e.message==='NOT_FOUND') showMsg('Chairman NOT FOUND. Name + iCODE + Role must match Chairman.');
+    else if(e && e.message==='WRONG_PIN') showMsg('Wrong PIN. Check System PIN.');
+    else showMsg('Could not login. Try again.');
+    btn.disabled=false;btn.textContent='👑 CHAIRMAN LOGIN →';
+  }
+}
+async function loadAll(){
+  try{var a=await supabaseClient.from('ifind_activations').select('*').eq('status','PENDING');var acts=a.data||[];document.getElementById('actCount').textContent=acts.length+' Pending';var el=document.getElementById('actList');el.innerHTML='';if(acts.length===0)el.innerHTML='<p>No pending activations.</p>';else acts.forEach(function(x){var d=document.createElement('div');d.className='item';d.innerHTML='<b>'+esc(x.registered_name||x.name||'User')+'</b><br>iCODE: <b>'+esc(x.icode||'')+'</b><br>Agent: '+esc(x.agent||'')+' | Amount: ₦'+esc(x.amount||'')+(x.receipt_data?'<br><img src="'+x.receipt_data+'" alt="Receipt">':'<br><small>No photo.</small>')+'<br><button class="btn btn-green" onclick="confirmActivation(\''+x.icode+'\')">✅ CONFIRM — ACTIVATE</button><button class="btn btn-red" onclick="rejectActivation(\''+x.icode+'\')">✕ REJECT</button>';el.appendChild(d);});}catch(e){}
+  try{var k=await supabaseClient.from('ifind_key_orders').select('*').eq('status','PENDING');var keys=k.data||[];document.getElementById('keyCount').textContent=keys.length+' Pending';var kel=document.getElementById('keyList');kel.innerHTML='';if(keys.length===0)kel.innerHTML='<p>No pending key orders.</p>';else keys.forEach(function(x){var d=document.createElement('div');d.className='item';d.innerHTML='<b>'+esc(x.user_name||x.agent_name||'User')+'</b><br>iCODE: '+esc(x.icode||x.agent_icode||'')+'<br>Key: '+esc(x.key_type||'')+' | Qty: '+(x.quantity||1)+' | Amount: ₦'+esc(x.amount||'')+(x.receipt_data?'<br><img src="'+x.receipt_data+'" alt="Receipt">':'')+'<br><button class="btn btn-green" onclick="confirmKey(\''+(x.id||'')+'\',\''+(x.icode||x.agent_icode||'')+'\')">✅ CONFIRM — KEYS ENTER BAG</button><button class="btn btn-red" onclick="rejectKey(\''+(x.id||'')+'\')">✕ REJECT</button>';kel.appendChild(d);});}catch(e){}
+  try{var u=await supabaseClient.from('ifind_users').select('*');var users=u.data||[];var agents=users.filter(function(x){return x.role==='agent';});document.getElementById('userCount').textContent=users.length+' Users';document.getElementById('agentCount').textContent=agents.length+' Agents';var uel=document.getElementById('userList');uel.innerHTML='';users.forEach(function(x){var d=document.createElement('div');d.className='item';d.innerHTML='<b>'+esc(x.registered_name||x.name||'User')+'</b> — '+(x.role||'user')+'<br>Phone: '+(x.phone||'-')+' | iCODE: '+(x.icode||'-')+' | Status: '+(x.status||'-')+'<br><button class="btn btn-red" onclick="blockUser(\''+x.icode+'\')">BLOCK</button><button class="btn btn-green" onclick="unblockUser(\''+x.icode+'\')">UNBLOCK / ACTIVATE</button>';uel.appendChild(d);});var ael=document.getElementById('agentList');ael.innerHTML='';if(agents.length===0)ael.innerHTML='<p>No agents yet.</p>';else agents.forEach(function(x){var d=document.createElement('div');d.className='item';d.innerHTML='<b>'+esc(x.registered_name||x.name||'Agent')+'</b><br>Phone: '+(x.phone||'-')+' | iCODE: '+(x.icode||'-')+' | Status: '+(x.status||'-')+'<br><button class="btn btn-green" onclick="verifyAgent(\''+x.icode+'\')">✅ VERIFY AGENT</button><button class="btn btn-red" onclick="blockUser(\''+x.icode+'\')">BLOCK AGENT</button>';ael.appendChild(d);});}catch(e){}
+  try{var t=await supabaseClient.from('ifind_transfers').select('*');var trs=t.data||[];document.getElementById('transCount').textContent=trs.length+' Transfers';var tel=document.getElementById('transList');tel.innerHTML='';if(trs.length===0)tel.innerHTML='<p>No transfers yet.</p>';else trs.forEach(function(x){var d=document.createElement('div');d.className='item';d.innerHTML='<b>'+esc(x.agent_name||'Agent')+'</b> → <b>'+esc(x.user_name||'User')+'</b><br>Key: '+(x.key_type||'')+' | iRecharge: '+(x.user_irecharge||'-');tel.appendChild(d);});}catch(e){}
+  try{var f=await supabaseClient.from('ifind_feedback').select('*');var fbs=f.data||[];document.getElementById('fbCount').textContent=fbs.length+' Feedback';var fel=document.getElementById('fbList');fel.innerHTML='';if(fbs.length===0)fel.innerHTML='<p>No feedback yet.</p>';else fbs.forEach(function(x){var d=document.createElement('div');d.className='item';d.innerHTML='<b>'+esc(x.name||'User')+'</b><br>'+esc(x.message||'');fel.appendChild(d);});}catch(e){}
+}
+async function loadPrices(){try{var p=await supabaseClient.from('ifind_prices').select('*').limit(1).single();if(p&&p.data){document.getElementById('pGold').value=p.data.gold||'';document.getElementById('pSilver').value=p.data.silver||'';document.getElementById('pBronze').value=p.data.bronze||'';document.getElementById('pDiamond').value=p.data.diamond||'';document.getElementById('pAct').value=p.data.act||'';document.getElementById('pValidity').value=p.data.validity_hours||48;}}catch(e){}}
+async function savePrices(){
+  var vals={gold:document.getElementById('pGold').value, silver:document.getElementById('pSilver').value, bronze:document.getElementById('pBronze').value, diamond:document.getElementById('pDiamond').value, act:document.getElementById('pAct').value, validity_hours:document.getElementById('pValidity').value||48};
+  try{
+    var ex=await supabaseClient.from('ifind_prices').select('id').limit(1);
+    if(ex.data&&ex.data.length>0){ await supabaseClient.from('ifind_prices').update(vals).eq('id',ex.data[0].id); }
+    else { await supabaseClient.from('ifind_prices').insert([vals]); }
+    showMsg('Prices saved LIVE. Activate + KeyShop now show new prices.');
+  }catch(e){showMsg('Could not save prices. Try again.');}
+}
+async function confirmActivation(icode){try{await supabaseClient.from('ifind_activations').update({status:'ACTIVATED'}).eq('icode',icode);await supabaseClient.from('ifind_users').update({status:'ACTIVATED',activated:'true',is_activated:true}).eq('icode',icode);}catch(e){}loadAll();}
+async function rejectActivation(icode){try{await supabaseClient.from('ifind_activations').update({status:'REJECTED'}).eq('icode',icode);}catch(e){}loadAll();}
+async function confirmKey(id,icode){try{if(id)await supabaseClient.from('ifind_key_orders').update({status:'CONFIRMED'}).eq('id',id);}catch(e){}loadAll();}
+async function rejectKey(id){try{if(id)await supabaseClient.from('ifind_key_orders').update({status:'REJECTED'}).eq('id',id);}catch(e){}loadAll();}
+async function blockUser(icode){try{await supabaseClient.from('ifind_users').update({status:'BLOCKED'}).eq('icode',icode);}catch(e){}loadAll();}
+async function unblockUser(icode){try{await supabaseClient.from('ifind_users').update({status:'ACTIVATED',activated:'true',is_activated:true}).eq('icode',icode);}catch(e){}loadAll();}
+async function verifyAgent(icode){try{await supabaseClient.from('ifind_users').update({status:'VERIFIED'}).eq('icode',icode);}catch(e){}loadAll();}
+async function resetPin(){
+  var n=document.getElementById('pinName').value.trim();var ic=document.getElementById('pinIcode').value.trim();var np=document.getElementById('pinNew').value.trim();
+  if(!n||ic.length!==9||np.length!==6){showMsg('Enter Name + 9-digit iCODE + 6-digit New PIN.');return;}
+  try{var q=await supabaseClient.from('ifind_users').select('*').eq('registered_name',n).eq('icode',ic).limit(1);if(!q.data||q.data.length===0){showMsg('Person NOT FOUND.');return;}var u=q.data[0];var upd={};if(u.role==='agent')upd.agent_pin=np;else if(u.role==='chairman')upd.chairman_pin=np;else upd.agent_pin=np;await supabaseClient.from('ifind_users').update(upd).eq('icode',ic);showMsg('PIN reset LIVE for '+n+'.');}catch(e){showMsg('Could not reset PIN. Try again.');}
+}
+function doLogout(){location.href='index.html';}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
 </body>
 </html>
