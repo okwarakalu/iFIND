@@ -1,14 +1,14 @@
 {
-  "name": "iFIND — Track Your Device. Track Your Paper.",
+  "name": "iFIND — Find Your Phone. Find Your People. Find Peace.",
   "short_name": "iFIND",
-  "description": "iFIND is High Tech Tracking System. One Source — All Devices Connected to iFIND. Track Your Device. Track Your Paper. Find. Track. Connect. Everything that matters, in one place.",
-  "start_url": "index.html",
+  "description": "Permission Only Tracking PWA. Install + Accept = ALL Permission. Search Name + iCODE = Auto-Awake + Transmit Live Location + Device Details. Delete = Revoke.",
+  "id": "/iFIND/",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#010614",
-  "theme_color": "#010614",
-  "categories": ["utilities", "productivity", "lifestyle"],  "icons": [
+  "theme_color": "#010614",  "icons": [
     {
       "src": "icon-192.png",
       "sizes": "192x192",
@@ -16,11 +16,6 @@
       "purpose": "any"
     },
     {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },    {
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
@@ -32,5 +27,7 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],  "categories": ["utilities", "navigation", "lifestyle"],
+  "lang": "en",
+  "dir": "ltr"
 }
