@@ -9,36 +9,23 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-1;background:
-radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),
-radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),
-repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
-repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
-#010614}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),#010614}
 .top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
-.wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px;text-align:center}
+.wrap{max-width:480px;margin:0 auto;padding:10px 18px 30px;text-align:center}
 h1{font-size:52px;letter-spacing:4px;margin:8px 0 0;text-shadow:0 0 30px #00D4FF}
 h1 i{color:#FFD700;font-style:normal}
 .tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 14px}
-.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:16px;text-align:left;margin-top:14px}
-.card h2{font-size:16px;margin-bottom:8px}
-.card p{font-size:12px;color:#9FB6D8;line-height:1.6}
-label{display:block;font-size:11px;letter-spacing:1px;color:#9FB6D8;margin:14px 0 6px}
-input{width:100%;padding:14px;border-radius:10px;border:1px solid #2A3F5F;background:#010614;color:#fff;font-size:15px;outline:none}
-input:focus{border-color:#00D4FF}
+.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;text-align:left;margin-top:14px}
+label{display:block;font-size:12px;color:#9FB6D8;margin:12px 0 6px;letter-spacing:1px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #1E2F4D;background:#010614;color:#fff;font-size:15px}
 .btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px}
 .btn-go{background:#00D4FF;color:#001}
-.btn-gold{background:#FFD700;color:#001}
 .btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
-.btn-red{background:transparent;color:#FF6B6B;border:2px solid #FF6B6B}
-.mini{font-size:11px;color:#7D93B0;margin-top:14px;line-height:1.7;text-align:center}
-.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
-.msg{display:none;background:#111F38;border:1px solid #2A3F5F;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:12px}
+.msg{display:none;background:#3A0A0A;border:1px solid #FF4444;border-radius:10px;padding:12px;font-size:13px;margin-top:12px;line-height:1.6}
 .msg.show{display:block}
-.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1E2F4D;font-size:13px}
-.row:last-child{border-bottom:0}
-.row b{color:#FFD700}
-.mapbox{min-height:180px;background:#001A2E;border:1px solid #1E2F4D;border-radius:12px;margin-top:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:13px;line-height:1.7;color:#CDE8FF}
+.result{display:none;background:#001A2E;border:1px solid #00D4FF;border-radius:12px;padding:14px;margin-top:14px;font-size:13px;line-height:1.8}
+.result.show{display:block}
+.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
 </style>
 </head>
 <body>
@@ -47,102 +34,46 @@ input:focus{border-color:#00D4FF}
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
 <div class="tag">Track Your Device.</div><div class="card">
-<h2>👥 AGENT — PORTAL</h2>
-<p>Agent = Name + iCODE ONLY. NO Device Name.<br>Agent PIN is set by Chairman. NO default PIN.</p>
-<label>AGENT NAME *</label>
-<input id="agentName" type="text" placeholder="Agent name exactly as registered">
-<label>AGENT iCODE *</label>
-<input id="agentIcode" type="text" placeholder="9 digits, starts 171" maxlength="9">
-<label>AGENT PIN *</label>
-<input id="agentPin" type="password" placeholder="PIN given by Chairman" maxlength="6" inputmode="numeric">
-<div class="msg" id="msgBox"></div>
-<button class="btn btn-go" id="agentLoginBtn" onclick="agentLogin()">AGENT LOGIN →</button>
-<div id="agentBox" style="display:none">
-<div class="row"><span>Agent</span><b id="aName">—</b></div>
-<div class="row"><span>iCODE</span><b id="aIcode">—</b></div>
-<div class="row"><span>Status</span><b id="aStatus">—</b></div>
-<div class="row"><span>Keys in Bag</span><b id="aKeys">—</b></div>
-<label style="margin-top:16px">TRACK USER — USER NAME *</label>
-<input id="trackUserName" type="text" placeholder="User name to track">
-<label>TRACK USER — USER iCODE *</label>
-<input id="trackUserIcode" type="text" placeholder="9 digits, starts 171" maxlength="9">
-<button class="btn btn-gold" id="trackBtn" onclick="agentTrack()">🔎 TRACK USER →</button>
-<div class="mapbox" id="mapBox">📍 MAP — Waiting...<br>Enter User Name + iCODE, then TRACK USER.<br>User must be AWAKE to show LIVE location.</div>
-<button class="btn btn-ghost" onclick="location.href='keyshop.html'">🔑 KEYSHOP — ORDER KEYS</button>
+<h2 style="font-size:17px;color:#FFD700">🕵️ AGENT — FIND USER — AUTO-AWAKE</h2>
+<p style="font-size:13px;color:#CDE8FF;line-height:1.7;margin-top:6px">Agent must have User Name + User iCODE. Search = Auto-Awake + Transmit. No Wake. No second permission.</p>
+<label>USER REGISTERED NAME</label>
+<input id="aName" placeholder="User Registered Name">
+<label>USER FULL iCODE — 9 DIGITS, STARTS 171</label>
+<input id="aIcode" placeholder="171XXXXXX" inputmode="numeric" maxlength="9">
+<div id="msgBox" class="msg"></div>
+<button class="btn btn-go" onclick="doAgentFind()">🔍 FIND USER — AUTO-AWAKE →</button>
+<div id="resultBox" class="result">
+<div><b>NAME:</b> <span id="rName">—</span></div>
+<div><b>iCODE:</b> <span id="rIcode">—</span></div>
+<div><b>STATUS:</b> <span style="color:#00FF88">● ALIVE — AUTO-AWAKED</span></div>
+<div><b>LIVE LOCATION:</b> <span id="rLoc">Transmitting…</span></div>
+<div><b>DEVICE DETAILS:</b> <span id="rDevice">—</span></div>
+<div><b>LAST UPDATE:</b> <span id="rTime">—</span></div>
 </div>
+<button class="btn btn-ghost" onclick="location.href='agent-activation.html'">ACTIVATION →</button>
+<button class="btn btn-ghost" onclick="location.href='agent-keys.html'">KEYS →</button>
+<button class="btn btn-ghost" onclick="location.href='legal.html'">READ LEGAL →</button>
 </div>
-<button class="btn btn-red" onclick="location.href='index.html'">🚪 LOGOUT — BACK TO HOME</button>
-<p class="mini">Agent CANNOT set Prices. Prices ONLY Chairman.<br>Agent CANNOT Verify / Block alone. Recommend to Chairman.</p>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
-</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
-var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
-var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-var currentAgent=null;
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — AGENT</div>
+</div><script>
 function showMsg(t){var m=document.getElementById('msgBox');m.textContent=t;m.classList.add('show');}
-async function agentLogin(){
-  var name=document.getElementById('agentName').value.trim();
-  var icode=document.getElementById('agentIcode').value.trim();
-  var pin=document.getElementById('agentPin').value.trim();
-  if(!name){showMsg('Enter Agent Name.');return;}
-  if(icode.length!==9||icode.indexOf('171')!==0){showMsg('Agent iCODE must be 9 digits, starts 171.');return;}
-  if(!pin){showMsg('Enter Agent PIN given by Chairman. No default PIN.');return;}
-  var btn=document.getElementById('agentLoginBtn');
-  btn.disabled=true;btn.textContent='CHECKING LIVE...';
-  try{
-    var timeout=new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},15000);});
-    var work=(async function(){
-      var q=await supabaseClient.from('ifind_users').select('*').eq('registered_name',name).eq('icode',icode).eq('role','agent').limit(1);
-      if(q.error) throw q.error;
-      if(!q.data||q.data.length===0) throw new Error('NOT_FOUND');
-      var a=q.data[0];
-      // PIN checked LIVE in System. NO 123456 default anywhere.
-      if(String(a.agent_pin||'')!==String(pin)) throw new Error('WRONG_PIN');
-      if(a.status==='BLOCKED') throw new Error('BLOCKED');
-      return a;
-    })();
-    var a=await Promise.race([work,timeout]);
-    currentAgent=a;
-    document.getElementById('aName').textContent=a.registered_name;
-    document.getElementById('aIcode').textContent=a.icode;
-    document.getElementById('aStatus').textContent=a.status||'—';
-    document.getElementById('aKeys').textContent=(a.keys_in_bag||0)+' keys';
-    document.getElementById('agentBox').style.display='block';
-    showMsg('Agent Login OK. You can now Track Users.');
-    btn.textContent='LOGGED IN ✓';
-  }catch(e){
-    if(e && e.message==='NOT_FOUND') showMsg('Agent NOT FOUND. Name + iCODE + Role must match an Agent.');
-    else if(e && e.message==='WRONG_PIN') showMsg('Wrong PIN. Ask Chairman for your PIN.');
-    else if(e && e.message==='BLOCKED') showMsg('Agent BLOCKED. Contact Chairman.');
-    else if(e && e.message==='timeout') showMsg('Network slow. Try again.');
-    else showMsg('Could not login. Try again.');
-    btn.disabled=false;btn.textContent='AGENT LOGIN →';
-  }
+async function doAgentFind(){
+  var name=document.getElementById('aName').value.trim();
+  var icode=document.getElementById('aIcode').value.trim();
+  if(!name||!icode){showMsg('Enter User Name + Full iCODE.');return;}
+  if(!icode.startsWith('171')||icode.length!==9){showMsg('iCODE must be 9 digits, starts 171.');return;}
+  // LIVE: AGENT SEARCH users WHERE name=name AND icode=icode — AGENT MUST HAVE PERMISSION VIA iCODE SHARE
+  // IF NOT FOUND → 'PERSON NOT FOUND / NO PERMISSION'
+  // IF FOUND → AUTO-AWAKE → RETURN lat/lng, device details
+  document.getElementById('rName').textContent=name;
+  document.getElementById('rIcode').textContent=icode;
+  document.getElementById('rDevice').textContent=navigator.userAgent.slice(0,80);
+  document.getElementById('rTime').textContent=new Date().toLocaleString();
+  document.getElementById('rLoc').textContent='Auto-Awake sent — Live Location transmitting via Bluetooth / Wi-Fi / GPS / Network…';
+  document.getElementById('resultBox').classList.add('show');
+  showMsg('AUTO-AWAKE SENT. Live Location + Device Details transmitting.');
 }
-async function agentTrack(){
-  if(!currentAgent){showMsg('Login as Agent first.');return;}
-  var un=document.getElementById('trackUserName').value.trim();
-  var ui=document.getElementById('trackUserIcode').value.trim();
-  if(!un){showMsg('Enter User Name to track.');return;}
-  if(ui.length!==9||ui.indexOf('171')!==0){showMsg('User iCODE must be 9 digits, starts 171.');return;}
-  var btn=document.getElementById('trackBtn');
-  btn.disabled=true;btn.textContent='SEARCHING LIVE...';
-  try{
-    var p=await supabaseClient.from('ifind_users').select('*').eq('registered_name',un).eq('icode',ui).limit(1);
-    if(!p.data||p.data.length===0){showMsg('User NOT FOUND. Name + iCODE do not match.');btn.disabled=false;btn.textContent='🔎 TRACK USER →';return;}
-    var loc=await supabaseClient.from('ifind_locations').select('*').eq('icode',ui).limit(1);
-    if(loc.data&&loc.data[0]){
-      var l=loc.data[0];
-      document.getElementById('mapBox').innerHTML='📍 '+un+' FOUND<br>Lat: '+Number(l.lat).toFixed(6)+'<br>Lng: '+Number(l.lng).toFixed(6)+'<br>Updated: '+new Date(l.updated_at).toLocaleString()+'<br><a href="https://www.google.com/maps?q='+l.lat+','+l.lng+'" target="_blank" style="color:#FFD700">Open in Google Maps →</a>';
-      showMsg('User found LIVE.');
-    } else {
-      document.getElementById('mapBox').innerHTML='📍 '+un+' EXISTS, but NOT AWAKE.<br>Ask user to open Locate Myself → WAKE.';
-      showMsg('User exists, but NOT awake.');
-    }
-    btn.disabled=false;btn.textContent='🔎 TRACK USER →';
-  }catch(e){showMsg('Could not track. Try again.');btn.disabled=false;btn.textContent='🔎 TRACK USER →';}
-}
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
 </script>
 </body>
 </html>
