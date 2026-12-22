@@ -2,7 +2,7 @@
   "name": "iFIND - Find Your Phone. Find Your People. Find Peace.",
   "short_name": "iFIND",
   "description": "iFIND High Tech Tracking System. Permission Only. Install + Register + Agree = All Permission. GPS + WiFi + Bluetooth + Network + Cloud. Works even with Data OFF / No SIM, as long as Device is ON.",
-  "start_url": "index.html",
+  "start_url": "index.html?v=2026",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -11,28 +11,22 @@
   "categories": ["utilities", "navigation", "lifestyle"],
   "icons": [
     {
-      "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4cd.png",
-      "sizes": "72x72",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4cd.png",
-      "sizes": "144x144",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4cd.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4cd.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
