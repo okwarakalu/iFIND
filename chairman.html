@@ -45,11 +45,11 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;backgr
 <div class="card"><h2>📊 LIVE COUNTS</h2><div class="row2"><div class="stat"><b id="cTotal">—</b><br><span>TOTAL USERS</span></div><div class="stat"><b id="cPend">—</b><br><span>PENDING USERS</span></div></div><div class="row2" style="margin-top:10px"><div class="stat"><b id="cAgents">—</b><br><span>TOTAL AGENTS</span></div><div class="stat"><b id="cPay">—</b><br><span>PENDING PAYMENTS</span></div></div><button class="btn btn-go" onclick="loadAll()">🔄 REFRESH LIVE →</button></div>
 <div class="card"><h2>⚙️ SYSTEM SETTINGS — CHAIRMAN / GM</h2><p>Family Max currently set by you. Edit → Save → Reflects for ALL users instantly.</p><label>FAMILY MAX (CURRENTLY 7)</label><input id="famMax" type="number" placeholder="7"><button class="btn btn-gold" onclick="saveSettings()">💾 SAVE SETTINGS →</button><div id="setMsg" style="font-size:12px;margin-top:10px"></div></div><div class="card"><h2>⏳ PENDING USERS — APPROVE / REJECT</h2><p>Approve = User gets APPROVED status. After Bronze Key payment approval, iCODE issued. GM can also approve. SubAdmin CANNOT approve.</p><div id="pendList">Loading LIVE...</div></div>
 <div class="card"><h2>💳 PENDING PAYMENTS — APPROVE KEYS / TARIFF</h2><p>Approve = Keys / Tariff added LIVE to user. Bronze = Activation + iCODE issued.</p><div id="payList">Loading LIVE...</div></div>
+<div class="card"><h2>✏️ CHAIRMAN — EDIT GM / SUBADMIN</h2><p>Chairman is Supreme. Edit GM / SubAdmin username, email, status anytime.<br>Password is NEVER shown here — Tap Reset → Supabase sends reset email to them.</p><div id="staffList">Loading staff...</div></div>
 <div class="card"><h2>👥 ALL USERS — LIVE</h2><div id="allList">Loading LIVE...</div></div>
 <div class="card"><h2>🔐 CHAIRMAN</h2><button class="btn btn-ghost" onclick="location.href='gm.html'">GM ROOM →</button><button class="btn btn-ghost" onclick="location.href='subadmin.html'">SUBADMIN ROOM →</button><button class="btn btn-off" onclick="logout()">LOGOUT</button></div>
 <div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — CHAIRMAN SUPREME</div>
-</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
 var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -79,8 +79,8 @@ async function loadAll(){
   document.getElementById('allList').innerHTML=users.slice(0,20).map(function(x){return '<p>👤 '+x.full_name+' — '+x.role+' — '+x.status+' — iCODE: '+(x.icode||'—')+'</p>';}).join('')||'<p>No users.</p>';
   var s=await supabaseClient.from('ifind_settings').select('*').single();
   if(s.data&&s.data.family_max){document.getElementById('famMax').value=s.data.family_max;}
-}
-async function approveUser(id){await supabaseClient.from('ifind_users').update({status:'APPROVED'}).eq('id',id);alert('✅ User APPROVED — Awaiting Bronze Key for iCODE.');loadAll();}
+  loadStaff();
+}async function approveUser(id){await supabaseClient.from('ifind_users').update({status:'APPROVED'}).eq('id',id);alert('✅ User APPROVED — Awaiting Bronze Key for iCODE.');loadAll();}
 async function rejectUser(id){await supabaseClient.from('ifind_users').update({status:'REJECTED'}).eq('id',id);alert('User REJECTED.');loadAll();}
 async function approvePay(pid,uid,planId,tracks,days){
   var u=await supabaseClient.from('ifind_users').select('*').eq('id',uid).single();
@@ -99,6 +99,38 @@ async function saveSettings(){
   var s=await supabaseClient.from('ifind_settings').select('*').single();
   if(s.data){await supabaseClient.from('ifind_settings').update({family_max:v}).eq('id',s.data.id);}else{await supabaseClient.from('ifind_settings').insert([{family_max:v}]);}
   document.getElementById('setMsg').innerHTML='✅ <b>Family Max saved = '+v+'</b> — Reflects for ALL users LIVE.';
+}
+async function loadStaff(){
+  var box=document.getElementById('staffList');
+  if(!box)return;
+  var q=await supabaseClient.from('ifind_users').select('*').in('role',['GM','SUBADMIN']).order('created_at',{ascending:false});
+  if(q.error||!q.data||!q.data.length){box.innerHTML='<p>No GM / SubAdmin found yet.</p>';return;}
+  box.innerHTML=q.data.map(function(u){
+    return '<div class="item"><b>'+u.full_name+'</b> — '+u.role+' — '+u.status+'<br>Email: '+u.auth_email+'<br>iCODE: '+(u.icode||'—')
+    +'<br><input id="nm_'+u.id+'" value="'+u.full_name+'" style="margin-top:8px">'
+    +'<input id="em_'+u.id+'" value="'+u.auth_email+'" style="margin-top:8px">'
+    +'<button class="btn btn-go" onclick="saveStaff(\''+u.id+'\')">💾 SAVE NAME / EMAIL</button>'
+    +'<button class="btn btn-gold" onclick="toggleStaff(\''+u.id+'\',\''+u.status+'\')">⏸ SUSPEND / ACTIVATE</button>'
+    +'<button class="btn btn-ghost" onclick="resetStaffPass(\''+u.auth_email+'\')">🔑 SEND PASSWORD RESET EMAIL</button></div>';
+  }).join('');
+}
+async function saveStaff(id){
+  var nm=document.getElementById('nm_'+id).value.trim();
+  var em=document.getElementById('em_'+id).value.trim();
+  if(!nm||!em){alert('Enter Name + Email');return;}
+  var r=await supabaseClient.from('ifind_users').update({full_name:nm,auth_email:em}).eq('id',id);
+  if(r.error){alert('Error: '+r.error.message);return;}
+  alert('✅ Saved — GM / SubAdmin updated by Chairman');loadAll();
+}
+async function toggleStaff(id,status){
+  var ns=status==='ACTIVATED'?'SUSPENDED':'ACTIVATED';
+  await supabaseClient.from('ifind_users').update({status:ns}).eq('id',id);
+  alert('✅ Status changed to '+ns);loadAll();
+}
+async function resetStaffPass(email){
+  var r=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/login.html'});
+  if(r.error){alert('Error: '+r.error.message);return;}
+  alert('✅ Password reset email sent to '+email+' — They set new password themselves. Chairman never sees password.');
 }
 async function logout(){await supabaseClient.auth.signOut();location.href='login.html';}
 loadAll();
