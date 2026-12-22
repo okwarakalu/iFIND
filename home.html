@@ -49,18 +49,19 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;backgr
 <div class="card"><h2>🔐 MY ACCOUNT</h2><button class="btn btn-ghost" onclick="location.href='settings.html'">SETTINGS →</button><button class="btn btn-off" onclick="logout()">LOGOUT</button><p style="margin-top:10px">Delete iFIND = FREE. Delete = Revoke Permission. Your iCODE stops transmitting.</p></div>
 <div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — LIVE SUPABASE ONLY</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+<script>var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";
 var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var ME=null;var FAMILY=[];
 async function getLiveUser(){
-  var s=await supabaseClient.auth.getUser();
-  if(!s.data||!s.data.user){location.href='login.html';return null;}
-  var email=s.data.user.email||'';
-  var q=await supabaseClient.from('ifind_users').select('*').eq('auth_email',email).single();
+  var raw=sessionStorage.getItem('ifind_user')||sessionStorage.getItem('ifind_control_user');
+  if(!raw){location.href='login.html';return null;}
+  var sess=null; try{sess=JSON.parse(raw);}catch(e){location.href='login.html';return null;}
+  if(!sess||!sess.id){location.href='login.html';return null;}
+  var q=await supabaseClient.from('ifind_users').select('*').eq('id',sess.id).single();
   if(q.error||!q.data){location.href='login.html';return null;}
   if(q.data.role!=='PERSONAL'){location.href='login.html';return null;}
+  if(q.data.status==='SUSPENDED'){alert('ACCOUNT SUSPENDED');location.href='login.html';return null;}
   return q.data;
 }
 async function loadMe(){
@@ -101,7 +102,7 @@ async function trackFamily(icode,name){
   box.innerHTML='✅ <b>📍 iFIND LOCATE — '+name+'</b><br><b>iCODE:</b> '+icode+'<br><b>Location:</b> '+(d.address||d.latitude+', '+d.longitude)+'<br><b>Accuracy:</b> '+(d.accuracy||'—')+'<br><b>Phone Type:</b> '+(d.phone_type||'—')+'<br><b>Last Signal:</b> '+new Date(d.created_at).toLocaleString()+'<br><br><a class="btn btn-go" target="_blank" href="https://www.google.com/maps?q='+d.latitude+','+d.longitude+'">🗺 OPEN IN MAPS →</a>';
   if(d.selfie_url){box.innerHTML+='<br><img src="'+d.selfie_url+'" style="width:90px;height:90px;object-fit:cover;border-radius:50%;border:2px solid #FFD700;margin-top:10px">';}
 }
-async function logout(){await supabaseClient.auth.signOut();location.href='login.html';}
+async function logout(){ sessionStorage.clear(); try{await supabaseClient.auth.signOut();}catch(e){} location.href='login.html'; }
 loadMe();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
