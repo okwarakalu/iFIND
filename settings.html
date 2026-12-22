@@ -45,16 +45,18 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;backgr
 <div class="card"><button class="btn btn-ghost" id="backBtn" onclick="goBack()">← BACK TO HOME</button><button class="btn btn-off" onclick="logout()">LOGOUT</button></div>
 <div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — LIVE SUPABASE ONLY</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+<script>var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";
 var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var ME=null;
 async function loadMe(){
-  var s=await supabaseClient.auth.getUser();
-  if(!s.data||!s.data.user){location.href='login.html';return;}
-  var q=await supabaseClient.from('ifind_users').select('*').eq('auth_email',s.data.user.email||'').single();
-  if(q.error||!q.data){location.href='login.html';return;}
+  var raw=sessionStorage.getItem('ifind_user')||sessionStorage.getItem('ifind_control_user');
+  if(!raw){location.href='login.html?v=2026';return;}
+  var sess=null; try{sess=JSON.parse(raw);}catch(e){location.href='login.html?v=2026';return;}
+  if(!sess||!sess.id){location.href='login.html?v=2026';return;}
+  var q=await supabaseClient.from('ifind_users').select('*').eq('id',sess.id).single();
+  if(q.error||!q.data){location.href='login.html?v=2026';return;}
+  if(q.data.status==='SUSPENDED'){alert('ACCOUNT SUSPENDED');location.href='login.html?v=2026';return;}
   ME=q.data;
   document.getElementById('me').innerHTML='Hello <b>'+ME.full_name+'</b><br>Role: <b>'+ME.role+'</b> | Phone: '+ME.phone+'<br>Phone Type: '+(ME.phone_type||'—');
   document.getElementById('icodeBox').textContent='My iCODE: '+(ME.icode||'PENDING');
@@ -62,7 +64,7 @@ async function loadMe(){
   document.getElementById('consentBox').textContent='Consent: '+(ME.consent||'GRANTED_PERMANENT');
   document.getElementById('backBtn').textContent=ME.role==='AGENT'?'← BACK TO AGENT HOME':ME.role==='PERSONAL'?'← BACK TO PERSONAL HOME':'← BACK TO CONTROL ROOM';
 }
-function goBack(){if(!ME)return;location.href=ME.role==='AGENT'?'agent-home.html':ME.role==='PERSONAL'?'home.html':'login.html';}
+function goBack(){if(!ME)return;location.href=ME.role==='AGENT'?'agent-home.html?v=2026':ME.role==='PERSONAL'?'home.html?v=2026':'login.html?v=2026';}
 function togglePw(id,btn){var el=document.getElementById(id);el.type=el.type==='password'?'text':'password';btn.textContent=el.type==='password'?'👁':'🙈';}
 async function savePhoneType(){
   var v=document.getElementById('phoneType').value.trim();
@@ -75,20 +77,19 @@ async function changePass(){
   var p1=document.getElementById('pass1').value;var p2=document.getElementById('pass2').value;
   if(p1.length<6){document.getElementById('pwMsg').innerHTML='⚠️ Password min 6 characters.';return;}
   if(p1!==p2){document.getElementById('pwMsg').innerHTML='⚠️ Passwords do not match.';return;}
-  var r=await supabaseClient.from('ifind_users').update({password:p1}).eq('id',ME.id);
+  var r=await supabaseClient.from('ifind_users').update({password_text:p1}).eq('id',ME.id);
   if(r.error){document.getElementById('pwMsg').innerHTML='❌ '+r.error.message;return;}
-  var a=await supabaseClient.auth.updateUser({password:p1});
   document.getElementById('pwMsg').innerHTML='✅ <b>🛰 PASSWORD CHANGED LIVE.</b> Use new password next login.';
 }
 async function deleteAccount(){
   if(!confirm('DELETE iFIND? This revokes permission. Your iCODE stops transmitting. Continue?'))return;
   var r=await supabaseClient.from('ifind_users').update({status:'DELETED',consent:'REVOKED',icode:null}).eq('id',ME.id);
   if(r.error){document.getElementById('delMsg').innerHTML='❌ '+r.error.message;return;}
-  await supabaseClient.auth.signOut();
+  sessionStorage.clear();
   alert('✅ iFIND DELETED — Permission Revoked. You are FREE.');
-  location.href='index.html';
+  location.href='index.html?v=2026';
 }
-async function logout(){await supabaseClient.auth.signOut();location.href='login.html';}
+async function logout(){ sessionStorage.clear(); try{await supabaseClient.auth.signOut();}catch(e){} location.href='login.html?v=2026'; }
 loadMe();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
