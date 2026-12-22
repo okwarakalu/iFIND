@@ -46,19 +46,19 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;backgr
 <div class="card"><h2>👤 CHAIRMAN IDENTITY — LIVE</h2><p id="me">🛰 Connecting LIVE...</p></div>
 <div class="card"><h2>📊 LIVE COUNTS</h2><div class="row2"><div class="stat"><b id="cTotal">—</b><br><span>TOTAL USERS</span></div><div class="stat"><b id="cPend">—</b><br><span>PENDING USERS</span></div></div><div class="row2" style="margin-top:10px"><div class="stat"><b id="cAgents">—</b><br><span>TOTAL AGENTS</span></div><div class="stat"><b id="cPay">—</b><br><span>PENDING PAYMENTS</span></div></div><button class="btn btn-go" onclick="loadAll()">🔄 REFRESH LIVE →</button></div>
 <div class="card"><h2>⚙️ SYSTEM SETTINGS — CHAIRMAN / GM</h2><p>Family Max currently set by you. Edit → Save → Reflects for ALL users instantly.</p><label>FAMILY MAX (CURRENTLY 7)</label><input id="famMax" type="number" placeholder="7"><button class="btn btn-gold" onclick="saveSettings()">💾 SAVE SETTINGS →</button><div id="setMsg" style="font-size:12px;margin-top:10px"></div></div>
-<div class="card"><h2>💰 CHAIRMAN PRICING — KEYS + SUBSCRIPTIONS — LIVE</h2><p><b style="color:#FFD700">NO EXPIRY DATE.</b> Price = ₦, Tracks = How many iCODEs it can track. When tracks finish, it expires. Chairman / GM can edit. Users see it LIVE.</p>
+<div class="card"><h2>💰 CHAIRMAN PRICING — KEYS + SUBSCRIPTIONS — LIVE</h2><p><b style="color:#FFD700">NO EXPIRY DATE.</b> Price = Naira, Tracks = How many iCODEs it can track. When tracks finish, it expires. Chairman / GM can edit. Users see it LIVE.</p>
 <h2 style="margin-top:14px">🔑 PERSONAL KEY SHOP</h2>
-<div class="priceRow"><span><b>BRONZE KEY</b></span><span>Price ₦</span><span>iCODEs it tracks</span></div>
-<div class="priceRow"><span>🥉 Bronze</span><input id="p_BRONZE" type="number"><input id="t_BRONZE" type="number"></div>
-<div class="priceRow"><span>🥈 Silver</span><input id="p_SILVER" type="number"><input id="t_SILVER" type="number"></div>
-<div class="priceRow"><span>🥇 Gold</span><input id="p_GOLD" type="number"><input id="t_GOLD" type="number"></div>
-<div class="priceRow"><span>💎 Diamond</span><input id="p_DIAMOND" type="number"><input id="t_DIAMOND" type="number"></div>
+<div class="priceRow"><span><b>BRONZE KEY</b></span><span>Price N</span><span>iCODEs it tracks</span></div>
+<div class="priceRow"><span>Bronze</span><input id="p_BRONZE" type="number"><input id="t_BRONZE" type="number"></div>
+<div class="priceRow"><span>Silver</span><input id="p_SILVER" type="number"><input id="t_SILVER" type="number"></div>
+<div class="priceRow"><span>Gold</span><input id="p_GOLD" type="number"><input id="t_GOLD" type="number"></div>
+<div class="priceRow"><span>Diamond</span><input id="p_DIAMOND" type="number"><input id="t_DIAMOND" type="number"></div>
 <h2 style="margin-top:16px">📡 AGENT SUBSCRIPTIONS — NO VALIDITY</h2>
-<div class="priceRow"><span><b>SUBSCRIPTION</b></span><span>Price ₦</span><span>iCODEs it tracks</span></div>
-<div class="priceRow"><span>⚡ Urgent ₦50K</span><input id="p_SUB_50000" type="number"><input id="t_SUB_50000" type="number"></div>
-<div class="priceRow"><span>📡 ₦100K</span><input id="p_SUB_100000" type="number"><input id="t_SUB_100000" type="number"></div>
-<div class="priceRow"><span>📡 ₦500K</span><input id="p_SUB_500000" type="number"><input id="t_SUB_500000" type="number"></div>
-<div class="priceRow"><span>📡 ₦1M</span><input id="p_SUB_1000000" type="number"><input id="t_SUB_1000000" type="number"></div>
+<div class="priceRow"><span><b>SUBSCRIPTION</b></span><span>Price N</span><span>iCODEs it tracks</span></div>
+<div class="priceRow"><span>Urgent 50K</span><input id="p_SUB_50000" type="number"><input id="t_SUB_50000" type="number"></div>
+<div class="priceRow"><span>100K</span><input id="p_SUB_100000" type="number"><input id="t_SUB_100000" type="number"></div>
+<div class="priceRow"><span>500K</span><input id="p_SUB_500000" type="number"><input id="t_SUB_500000" type="number"></div>
+<div class="priceRow"><span>1M</span><input id="p_SUB_1000000" type="number"><input id="t_SUB_1000000" type="number"></div>
 <button class="btn btn-gold" onclick="savePricing()">💾 SAVE ALL PRICING → LIVE FOR ALL USERS</button><div id="priceMsg" style="font-size:12px;margin-top:10px"></div></div>
 <div class="card"><h2>⏳ PENDING USERS — APPROVE / REJECT</h2><p>Approve = User gets APPROVED status. After Bronze Key payment approval, iCODE issued. GM can also approve. SubAdmin CANNOT approve.</p><div id="pendList">Loading LIVE...</div></div>
 <div class="card"><h2>💳 PENDING PAYMENTS — APPROVE KEYS / TARIFF</h2><p>Approve = Keys / Tariff added LIVE to user. Bronze = Activation + iCODE issued.</p><div id="payList">Loading LIVE...</div></div>
@@ -95,7 +95,7 @@ async function savePricing(){
     var price=parseInt(document.getElementById('p_'+n).value||'0');
     var tracks=parseInt(document.getElementById('t_'+n).value||'0');
     var r=await supabaseClient.from('ifind_pricing').update({price_ngn:price,tracks:tracks,updated_at:new Date().toISOString()}).eq('name',n);
-    if(r.error){document.getElementById('priceMsg').innerHTML='❌ Error '+n+': '+r.error.message; return;}
+    if(r.error){document.getElementById('priceMsg').innerHTML='Error '+n+': '+r.error.message; return;}
   }
   document.getElementById('priceMsg').innerHTML='✅ <b>All Pricing Saved LIVE</b> — Keys + Subscriptions updated for ALL users instantly. No expiry, tracks only.';
   loadPricing();
