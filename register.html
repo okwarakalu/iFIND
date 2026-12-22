@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND - Create Account</title>
+<title>iFIND - Register</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#010614">
 <style>
@@ -11,88 +11,113 @@
 body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
 .bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),#010614}
 .top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
-.wrap{max-width:480px;margin:0 auto;padding:10px 18px 30px;text-align:center}
-h1{font-size:52px;letter-spacing:4px;margin:8px 0 0;text-shadow:0 0 30px #00D4FF}
+.wrap{max-width:480px;margin:0 auto;padding:10px 18px 30px}
+h1{font-size:42px;letter-spacing:4px;text-align:center;text-shadow:0 0 30px #00D4FF}
 h1 i{color:#FFD700;font-style:normal}
-.tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 14px}
-.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;text-align:left;margin-top:14px}
-label{display:block;font-size:12px;color:#9FB6D8;margin:12px 0 6px;letter-spacing:1px}
-input{width:100%;padding:13px;border-radius:10px;border:1px solid #1E2F4D;background:#010614;color:#fff;font-size:15px}
-input:focus{outline:2px solid #00D4FF}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px}
-.btn-reg{background:#00D4FF;color:#001}
+.tag{color:#CDE8FF;letter-spacing:2px;text-align:center;margin:6px 0 14px;font-size:12px}
+.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;margin-top:14px}
+.card h2{font-size:14px;letter-spacing:1px;color:#FFD700;margin-bottom:8px}
+.card p{font-size:12px;color:#CDE8FF;line-height:1.7}
+label{font-size:11px;letter-spacing:1px;color:#9FB6D8;display:block;margin:12px 0 4px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;background:#010614;color:#fff;font-size:14px;outline:none}
+input:focus{border-color:#00D4FF;box-shadow:0 0 0 2px rgba(0,212,255,.25)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pwbox{position:relative}
+.pwbox button{position:absolute;right:8px;top:8px;background:#0A1528;color:#FFD700;border:1px solid #1E2F4D;border-radius:8px;padding:6px 9px;cursor:pointer;font-size:12px}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px;text-decoration:none;text-align:center}
+.btn-go{background:#00D4FF;color:#001}
+.btn-gold{background:#FFD700;color:#001}
 .btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
-.msg{display:none;background:#3A0A0A;border:1px solid #FF4444;border-radius:10px;padding:12px;font-size:13px;margin-top:12px;line-height:1.6}
-.msg.show{display:block}
-.mini{font-size:11px;color:#7D93B0;margin-top:14px;line-height:1.7;text-align:center}
+.btn-off{background:#1E2F4D;color:#9FB6D8}
+.hide{display:none}
+.warn{background:#2A0A0A;border:1px solid #FF3B30;border-radius:12px;padding:12px;font-size:12px;line-height:1.6;color:#FFD8D8}
+.ok{background:#06281A;border:1px solid #00FF88;border-radius:12px;padding:12px;font-size:12px;line-height:1.6;color:#D8FFE8}
 .foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
+.selfieBox{width:110px;height:110px;border-radius:50%;border:2px dashed #00D4FF;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:8px auto;background:#010614;cursor:pointer}
+.selfieBox img{width:100%;height:100%;object-fit:cover}
 </style>
-<script>
-// INSTALL GATE — No Installation = No Registration
-// iFIND works when installed. Online registration without installation is useless.
-// iFIND is NOT activated until after installation.
-if(!(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone || localStorage.getItem('ifind_installed')==='yes')){
-  alert('INSTALL iFIND FIRST. No Installation = No Registration. iFIND works when installed.');
-  location.href='index.html';
-}
-</script>
 </head>
 <body>
 <div class="bg"></div>
 <div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
-<div class="tag">Track Your Device.</div><div class="card">
-<h2 style="font-size:17px;color:#FFD700">📝 CREATE ACCOUNT</h2>
-<p style="font-size:12px;color:#00FF88;line-height:1.7;margin-top:6px">✅ INSTALLED — REGISTER UNLOCKED<br>iFIND is Activated after Installation.</p>
-<p style="font-size:13px;color:#CDE8FF;line-height:1.7;margin-top:6px">Register with Name + Phone + Password. NO Email. NO Device Name.</p>
-<label>FULL REGISTERED NAME</label>
-<input id="regName" placeholder="e.g. Chinedu Okafor">
-<label>PHONE NUMBER</label>
-<input id="regPhone" placeholder="e.g. 08031234567" inputmode="tel">
-<label>PASSWORD</label>
-<input id="regPass" type="password" placeholder="Create password">
-<div style="background:#001A2E;border:1px solid #FFD700;border-radius:12px;padding:14px;margin-top:16px;text-align:left;font-size:13px;line-height:1.7">
-<label style="display:flex;gap:10px;align-items:flex-start;margin:0;cursor:pointer">
-<input id="acceptLegal" type="checkbox" onchange="toggleRegister()" style="width:20px;height:20px;margin-top:2px;accent-color:#FFD700">
-<span><b>I have read Terms + Conditions and Privacy</b> — <a href="legal.html" style="color:#FFD700">Read Legal →</a><br>
-<span style="color:#9FB6D8">Install + Accept = ALL permission. Sharing Name + iCODE = Full Permission to be tracked at any time. Search = Auto-Awake + Transmit. Delete = Revoke.</span></span>
-</label>
+<div class="tag">REGISTER — ONE AGREEMENT = ALL PERMISSION</div>
+<div class="card" id="installCard"><h2>📲 INSTALL CHECK</h2><p id="installState">Checking...</p><button class="btn btn-gold" onclick="goInstall()">📲 INSTALL iFIND FIRST</button></div>
+<div class="card"><h2>CHOOSE YOUR PATH</h2>
+<button class="btn btn-go" id="btnPersonal" onclick="showForm('PERSONAL')">REGISTER AS PERSONAL USER →</button>
+<button class="btn btn-gold" id="btnAgent" onclick="showForm('AGENT')">REGISTER AS iFIND AGENT →<br><span style="font-size:11px;letter-spacing:2px">INDEPENDENT VERIFIED</span></button>
+<p style="margin-top:10px">Personal = Track Family + Friends only. Agent = Track unlimited iCODEs with Name + iCODE. Roles are locked — Personal cannot enter Agent Home, Agent cannot enter Personal Home.</p>
+</div><div class="card hide" id="formCard">
+<h2 id="formTitle">PERSONAL REGISTRATION</h2>
+<p id="formSub">Selfie + Phone Type are required. When your iCODE is tracked, Selfie + Phone Name/Type + Registered Name + Location are transmitted.</p>
+<div class="selfieBox" onclick="document.getElementById('selfie').click()"><span id="selfieTxt">📸<br>SELFIE</span><img id="selfieImg" class="hide"></div>
+<input type="file" id="selfie" accept="image/*" capture="user" class="hide" onchange="previewSelfie(event)">
+<label>FULL REGISTERED NAME *</label><input id="fullName" placeholder="Name used for tracking — must match iCODE">
+<label>PHONE NUMBER *</label><input id="phone" placeholder="e.g. 0803XXXXXXX">
+<label>EMAIL</label><input id="email" placeholder="you@email.com">
+<label>PHONE NAME / PHONE TYPE *</label><input id="phoneType" placeholder="e.g. Tecno Spark 10 / iPhone 13 / Samsung A54">
+<label>STATE / CITY</label><input id="city" placeholder="e.g. Abuja / Lagos">
+<div id="agentExtra" class="hide"><label>NIN / ID NUMBER * (AGENT)</label><input id="nin" placeholder="Agent verification ID"><label>AGENT AREA / TERRITORY</label><input id="area" placeholder="e.g. Abuja — Wuse 2"></div>
+<label>SET PASSWORD — TWO COLUMNS *</label>
+<div class="row2">
+<div class="pwbox"><input type="password" id="pass1" placeholder="Password"><button type="button" onclick="togglePw('pass1',this)">👁</button></div>
+<div class="pwbox"><input type="password" id="pass2" placeholder="Confirm Password"><button type="button" onclick="togglePw('pass2',this)">👁</button></div>
 </div>
-<div id="msgBox" class="msg"></div>
-<button class="btn btn-reg" id="registerBtn" onclick="doRegister()" disabled style="opacity:.4">TICK LEGAL FIRST — THEN CREATE ACCOUNT</button>
-<button class="btn btn-ghost" onclick="location.href='login.html'">ALREADY HAVE ACCOUNT? LOGIN →</button>
-<button class="btn btn-ghost" onclick="location.href='legal.html'">READ LEGAL →</button>
-<button class="btn btn-ghost" onclick="location.href='index.html'">← BACK TO HOME — INSTALL</button>
+<p style="margin-top:10px"><input type="checkbox" id="agree" style="width:16px"> I AGREE — Install + Register + Agree = iFIND works in background. iFIND may share my Selfie + Phone Type + Name + Location when my iCODE is tracked by authorized Family / Agent. Delete = Revoke. I have read Legal.</p>
+<button class="btn btn-go" id="regBtn" onclick="doRegister()">CREATE iFIND ACCOUNT →</button>
+<div id="msg" style="margin-top:12px;font-size:12px;line-height:1.6"></div>
 </div>
-<p class="mini">Install + Accept = ALL Permission. iFIND is Alive on Install.<br>Device ON = Trackable, even SIM removed / changed, even Location OFF.</p>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — REGISTER</div>
-</div><script>
-function showMsg(t){var m=document.getElementById('msgBox');m.textContent=t;m.classList.add('show');}
-function toggleRegister(){
-  var ok=document.getElementById('acceptLegal').checked;
-  var b=document.getElementById('registerBtn');
-  b.disabled=!ok; b.style.opacity=ok?'1':'.4';
-  b.textContent=ok?'CREATE ACCOUNT →':'TICK LEGAL FIRST — THEN CREATE ACCOUNT';
+<div class="card"><p>Already have account? <a href="login.html" style="color:#FFD700">LOGIN →</a><br>Back to <a href="index.html" style="color:#00D4FF">HOME →</a></p></div>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var ROLE='PERSONAL';var selfieData='';
+function goInstall(){location.href='index.html';}
+function checkInstall(){
+  var inst=window.matchMedia('(display-mode: standalone)').matches;
+  document.getElementById('installState').innerHTML=inst?'✅ <b>INSTALLED</b> — You are on 100% tracking path.':'⚠️ <b>NOT INSTALLED YET</b> — You can still register, but you will be marked WEB_ONLY until you Install. Install = 100% protection.';
 }
+checkInstall();
+function showForm(r){
+  ROLE=r;
+  document.getElementById('formCard').classList.remove('hide');
+  document.getElementById('formTitle').textContent=r==='AGENT'?'AGENT REGISTRATION — INDEPENDENT VERIFIED':'PERSONAL REGISTRATION';
+  document.getElementById('formSub').textContent=r==='AGENT'?'Agent tracks unlimited iCODEs with Name + iCODE. Tariff + Approval required.':'Selfie + Phone Type required. When tracked, Selfie + Phone Type + Name + Location are transmitted.';
+  document.getElementById('agentExtra').classList.toggle('hide',r!=='AGENT');
+  document.getElementById('btnPersonal').className=r==='PERSONAL'?'btn btn-go':'btn btn-off';
+  document.getElementById('btnAgent').className=r==='AGENT'?'btn btn-gold':'btn btn-off';
+  document.getElementById('formCard').scrollIntoView({behavior:'smooth'});
+}
+function togglePw(id,btn){var el=document.getElementById(id);el.type=el.type==='password'?'text':'password';btn.textContent=el.type==='password'?'👁':'🙈';}
+function previewSelfie(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){selfieData=ev.target.result;var img=document.getElementById('selfieImg');img.src=selfieData;img.classList.remove('hide');document.getElementById('selfieTxt').classList.add('hide');};r.readAsDataURL(f);}
 async function doRegister(){
-  if(!(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone || localStorage.getItem('ifind_installed')==='yes')){showMsg('INSTALL iFIND FIRST. No Installation = No Registration.');setTimeout(function(){location.href='index.html';},1000);return;}
-  if(!document.getElementById('acceptLegal') || !document.getElementById('acceptLegal').checked){showMsg('Tick I Accept Terms + Privacy first. Read Legal, then tick.');return;}
-  var name=document.getElementById('regName').value.trim();
-  var phone=document.getElementById('regPhone').value.trim();
-  var pass=document.getElementById('regPass').value;
-  if(!name||!phone||!pass){showMsg('Fill Name + Phone + Password.');return;}
-  if(pass.length<4){showMsg('Password must be at least 4 characters.');return;}
-  try{
-    var fullIcode='171'+String(Math.floor(100000+Math.random()*899999));
-    var partial=fullIcode.substring(0,5)+'••••';
-    // SAVE USER LIVE — REPLACE WITH YOUR SUPABASE INSERT — SAME TABLE AS BEFORE
-    // users: name, phone, password, icode:fullIcode, partial_icode:partial, role:'user', legal_accepted:true, legal_accepted_at:new Date().toISOString(), status:'pending'
-    showMsg('Account created. Your Partial iCODE: '+partial+' — Go to Activation to reveal Full iCODE.');
-    setTimeout(function(){location.href='activate.html';},1500);
-  }catch(e){showMsg('Register failed. Try again.');}
+  var msg=document.getElementById('msg');
+  var name=document.getElementById('fullName').value.trim();
+  var phone=document.getElementById('phone').value.trim();
+  var email=document.getElementById('email').value.trim();
+  var ptype=document.getElementById('phoneType').value.trim();
+  var city=document.getElementById('city').value.trim();
+  var p1=document.getElementById('pass1').value;var p2=document.getElementById('pass2').value;
+  var agree=document.getElementById('agree').checked;
+  if(!name||!phone||!ptype){msg.innerHTML='⚠️ Fill Name, Phone, Phone Name/Type.';return;}
+  if(!selfieData){msg.innerHTML='⚠️ Selfie is REQUIRED. Tap selfie circle.';return;}
+  if(p1.length<6){msg.innerHTML='⚠️ Password min 6 characters.';return;}
+  if(p1!==p2){msg.innerHTML='⚠️ Passwords do not match.';return;}
+  if(!agree){msg.innerHTML='⚠️ You must Agree to Terms — One Agreement = All Permission.';return;}
+  if(ROLE==='AGENT'&&!document.getElementById('nin').value.trim()){msg.innerHTML='⚠️ Agent NIN / ID required.';return;}
+  document.getElementById('regBtn').textContent='🛰 TRANSMITTING TO CONTROL ROOM...';document.getElementById('regBtn').disabled=true;
+  var inst=window.matchMedia('(display-mode: standalone)').matches?'INSTALLED':'WEB_ONLY';
+  var payload={full_name:name,phone:phone,email:email,phone_type:ptype,city:city,password:p1,role:ROLE,status:'PENDING',install_status:inst,consent:'GRANTED_PERMANENT',selfie_url:selfieData,nin:document.getElementById('nin').value.trim(),area:document.getElementById('area').value.trim(),created_at:new Date().toISOString()};
+  var res=await supabaseClient.from('ifind_users').insert([payload]).select().single();
+  if(res.error){msg.innerHTML='❌ '+res.error.message;document.getElementById('regBtn').textContent='CREATE iFIND ACCOUNT →';document.getElementById('regBtn').disabled=false;return;}
+  msg.innerHTML='✅ <b>🛰 iFIND SIGNAL RECEIVED</b><br>Your registration is in Control Room queue. Chairman / GM review in progress. You will get iCODE after approval + Bronze Key activation.<br><br>Redirecting to Login...';
+  setTimeout(function(){location.href='login.html';},2500);
 }
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
 </body>
 </html>
