@@ -39,27 +39,32 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;backgr
 <div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
-<div class="tag">PERSONAL HOME — PROTECTED</div>
-<div class="card"><h2>👤 MY iFIND IDENTITY</h2><p id="me">Loading...</p><p id="icodeBox" style="font-size:16px;color:#FFD700;font-weight:900;margin-top:8px"></p><p id="installWarn"></p></div>
+<div class="tag">PERSONAL HOME — PROTECTED — LIVE SUPABASE — NO LOCAL STORAGE</div>
+<div class="card"><h2>👤 MY iFIND IDENTITY</h2><p id="me">🛰 Connecting LIVE to Supabase...</p><p id="icodeBox" style="font-size:16px;color:#FFD700;font-weight:900;margin-top:8px"></p><p id="installWarn"></p></div>
 <div class="card"><h2>📊 MY PROTECTION</h2><div class="row2"><div class="stat"><b id="keyBal">—</b><br><span>KEYS / TRACKS LEFT</span></div><div class="stat"><b id="famCount">—</b><br><span>FAMILY SAVED</span></div></div><p id="freeInfo" style="margin-top:10px"></p><button class="btn btn-gold" onclick="location.href='keys.html'">🗝 BUY KEYS →</button></div><div class="card"><h2>👨‍👩‍👧 FAMILY + FRIENDS — ADD iCODE</h2><p>Add iCODE + Registered Name first. You can ONLY track iCODEs saved here. Max set by Chairman / GM Control Room.</p>
 <label>FAMILY NAME *</label><input id="famName" placeholder="Registered Name of family member">
 <label>FAMILY iCODE *</label><input id="famIcode" placeholder="e.g. 171XXXXXX">
 <button class="btn btn-go" onclick="addFamily()">+ ADD TO FAMILY LIST →</button><div id="famMsg" style="font-size:12px;margin-top:10px;line-height:1.6"></div></div>
-<div class="card"><h2>📍 TRACK FAMILY MEMBER</h2><p>Select a saved Family member below and track. Free: 1 track / 48h for your 1 free iCODE. Paid: Tracks by Key value.</p><div id="famList">Loading family...</div><div id="trackResult" style="margin-top:12px"></div></div>
+<div class="card"><h2>📍 TRACK FAMILY MEMBER</h2><p>Select a saved Family member below and track. Free: 1 track / 48h for your 1 free iCODE. Paid: Tracks by Key value.</p><div id="famList">Loading family LIVE...</div><div id="trackResult" style="margin-top:12px"></div></div>
 <div class="card"><h2>🔐 MY ACCOUNT</h2><button class="btn btn-ghost" onclick="location.href='settings.html'">SETTINGS →</button><button class="btn btn-off" onclick="logout()">LOGOUT</button><p style="margin-top:10px">Delete iFIND = FREE. Delete = Revoke Permission. Your iCODE stops transmitting.</p></div>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — LIVE SUPABASE ONLY</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
 var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-var session=JSON.parse(localStorage.getItem('ifind_session')||'null');
 var ME=null;var FAMILY=[];
-if(!session||session.role!=='PERSONAL'){location.href='login.html';}
+async function getLiveUser(){
+  var s=await supabaseClient.auth.getUser();
+  if(!s.data||!s.data.user){location.href='login.html';return null;}
+  var email=s.data.user.email||'';
+  var q=await supabaseClient.from('ifind_users').select('*').eq('auth_email',email).single();
+  if(q.error||!q.data){location.href='login.html';return null;}
+  if(q.data.role!=='PERSONAL'){location.href='login.html';return null;}
+  return q.data;
+}
 async function loadMe(){
-  var q=await supabaseClient.from('ifind_users').select('*').eq('id',session.id).single();
-  if(q.error||!q.data){document.getElementById('me').innerHTML='❌ Session expired. Login again.';return;}
-  ME=q.data;
+  ME=await getLiveUser();if(!ME)return;
   document.getElementById('me').innerHTML='Hello <b>'+ME.full_name+'</b><br>Phone: '+ME.phone+'<br>Phone Type: '+(ME.phone_type||'—')+'<br>Status: <b>'+ME.status+'</b> | Install: <b>'+(ME.install_status||'—')+'</b>';
   document.getElementById('icodeBox').textContent='My iCODE: '+(ME.icode||'PENDING — After Approval + Bronze Key');
   if(ME.install_status==='WEB_ONLY'){document.getElementById('installWarn').innerHTML='⚠️ <b style="color:#FF3B30">NOT INSTALLED</b> — Install iFIND now for 100% protection. <a href="index.html" style="color:#FFD700">INSTALL →</a>';}
@@ -68,12 +73,12 @@ async function loadMe(){
   loadFamily();
 }
 async function loadFamily(){
-  var q=await supabaseClient.from('ifind_family').select('*').eq('owner_id',session.id).order('created_at',{ascending:false});
+  var q=await supabaseClient.from('ifind_family').select('*').eq('owner_id',ME.id).order('created_at',{ascending:false});
   FAMILY=q.data||[];
   document.getElementById('famCount').textContent=FAMILY.length;
   var el=document.getElementById('famList');
   if(!FAMILY.length){el.innerHTML='<p>No Family saved yet. Add 1 Free iCODE above.</p>';return;}
-  el.innerHTML=FAMILY.map(function(f){return '<div class="fam"><b>'+f.fam_name+'</b><br>iCODE: '+f.fam_icode+'<br><button class="btn btn-go" onclick="trackFamily(\''+f.fam_icode+'\',\''+f.fam_name.replace(/'/g,'')+'\')">📍 TRACK NOW</button></div>';}).join('');
+  el.innerHTML=FAMILY.map(function(f){return '<div class="fam"><b>'+f.fam_name+'</b><br>iCODE: '+f.fam_icode+'<br><button class="btn btn-go" onclick="trackFamily(\''+f.fam_icode+'\',\''+f.fam_name.replace(/\'/g,'')+'\')">📍 TRACK NOW</button></div>';}).join('');
 }
 async function addFamily(){
   var n=document.getElementById('famName').value.trim();var c=document.getElementById('famIcode').value.trim();
@@ -81,22 +86,22 @@ async function addFamily(){
   if(!n||!c){m.innerHTML='⚠️ Enter Name + iCODE.';return;}
   var s=await supabaseClient.from('ifind_settings').select('*').single();
   var max=(s.data&&s.data.family_max)||7;
-  if(FAMILY.length>=max){m.innerHTML='⚠️ Family Max reached: '+max+' (Set by Chairman / GM). Buy Keys / Wait for update.';return;}
-  var r=await supabaseClient.from('ifind_family').insert([{owner_id:session.id,fam_name:n,fam_icode:c}]);
+  if(FAMILY.length>=max){m.innerHTML='⚠️ Family Max reached: '+max+' (Set by Chairman / GM).';return;}
+  var r=await supabaseClient.from('ifind_family').insert([{owner_id:ME.id,fam_name:n,fam_icode:c}]);
   if(r.error){m.innerHTML='❌ '+r.error.message;return;}
-  m.innerHTML='✅ <b>🛰 FAMILY SIGNAL SAVED</b> — '+n+' added. You can now track this iCODE.';
+  m.innerHTML='✅ <b>🛰 FAMILY SIGNAL SAVED LIVE</b> — '+n+' added. You can now track this iCODE.';
   document.getElementById('famName').value='';document.getElementById('famIcode').value='';loadFamily();
 }
 async function trackFamily(icode,name){
   var box=document.getElementById('trackResult');
   box.innerHTML='🛰 <b>SENDING iFIND SIGNAL TO '+icode+'...</b><br>Awakening device via GPS + WiFi + Bluetooth + Network + Cloud...';
   var q=await supabaseClient.from('ifind_locations').select('*').eq('icode',icode).order('created_at',{ascending:false}).limit(1).single();
-  if(q.error||!q.data){box.innerHTML='⚠️ <b>NO SIGNAL YET</b><br>'+name+' device has not transmitted yet. Device may be OFF / Not Installed. Ask them to Install iFIND + keep Device ON.';return;}
+  if(q.error||!q.data){box.innerHTML='⚠️ <b>NO SIGNAL YET</b><br>'+name+' device has not transmitted yet. Device may be OFF / Not Installed.';return;}
   var d=q.data;
   box.innerHTML='✅ <b>📍 iFIND LOCATE — '+name+'</b><br><b>iCODE:</b> '+icode+'<br><b>Location:</b> '+(d.address||d.latitude+', '+d.longitude)+'<br><b>Accuracy:</b> '+(d.accuracy||'—')+'<br><b>Phone Type:</b> '+(d.phone_type||'—')+'<br><b>Last Signal:</b> '+new Date(d.created_at).toLocaleString()+'<br><br><a class="btn btn-go" target="_blank" href="https://www.google.com/maps?q='+d.latitude+','+d.longitude+'">🗺 OPEN IN MAPS →</a>';
   if(d.selfie_url){box.innerHTML+='<br><img src="'+d.selfie_url+'" style="width:90px;height:90px;object-fit:cover;border-radius:50%;border:2px solid #FFD700;margin-top:10px">';}
 }
-function logout(){localStorage.removeItem('ifind_session');location.href='login.html';}
+async function logout(){await supabaseClient.auth.signOut();location.href='login.html';}
 loadMe();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
