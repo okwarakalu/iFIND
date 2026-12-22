@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND - Home</title>
+<title>iFIND - Personal Home</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#010614">
 <style>
@@ -11,17 +11,27 @@
 body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
 .bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),#010614}
 .top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
-.wrap{max-width:480px;margin:0 auto;padding:10px 18px 30px;text-align:center}
-h1{font-size:52px;letter-spacing:4px;margin:8px 0 0;text-shadow:0 0 30px #00D4FF}
+.wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px}
+h1{font-size:32px;letter-spacing:4px;text-align:center;text-shadow:0 0 30px #00D4FF}
 h1 i{color:#FFD700;font-style:normal}
-.tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 14px}
-.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;text-align:left;margin-top:14px}
-.card p,.card li{font-size:13px;color:#CDE8FF;line-height:1.7}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px}
+.tag{color:#CDE8FF;letter-spacing:2px;text-align:center;margin:6px 0 14px;font-size:11px}
+.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;margin-top:14px}
+.card h2{font-size:14px;letter-spacing:1px;color:#FFD700;margin-bottom:8px}
+.card p{font-size:12px;color:#CDE8FF;line-height:1.7}
+label{font-size:11px;letter-spacing:1px;color:#9FB6D8;display:block;margin:12px 0 4px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;background:#010614;color:#fff;font-size:14px;outline:none}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px;text-decoration:none;text-align:center}
 .btn-go{background:#00D4FF;color:#001}
 .btn-gold{background:#FFD700;color:#001}
 .btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
+.btn-off{background:#1E2F4D;color:#9FB6D8}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#010614;border:1px solid #1E2F4D;border-radius:12px;padding:12px;text-align:center}
+.stat b{font-size:20px;color:#00FF88}
+.stat span{font-size:10px;color:#9FB6D8;letter-spacing:1px}
 .foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
+.fam{border:1px solid #1E2F4D;border-radius:12px;padding:12px;margin-top:10px;background:#010614}
+.fam b{color:#FFD700}
 </style>
 </head>
 <body>
@@ -29,26 +39,66 @@ h1 i{color:#FFD700;font-style:normal}
 <div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
-<div class="tag">Track Your Device.</div><div class="card">
-<h2 style="font-size:17px;color:#FFD700">🏠 WELCOME TO iFIND</h2>
-<p style="margin-top:8px">Find Your Phone. Find Your People. Find Peace.<br>Permission Only Tracking. Install + Accept = ALL Permission. iFIND is Alive.</p>
-<ul style="margin:10px 0 10px 18px">
-<li>Search Name + iCODE = Auto-Awake + Transmit.</li>
-<li>No Wake. No second permission. No NOT AWAKE.</li>
-<li>Device ON = Trackable, even SIM removed / changed, even Location OFF.</li>
-<li>Delete = Revoke. Delete = FREE.</li>
-</ul>
-<button class="btn btn-go" onclick="location.href='register.html'">📝 CREATE ACCOUNT →</button>
-<button class="btn btn-gold" onclick="location.href='login.html'">🔑 LOGIN →</button>
-<button class="btn btn-ghost" onclick="location.href='find.html'">🔍 FIND PERSON — AUTO-AWAKE →</button>
-<button class="btn btn-ghost" onclick="location.href='locate.html'">📍 MY LOCATION — AUTO-AWAKE READY →</button>
-<button class="btn btn-ghost" onclick="location.href='activation.html'">⚡ ACTIVATION →</button>
-<button class="btn btn-ghost" onclick="location.href='legal.html'">📄 READ LEGAL →</button>
-</div>
-<p style="font-size:11px;color:#7D93B0;margin-top:14px;line-height:1.7;text-align:center">Sharing Name + iCODE = Full Permission to be tracked at any time.<br>Install + Accept Terms = ALL permission iFIND needs.</p>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — HOME</div>
-</div><script>
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+<div class="tag">PERSONAL HOME — PROTECTED</div>
+<div class="card"><h2>👤 MY iFIND IDENTITY</h2><p id="me">Loading...</p><p id="icodeBox" style="font-size:16px;color:#FFD700;font-weight:900;margin-top:8px"></p><p id="installWarn"></p></div>
+<div class="card"><h2>📊 MY PROTECTION</h2><div class="row2"><div class="stat"><b id="keyBal">—</b><br><span>KEYS / TRACKS LEFT</span></div><div class="stat"><b id="famCount">—</b><br><span>FAMILY SAVED</span></div></div><p id="freeInfo" style="margin-top:10px"></p><button class="btn btn-gold" onclick="location.href='keys.html'">🗝 BUY KEYS →</button></div><div class="card"><h2>👨‍👩‍👧 FAMILY + FRIENDS — ADD iCODE</h2><p>Add iCODE + Registered Name first. You can ONLY track iCODEs saved here. Max set by Chairman / GM Control Room.</p>
+<label>FAMILY NAME *</label><input id="famName" placeholder="Registered Name of family member">
+<label>FAMILY iCODE *</label><input id="famIcode" placeholder="e.g. 171XXXXXX">
+<button class="btn btn-go" onclick="addFamily()">+ ADD TO FAMILY LIST →</button><div id="famMsg" style="font-size:12px;margin-top:10px;line-height:1.6"></div></div>
+<div class="card"><h2>📍 TRACK FAMILY MEMBER</h2><p>Select a saved Family member below and track. Free: 1 track / 48h for your 1 free iCODE. Paid: Tracks by Key value.</p><div id="famList">Loading family...</div><div id="trackResult" style="margin-top:12px"></div></div>
+<div class="card"><h2>🔐 MY ACCOUNT</h2><button class="btn btn-ghost" onclick="location.href='settings.html'">SETTINGS →</button><button class="btn btn-off" onclick="logout()">LOGOUT</button><p style="margin-top:10px">Delete iFIND = FREE. Delete = Revoke Permission. Your iCODE stops transmitting.</p></div>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var session=JSON.parse(localStorage.getItem('ifind_session')||'null');
+var ME=null;var FAMILY=[];
+if(!session||session.role!=='PERSONAL'){location.href='login.html';}
+async function loadMe(){
+  var q=await supabaseClient.from('ifind_users').select('*').eq('id',session.id).single();
+  if(q.error||!q.data){document.getElementById('me').innerHTML='❌ Session expired. Login again.';return;}
+  ME=q.data;
+  document.getElementById('me').innerHTML='Hello <b>'+ME.full_name+'</b><br>Phone: '+ME.phone+'<br>Phone Type: '+(ME.phone_type||'—')+'<br>Status: <b>'+ME.status+'</b> | Install: <b>'+(ME.install_status||'—')+'</b>';
+  document.getElementById('icodeBox').textContent='My iCODE: '+(ME.icode||'PENDING — After Approval + Bronze Key');
+  if(ME.install_status==='WEB_ONLY'){document.getElementById('installWarn').innerHTML='⚠️ <b style="color:#FF3B30">NOT INSTALLED</b> — Install iFIND now for 100% protection. <a href="index.html" style="color:#FFD700">INSTALL →</a>';}
+  document.getElementById('keyBal').textContent=ME.key_balance||0;
+  document.getElementById('freeInfo').innerHTML='Free Track: '+(ME.free_track_used?'Used — Wait 48h for next free track.':'Available — 1 Free Track / 48h for your 1 free iCODE.');
+  loadFamily();
+}
+async function loadFamily(){
+  var q=await supabaseClient.from('ifind_family').select('*').eq('owner_id',session.id).order('created_at',{ascending:false});
+  FAMILY=q.data||[];
+  document.getElementById('famCount').textContent=FAMILY.length;
+  var el=document.getElementById('famList');
+  if(!FAMILY.length){el.innerHTML='<p>No Family saved yet. Add 1 Free iCODE above.</p>';return;}
+  el.innerHTML=FAMILY.map(function(f){return '<div class="fam"><b>'+f.fam_name+'</b><br>iCODE: '+f.fam_icode+'<br><button class="btn btn-go" onclick="trackFamily(\''+f.fam_icode+'\',\''+f.fam_name.replace(/'/g,'')+'\')">📍 TRACK NOW</button></div>';}).join('');
+}
+async function addFamily(){
+  var n=document.getElementById('famName').value.trim();var c=document.getElementById('famIcode').value.trim();
+  var m=document.getElementById('famMsg');
+  if(!n||!c){m.innerHTML='⚠️ Enter Name + iCODE.';return;}
+  var s=await supabaseClient.from('ifind_settings').select('*').single();
+  var max=(s.data&&s.data.family_max)||7;
+  if(FAMILY.length>=max){m.innerHTML='⚠️ Family Max reached: '+max+' (Set by Chairman / GM). Buy Keys / Wait for update.';return;}
+  var r=await supabaseClient.from('ifind_family').insert([{owner_id:session.id,fam_name:n,fam_icode:c}]);
+  if(r.error){m.innerHTML='❌ '+r.error.message;return;}
+  m.innerHTML='✅ <b>🛰 FAMILY SIGNAL SAVED</b> — '+n+' added. You can now track this iCODE.';
+  document.getElementById('famName').value='';document.getElementById('famIcode').value='';loadFamily();
+}
+async function trackFamily(icode,name){
+  var box=document.getElementById('trackResult');
+  box.innerHTML='🛰 <b>SENDING iFIND SIGNAL TO '+icode+'...</b><br>Awakening device via GPS + WiFi + Bluetooth + Network + Cloud...';
+  var q=await supabaseClient.from('ifind_locations').select('*').eq('icode',icode).order('created_at',{ascending:false}).limit(1).single();
+  if(q.error||!q.data){box.innerHTML='⚠️ <b>NO SIGNAL YET</b><br>'+name+' device has not transmitted yet. Device may be OFF / Not Installed. Ask them to Install iFIND + keep Device ON.';return;}
+  var d=q.data;
+  box.innerHTML='✅ <b>📍 iFIND LOCATE — '+name+'</b><br><b>iCODE:</b> '+icode+'<br><b>Location:</b> '+(d.address||d.latitude+', '+d.longitude)+'<br><b>Accuracy:</b> '+(d.accuracy||'—')+'<br><b>Phone Type:</b> '+(d.phone_type||'—')+'<br><b>Last Signal:</b> '+new Date(d.created_at).toLocaleString()+'<br><br><a class="btn btn-go" target="_blank" href="https://www.google.com/maps?q='+d.latitude+','+d.longitude+'">🗺 OPEN IN MAPS →</a>';
+  if(d.selfie_url){box.innerHTML+='<br><img src="'+d.selfie_url+'" style="width:90px;height:90px;object-fit:cover;border-radius:50%;border:2px solid #FFD700;margin-top:10px">';}
+}
+function logout(){localStorage.removeItem('ifind_session');location.href='login.html';}
+loadMe();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
 </body>
 </html>
