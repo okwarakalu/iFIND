@@ -36,7 +36,7 @@ input:focus{border-color:#00D4FF;box-shadow:0 0 0 2px rgba(0,212,255,.25)}
 <div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
-<div class="tag">LOGIN — ROLE LOCKED</div>
+<div class="tag">LOGIN — ROLE LOCKED — LIVE SUPABASE — NO LOCAL STORAGE</div>
 <div class="card"><h2>CHOOSE YOUR PORTAL</h2>
 <button class="btn btn-go" id="btnP" onclick="setRole('PERSONAL')">PERSONAL PORTAL →</button>
 <button class="btn btn-gold" id="btnA" onclick="setRole('AGENT')">AGENT PORTAL →<br><span style="font-size:11px">INDEPENDENT VERIFIED</span></button>
@@ -47,41 +47,46 @@ input:focus{border-color:#00D4FF;box-shadow:0 0 0 2px rgba(0,212,255,.25)}
 <label>PHONE NUMBER *</label><input id="phone" placeholder="Phone used at registration">
 <label>PASSWORD *</label>
 <div class="pwbox"><input type="password" id="pass" placeholder="Password"><button type="button" onclick="togglePw()">👁</button></div>
-<label id="icodeLabel" class="hide">iCODE (CONTROL ROOM)</label><input id="icode" class="hide" placeholder="e.g. 171XXXXXX">
 <button class="btn btn-go" id="loginBtn" onclick="doLogin()">ENTER PORTAL →</button>
 <div id="msg" style="margin-top:12px;font-size:12px;line-height:1.6"></div>
 </div>
 <div class="card"><p>No account? <a href="register.html" style="color:#FFD700">REGISTER →</a><br>Back to <a href="index.html" style="color:#00D4FF">HOME →</a></p></div>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — LIVE SUPABASE ONLY</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
 var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var ROLE='PERSONAL';
-function setRole(r){ROLE=r;document.getElementById('loginTitle').textContent=r==='AGENT'?'AGENT LOGIN — INDEPENDENT VERIFIED':r==='CONTROL'?'CONTROL ROOM LOGIN':'PERSONAL LOGIN';document.getElementById('btnP').className=ROLE==='PERSONAL'?'btn btn-go':'btn btn-off';document.getElementById('btnA').className=ROLE==='AGENT'?'btn btn-gold':'btn btn-off';document.getElementById('btnC').className=ROLE==='CONTROL'?'btn btn-ghost':'btn btn-off';var show=ROLE==='CONTROL';document.getElementById('icodeLabel').classList.toggle('hide',!show);document.getElementById('icode').classList.toggle('hide',!show);}
+function setRole(r){ROLE=r;document.getElementById('loginTitle').textContent=r==='AGENT'?'AGENT LOGIN — INDEPENDENT VERIFIED':r==='CONTROL'?'CONTROL ROOM LOGIN':'PERSONAL LOGIN';document.getElementById('btnP').className=ROLE==='PERSONAL'?'btn btn-go':'btn btn-off';document.getElementById('btnA').className=ROLE==='AGENT'?'btn btn-gold':'btn btn-off';document.getElementById('btnC').className=ROLE==='CONTROL'?'btn btn-ghost':'btn btn-off';}
 function togglePw(){var el=document.getElementById('pass');el.type=el.type==='password'?'text':'password';}
 async function doLogin(){
   var msg=document.getElementById('msg');
   var phone=document.getElementById('phone').value.trim();
   var pass=document.getElementById('pass').value;
   if(!phone||!pass){msg.innerHTML='⚠️ Enter Phone + Password.';return;}
-  document.getElementById('loginBtn').textContent='🛰 VERIFYING SIGNAL...';document.getElementById('loginBtn').disabled=true;
+  document.getElementById('loginBtn').textContent='🛰 VERIFYING LIVE IN SUPABASE...';document.getElementById('loginBtn').disabled=true;
   var q=await supabaseClient.from('ifind_users').select('*').eq('phone',phone).eq('password',pass).single();
-  if(q.error||!q.data){msg.innerHTML='❌ <b>ACCESS DENIED</b><br>Phone / Password not found. Check and try again.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
+  if(q.error||!q.data){msg.innerHTML='❌ <b>ACCESS DENIED</b><br>Phone / Password not found LIVE in Supabase.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
   var u=q.data;
   if(ROLE==='CONTROL'){
-    if(!['CHAIRMAN','GM','SUBADMIN'].includes(u.role)){msg.innerHTML='❌ <b>ACCESS DENIED</b><br>This account is not Control Room. Use Personal / Agent portal.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
-    localStorage.setItem('ifind_session',JSON.stringify({id:u.id,role:u.role,name:u.full_name}));
-    msg.innerHTML='✅ <b>🛰 CONTROL SIGNAL ACCEPTED</b><br>Welcome '+u.full_name+' — '+u.role+' Control Room opening...';
-    setTimeout(function(){location.href=u.role==='CHAIRMAN'?'chairman.html':u.role==='GM'?'gm.html':'subadmin.html';},1200);return;
+    if(!['CHAIRMAN','GM','SUBADMIN'].includes(u.role)){msg.innerHTML='❌ <b>ACCESS DENIED</b><br>This account is not Control Room.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
+    var email=u.phone.replace(/[^0-9]/g,'')+'@ifind.live';
+    var s=await supabaseClient.auth.signInWithPassword({email:email,password:pass});
+    if(s.error){await supabaseClient.auth.signUp({email:email,password:pass});await supabaseClient.auth.signInWithPassword({email:email,password:pass});}
+    await supabaseClient.from('ifind_users').update({auth_email:email}).eq('id',u.id);
+    msg.innerHTML='✅ <b>🛰 CONTROL SIGNAL ACCEPTED</b><br>Welcome '+u.full_name+' — '+u.role+' opening...';
+    setTimeout(function(){location.href=u.role==='CHAIRMAN'?'chairman.html':u.role==='GM'?'gm.html':'subadmin.html';},1000);return;
   }
-  if(u.role!==ROLE){msg.innerHTML='❌ <b>ROLE LOCK</b><br>You registered as <b>'+u.role+'</b>. You cannot enter '+ROLE+' portal. Use correct portal.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
-  if(u.status==='PENDING'){msg.innerHTML='⏳ <b>🛰 PENDING — CONTROL ROOM REVIEW</b><br>Hello '+u.full_name+'. Your account is awaiting Chairman / GM approval. You will get iCODE after approval + Bronze Key.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
-  if(u.status==='SUSPENDED'){msg.innerHTML='⛔ <b>ACCOUNT SUSPENDED</b><br>Contact Control Room.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
-  localStorage.setItem('ifind_session',JSON.stringify({id:u.id,role:u.role,name:u.full_name,icode:u.icode||''}));
-  msg.innerHTML='✅ <b>🛰 SIGNAL ACCEPTED</b><br>Welcome '+u.full_name+' — Opening '+ROLE+' Home...';
-  setTimeout(function(){location.href=ROLE==='AGENT'?'agent-home.html':'home.html';},1200);
+  if(u.role!==ROLE){msg.innerHTML='❌ <b>ROLE LOCK</b><br>You registered as <b>'+u.role+'</b>. You cannot enter '+ROLE+' portal.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
+  if(u.status==='PENDING'){msg.innerHTML='⏳ <b>🛰 PENDING — CONTROL ROOM REVIEW</b><br>Hello '+u.full_name+'. Awaiting Chairman / GM approval. iCODE after approval + Bronze Key.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
+  if(u.status==='SUSPENDED'){msg.innerHTML='⛔ <b>ACCOUNT SUSPENDED</b> — Contact Control Room.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
+  var email2=u.phone.replace(/[^0-9]/g,'')+'@ifind.live';
+  var s2=await supabaseClient.auth.signInWithPassword({email:email2,password:pass});
+  if(s2.error){await supabaseClient.auth.signUp({email:email2,password:pass});await supabaseClient.auth.signInWithPassword({email:email2,password:pass});}
+  await supabaseClient.from('ifind_users').update({auth_email:email2}).eq('id',u.id);
+  msg.innerHTML='✅ <b>🛰 SIGNAL ACCEPTED</b><br>Welcome '+u.full_name+' — Opening '+ROLE+' Home LIVE...';
+  setTimeout(function(){location.href=ROLE==='AGENT'?'agent-home.html':'home.html';},1000);
 }
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
