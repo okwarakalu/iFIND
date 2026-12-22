@@ -38,7 +38,7 @@ input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
 <div class="tag">KEY SHOP — PERSONAL USER — LIVE SUPABASE — NO LOCAL STORAGE</div>
-<div class="card"><h2>👤 MY BALANCE — LIVE</h2><p id="me">🛰 Connecting LIVE...</p><p id="bal" style="font-size:18px;color:#00FF88;font-weight:900;margin-top:8px"></p><button class="btn btn-ghost" onclick="location.href='home.html'">← BACK TO PERSONAL HOME</button></div>
+<div class="card"><h2>👤 MY BALANCE — LIVE</h2><p id="me">🛰 Connecting LIVE...</p><p id="bal" style="font-size:18px;color:#00FF88;font-weight:900;margin-top:8px"></p><button class="btn btn-ghost" onclick="location.href='home.html?v=2026'">← BACK TO PERSONAL HOME</button></div>
 <div class="card"><h2>🗝 CHOOSE YOUR KEY</h2><p id="planNote">Tap a plan to select. Then submit payment. Control Room approves → Keys added LIVE.</p>
 <div id="plans"></div>
 </div><div class="card"><h2>💳 PAYMENT — SUBMIT REQUEST</h2>
@@ -51,18 +51,20 @@ input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D
 <div class="card"><h2>📜 MY PAYMENT HISTORY — LIVE</h2><div id="history">Loading LIVE...</div></div>
 <div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — LIVE SUPABASE ONLY</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+<script>var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";
 var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var ME=null;var SEL=null;
 var PLANS=[{id:'BRONZE',name:'BRONZE — Activation',tracks:1,desc:'Activation + iCODE issued. MUST buy to activate. First Key.'},{id:'KEY4',name:'KEY — 4 Tracks',tracks:4,desc:'Track 4 different times / 4 different Family iCODEs before expiry.'},{id:'KEY10',name:'KEY — 10 Tracks',tracks:10,desc:'Track 10 times before expiry.'},{id:'KEY_MONTHLY',name:'KEY — Monthly Unlimited',tracks:999,desc:'Unlimited Family tracks for 30 days.'}];
 async function loadMe(){
-  var s=await supabaseClient.auth.getUser();
-  if(!s.data||!s.data.user){location.href='login.html';return;}
-  var q=await supabaseClient.from('ifind_users').select('*').eq('auth_email',s.data.user.email||'').single();
-  if(q.error||!q.data){location.href='login.html';return;}
-  if(q.data.role!=='PERSONAL'){location.href='login.html';return;}
+  var raw=sessionStorage.getItem('ifind_user')||sessionStorage.getItem('ifind_control_user');
+  if(!raw){location.href='login.html?v=2026';return;}
+  var sess=null; try{sess=JSON.parse(raw);}catch(e){location.href='login.html?v=2026';return;}
+  if(!sess||!sess.id){location.href='login.html?v=2026';return;}
+  var q=await supabaseClient.from('ifind_users').select('*').eq('id',sess.id).single();
+  if(q.error||!q.data){location.href='login.html?v=2026';return;}
+  if(q.data.role!=='PERSONAL'){location.href='login.html?v=2026';return;}
+  if(q.data.status==='SUSPENDED'){alert('ACCOUNT SUSPENDED');location.href='login.html?v=2026';return;}
   ME=q.data;
   document.getElementById('me').innerHTML='Hello <b>'+ME.full_name+'</b> — Status: <b>'+ME.status+'</b> | iCODE: <b>'+(ME.icode||'PENDING')+'</b>';
   document.getElementById('bal').textContent='Keys / Tracks Left: '+(ME.key_balance||0)+' | Free Track: '+(ME.free_track_used?'Used — Wait 48h':'Available');
