@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND - Agent Keys</title>
+<title>iFIND - Agent Keys / Tariff</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#010614">
 <style>
@@ -11,18 +11,24 @@
 body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
 .bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),#010614}
 .top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
-.wrap{max-width:480px;margin:0 auto;padding:10px 18px 30px;text-align:center}
-h1{font-size:52px;letter-spacing:4px;margin:8px 0 0;text-shadow:0 0 30px #00D4FF}
+.wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px}
+h1{font-size:32px;letter-spacing:4px;text-align:center;text-shadow:0 0 30px #00D4FF}
 h1 i{color:#FFD700;font-style:normal}
-.tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 14px}
-.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;text-align:left;margin-top:14px}
-label{display:block;font-size:12px;color:#9FB6D8;margin:12px 0 6px;letter-spacing:1px}
-input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #1E2F4D;background:#010614;color:#fff;font-size:15px}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px}
+.tag{color:#CDE8FF;letter-spacing:2px;text-align:center;margin:6px 0 14px;font-size:11px}
+.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;margin-top:14px}
+.card h2{font-size:14px;letter-spacing:1px;color:#FFD700;margin-bottom:8px}
+.card p{font-size:12px;color:#CDE8FF;line-height:1.7}
+label{font-size:11px;letter-spacing:1px;color:#9FB6D8;display:block;margin:12px 0 4px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;background:#010614;color:#fff;font-size:14px;outline:none}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px;text-decoration:none;text-align:center}
 .btn-go{background:#00D4FF;color:#001}
+.btn-gold{background:#FFD700;color:#001}
 .btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
-.msg{display:none;background:#3A0A0A;border:1px solid #FF4444;border-radius:10px;padding:12px;font-size:13px;margin-top:12px;line-height:1.6}
-.msg.show{display:block}
+.btn-off{background:#1E2F4D;color:#9FB6D8}
+.plan{border:2px solid #1E2F4D;border-radius:14px;padding:14px;margin-top:12px;background:#010614;cursor:pointer}
+.plan.sel{border-color:#FFD700;box-shadow:0 0 20px rgba(255,215,0,.25)}
+.plan b{font-size:16px;color:#FFD700}
+.plan span{float:right;color:#00FF88;font-weight:900}
 .foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
 </style>
 </head>
@@ -31,43 +37,55 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #1E2F4D
 <div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
-<div class="tag">Track Your Device.</div><div class="card">
-<h2 style="font-size:17px;color:#FFD700">🕵️ AGENT — KEY ORDER</h2>
-<p style="font-size:13px;color:#CDE8FF;line-height:1.7;margin-top:6px">Keys = Trackings. Bronze 1, Silver 2, Gold 4, Diamond 10. Prices set by Chairman ONLY. LIVE from System. Receipt Photo REQUIRED.</p>
-<label>AGENT NAME</label>
-<input id="agName" placeholder="Agent Name">
-<label>AGENT PIN — GIVEN BY CHAIRMAN</label>
-<input id="agPin" type="password" placeholder="Agent PIN">
-<label>USER REGISTERED NAME</label>
-<input id="userName" placeholder="User Name">
-<label>USER FULL iCODE — 9 DIGITS</label>
-<input id="userIcode" placeholder="171XXXXXX" inputmode="numeric" maxlength="9">
-<label>KEY PACKAGE</label>
-<select id="keyPack"><option>Bronze — 1 Tracking</option><option>Silver — 2 Trackings</option><option>Gold — 4 Trackings</option><option>Diamond — 10 Trackings</option></select>
-<label>PRICE — LIVE FROM CHAIRMAN</label>
-<input id="keyPrice" readonly value="Loading LIVE price...">
-<label>RECEIPT PHOTO — REQUIRED</label>
-<input id="receipt" type="file" accept="image/*">
-<div id="msgBox" class="msg"></div>
-<button class="btn btn-go" onclick="submitKeys()">📩 SUBMIT KEY ORDER →</button>
-<button class="btn btn-ghost" onclick="location.href='agent-home.html'">← BACK TO AGENT HOME</button>
+<div class="tag">AGENT KEYS / TARIFF — INDEPENDENT VERIFIED — LIVE SUPABASE — NO LOCAL STORAGE</div>
+<div class="card"><h2>🕵️ MY TARIFF — LIVE</h2><p id="me">🛰 Connecting LIVE...</p><p id="bal" style="font-size:18px;color:#00FF88;font-weight:900;margin-top:8px"></p><button class="btn btn-ghost" onclick="location.href='agent-home.html'">← BACK TO AGENT HOME</button></div>
+<div class="card"><h2>💳 CHOOSE YOUR TARIFF PLAN</h2><p id="planNote">Tap a plan to select. Then submit payment. Chairman / GM approves → Tariff added LIVE. System locks on expiry.</p>
+<div id="plans"></div>
+</div><div class="card"><h2>💳 PAYMENT — SUBMIT REQUEST</h2>
+<label>PAYMENT METHOD *</label><select id="payMethod"><option>Bank Transfer</option><option>USSD</option><option>Cash to Control</option><option>Agent Wallet</option></select>
+<label>TRANSACTION REFERENCE / SENDER NAME</label><input id="payRef" placeholder="e.g. TRF-123456 / Sender Name">
+<button class="btn btn-gold" onclick="submitPay()">🛰 SUBMIT PAYMENT FOR APPROVAL →</button>
+<div id="msg" style="margin-top:12px;font-size:12px;line-height:1.6"></div>
 </div>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — AGENT KEYS</div>
-</div><script>
-function submitKeys(){
-  var b=document.getElementById('msgBox');
-  var n=document.getElementById('agName').value.trim();
-  var pin=document.getElementById('agPin').value;
-  var u=document.getElementById('userName').value.trim();
-  var c=document.getElementById('userIcode').value.trim();
-  var f=document.getElementById('receipt').files.length;
-  if(!n||!pin||!u||!c){b.textContent='Fill all fields.';b.classList.add('show');return;}
-  if(!c.startsWith('171')||c.length!==9){b.textContent='iCODE must be 9 digits, starts 171.';b.classList.add('show');return;}
-  if(!f){b.textContent='Receipt Photo REQUIRED. No photo = No confirm.';b.classList.add('show');return;}
-  // LIVE: INSERT INTO key_orders (agent_name, agent_pin, user_name, user_icode, package, price, receipt, status:'pending') — Chairman confirms
-  b.textContent='Key Order submitted. Waiting Chairman confirm. Keys add after confirm.';b.classList.add('show');
+<div class="card"><h2>📜 MY PAYMENT HISTORY — LIVE</h2><div id="history">Loading LIVE...</div></div>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — LIVE SUPABASE ONLY</div>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var ME=null;var SEL=null;
+var PLANS=[{id:'AGENT_BRONZE',name:'AGENT BRONZE — Activation',tracks:5,days:30,desc:'Agent Activation + 5 tracks. 30 days.'},{id:'AGENT_SILVER',name:'AGENT SILVER — Tariff',tracks:30,days:30,desc:'30 tracks. 30 days expiry.'},{id:'AGENT_GOLD',name:'AGENT GOLD — Tariff',tracks:100,days:60,desc:'100 tracks. 60 days expiry.'},{id:'AGENT_DIAMOND',name:'AGENT DIAMOND — Tariff',tracks:999,days:90,desc:'Unlimited tracks. 90 days expiry.'}];
+async function loadMe(){
+  var s=await supabaseClient.auth.getUser();
+  if(!s.data||!s.data.user){location.href='login.html';return;}
+  var q=await supabaseClient.from('ifind_users').select('*').eq('auth_email',s.data.user.email||'').single();
+  if(q.error||!q.data){location.href='login.html';return;}
+  if(q.data.role!=='AGENT'){location.href='login.html';return;}
+  ME=q.data;
+  document.getElementById('me').innerHTML='Hello <b>'+ME.full_name+'</b> — Status: <b>'+ME.status+'</b> | iCODE: <b>'+(ME.icode||'PENDING')+'</b>';
+  document.getElementById('bal').textContent='Tariff: '+(ME.tariff_plan||'NONE')+' | Tracks Left: '+(ME.tariff_left||0)+' | Expiry: '+(ME.tariff_expiry?new Date(ME.tariff_expiry).toLocaleDateString():'—');
+  renderPlans();loadHistory();
 }
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+function renderPlans(){
+  document.getElementById('plans').innerHTML=PLANS.map(function(p,i){return '<div class="plan" id="plan'+i+'" onclick="selectPlan('+i+')"><b>'+p.name+'</b><span>SELECT →</span><br><p>'+p.desc+'</p><p>Tracks: <b>'+p.tracks+'</b> | Days: <b>'+p.days+'</b> | Price: Set by Chairman / GM Control Room</p></div>';}).join('');
+}
+function selectPlan(i){SEL=PLANS[i];var els=document.querySelectorAll('.plan');for(var k=0;k<els.length;k++){els[k].classList.remove('sel');}document.getElementById('plan'+i).classList.add('sel');document.getElementById('planNote').innerHTML='✅ Selected: <b>'+SEL.name+'</b> — Submit payment below.';}
+async function loadHistory(){
+  var q=await supabaseClient.from('ifind_payments').select('*').eq('user_id',ME.id).order('created_at',{ascending:false}).limit(10);
+  var h=q.data||[];
+  document.getElementById('history').innerHTML=h.length?h.map(function(x){return '<p>💳 '+x.plan_id+' — '+x.status+' — '+new Date(x.created_at).toLocaleString()+'</p>';}).join(''):'<p>No payments yet.</p>';
+}
+async function submitPay(){
+  var m=document.getElementById('msg');
+  if(!SEL){m.innerHTML='⚠️ Select a Plan first.';return;}
+  var r=await supabaseClient.from('ifind_payments').insert([{user_id:ME.id,plan_id:SEL.id,plan_name:SEL.name,tracks:SEL.tracks,days:SEL.days,pay_method:document.getElementById('payMethod').value,pay_ref:document.getElementById('payRef').value.trim(),status:'PENDING'}]);
+  if(r.error){m.innerHTML='❌ '+r.error.message;return;}
+  m.innerHTML='✅ <b>🛰 PAYMENT SIGNAL RECEIVED</b><br>Plan: '+SEL.name+' sent to Control Room. Chairman / GM will approve → Tariff added LIVE.';
+  loadHistory();
+}
+loadMe();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
 </body>
 </html>
