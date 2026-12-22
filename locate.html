@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND - My Location</title>
+<title>iFIND - Locate — Transmitting</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#010614">
 <style>
@@ -11,52 +11,68 @@
 body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
 .bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),#010614}
 .top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
-.wrap{max-width:480px;margin:0 auto;padding:10px 18px 30px;text-align:center}
-h1{font-size:52px;letter-spacing:4px;margin:8px 0 0;text-shadow:0 0 30px #00D4FF}
+.wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px;text-align:center}
+h1{font-size:36px;letter-spacing:4px;text-shadow:0 0 30px #00D4FF}
 h1 i{color:#FFD700;font-style:normal}
-.tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 14px}
-.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;text-align:left;margin-top:14px}
-.card p,.card li{font-size:13px;color:#CDE8FF;line-height:1.7}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px}
+.tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 14px;font-size:11px}
+.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;margin-top:14px;text-align:left}
+.card h2{font-size:14px;letter-spacing:1px;color:#FFD700;margin-bottom:8px}
+.card p{font-size:12px;color:#CDE8FF;line-height:1.7}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px;text-decoration:none;text-align:center}
 .btn-go{background:#00D4FF;color:#001}
+.btn-gold{background:#FFD700;color:#001}
 .btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
+.pulse{width:90px;height:90px;border-radius:50%;background:#00D4FF;margin:16px auto;box-shadow:0 0 0 0 rgba(0,212,255,.6);animation:pulse 2s infinite;display:flex;align-items:center;justify-content:center;font-size:36px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,212,255,.6)}70%{box-shadow:0 0 0 28px rgba(0,212,255,0)}100%{box-shadow:0 0 0 0 rgba(0,212,255,0)}}
 .foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
 </style>
 </head>
 <body>
 <div class="bg"></div>
-<div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
+<div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 TRANSMITTING</div></div>
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
-<div class="tag">Track Your Device.</div><div class="card">
-<h2 style="font-size:17px;color:#FFD700">📍 MY LOCATION — AUTO-AWAKE READY</h2>
-<p style="margin-top:8px">iFIND is ALIVE on this device. No Wake button. No second permission.</p>
-<ul style="margin:10px 0 10px 18px">
-<li>Install + Accept Terms = ALL permission.</li>
-<li>Device ON = Trackable by permitted people.</li>
-<li>Even SIM removed / changed, even Location OFF — iFIND transmits via Bluetooth + Wi-Fi + GPS + every frequency.</li>
-<li>Sharing Name + iCODE = Full Permission to be tracked at any time.</li>
-</ul>
-<div style="background:#001A2E;border:1px solid #00D4FF;border-radius:12px;padding:14px">
-<div style="font-size:13px"><b>STATUS:</b> <span style="color:#00FF88">● ALIVE — AUTO-AWAKE READY</span></div>
-<div style="font-size:13px;margin-top:6px">Last Check: <span id="lastCheck">—</span></div>
-<div style="font-size:13px;margin-top:6px">Location: <span id="myLoc">Waiting for permitted search…</span></div>
-</div>
-<button class="btn btn-go" onclick="checkMyLocation()">🔄 CHECK MY LOCATION</button>
-<button class="btn btn-ghost" onclick="location.href='dashboard.html'">← BACK TO DASHBOARD</button>
-<button class="btn btn-ghost" onclick="location.href='legal.html'">READ LEGAL →</button>
-</div>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — MY LOCATION</div>
-</div><script>
-function checkMyLocation(){
-  document.getElementById('lastCheck').textContent=new Date().toLocaleString();
-  if(navigator.geolocation){
-    navigator.geolocation.getCurrentPosition(function(p){
-      document.getElementById('myLoc').textContent=p.coords.latitude.toFixed(6)+', '+p.coords.longitude.toFixed(6)+' — Accuracy '+Math.round(p.coords.accuracy)+'m';
-    },function(){document.getElementById('myLoc').textContent='Location via Cloud — Bluetooth / Wi-Fi / GPS / Network — iFIND Alive';});
-  } else { document.getElementById('myLoc').textContent='Location via Cloud — iFIND Alive'; }
+<div class="tag">LOCATE — YOUR PHONE IS PROTECTED</div>
+<div class="pulse">📍</div>
+<div class="card"><h2>🛰 iFIND SIGNAL — LIVE</h2><p id="status">🛰 Connecting LIVE to Supabase...</p><p id="me" style="margin-top:8px"></p><p id="loc" style="margin-top:8px"></p><p id="last" style="margin-top:8px;color:#00FF88"></p></div>
+<div class="card"><h2>📡 HOW IT WORKS</h2><p>Install + Register + Agree = One Agreement = All Permission.<br>iFIND transmits: Selfie + Phone Type + Registered Name + GPS via GPS + WiFi + Bluetooth + Network + Cloud.<br>Data OFF / No SIM — Still tries via any available channel, as long as Device is ON.<br>Delete = Revoke.</p><button class="btn btn-go" onclick="sendNow()">📍 TRANSMIT NOW →</button><button class="btn btn-gold" onclick="location.href='home.html'">← BACK TO HOME</button></div>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — LIVE SUPABASE ONLY</div>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var ME=null;
+async function loadMe(){
+  var s=await supabaseClient.auth.getUser();
+  if(!s.data||!s.data.user){location.href='login.html';return;}
+  var q=await supabaseClient.from('ifind_users').select('*').eq('auth_email',s.data.user.email||'').single();
+  if(q.error||!q.data){location.href='login.html';return;}
+  ME=q.data;
+  document.getElementById('me').innerHTML='Hello <b>'+ME.full_name+'</b><br>iCODE: <b style="color:#FFD700">'+(ME.icode||'PENDING — After Approval + Bronze Key')+'</b><br>Phone Type: '+(ME.phone_type||'—')+' | Status: '+ME.status;
+  document.getElementById('status').innerHTML='✅ <b>🛰 iFIND ALIVE</b> — One Agreement = All Permission. No permission asked again.';
+  startWatch();
 }
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+function startWatch(){
+  if(!navigator.geolocation){document.getElementById('loc').innerHTML='⚠️ Geolocation not supported on this device.';return;}
+  navigator.geolocation.watchPosition(sendLoc,function(err){document.getElementById('loc').innerHTML='⚠️ GPS Error: '+err.message+' — iFIND will try WiFi / Network / Last Known.';},{enableHighAccuracy:true,maximumAge:10000,timeout:15000});
+  sendNow();
+}
+async function sendNow(){
+  if(!ME||!ME.icode){document.getElementById('loc').innerHTML='⚠️ No iCODE yet — After Approval + Bronze Key, iCODE will transmit.';return;}
+  if(!navigator.geolocation)return;
+  navigator.geolocation.getCurrentPosition(sendLoc,function(err){document.getElementById('loc').innerHTML='⚠️ GPS: '+err.message;});
+}
+async function sendLoc(pos){
+  if(!ME||!ME.icode)return;
+  var lat=pos.coords.latitude;var lng=pos.coords.longitude;var acc=pos.coords.accuracy;
+  document.getElementById('loc').innerHTML='📍 Lat: '+lat.toFixed(6)+' | Lng: '+lng.toFixed(6)+' | Accuracy: ±'+Math.round(acc)+'m';
+  var r=await supabaseClient.from('ifind_locations').insert([{icode:ME.icode,user_id:ME.id,latitude:lat,longitude:lng,accuracy:Math.round(acc),phone_type:ME.phone_type||'',selfie_url:ME.selfie_url||'',full_name:ME.full_name||'',address:lat+', '+lng}]);
+  if(r.error){document.getElementById('last').innerHTML='❌ Transmit failed: '+r.error.message;return;}
+  document.getElementById('last').innerHTML='✅ <b>TRANSMITTED LIVE</b> — '+new Date().toLocaleTimeString()+' — Selfie + Phone Type + Name + Location sent to Supabase.';
+}
+loadMe();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
 </body>
 </html>
