@@ -3,71 +3,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND - Control Access</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#010614">
+<title>iFIND • ADMIN CONTROL ROOM</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),#010614}
-.top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
-.wrap{max-width:480px;margin:0 auto;padding:10px 18px 30px}
-h1{font-size:42px;letter-spacing:4px;text-align:center;text-shadow:0 0 30px #00D4FF}
-h1 i{color:#FFD700;font-style:normal}
-.tag{color:#CDE8FF;letter-spacing:2px;text-align:center;margin:6px 0 14px;font-size:12px}
-.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;margin-top:14px}
-.card h2{font-size:14px;letter-spacing:1px;color:#FFD700;margin-bottom:8px}
-.card p{font-size:12px;color:#CDE8FF;line-height:1.7}
-label{font-size:11px;letter-spacing:1px;color:#9FB6D8;display:block;margin:12px 0 4px}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;background:#010614;color:#fff;font-size:14px;outline:none}
-input:focus{border-color:#00D4FF;box-shadow:0 0 0 2px rgba(0,212,255,.25)}
-.pwbox{position:relative}
-.pwbox button{position:absolute;right:8px;top:8px;background:#0A1528;color:#FFD700;border:1px solid #1E2F4D;border-radius:8px;padding:6px 9px;cursor:pointer;font-size:12px}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px;text-decoration:none;text-align:center}
-.btn-go{background:#00D4FF;color:#001}
-.btn-off{background:#1E2F4D;color:#9FB6D8}
-.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#0a0f1e;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px}
+.top{width:100%;max-width:480px;display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.logo{font-size:28px;font-weight:900;letter-spacing:2px}
+.logo span{color:#f5c518}
+.tag{font-size:10px;letter-spacing:3px;color:#aaa}
+.back{color:#f5c518;text-decoration:none;font-size:13px;font-weight:700}
+.card{width:100%;max-width:480px;background:#121a33;border:1px solid #26315a;border-radius:16px;padding:28px 22px;text-align:center}
+.shield{font-size:46px;margin-bottom:10px}
+h1{font-size:22px;letter-spacing:1px}
+.sub{color:#aab2d6;font-size:13px;margin:8px 0 22px}
+label{display:block;text-align:left;font-size:11px;letter-spacing:2px;color:#aab2d6;margin:14px 0 6px}
+input{width:100%;padding:14px 14px;border-radius:10px;border:1px solid #2b3a6b;background:#0a0f1e;color:#fff;font-size:16px;outline:none}
+input:focus{border-color:#f5c518}
+button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:10px;background:#f5c518;color:#000;font-weight:900;font-size:16px;letter-spacing:1px;cursor:pointer}
+button:disabled{opacity:.6}
+#msg{margin-top:16px;min-height:22px;font-size:13px;font-weight:700}
+.hint{margin-top:14px;font-size:11px;color:#7d88b3;line-height:1.6}
+.foot{margin-top:20px;font-size:10px;letter-spacing:2px;color:#5b678f}
 </style>
 </head>
 <body>
-<div class="bg"></div>
-<div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
-<div class="wrap">
-<h1><i>i</i>FIND</h1>
-<div class="tag">CONTROL ACCESS — MANAGEMENT ONLY — LIVE SUPABASE</div>
-<div class="card">
-<h2>MANAGEMENT LOGIN</h2>
-<label>USERNAME *</label><input id="loginId" placeholder="GM / CHAIRMAN / SUBADMIN">
-<label>PASSWORD *</label>
-<div class="pwbox"><input type="password" id="pass" placeholder="Password"><button type="button" onclick="togglePw()">👁</button></div>
-<button class="btn btn-go" id="loginBtn" onclick="doLogin()">ENTER CONTROL →</button>
-<div id="msg" style="margin-top:12px;font-size:12px;line-height:1.6"></div>
+<div class="top">
+<div><div class="logo">iFIND<span>.</span></div><div class="tag">ADMIN CONTROL ROOM</div></div>
+<a class="back" href="index.html">← Back to Home</a>
 </div>
-<div class="card"><p>Back to <a href="login.html" style="color:#00D4FF">USER LOGIN →</a></p></div>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — LIVE SUPABASE ONLY</div>
-</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
-var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
-var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-function togglePw(){var el=document.getElementById('pass');el.type=el.type==='password'?'text':'password';}
-async function doLogin(){
-  var msg=document.getElementById('msg');
-  var loginId=document.getElementById('loginId').value.trim().toUpperCase();
-  var pass=document.getElementById('pass').value;
-  if(!loginId||!pass){msg.innerHTML='⚠️ Enter Username + Password.';return;}
-  document.getElementById('loginBtn').textContent='🛰 VERIFYING LIVE IN SUPABASE...';document.getElementById('loginBtn').disabled=true;
-  var q=await supabaseClient.from('ifind_users').select('*').eq('role',loginId).eq('password_text',pass).single();
-  if(q.error||!q.data){msg.innerHTML='❌ <b>ACCESS DENIED</b><br>Username + Password not found LIVE in Supabase.';document.getElementById('loginBtn').textContent='ENTER CONTROL →';document.getElementById('loginBtn').disabled=false;return;}
-  var u=q.data;  if(!['CHAIRMAN','GM','SUBADMIN'].includes(u.role)){msg.innerHTML='❌ <b>ACCESS DENIED</b><br>This account is not Control Room.';document.getElementById('loginBtn').textContent='ENTER CONTROL →';document.getElementById('loginBtn').disabled=false;return;}
-  if(u.status==='SUSPENDED'){msg.innerHTML='⛔ <b>ACCOUNT SUSPENDED</b>';document.getElementById('loginBtn').textContent='ENTER CONTROL →';document.getElementById('loginBtn').disabled=false;return;}
-  var email=u.role.toLowerCase()+'@ifind.live';
-  var s=await supabaseClient.auth.signInWithPassword({email:email,password:pass});
-  if(s.error){await supabaseClient.auth.signUp({email:email,password:pass});await supabaseClient.auth.signInWithPassword({email:email,password:pass});}
-  await supabaseClient.from('ifind_users').update({auth_email:email}).eq('id',u.id);
-  msg.innerHTML='✅ <b>🛰 CONTROL SIGNAL ACCEPTED</b><br>Welcome '+u.full_name+' — '+u.role+' opening...';
-  setTimeout(function(){location.href=u.role==='CHAIRMAN'?'chairman.html':u.role==='GM'?'gm.html':'subadmin.html';},1000);
+<div class="card">
+<div class="shield">🛡️</div>
+<h1>ADMIN CONTROL ROOM</h1>
+<p class="sub">Chairman • GM • SubAdmin Access Only</p>
+<label>USERNAME</label>
+<input id="u" placeholder="CHAIRMAN / GM / SUBADMIN" autocomplete="off">
+<label>PASSWORD</label>
+<input id="p" type="password" placeholder="Enter control password" autocomplete="off">
+<button id="loginBtn">ENTER CONTROL →</button>
+<div id="msg"></div>
+<p class="hint">Use the Username exactly as created in Supabase.<br>Example: GM, not gm@ifind.live</p>
+</div>
+<div class="foot">CONTROL ROOM ONLY • IFIND SECURE ACCESS</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const SUPABASE_URL = "https://gxnqphbhscgcmzxbxwoj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const msg = document.getElementById('msg');
+
+function show(t, ok){
+  msg.style.color = ok ? "#2ee66b" : "#ff5a5a";
+  msg.textContent = t;
 }
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+
+async function login(){
+  const btn = document.getElementById('loginBtn');
+  const loginId = document.getElementById('u').value.trim().toUpperCase();
+  const pass = document.getElementById('p').value.trim();
+
+  if(!loginId || !pass){ show("Enter Username and Password"); return; }
+  if(!['CHAIRMAN','GM','SUBADMIN'].includes(loginId)){ show("ACCESS DENIED: Unknown Control ID"); return; }
+
+  btn.disabled = true;
+  btn.textContent = "VERIFYING...";
+  show("Verifying control signal...", true);
+
+  try{
+    // FIXED: Old code used .eq('loginId') - that column does NOT exist.
+    // Correct column is 'role' - CHAIRMAN / GM / SUBADMIN live in role.
+    const { data: u, error } = await supabaseClient
+      .from('ifind_users')
+      .select('*')
+      .eq('role', loginId)
+      .eq('password_text', pass)
+      .single();
+
+    if(error || !u){ show("ACCESS DENIED: Wrong Username or Password"); btn.disabled=false; btn.textContent="ENTER CONTROL →"; return; }
+    if(u.status === 'SUSPENDED'){ show("ACCOUNT SUSPENDED: Contact CHAIRMAN"); btn.disabled=false; btn.textContent="ENTER CONTROL →"; return; }
+    if(!['CHAIRMAN','GM','SUBADMIN'].includes(u.role)){ show("ACCESS DENIED: Not a Control Account"); btn.disabled=false; btn.textContent="ENTER CONTROL →"; return; }
+
+    // Save session - No Supabase Auth needed, table login is source of truth
+    localStorage.setItem('ifind_control_user', JSON.stringify({
+      id: u.id, name: u.full_name, role: u.role, email: u.auth_email, status: u.status
+    }));
+
+    show("✓ CONTROL SIGNAL ACCEPTED - Opening " + u.role + " Room...", true);
+    setTimeout(()=>{
+      window.location.href = u.role.toLowerCase() + ".html";
+    }, 800);
+
+  }catch(e){
+    show("CONNECTION ERROR: " + e.message);
+    btn.disabled=false; btn.textContent="ENTER CONTROL →";
+  }
+}
+
+document.getElementById('loginBtn').addEventListener('click', login);
+document.getElementById('p').addEventListener('keydown', e=>{ if(e.key==='Enter') login(); });
 </script>
 </body>
 </html>
