@@ -3,41 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND - KeyShop</title>
+<title>iFIND - Key Shop</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#010614">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-1;background:
-radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),
-radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),
-repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
-repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
-#010614}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),#010614}
 .top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
-.wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px;text-align:center}
-h1{font-size:52px;letter-spacing:4px;margin:8px 0 0;text-shadow:0 0 30px #00D4FF}
+.wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px}
+h1{font-size:32px;letter-spacing:4px;text-align:center;text-shadow:0 0 30px #00D4FF}
 h1 i{color:#FFD700;font-style:normal}
-.tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 14px}
-.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:16px;text-align:left;margin-top:14px}
-.card h2{font-size:16px;margin-bottom:8px}
-.card p{font-size:12px;color:#9FB6D8;line-height:1.6}
-label{display:block;font-size:11px;letter-spacing:1px;color:#9FB6D8;margin:14px 0 6px}
-input,select{width:100%;padding:14px;border-radius:10px;border:1px solid #2A3F5F;background:#010614;color:#fff;font-size:15px;outline:none}
-input:focus,select:focus{border-color:#00D4FF}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px}
+.tag{color:#CDE8FF;letter-spacing:2px;text-align:center;margin:6px 0 14px;font-size:11px}
+.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;margin-top:14px}
+.card h2{font-size:14px;letter-spacing:1px;color:#FFD700;margin-bottom:8px}
+.card p{font-size:12px;color:#CDE8FF;line-height:1.7}
+label{font-size:11px;letter-spacing:1px;color:#9FB6D8;display:block;margin:12px 0 4px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;background:#010614;color:#fff;font-size:14px;outline:none}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px;text-decoration:none;text-align:center}
 .btn-go{background:#00D4FF;color:#001}
+.btn-gold{background:#FFD700;color:#001}
 .btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
-.mini{font-size:11px;color:#7D93B0;margin-top:14px;line-height:1.7;text-align:center}
+.btn-off{background:#1E2F4D;color:#9FB6D8}
+.plan{border:2px solid #1E2F4D;border-radius:14px;padding:14px;margin-top:12px;background:#010614;cursor:pointer}
+.plan.sel{border-color:#FFD700;box-shadow:0 0 20px rgba(255,215,0,.25)}
+.plan b{font-size:16px;color:#FFD700}
+.plan span{float:right;color:#00FF88;font-weight:900}
 .foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
-.msg{display:none;background:#111F38;border:1px solid #2A3F5F;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:12px}
-.msg.show{display:block}
-.keygrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.key{border:1px solid #2A3F5F;border-radius:12px;padding:12px;cursor:pointer;text-align:center;font-size:12px;line-height:1.6}
-.key.sel{border-color:#FFD700;background:#1A1400}
-.key b{font-size:15px;color:#FFD700}
-.preview{max-width:100%;border-radius:10px;margin-top:10px;display:none}
 </style>
 </head>
 <body>
@@ -45,104 +37,56 @@ input:focus,select:focus{border-color:#00D4FF}
 <div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
-<div class="tag">Track Your Device.</div><div class="card">
-<h2>🔑 KEYSHOP — BUY KEYS</h2>
-<p>Keys = Trackings. Buy via Agent + Receipt.<br>Chairman / Admin confirms → Keys enter your Bag.</p>
-<div class="keygrid">
-<div class="key" id="keyBronze" onclick="pickKey('Bronze')"><b>🥉 BRONZE</b><br>1 Tracking<br><span id="priceBronze">—</span></div>
-<div class="key" id="keySilver" onclick="pickKey('Silver')"><b>🥈 SILVER</b><br>2 Trackings<br><span id="priceSilver">—</span></div>
-<div class="key" id="keyGold" onclick="pickKey('Gold')"><b>🥇 GOLD</b><br>4 Trackings<br><span id="priceGold">—</span></div>
-<div class="key" id="keyDiamond" onclick="pickKey('Diamond')"><b>💎 DIAMOND</b><br>10 Trackings<br><span id="priceDiamond">—</span></div>
+<div class="tag">KEY SHOP — PERSONAL USER — LIVE SUPABASE — NO LOCAL STORAGE</div>
+<div class="card"><h2>👤 MY BALANCE — LIVE</h2><p id="me">🛰 Connecting LIVE...</p><p id="bal" style="font-size:18px;color:#00FF88;font-weight:900;margin-top:8px"></p><button class="btn btn-ghost" onclick="location.href='home.html'">← BACK TO PERSONAL HOME</button></div>
+<div class="card"><h2>🗝 CHOOSE YOUR KEY</h2><p id="planNote">Tap a plan to select. Then submit payment. Control Room approves → Keys added LIVE.</p>
+<div id="plans"></div>
+</div><div class="card"><h2>💳 PAYMENT — SUBMIT REQUEST</h2>
+<label>PAYMENT METHOD *</label><select id="payMethod"><option>Bank Transfer</option><option>USSD</option><option>Agent Payment</option><option>Cash to Agent</option></select>
+<label>TRANSACTION REFERENCE / SENDER NAME</label><input id="payRef" placeholder="e.g. TRF-123456 / Sender Name">
+<label>AGENT iCODE (IF PAID VIA AGENT)</label><input id="agentCode" placeholder="Optional — Agent iCODE">
+<button class="btn btn-gold" onclick="submitPay()">🛰 SUBMIT PAYMENT FOR APPROVAL →</button>
+<div id="msg" style="margin-top:12px;font-size:12px;line-height:1.6"></div>
 </div>
-<label>YOUR REGISTERED NAME *</label>
-<input id="keyName" type="text" placeholder="Name exactly as registered">
-<label>YOUR iCODE *</label>
-<input id="keyIcode" type="text" placeholder="9 digits, starts 171" maxlength="9">
-<label>KEY SELECTED *</label>
-<input id="keyType" type="text" placeholder="Tap a Key above" readonly>
-<label>QUANTITY *</label>
-<input id="keyQty" type="number" value="1" min="1" max="10">
-<label>AGENT NAME / AGENT iCODE *</label>
-<input id="keyAgent" type="text" placeholder="Agent who collected payment">
-<label>AMOUNT PAID (₦) *</label>
-<input id="keyAmount" type="number" placeholder="Total amount paid">
-<label>RECEIPT PHOTO *</label>
-<input id="receiptFile" type="file" accept="image/*">
-<img id="receiptPreview" class="preview" alt="Receipt preview">
-<div class="msg" id="msgBox"></div>
-<button class="btn btn-go" id="orderBtn" onclick="doOrder()">ORDER KEY →</button>
-<button class="btn btn-ghost" onclick="location.href='home.html'">← BACK TO HOME</button>
-</div>
-<p class="mini">Prices are LIVE from System, set by Chairman ONLY.<br>No price in System = Ask Agent / Chairman.</p>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
+<div class="card"><h2>📜 MY PAYMENT HISTORY — LIVE</h2><div id="history">Loading LIVE...</div></div>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — LIVE SUPABASE ONLY</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
 var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-var receiptData='';
-function showMsg(t){var m=document.getElementById('msgBox');m.textContent=t;m.classList.add('show');}
-function pickKey(k){
-  document.getElementById('keyType').value=k;
-  ['Bronze','Silver','Gold','Diamond'].forEach(function(x){
-    document.getElementById('key'+x).classList.remove('sel');
-  });
-  document.getElementById('key'+k).classList.add('sel');
+var ME=null;var SEL=null;
+var PLANS=[{id:'BRONZE',name:'BRONZE — Activation',tracks:1,desc:'Activation + iCODE issued. MUST buy to activate. First Key.'},{id:'KEY4',name:'KEY — 4 Tracks',tracks:4,desc:'Track 4 different times / 4 different Family iCODEs before expiry.'},{id:'KEY10',name:'KEY — 10 Tracks',tracks:10,desc:'Track 10 times before expiry.'},{id:'KEY_MONTHLY',name:'KEY — Monthly Unlimited',tracks:999,desc:'Unlimited Family tracks for 30 days.'}];
+async function loadMe(){
+  var s=await supabaseClient.auth.getUser();
+  if(!s.data||!s.data.user){location.href='login.html';return;}
+  var q=await supabaseClient.from('ifind_users').select('*').eq('auth_email',s.data.user.email||'').single();
+  if(q.error||!q.data){location.href='login.html';return;}
+  if(q.data.role!=='PERSONAL'){location.href='login.html';return;}
+  ME=q.data;
+  document.getElementById('me').innerHTML='Hello <b>'+ME.full_name+'</b> — Status: <b>'+ME.status+'</b> | iCODE: <b>'+(ME.icode||'PENDING')+'</b>';
+  document.getElementById('bal').textContent='Keys / Tracks Left: '+(ME.key_balance||0)+' | Free Track: '+(ME.free_track_used?'Used — Wait 48h':'Available');
+  renderPlans();loadHistory();
 }
-document.getElementById('receiptFile').addEventListener('change',function(e){
-  var f=e.target.files[0]; if(!f) return;
-  var r=new FileReader();
-  r.onload=function(ev){ receiptData=ev.target.result; var p=document.getElementById('receiptPreview'); p.src=receiptData; p.style.display='block'; };
-  r.readAsDataURL(f);
-});
-async function loadPrices(){
-  try{
-    var p=await supabaseClient.from('ifind_prices').select('*').limit(1).single();
-    if(p && p.data){
-      if(p.data.bronze) document.getElementById('priceBronze').textContent='₦'+p.data.bronze;
-      if(p.data.silver) document.getElementById('priceSilver').textContent='₦'+p.data.silver;
-      if(p.data.gold) document.getElementById('priceGold').textContent='₦'+p.data.gold;
-      if(p.data.diamond) document.getElementById('priceDiamond').textContent='₦'+p.data.diamond;
-    }
-  }catch(e){}
+function renderPlans(){
+  document.getElementById('plans').innerHTML=PLANS.map(function(p,i){return '<div class="plan" id="plan'+i+'" onclick="selectPlan('+i+')"><b>'+p.name+'</b><span>SELECT →</span><br><p>'+p.desc+'</p><p>Tracks: <b>'+p.tracks+'</b> | Price: Set by Chairman / GM Control Room</p></div>';}).join('');
 }
-loadPrices();
-async function doOrder(){
-  var name=document.getElementById('keyName').value.trim();
-  var icode=document.getElementById('keyIcode').value.trim();
-  var type=document.getElementById('keyType').value.trim();
-  var qty=parseInt(document.getElementById('keyQty').value||'1',10);
-  var agent=document.getElementById('keyAgent').value.trim();
-  var amount=document.getElementById('keyAmount').value.trim();
-  if(!name){showMsg('Enter your Registered Name.');return;}
-  if(icode.length!==9||icode.indexOf('171')!==0){showMsg('iCODE must be 9 digits, starts 171.');return;}
-  if(!type){showMsg('Tap a Key above to select.');return;}
-  if(!agent){showMsg('Enter Agent Name / Agent iCODE.');return;}
-  if(!amount){showMsg('Enter Amount Paid.');return;}
-  if(!receiptData){showMsg('Upload Receipt Photo. No photo = No key.');return;}
-  var btn=document.getElementById('orderBtn');
-  btn.disabled=true;btn.textContent='SUBMITTING...';
-  try{
-    var timeout=new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},20000);});
-    var work=(async function(){
-      var q=await supabaseClient.from('ifind_users').select('*').eq('registered_name',name).eq('icode',icode).limit(1);
-      if(!q.data||q.data.length===0) throw new Error('NOT_FOUND');
-      var ins=await supabaseClient.from('ifind_key_orders').insert([{
-        user_name:name, icode:icode, key_type:type, quantity:qty, trackings:qty,
-        agent_name:agent, amount:amount, receipt_data:receiptData, status:'PENDING'
-      }]);
-      if(ins.error) throw ins.error;
-    })();
-    await Promise.race([work,timeout]);
-    showMsg('Key Order submitted. Status: PENDING. Wait for Chairman / Admin to Confirm → Keys enter Bag.');
-    btn.textContent='ORDERED — PENDING ✓';
-  }catch(e){
-    if(e && e.message==='NOT_FOUND') showMsg('Name + iCODE not found. Check spelling and iCODE.');
-    else if(e && e.message==='timeout') showMsg('Network slow. Try again.');
-    else showMsg('Could not submit order. Try again.');
-    btn.disabled=false;btn.textContent='ORDER KEY →';
-  }
+function selectPlan(i){SEL=PLANS[i];var els=document.querySelectorAll('.plan');for(var k=0;k<els.length;k++){els[k].classList.remove('sel');}document.getElementById('plan'+i).classList.add('sel');document.getElementById('planNote').innerHTML='✅ Selected: <b>'+SEL.name+'</b> — Submit payment below.';}
+async function loadHistory(){
+  var q=await supabaseClient.from('ifind_payments').select('*').eq('user_id',ME.id).order('created_at',{ascending:false}).limit(10);
+  var h=q.data||[];
+  document.getElementById('history').innerHTML=h.length?h.map(function(x){return '<p>🗝 '+x.plan_id+' — '+x.status+' — '+new Date(x.created_at).toLocaleString()+'</p>';}).join(''):'<p>No payments yet.</p>';
 }
+async function submitPay(){
+  var m=document.getElementById('msg');
+  if(!SEL){m.innerHTML='⚠️ Select a Plan first.';return;}
+  var r=await supabaseClient.from('ifind_payments').insert([{user_id:ME.id,plan_id:SEL.id,plan_name:SEL.name,tracks:SEL.tracks,pay_method:document.getElementById('payMethod').value,pay_ref:document.getElementById('payRef').value.trim(),agent_code:document.getElementById('agentCode').value.trim(),status:'PENDING'}]);
+  if(r.error){m.innerHTML='❌ '+r.error.message;return;}
+  m.innerHTML='✅ <b>🛰 PAYMENT SIGNAL RECEIVED</b><br>Plan: '+SEL.name+' sent to Control Room. Chairman / GM will approve → Keys added LIVE. Balance will update in Personal Home.';
+  loadHistory();
+}
+loadMe();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
 </body>
 </html>
