@@ -15,83 +15,62 @@ body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh
 h1{font-size:52px;letter-spacing:4px;margin:8px 0 0;text-shadow:0 0 30px #00D4FF}
 h1 i{color:#FFD700;font-style:normal}
 .tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 14px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
-.pill{background:#0A1528;border:1px solid #1E2F4D;border-radius:20px;padding:7px 12px;font-size:11px;letter-spacing:1px}
 .card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;text-align:left;margin-top:14px}
-.card p,.card li{font-size:13px;color:#CDE8FF;line-height:1.7}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px}
-.btn-install{background:#FFD700;color:#001;font-size:16px;padding:16px}
+.card p{font-size:13px;color:#CDE8FF;line-height:1.7}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px;text-decoration:none;text-align:center}
 .btn-go{background:#00D4FF;color:#001}
+.btn-gold{background:#FFD700;color:#001}
 .btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
-.box{background:#0A1528;border:1px solid #1E2F4D;border-radius:12px;padding:12px;text-align:left}
-.box b{font-size:12px;color:#FFD700}
-.box p{font-size:11px;color:#CDE8FF;line-height:1.6;margin-top:4px}
-.mini{font-size:11px;color:#7D93B0;margin-top:14px;line-height:1.7;text-align:center}
 .foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
+.live{font-size:11px;color:#9FB6D8;margin-top:10px}
+.live b{color:#00FF88}
 </style>
 </head>
 <body>
 <div class="bg"></div>
-<div class="top"><div>📍 <b style="color:#fff">iFIND</b> FIND ANYTHING. ANYWHERE.</div><div>🛰 SAT-LINK ACTIVE</div></div>
+<div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
 <div class="wrap">
-<div class="pills"><span class="pill">📱 PHONE</span><span class="pill">⌚ WATCH</span><span class="pill">🚗 CAR</span><span class="pill">💻 LAPTOP</span><span class="pill">📍 TRACKER</span></div>
 <h1><i>i</i>FIND</h1>
-<div class="tag">Track Your Device.</div><div class="card">
-<p style="text-align:center">Find Your Phone. Find Your People. Find Peace.<br>Permission Only Tracking PWA.<br><b style="color:#FFD700">STEP 1: INSTALL iFIND → STEP 2: OPEN APP → STEP 3: REGISTER</b></p>
-<button class="btn btn-install" id="installBtn" onclick="installIFIND()">⬇️ INSTALL iFIND</button>
-<p id="installHint" class="mini" style="margin-top:8px">Tap INSTALL iFIND to add iFIND to your Home Screen.<br>If no popup: Tap ⋮ Menu → Add to Home screen / Install app.</p>
-<div id="lockBox" style="background:#3A0A0A;border:1px solid #FF4444;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;line-height:1.7;text-align:center">🔒 <b>INSTALL FIRST TO UNLOCK</b><br>No Installation = No Registration. No Login.<br>iFIND works when installed. Online registration without installation is useless.<br>iFIND is NOT activated until after installation.</div>
-<button class="btn btn-go" id="registerBtn" onclick="goRegister()" disabled style="opacity:.4">🔒 REGISTER — LOCKED — INSTALL FIRST</button>
-<button class="btn btn-ghost" id="loginBtn" onclick="goLogin()" disabled style="opacity:.4">🔒 LOGIN — LOCKED — INSTALL FIRST</button>
-<button class="btn btn-ghost" id="proofBtn" onclick="goProof()" disabled style="opacity:.4">🔒 PROOF — LOCKED — INSTALL FIRST</button>
-<button class="btn btn-ghost" id="checkInstallBtn" onclick="checkInstalled()" style="display:none">🔄 I HAVE INSTALLED — CHECK AGAIN →</button>
-<div class="grid">
-<div class="box"><b>📱 PHONE</b><p>Lost? Find it fast.</p></div>
-<div class="box"><b>⌚ WATCH</b><p>Always connected.</p></div>
-<div class="box"><b>🚗 CAR</b><p>Know where it is.</p></div>
+<div class="tag">Find Your Phone. Find Your People. Find Peace.</div><div class="card">
+<p><b style="color:#FFD700">📲 STEP 1 — INSTALL FIRST.</b><br>Install iFIND before Register. Install = iFIND lives in your phone. Install = GPS + WiFi + Bluetooth + Network + Cloud — works even with Data OFF / No SIM, as long as Device is ON.</p>
+<button class="btn btn-gold" id="installBtn" onclick="doInstall()">📲 INSTALL iFIND FIRST →</button>
+<div class="live" id="installState">Checking install status...</div>
 </div>
-<p style="text-align:center;margin-top:14px"><b>NEVER LOSE WHAT MATTERS MOST</b><br>Live Radar — Instant Alerts — Private & Secure<br>One Source — All Devices Connected to iFIND</p>
-<p style="text-align:center;margin-top:10px;font-size:11px"><a href="legal.html" style="color:#FFD700">PRIVACY</a> &nbsp; <a href="legal.html" style="color:#FFD700">TERMS</a> &nbsp; <a href="feedback.html" style="color:#FFD700">SUPPORT</a></p>
+<div class="card">
+<p><b style="color:#FFD700">ONE AGREEMENT = ALL PERMISSION.</b><br>Install + Register + Agree = iFIND works in background. No permission asked again when tracked. Delete = FREE. Delete = Revoke.</p>
+<div class="live">● SYSTEM LIVE — Users: <b id="totalUsers">—</b> | Activated: <b id="totalAct">—</b></div>
+<a class="btn btn-go" href="register.html">REGISTER →</a>
+<a class="btn btn-gold" href="login.html">LOGIN →</a>
+<a class="btn btn-ghost" href="legal.html">READ LEGAL →</a>
 </div>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3<br>Your Devices. One App. Total Control.</div>
-</div><script>
-function isInstalled(){
-  return (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone || localStorage.getItem('ifind_installed')==='yes');
-}
-function unlockAll(){
-  document.getElementById('lockBox').style.display='none';
-  var r=document.getElementById('registerBtn'); r.disabled=false; r.style.opacity='1'; r.textContent='REGISTER →';
-  var l=document.getElementById('loginBtn'); l.disabled=false; l.style.opacity='1'; l.textContent='LOGIN →';
-  var p=document.getElementById('proofBtn'); p.disabled=false; p.style.opacity='1'; p.textContent='🛡️ PROOF — RECOVER iCODE →';
-  document.getElementById('checkInstallBtn').style.display='none';
-  document.getElementById('installBtn').textContent='✅ iFIND INSTALLED — OPEN APP';
-  document.getElementById('installHint').textContent='Installed. Open iFIND App from Home Screen, then Register.';
-}
-function lockAll(){ document.getElementById('checkInstallBtn').style.display='block'; }
-function goRegister(){ if(!isInstalled()){alert('INSTALL iFIND FIRST. No Installation = No Registration.');return;} location.href='register.html'; }
-function goLogin(){ if(!isInstalled()){alert('INSTALL iFIND FIRST. No Installation = No Login.');return;} location.href='login.html'; }
-function goProof(){ if(!isInstalled()){alert('INSTALL iFIND FIRST.');return;} location.href='proof.html'; }
-function checkInstalled(){ if(isInstalled()){ unlockAll(); alert('iFIND Installed — Register Unlocked.'); } else { alert('Not installed yet. Tap INSTALL iFIND, or ⋮ Menu → Add to Home screen, then tap CHECK AGAIN.'); } }
-if(isInstalled()){ unlockAll(); } else { lockAll(); }
+<div class="card">
+<p><b>HOW IT WORKS:</b><br>1. Install iFIND First<br>2. Register + Selfie + Phone Type<br>3. Buy Bronze Key = Activation<br>4. Get iCODE 171XXXXXX<br>5. Share Name + iCODE with Family / Agent<br>6. They track you — Search = Awake + Transmit</p>
+</div>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',function(e){
-  e.preventDefault(); deferredPrompt=e;
-  document.getElementById('installBtn').textContent='⬇️ INSTALL iFIND — TAP TO INSTALL';
-});
-async function installIFIND(){
-  if(isInstalled()){ alert('iFIND is already installed. Open it from your Home Screen.'); return; }
-  if(deferredPrompt){
-    deferredPrompt.prompt();
-    var choice=await deferredPrompt.userChoice;
-    if(choice.outcome==='accepted'){ localStorage.setItem('ifind_installed','yes'); unlockAll(); }
-    deferredPrompt=null;
-  } else {
-    alert('Tap ⋮ Menu (top right) → Add to Home screen / Install app.\n\nIf you are on iPhone Safari: Tap Share → Add to Home Screen.\n\nAfter installing, open iFIND App from Home Screen, then tap CHECK AGAIN.');
-  }
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;document.getElementById('installState').textContent='✅ Ready to Install — Tap INSTALL above.';});
+window.addEventListener('appinstalled',function(){document.getElementById('installState').textContent='✅ INSTALLED — Now Register.';});
+async function doInstall(){
+  if(deferredPrompt){deferredPrompt.prompt();var r=await deferredPrompt.userChoice;if(r.outcome==='accepted'){document.getElementById('installState').textContent='✅ INSTALLED — Now Register.';}else{document.getElementById('installState').textContent='⚠️ Install declined — iFIND will NOT work 100% without Install.';}deferredPrompt=null;return;}
+  if(window.matchMedia('(display-mode: standalone)').matches){document.getElementById('installState').textContent='✅ ALREADY INSTALLED — Now Register.';return;}
+  alert('On iPhone: Share → Add to Home Screen. On Android: Menu → Install App / Add to Home Screen. Then open iFIND from Home Screen and Register.');
 }
-window.addEventListener('appinstalled',function(){ localStorage.setItem('ifind_installed','yes'); unlockAll(); });
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+if(window.matchMedia('(display-mode: standalone)').matches){document.getElementById('installState').textContent='✅ ALREADY INSTALLED — Now Register.';}else{document.getElementById('installState').textContent='⚠️ NOT INSTALLED YET — Install First for 100% Tracking.';}
+async function loadCounts(){
+  try{
+    var q=await supabaseClient.from('ifind_users').select('status');
+    var u=q.data||[];
+    document.getElementById('totalUsers').textContent=u.length;
+    document.getElementById('totalAct').textContent=u.filter(function(x){return x.status==='ACTIVATED'||x.status==='APPROVED';}).length;
+  }catch(e){}
+}
+loadCounts();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
 </body>
 </html>
