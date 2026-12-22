@@ -8,80 +8,47 @@
 <meta name="theme-color" content="#010614">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center}
 .bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),#010614}
-.top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
-.wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px;text-align:center}
-h1{font-size:52px;letter-spacing:4px;margin:8px 0 0;text-shadow:0 0 30px #00D4FF}
+.wrap{max-width:420px;padding:18px;text-align:center}
+h1{font-size:42px;letter-spacing:4px;text-shadow:0 0 30px #00D4FF}
 h1 i{color:#FFD700;font-style:normal}
-.tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 14px}
-.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;text-align:left;margin-top:14px}
-.card p,.card li{font-size:13px;color:#CDE8FF;line-height:1.7}
-label{display:block;font-size:12px;color:#9FB6D8;margin:12px 0 6px;letter-spacing:1px}
-input{width:100%;padding:13px;border-radius:10px;border:1px solid #1E2F4D;background:#010614;color:#fff;font-size:15px}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px}
+.tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 14px;font-size:11px}
+.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;margin-top:14px}
+.card p{font-size:12px;color:#CDE8FF;line-height:1.7}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px;text-decoration:none;text-align:center}
 .btn-go{background:#00D4FF;color:#001}
 .btn-gold{background:#FFD700;color:#001}
 .btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
-.btn-danger{background:transparent;color:#FF4444;border:2px solid #FF4444}
-.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
+.pulse{width:70px;height:70px;border-radius:50%;background:#00D4FF;margin:16px auto;box-shadow:0 0 0 0 rgba(0,212,255,.6);animation:pulse 2s infinite;display:flex;align-items:center;justify-content:center;font-size:30px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,212,255,.6)}70%{box-shadow:0 0 0 22px rgba(0,212,255,0)}100%{box-shadow:0 0 0 0 rgba(0,212,255,0)}}
 </style>
 </head>
 <body>
 <div class="bg"></div>
-<div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
-<div class="tag">Track Your Device.</div><div class="card">
-<h2 style="font-size:17px;color:#FFD700">📊 DASHBOARD — <span id="userName">USER</span></h2>
-<p style="margin-top:8px">Your iCODE: <b id="myIcode" style="color:#FFD700">17148••••</b> — Partial until Activation.<br>Status: <span style="color:#00FF88">● ALIVE — AUTO-AWAKE READY</span><br>Keys Left: <b id="keysLeft">0</b></p>
-<button class="btn btn-go" onclick="location.href='find.html'">🔍 FIND PERSON — AUTO-AWAKE →</button>
-<button class="btn btn-ghost" onclick="location.href='locate.html'">📍 MY LOCATION — AUTO-AWAKE READY →</button>
-<button class="btn btn-ghost" onclick="location.href='activation.html'">⚡ ACTIVATION →</button>
-<button class="btn btn-ghost" onclick="location.href='keys.html'">🔑 BUY KEYS →</button>
-<button class="btn btn-ghost" onclick="location.href='feedback.html'">💬 FEEDBACK →</button>
-<button class="btn btn-ghost" onclick="location.href='legal.html'">📄 READ LEGAL →</button>
-</div>
-<div class="card">
-<h2 style="font-size:17px;color:#FFD700">👨‍👩‍👧 FAMILY LIST — MAX 12 — PERMISSION ONLY</h2>
-<p style="margin-top:6px">Saving Name + iCODE = Permission. Search = Auto-Awake + Transmit. Delete = Revoke. Delete = FREE.</p>
-<label>PERSON REGISTERED NAME</label>
-<input id="famName" placeholder="Registered Name">
-<label>PERSON FULL iCODE — 9 DIGITS</label>
-<input id="famIcode" placeholder="171XXXXXX" inputmode="numeric" maxlength="9">
-<button class="btn btn-gold" onclick="addFamily()">➕ SAVE TO FAMILY LIST — GIVE PERMISSION</button>
-<div id="familyList" style="margin-top:14px;font-size:13px;line-height:1.8;color:#CDE8FF">No family saved yet.</div>
-</div>
-<div class="card">
-<button class="btn btn-danger" onclick="location.href='index.html'">🚪 LOGOUT</button>
-</div>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — DASHBOARD</div>
-</div><script>
-var family=JSON.parse(localStorage.getItem('ifind_family')||'[]');
-function renderFamily(){
-  var box=document.getElementById('familyList');
-  if(!family.length){box.textContent='No family saved yet.';return;}
-  box.innerHTML=family.map(function(f,i){
-    return '<div style="background:#001A2E;border:1px solid #1E2F4D;border-radius:10px;padding:10px;margin-top:8px">'+
-    '<b>'+f.name+'</b> — '+f.icode+' — <span style="color:#00FF88">● ALIVE — AUTO-AWAKE READY</span><br>'+
-    '<button onclick="trackFamily('+i+')" style="background:#00D4FF;border:0;border-radius:8px;padding:8px 12px;font-weight:900;margin-top:6px;cursor:pointer">🔍 TRACK NOW</button> '+
-    '<button onclick="delFamily('+i+')" style="background:transparent;color:#FF4444;border:1px solid #FF4444;border-radius:8px;padding:8px 12px;font-weight:900;margin-top:6px;cursor:pointer">DELETE — REVOKE</button></div>';
-  }).join('');
+<div class="tag">DASHBOARD — SMART DOOR — LIVE SUPABASE</div>
+<div class="pulse">🛰</div>
+<div class="card"><p id="status">🛰 Checking LIVE session in Supabase...<br>Routing you to your correct Home.</p><div id="btns"></div></div>
+<div class="card"><p>Personal → Personal Home<br>Agent → Agent Home<br>Management → Control Room<br>No session → Login</p></div>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+async function route(){
+  var s=await supabaseClient.auth.getUser();
+  if(!s.data||!s.data.user){document.getElementById('status').innerHTML='⚠️ No LIVE session. Redirecting to Login...';setTimeout(function(){location.href='login.html';},1200);return;}
+  var q=await supabaseClient.from('ifind_users').select('*').eq('auth_email',s.data.user.email||'').single();
+  if(q.error||!q.data){document.getElementById('status').innerHTML='⚠️ Account not found LIVE. Redirecting to Login...';setTimeout(function(){location.href='login.html';},1200);return;}
+  var u=q.data;
+  document.getElementById('status').innerHTML='✅ <b>🛰 SIGNAL ACCEPTED</b><br>Hello <b>'+u.full_name+'</b> — Role: <b>'+u.role+'</b><br>Routing to your Home...';
+  var dest=u.role==='PERSONAL'?'home.html':u.role==='AGENT'?'agent-home.html':u.role==='CHAIRMAN'?'chairman.html':u.role==='GM'?'gm.html':u.role==='SUBADMIN'?'subadmin.html':'login.html';
+  setTimeout(function(){location.href=dest;},1000);
 }
-function addFamily(){
-  var n=document.getElementById('famName').value.trim();
-  var c=document.getElementById('famIcode').value.trim();
-  if(!n||!c){alert('Enter Name + Full iCODE.');return;}
-  if(!c.startsWith('171')||c.length!==9){alert('iCODE must be 9 digits, starts 171.');return;}
-  if(family.length>=12){alert('Family List max 12. Delete one first. Delete = FREE.');return;}
-  family.push({name:n,icode:c}); localStorage.setItem('ifind_family',JSON.stringify(family));
-  document.getElementById('famName').value=''; document.getElementById('famIcode').value='';
-  renderFamily(); alert('Saved. Search = Auto-Awake + Transmit.');
-}
-function delFamily(i){ if(confirm('Delete = Revoke permission. Continue?')){ family.splice(i,1); localStorage.setItem('ifind_family',JSON.stringify(family)); renderFamily(); } }
-function trackFamily(i){ localStorage.setItem('ifind_track_name',family[i].name); localStorage.setItem('ifind_track_icode',family[i].icode); location.href='find.html'; }
-renderFamily();
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+route();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
 </body>
 </html>
