@@ -37,7 +37,7 @@ input:focus{border-color:#00D4FF;box-shadow:0 0 0 2px rgba(0,212,255,.25)}
 <div class="tag">CONTROL ACCESS — MANAGEMENT ONLY — LIVE SUPABASE</div>
 <div class="card">
 <h2>MANAGEMENT LOGIN</h2>
-<label>PHONE NUMBER *</label><input id="phone" placeholder="Phone used for management account">
+<label>MANAGEMENT CODE OR PHONE *</label><input id="loginId" placeholder="GM / CHAIRMAN / SUBADMIN or Phone">
 <label>PASSWORD *</label>
 <div class="pwbox"><input type="password" id="pass" placeholder="Password"><button type="button" onclick="togglePw()">👁</button></div>
 <button class="btn btn-go" id="loginBtn" onclick="doLogin()">ENTER CONTROL →</button>
@@ -52,12 +52,17 @@ var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 function togglePw(){var el=document.getElementById('pass');el.type=el.type==='password'?'text':'password';}
 async function doLogin(){
   var msg=document.getElementById('msg');
-  var phone=document.getElementById('phone').value.trim();
+  var loginId=document.getElementById('loginId').value.trim().toUpperCase();
   var pass=document.getElementById('pass').value;
-  if(!phone||!pass){msg.innerHTML='⚠️ Enter Phone + Password.';return;}
+  if(!loginId||!pass){msg.innerHTML='⚠️ Enter Code / Phone + Password.';return;}
   document.getElementById('loginBtn').textContent='🛰 VERIFYING LIVE IN SUPABASE...';document.getElementById('loginBtn').disabled=true;
-  var q=await supabaseClient.from('ifind_users').select('*').eq('phone',phone).eq('password',pass).single();
-  if(q.error||!q.data){msg.innerHTML='❌ <b>ACCESS DENIED</b><br>Phone / Password not found LIVE in Supabase.';document.getElementById('loginBtn').textContent='ENTER CONTROL →';document.getElementById('loginBtn').disabled=false;return;}
+  var q;
+  if(['CHAIRMAN','GM','SUBADMIN'].includes(loginId)){
+    q=await supabaseClient.from('ifind_users').select('*').eq('role',loginId).eq('password',pass).single();
+  } else {
+    q=await supabaseClient.from('ifind_users').select('*').eq('phone',loginId).eq('password',pass).single();
+  }
+  if(q.error||!q.data){msg.innerHTML='❌ <b>ACCESS DENIED</b><br>Code / Phone + Password not found LIVE in Supabase.';document.getElementById('loginBtn').textContent='ENTER CONTROL →';document.getElementById('loginBtn').disabled=false;return;}
   var u=q.data;  if(!['CHAIRMAN','GM','SUBADMIN'].includes(u.role)){msg.innerHTML='❌ <b>ACCESS DENIED</b><br>This account is not Control Room.';document.getElementById('loginBtn').textContent='ENTER CONTROL →';document.getElementById('loginBtn').disabled=false;return;}
   if(u.status==='SUSPENDED'){msg.innerHTML='⛔ <b>ACCOUNT SUSPENDED</b>';document.getElementById('loginBtn').textContent='ENTER CONTROL →';document.getElementById('loginBtn').disabled=false;return;}
   var email=u.phone.replace(/[^0-9]/g,'')+'@ifind.live';
