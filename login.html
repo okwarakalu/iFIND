@@ -9,30 +9,26 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-1;background:
-radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),
-radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),
-repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
-repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
-#010614}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),#010614}
 .top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
-.wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px;text-align:center}
-h1{font-size:58px;letter-spacing:4px;margin:10px 0 0;text-shadow:0 0 30px #00D4FF}
+.wrap{max-width:480px;margin:0 auto;padding:10px 18px 30px}
+h1{font-size:42px;letter-spacing:4px;text-align:center;text-shadow:0 0 30px #00D4FF}
 h1 i{color:#FFD700;font-style:normal}
-.tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 16px}
-.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;text-align:left;margin-top:14px}
-.card h2{font-size:18px;margin-bottom:6px}
-.card p{font-size:12px;color:#9FB6D8;line-height:1.6}
-label{display:block;font-size:11px;letter-spacing:1px;color:#9FB6D8;margin:14px 0 6px}
-input{width:100%;padding:14px;border-radius:10px;border:1px solid #2A3F5F;background:#010614;color:#fff;font-size:15px;outline:none}
-input:focus{border-color:#00D4FF}
-.btn{display:block;width:100%;padding:15px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:16px;cursor:pointer;font-size:15px}
-.btn-login{background:#00D4FF;color:#001}
+.tag{color:#CDE8FF;letter-spacing:2px;text-align:center;margin:6px 0 14px;font-size:12px}
+.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;margin-top:14px}
+.card h2{font-size:14px;letter-spacing:1px;color:#FFD700;margin-bottom:8px}
+.card p{font-size:12px;color:#CDE8FF;line-height:1.7}
+label{font-size:11px;letter-spacing:1px;color:#9FB6D8;display:block;margin:12px 0 4px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;background:#010614;color:#fff;font-size:14px;outline:none}
+input:focus{border-color:#00D4FF;box-shadow:0 0 0 2px rgba(0,212,255,.25)}
+.pwbox{position:relative}
+.pwbox button{position:absolute;right:8px;top:8px;background:#0A1528;color:#FFD700;border:1px solid #1E2F4D;border-radius:8px;padding:6px 9px;cursor:pointer;font-size:12px}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px;text-decoration:none;text-align:center}
+.btn-go{background:#00D4FF;color:#001}
+.btn-gold{background:#FFD700;color:#001}
 .btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
-.mini{font-size:11px;color:#7D93B0;margin-top:14px;line-height:1.7;text-align:center}
+.btn-off{background:#1E2F4D;color:#9FB6D8}
 .foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
-.msg{display:none;background:#111F38;border:1px solid #2A3F5F;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:12px}
-.msg.show{display:block}
 </style>
 </head>
 <body>
@@ -40,64 +36,54 @@ input:focus{border-color:#00D4FF}
 <div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
-<div class="tag">Track Your Device.</div><div class="card">
-<h2>🔐 LOGIN</h2>
-<p>Registered Name + Password ONLY.<br>No Email. No iCODE login. Login checks LIVE in System.</p>
-<label>REGISTERED NAME *</label>
-<input id="loginName" type="text" placeholder="Enter your name exactly as registered" autocomplete="name">
+<div class="tag">LOGIN — ROLE LOCKED</div>
+<div class="card"><h2>CHOOSE YOUR PORTAL</h2>
+<button class="btn btn-go" id="btnP" onclick="setRole('PERSONAL')">PERSONAL PORTAL →</button>
+<button class="btn btn-gold" id="btnA" onclick="setRole('AGENT')">AGENT PORTAL →<br><span style="font-size:11px">INDEPENDENT VERIFIED</span></button>
+<button class="btn btn-ghost" id="btnC" onclick="setRole('CONTROL')">CONTROL ROOM →</button>
+<p style="margin-top:10px">Personal cannot enter Agent Home. Agent cannot enter Personal Home. Control Room = Chairman / GM / SubAdmin only.</p>
+</div><div class="card">
+<h2 id="loginTitle">PERSONAL LOGIN</h2>
+<label>PHONE NUMBER *</label><input id="phone" placeholder="Phone used at registration">
 <label>PASSWORD *</label>
-<input id="loginPass" type="password" placeholder="Enter your password" autocomplete="current-password">
-<div class="msg" id="msgBox"></div>
-<button class="btn btn-login" id="loginBtn" onclick="doLogin()">LOGIN →</button>
-<button class="btn btn-ghost" onclick="location.href='forgot.html'">FORGOT PASSWORD? →</button>
-<button class="btn btn-ghost" onclick="location.href='proof.html'">🛡 PROOF — RECOVER iCODE</button>
-<button class="btn btn-ghost" onclick="location.href='register.html'">NO ACCOUNT? REGISTER →</button>
-<button class="btn btn-ghost" onclick="location.href='index.html'">← BACK TO HOME</button>
+<div class="pwbox"><input type="password" id="pass" placeholder="Password"><button type="button" onclick="togglePw()">👁</button></div>
+<label id="icodeLabel" class="hide">iCODE (CONTROL ROOM)</label><input id="icode" class="hide" placeholder="e.g. 171XXXXXX">
+<button class="btn btn-go" id="loginBtn" onclick="doLogin()">ENTER PORTAL →</button>
+<div id="msg" style="margin-top:12px;font-size:12px;line-height:1.6"></div>
 </div>
-<p class="mini">If NOT activated yet, you will go to Activate.<br>If activated, you go straight to Home.</p>
+<div class="card"><p>No account? <a href="register.html" style="color:#FFD700">REGISTER →</a><br>Back to <a href="index.html" style="color:#00D4FF">HOME →</a></p></div>
 <div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
 var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-function showMsg(t){var m=document.getElementById('msgBox');m.textContent=t;m.classList.add('show');}
+var ROLE='PERSONAL';
+function setRole(r){ROLE=r;document.getElementById('loginTitle').textContent=r==='AGENT'?'AGENT LOGIN — INDEPENDENT VERIFIED':r==='CONTROL'?'CONTROL ROOM LOGIN':'PERSONAL LOGIN';document.getElementById('btnP').className=ROLE==='PERSONAL'?'btn btn-go':'btn btn-off';document.getElementById('btnA').className=ROLE==='AGENT'?'btn btn-gold':'btn btn-off';document.getElementById('btnC').className=ROLE==='CONTROL'?'btn btn-ghost':'btn btn-off';var show=ROLE==='CONTROL';document.getElementById('icodeLabel').classList.toggle('hide',!show);document.getElementById('icode').classList.toggle('hide',!show);}
+function togglePw(){var el=document.getElementById('pass');el.type=el.type==='password'?'text':'password';}
 async function doLogin(){
-  var name=document.getElementById('loginName').value.trim();
-  var pass=document.getElementById('loginPass').value;
-  if(!name){showMsg('Enter your Registered Name.');return;}
-  if(!pass){showMsg('Enter your Password.');return;}
-  var btn=document.getElementById('loginBtn');
-  btn.disabled=true;btn.textContent='CHECKING LIVE...';
-  try{
-    var timeout=new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},15000);});
-    var work=(async function(){
-      // LIVE check: Name + Password must match ONE user in System
-      var q=await supabaseClient.from('ifind_users').select('*').eq('registered_name',name).eq('password',pass).limit(1);
-      if(q.error) throw q.error;
-      if(!q.data || q.data.length===0) throw new Error('NOT_FOUND');
-      var u=q.data[0];
-      // LIVE Supabase Auth session: sign in with a system email derived from phone, NOT shown to user.
-      // If auth is not set up yet, we still route by LIVE user status below.
-      return u;
-    })();
-    var u=await Promise.race([work,timeout]);
-    // Route by LIVE status
-    if(u.status==='BLOCKED' || u.status==='REJECTED'){ showMsg('Account blocked / rejected. Contact Chairman / Agent.'); btn.disabled=false;btn.textContent='LOGIN →'; return; }
-    if(u.status!=='ACTIVATED' && u.is_activated!==true && u.activated!=='true'){
-      showMsg('Login OK. Not activated yet. Opening Activate...');
-      setTimeout(function(){location.href='activate.html';},1200);
-      return;
-    }
-    showMsg('Login OK. Opening Home...');
-    setTimeout(function(){location.href='home.html';},1000);
-  }catch(e){
-    if(e && e.message==='NOT_FOUND') showMsg('Name or Password wrong. Check spelling exactly as registered. Try Proof if you forgot iCODE.');
-    else if(e && e.message==='timeout') showMsg('Network slow. Try again.');
-    else showMsg('Could not login. Check network and try again.');
-    btn.disabled=false;btn.textContent='LOGIN →';
+  var msg=document.getElementById('msg');
+  var phone=document.getElementById('phone').value.trim();
+  var pass=document.getElementById('pass').value;
+  if(!phone||!pass){msg.innerHTML='⚠️ Enter Phone + Password.';return;}
+  document.getElementById('loginBtn').textContent='🛰 VERIFYING SIGNAL...';document.getElementById('loginBtn').disabled=true;
+  var q=await supabaseClient.from('ifind_users').select('*').eq('phone',phone).eq('password',pass).single();
+  if(q.error||!q.data){msg.innerHTML='❌ <b>ACCESS DENIED</b><br>Phone / Password not found. Check and try again.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
+  var u=q.data;
+  if(ROLE==='CONTROL'){
+    if(!['CHAIRMAN','GM','SUBADMIN'].includes(u.role)){msg.innerHTML='❌ <b>ACCESS DENIED</b><br>This account is not Control Room. Use Personal / Agent portal.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
+    localStorage.setItem('ifind_session',JSON.stringify({id:u.id,role:u.role,name:u.full_name}));
+    msg.innerHTML='✅ <b>🛰 CONTROL SIGNAL ACCEPTED</b><br>Welcome '+u.full_name+' — '+u.role+' Control Room opening...';
+    setTimeout(function(){location.href=u.role==='CHAIRMAN'?'chairman.html':u.role==='GM'?'gm.html':'subadmin.html';},1200);return;
   }
+  if(u.role!==ROLE){msg.innerHTML='❌ <b>ROLE LOCK</b><br>You registered as <b>'+u.role+'</b>. You cannot enter '+ROLE+' portal. Use correct portal.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
+  if(u.status==='PENDING'){msg.innerHTML='⏳ <b>🛰 PENDING — CONTROL ROOM REVIEW</b><br>Hello '+u.full_name+'. Your account is awaiting Chairman / GM approval. You will get iCODE after approval + Bronze Key.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
+  if(u.status==='SUSPENDED'){msg.innerHTML='⛔ <b>ACCOUNT SUSPENDED</b><br>Contact Control Room.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
+  localStorage.setItem('ifind_session',JSON.stringify({id:u.id,role:u.role,name:u.full_name,icode:u.icode||''}));
+  msg.innerHTML='✅ <b>🛰 SIGNAL ACCEPTED</b><br>Welcome '+u.full_name+' — Opening '+ROLE+' Home...';
+  setTimeout(function(){location.href=ROLE==='AGENT'?'agent-home.html':'home.html';},1200);
 }
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
 </body>
 </html>
