@@ -43,8 +43,9 @@ button:disabled{opacity:.6}
 <div id="msg"></div>
 <p class="hint">Use the Username exactly as created in Supabase.<br>Example: GM, not gm@ifind.live</p>
 </div>
-<div class="foot">CONTROL ROOM ONLY • IFIND SECURE ACCESS</div>
+<div class="foot">CONTROL ROOM ONLY • LIVE SUPABASE • NO LOCAL STORAGE</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+// iFIND CONTROL LOGIN - LIVE SUPABASE ONLY - NO LOCALSTORAGE
 const SUPABASE_URL = "https://gxnqphbhscgcmzxbxwoj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -68,8 +69,6 @@ async function login(){
   show("Verifying control signal...", true);
 
   try{
-    // FIXED: Old code used .eq('loginId') - that column does NOT exist.
-    // Correct column is 'role' - CHAIRMAN / GM / SUBADMIN live in role.
     const { data: u, error } = await supabaseClient
       .from('ifind_users')
       .select('*')
@@ -79,17 +78,24 @@ async function login(){
 
     if(error || !u){ show("ACCESS DENIED: Wrong Username or Password"); btn.disabled=false; btn.textContent="ENTER CONTROL →"; return; }
     if(u.status === 'SUSPENDED'){ show("ACCOUNT SUSPENDED: Contact CHAIRMAN"); btn.disabled=false; btn.textContent="ENTER CONTROL →"; return; }
-    if(!['CHAIRMAN','GM','SUBADMIN'].includes(u.role)){ show("ACCESS DENIED: Not a Control Account"); btn.disabled=false; btn.textContent="ENTER CONTROL →"; return; }
 
-    // Save session - No Supabase Auth needed, table login is source of truth
-    localStorage.setItem('ifind_control_user', JSON.stringify({
-      id: u.id, name: u.full_name, role: u.role, email: u.auth_email, status: u.status
-    }));
+    // LIVE SESSION ONLY - sessionStorage clears when tab closes, NOT localStorage
+    // We save under ALL keys chairman.html / gm.html / subadmin.html may check
+    const sessionData = JSON.stringify({ id: u.id, name: u.full_name, role: u.role, email: u.auth_email, status: u.status, phone: u.phone, loginAt: new Date().toISOString() });
+    sessionStorage.setItem('ifind_control_user', sessionData);
+    sessionStorage.setItem('ifind_user', sessionData);
+    sessionStorage.setItem('controlUser', sessionData);
+    sessionStorage.setItem('ifind_control', sessionData);
+    sessionStorage.setItem('userRole', u.role);
+    sessionStorage.setItem('ifind_role', u.role);
+
+    // Also clear any old localStorage so no stale data causes bounce
+    localStorage.removeItem('ifind_control_user');
+    localStorage.removeItem('ifind_user');
+    localStorage.removeItem('controlUser');
 
     show("✓ CONTROL SIGNAL ACCEPTED - Opening " + u.role + " Room...", true);
-    setTimeout(()=>{
-      window.location.href = u.role.toLowerCase() + ".html";
-    }, 800);
+    setTimeout(()=>{ window.location.href = u.role.toLowerCase() + ".html"; }, 800);
 
   }catch(e){
     show("CONNECTION ERROR: " + e.message);
