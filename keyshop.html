@@ -9,7 +9,9 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),#010614}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(500px 260px at 50% 0%, rgba(0,212,255,.28), transparent 60%),radial-gradient(400px 200px at 85% 20%, rgba(255,215,0,.16), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.04) 0 1px, transparent 1px 42px),repeating-linear-gradient(90deg, rgba(0,212,255,.04) 0 1px, transparent 1px 42px),#010614}
+.ring{position:fixed;left:50%;top:110px;width:280px;height:280px;margin-left:-140px;border:1px solid rgba(0,212,255,.18);border-radius:50%;z-index:-1}
+.ring2{position:fixed;left:50%;top:130px;width:200px;height:200px;margin-left:-100px;border:1px dashed rgba(255,215,0,.22);border-radius:50%;z-index:-1}
 .top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
 .wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px}
 h1{font-size:32px;letter-spacing:4px;text-align:center;text-shadow:0 0 30px #00D4FF}
@@ -25,6 +27,8 @@ input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D
 .btn-gold{background:#FFD700;color:#001}
 .btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
 .btn-off{background:#1E2F4D;color:#9FB6D8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.grid2 .btn{margin-top:0}
 .plan{border:2px solid #1E2F4D;border-radius:14px;padding:14px;margin-top:12px;background:#010614;cursor:pointer}
 .plan.sel{border-color:#FFD700;box-shadow:0 0 20px rgba(255,215,0,.25)}
 .plan b{font-size:16px;color:#FFD700}
@@ -36,12 +40,12 @@ input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D
 </style>
 </head>
 <body>
-<div class="bg"></div>
+<div class="bg"></div><div class="ring"></div><div class="ring2"></div>
 <div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
 <div class="tag">KEY SHOP — PERSONAL USER — LIVE SUPABASE — NO LOCAL STORAGE</div>
-<div class="card"><h2>👤 MY BALANCE — LIVE</h2><p id="me">🛰 Connecting LIVE...</p><p id="bal" style="font-size:18px;color:#00FF88;font-weight:900;margin-top:8px"></p><button class="btn btn-ghost" onclick="location.href='home.html?v=2026'">← BACK TO PERSONAL HOME</button></div>
+<div class="card"><h2>👤 MY BALANCE — LIVE</h2><p id="me">🛰 Connecting LIVE...</p><p id="bal" style="font-size:18px;color:#00FF88;font-weight:900;margin-top:8px"></p><div class="grid2"><button class="btn btn-ghost" onclick="location.href='home.html?v=2026'">← PERSONAL HOME</button><button class="btn btn-gold" onclick="location.href='home.html?v=2026'">📍 TRACK →</button></div></div>
 <div class="card"><h2>🗝 CHOOSE YOUR KEY — PERSONAL ONLY</h2><p id="planNote">Tap a plan to select. Price + Tracks set by Chairman / GM for PERSONAL ONLY. Then pay below.</p>
 <div id="plans">Loading PERSONAL pricing LIVE...</div>
 </div><div class="card"><h2>💳 PAYMENT — COPY → PAY → UPLOAD RECEIPT → SUBMIT</h2>
@@ -59,9 +63,7 @@ input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D
 <div class="card"><h2>📜 MY PAYMENT HISTORY — LIVE</h2><div id="history">Loading LIVE...</div></div>
 <div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — LIVE SUPABASE ONLY</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";
-var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+<script>var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var ME=null;var SEL=null;var PLANS=[];var ACCTS=[];var SELACCT='';var receiptData='';var timerInt=null;var timeLeft=300;
 var FALLBACK=[
