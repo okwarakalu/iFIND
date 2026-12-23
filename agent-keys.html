@@ -38,12 +38,12 @@ input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
 <div class="tag">AGENT KEYS / TARIFF — INDEPENDENT VERIFIED — LIVE SUPABASE — NO LOCAL STORAGE</div>
-<div class="card"><h2>🕵️ MY TARIFF — LIVE</h2><p id="me">🛰 Connecting LIVE...</p><p id="bal" style="font-size:18px;color:#00FF88;font-weight:900;margin-top:8px"></p><button class="btn btn-ghost" onclick="location.href='agent-home.html'">← BACK TO AGENT HOME</button></div>
-<div class="card"><h2>💳 CHOOSE YOUR TARIFF PLAN</h2><p id="planNote">Tap a plan to select. Then submit payment. Chairman / GM approves → Tariff added LIVE. System locks on expiry.</p>
-<div id="plans"></div>
+<div class="card"><h2>🕵️ MY TARIFF — LIVE</h2><p id="me">🛰 Connecting LIVE...</p><p id="bal" style="font-size:18px;color:#00FF88;font-weight:900;margin-top:8px"></p><button class="btn btn-ghost" onclick="location.href='agent-home.html?v=2026'">← BACK TO AGENT HOME</button></div>
+<div class="card"><h2>💳 CHOOSE YOUR TARIFF PLAN — AGENT ONLY</h2><p id="planNote">Tap a plan to select. Price + Tracks set by Chairman / GM for AGENTS ONLY. Personal price / tracks are different. Then submit payment. Chairman / GM approves → Tariff added LIVE. System locks on expiry.</p>
+<div id="plans">Loading AGENT pricing LIVE...</div>
 </div><div class="card"><h2>💳 PAYMENT — SUBMIT REQUEST</h2>
 <label>PAYMENT METHOD *</label><select id="payMethod"><option>Bank Transfer</option><option>USSD</option><option>Cash to Control</option><option>Agent Wallet</option></select>
-<label>TRANSACTION REFERENCE / SENDER NAME</label><input id="payRef" placeholder="e.g. TRF-123456 / Sender Name">
+<label>TRANSACTION REFERENCE / SENDER NAME *</label><input id="payRef" placeholder="e.g. TRF-123456 / Sender Name">
 <button class="btn btn-gold" onclick="submitPay()">🛰 SUBMIT PAYMENT FOR APPROVAL →</button>
 <div id="msg" style="margin-top:12px;font-size:12px;line-height:1.6"></div>
 </div>
@@ -51,26 +51,51 @@ input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D
 <div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — LIVE SUPABASE ONLY</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
-var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-var ME=null;var SEL=null;
-var PLANS=[{id:'AGENT_BRONZE',name:'AGENT BRONZE — Activation',tracks:5,days:30,desc:'Agent Activation + 5 tracks. 30 days.'},{id:'AGENT_SILVER',name:'AGENT SILVER — Tariff',tracks:30,days:30,desc:'30 tracks. 30 days expiry.'},{id:'AGENT_GOLD',name:'AGENT GOLD — Tariff',tracks:100,days:60,desc:'100 tracks. 60 days expiry.'},{id:'AGENT_DIAMOND',name:'AGENT DIAMOND — Tariff',tracks:999,days:90,desc:'Unlimited tracks. 90 days expiry.'}];
+var ME=null;var SEL=null;var PLANS=[];
+var FALLBACK=[
+  {id:'AGENT_BRONZE',name:'AGENT BRONZE — Activation',tracks:5,days:30,price_ngn:0,desc:'Agent Activation + 5 tracks.'},
+  {id:'AGENT_SUB_50000',name:'AGENT TARIFF — ₦50,000',tracks:50,days:30,price_ngn:50000,desc:'Agent Tariff 50K.'},
+  {id:'AGENT_SUB_100000',name:'AGENT TARIFF — ₦100,000',tracks:120,days:60,price_ngn:100000,desc:'Agent Tariff 100K.'},
+  {id:'AGENT_SUB_500000',name:'AGENT TARIFF — ₦500,000',tracks:700,days:90,price_ngn:500000,desc:'Agent Tariff 500K.'},
+  {id:'AGENT_SUB_1000000',name:'AGENT TARIFF — ₦1,000,000',tracks:1600,days:90,price_ngn:1000000,desc:'Agent Tariff 1M.'}
+];
 async function loadMe(){
-  var s=await supabaseClient.auth.getUser();
-  if(!s.data||!s.data.user){location.href='login.html';return;}
-  var q=await supabaseClient.from('ifind_users').select('*').eq('auth_email',s.data.user.email||'').single();
-  if(q.error||!q.data){location.href='login.html';return;}
-  if(q.data.role!=='AGENT'){location.href='login.html';return;}
+  var raw=sessionStorage.getItem('ifind_user')||sessionStorage.getItem('ifind_control_user');
+  if(!raw){location.href='login.html?v=2026';return;}
+  var sess=null; try{sess=JSON.parse(raw);}catch(e){location.href='login.html?v=2026';return;}
+  if(!sess||!sess.id){location.href='login.html?v=2026';return;}
+  var q=await supabaseClient.from('ifind_users').select('*').eq('id',sess.id).single();
+  if(q.error||!q.data){location.href='login.html?v=2026';return;}
+  if(q.data.role!=='AGENT'){location.href='login.html?v=2026';return;}
   ME=q.data;
   document.getElementById('me').innerHTML='Hello <b>'+ME.full_name+'</b> — Status: <b>'+ME.status+'</b> | iCODE: <b>'+(ME.icode||'PENDING')+'</b>';
   document.getElementById('bal').textContent='Tariff: '+(ME.tariff_plan||'NONE')+' | Tracks Left: '+(ME.tariff_left||0)+' | Expiry: '+(ME.tariff_expiry?new Date(ME.tariff_expiry).toLocaleDateString():'—');
-  renderPlans();loadHistory();
+  await loadPlans(); loadHistory();
+}
+async function loadPlans(){
+  var q=await supabaseClient.from('ifind_pricing').select('*').order('price_ngn',{ascending:true});
+  var rows=q.data||[];
+  var agentRows=rows.filter(function(r){return r.name&&r.name.indexOf('AGENT_')===0;});
+  if(!agentRows.length){
+    var old=rows.filter(function(r){return r.name&&r.name.indexOf('SUB_')===0;});
+    agentRows=old.map(function(r){return {name:'AGENT_'+r.name,price_ngn:r.price_ngn,tracks:r.tracks,days:30};});
+  }
+  if(!agentRows.length){ PLANS=FALLBACK; }
+  else{
+    PLANS=agentRows.map(function(r){
+      var label=r.name.replace('AGENT_','').replace('SUB_','').replace('BRONZE','BRONZE — Activation');
+      var priceTxt=r.price_ngn?('₦'+Number(r.price_ngn).toLocaleString()):'Price set by Chairman';
+      return {id:r.name,name:'AGENT '+label+' — '+priceTxt,tracks:r.tracks||0,days:r.days||30,price_ngn:r.price_ngn||0,desc:'Agent Only — Tracks set by Chairman for Agents. Personal tracks for same price are different.'};
+    });
+  }
+  renderPlans();
 }
 function renderPlans(){
-  document.getElementById('plans').innerHTML=PLANS.map(function(p,i){return '<div class="plan" id="plan'+i+'" onclick="selectPlan('+i+')"><b>'+p.name+'</b><span>SELECT →</span><br><p>'+p.desc+'</p><p>Tracks: <b>'+p.tracks+'</b> | Days: <b>'+p.days+'</b> | Price: Set by Chairman / GM Control Room</p></div>';}).join('');
+  document.getElementById('plans').innerHTML=PLANS.map(function(p,i){return '<div class="plan" id="plan'+i+'" onclick="selectPlan('+i+')"><b>'+p.name+'</b><span>SELECT →</span><br><p>'+p.desc+'</p><p>Price: <b>₦'+Number(p.price_ngn||0).toLocaleString()+'</b> | Tracks: <b>'+p.tracks+' iCODEs</b> | Days: <b>'+p.days+'</b></p></div>';}).join('');
 }
-function selectPlan(i){SEL=PLANS[i];var els=document.querySelectorAll('.plan');for(var k=0;k<els.length;k++){els[k].classList.remove('sel');}document.getElementById('plan'+i).classList.add('sel');document.getElementById('planNote').innerHTML='✅ Selected: <b>'+SEL.name+'</b> — Submit payment below.';}
+function selectPlan(i){SEL=PLANS[i];var els=document.querySelectorAll('.plan');for(var k=0;k<els.length;k++){els[k].classList.remove('sel');}document.getElementById('plan'+i).classList.add('sel');document.getElementById('planNote').innerHTML='✅ Selected: <b>'+SEL.name+'</b> — Price ₦'+Number(SEL.price_ngn||0).toLocaleString()+' — Tracks '+SEL.tracks+' — Submit payment below.';}
 async function loadHistory(){
   var q=await supabaseClient.from('ifind_payments').select('*').eq('user_id',ME.id).order('created_at',{ascending:false}).limit(10);
   var h=q.data||[];
@@ -79,9 +104,11 @@ async function loadHistory(){
 async function submitPay(){
   var m=document.getElementById('msg');
   if(!SEL){m.innerHTML='⚠️ Select a Plan first.';return;}
-  var r=await supabaseClient.from('ifind_payments').insert([{user_id:ME.id,plan_id:SEL.id,plan_name:SEL.name,tracks:SEL.tracks,days:SEL.days,pay_method:document.getElementById('payMethod').value,pay_ref:document.getElementById('payRef').value.trim(),status:'PENDING'}]);
+  var ref=document.getElementById('payRef').value.trim();
+  if(!ref){m.innerHTML='⚠️ Enter Transaction Reference / Sender Name.';return;}
+  var r=await supabaseClient.from('ifind_payments').insert([{user_id:ME.id,plan_id:SEL.id,plan_name:SEL.name,tracks:SEL.tracks,days:SEL.days,amount_ngn:SEL.price_ngn||0,pay_method:document.getElementById('payMethod').value,pay_ref:ref,status:'PENDING'}]);
   if(r.error){m.innerHTML='❌ '+r.error.message;return;}
-  m.innerHTML='✅ <b>🛰 PAYMENT SIGNAL RECEIVED</b><br>Plan: '+SEL.name+' sent to Control Room. Chairman / GM will approve → Tariff added LIVE.';
+  m.innerHTML='✅ <b>🛰 PAYMENT SIGNAL RECEIVED</b><br>Plan: '+SEL.name+' — ₦'+Number(SEL.price_ngn||0).toLocaleString()+' sent to Control Room. Chairman / GM will approve → Tariff added LIVE.';
   loadHistory();
 }
 loadMe();
