@@ -69,9 +69,9 @@ async function doLogin(){
     if(q.error||!q.data){msg.innerHTML='❌ <b>ACCESS DENIED</b><br>Phone / Password not found LIVE in Supabase.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
     var u=q.data;
     if(u.role!==ROLE){msg.innerHTML='❌ <b>ROLE LOCK</b><br>You registered as <b>'+u.role+'</b>. You cannot enter '+ROLE+' portal.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
-    if(u.status==='PENDING'){msg.innerHTML='⏳ <b>🛰 PENDING — CONTROL ROOM REVIEW</b><br>Hello '+u.full_name+'. Awaiting Chairman / GM approval. iCODE after approval + Bronze Key.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
-    if(u.status==='REJECTED'){msg.innerHTML='❌ <b>ACCOUNT REJECTED</b> — Contact Control Room.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
-    if(u.status==='SUSPENDED'){msg.innerHTML='⛔ <b>ACCOUNT SUSPENDED</b> — Contact Control Room.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
+    if(u.status==='PENDING'){msg.innerHTML='⏳ <b>🛰 PENDING — AWAITING iFIND MANAGEMENT APPROVAL</b><br>Hello '+u.full_name+'. Awaiting iFIND Management Approval. iCODE after approval + Bronze Key.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
+    if(u.status==='REJECTED'){msg.innerHTML='❌ <b>ACCOUNT REJECTED</b> — Contact iFIND Management.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
+    if(u.status==='SUSPENDED'){msg.innerHTML='⛔ <b>ACCOUNT SUSPENDED</b> — Contact iFIND Management.';document.getElementById('loginBtn').textContent='ENTER PORTAL →';document.getElementById('loginBtn').disabled=false;return;}
     var sess=JSON.stringify({id:u.id,name:u.full_name,role:u.role,email:u.auth_email,status:u.status,phone:u.phone,icode:u.icode,loginAt:new Date().toISOString()});
     sessionStorage.setItem('ifind_user',sess);
     sessionStorage.setItem('ifind_control_user',sess);
