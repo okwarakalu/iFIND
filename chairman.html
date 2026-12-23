@@ -35,6 +35,7 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;backgr
 .priceRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:end;margin-top:10px}
 .priceRow b{font-size:12px;color:#FFD700}
 .priceRow span{font-size:10px;color:#9FB6D8}
+.clickName{cursor:pointer;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -62,13 +63,14 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;backgr
 <button class="btn btn-gold" onclick="savePricing()">💾 SAVE ALL PRICING → LIVE FOR ALL USERS</button><div id="priceMsg" style="font-size:12px;margin-top:10px"></div></div>
 <div class="card"><h2>⏳ PENDING USERS — APPROVE / REJECT</h2><p>Approve = User gets APPROVED status. After Bronze Key payment approval, iCODE issued. GM can also approve. SubAdmin CANNOT approve.</p><div id="pendList">Loading LIVE...</div></div>
 <div class="card"><h2>💳 PENDING PAYMENTS — APPROVE KEYS / TARIFF</h2><p>Approve = Keys / Tariff added LIVE to user. Bronze = Activation + iCODE issued.</p><div id="payList">Loading LIVE...</div></div>
+<div class="card"><h2>🕵️ AGENT RECORDS — TAP NAME FOR FULL DETAILS</h2><p>All Agents — Pending + Approved + Activated. Record NEVER deletes. Tap name → Selfie + ID Card + ID Number + Phone + WhatsApp + Area + Tariff.</p><div id="detailBox" style="font-size:12px;line-height:1.7;margin-top:10px"></div><div id="agentList">Loading LIVE...</div></div>
 <div class="card"><h2>✏️ CHAIRMAN — EDIT GM / SUBADMIN</h2><p>Chairman is Supreme. Edit GM / SubAdmin username, email, status anytime.<br>Password is NEVER shown here — Tap Reset → Supabase sends reset email to them.</p><div id="staffList">Loading staff...</div></div>
-<div class="card"><h2>👥 ALL USERS — LIVE</h2><div id="allList">Loading LIVE...</div></div>
+<div class="card"><h2>👥 ALL USERS — LIVE — TAP NAME</h2><div id="allList">Loading LIVE...</div></div>
 <div class="card"><h2>🔐 CHAIRMAN</h2><button class="btn btn-ghost" onclick="location.href='gm.html?v=2026'">GM ROOM →</button><button class="btn btn-ghost" onclick="location.href='subadmin.html?v=2026'">SUBADMIN ROOM →</button><button class="btn btn-off" onclick="logout()">LOGOUT</button></div>
 <div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — CHAIRMAN SUPREME</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-var ME=null;
+var ME=null; var ALLUSERS=[];
 var PRICING_NAMES=['BRONZE','SILVER','GOLD','DIAMOND','SUB_50000','SUB_100000','SUB_500000','SUB_1000000'];
 async function getLiveUser(){
   var raw=sessionStorage.getItem('ifind_control_user')||sessionStorage.getItem('ifind_user')||sessionStorage.getItem('controlUser');
@@ -99,11 +101,20 @@ async function savePricing(){
   document.getElementById('priceMsg').innerHTML='✅ <b>All Pricing Saved LIVE</b> — Keys + Subscriptions updated for ALL users instantly. No expiry, tracks only.';
   loadPricing();
 }
+function idTypeOf(x){ if(x.id_type) return x.id_type; if(x.nin||x.id_number) return 'NIN (OLD)'; return '—'; }
+function idNumOf(x){ return x.id_number||x.nin||'—'; }
+function showUser(id){
+  var x=ALLUSERS.find(function(u){return u.id===id;}); if(!x) return;
+  var selfie=x.selfie_url?'<br><b>Selfie:</b><br><img src="'+x.selfie_url+'" style="width:110px;height:110px;object-fit:cover;border-radius:50%;border:2px solid #FFD700;margin-top:6px">':'<br>Selfie: —';
+  var idimg=x.id_card_url?'<br><b>Valid ID Card Photo:</b><br><img src="'+x.id_card_url+'" style="width:100%;max-height:240px;object-fit:cover;border-radius:10px;border:1px solid #FFD700;margin-top:6px">':'<br>Valid ID Card Photo: — (Old registration)';
+  document.getElementById('detailBox').innerHTML='<div class="item" style="border-color:#FFD700"><b style="font-size:15px">'+x.full_name+'</b> — '+x.role+' — '+x.status+'<br>Gender: '+(x.gender||'—')+' | iCODE: '+(x.icode||'PENDING — Awaiting Bronze Key')+'<br>Phone: '+x.phone+' | WhatsApp: '+(x.whatsapp||'—')+'<br>Email: '+(x.auth_email||'—')+' | City: '+(x.city||'—')+'<br>Phone Type: '+(x.phone_type||'—')+'<br>ID Type: '+idTypeOf(x)+' | ID Number: '+idNumOf(x)+' | Area: '+(x.area||'—')+'<br>Tariff: '+(x.tariff_plan||'—')+' | Tracks Left: '+(x.tariff_left||0)+' | Key Balance: '+(x.key_balance||0)+'<br>Registered: '+new Date(x.created_at).toLocaleString()+selfie+idimg+'</div>';
+  document.getElementById('detailBox').scrollIntoView({behavior:'smooth'});
+}
 async function loadAll(){
   ME=await getLiveUser();if(!ME)return;
   document.getElementById('me').innerHTML='Hello <b>'+ME.full_name+'</b> — 👑 CHAIRMAN SUPREME<br>Phone: '+ME.phone;
-  var u=await supabaseClient.from('ifind_users').select('*');
-  var users=u.data||[];
+  var u=await supabaseClient.from('ifind_users').select('*').order('created_at',{ascending:false});
+  var users=u.data||[]; ALLUSERS=users;
   document.getElementById('cTotal').textContent=users.length;
   document.getElementById('cPend').textContent=users.filter(function(x){return x.status==='PENDING';}).length;
   document.getElementById('cAgents').textContent=users.filter(function(x){return x.role==='AGENT';}).length;
@@ -111,14 +122,16 @@ async function loadAll(){
   var pays=p.data||[];
   document.getElementById('cPay').textContent=pays.length;
   var pend=users.filter(function(x){return x.status==='PENDING';});
-  document.getElementById('pendList').innerHTML=pend.length?pend.map(function(x){var idHtml=x.id_card_url?'<br><img src="'+x.id_card_url+'" style="width:100%;max-height:200px;object-fit:cover;border-radius:10px;border:1px solid #FFD700;margin-top:8px">':'';return '<div class="item"><b>'+x.full_name+'</b> — '+x.role+' — '+(x.gender||'—')+'<br>Phone: '+x.phone+' | WhatsApp: '+(x.whatsapp||'—')+'<br>Phone Type: '+(x.phone_type||'—')+' | City: '+(x.city||'—')+'<br>ID Type: '+(x.id_type||x.nin?'—':'—')+' '+(x.id_type||'')+'<br>ID Number: '+(x.id_number||x.nin||'—')+' | Area: '+(x.area||'—')+'<br>Email: '+(x.auth_email||'—')+idHtml+'<br><button class="btn btn-go" onclick="approveUser(\''+x.id+'\')">✅ APPROVE</button><button class="btn btn-red" onclick="rejectUser(\''+x.id+'\')">❌ REJECT</button></div>';}).join(''):'<p>No pending users. ✅</p>';
+  document.getElementById('pendList').innerHTML=pend.length?pend.map(function(x){var idHtml=x.id_card_url?'<br><img src="'+x.id_card_url+'" style="width:100%;max-height:200px;object-fit:cover;border-radius:10px;border:1px solid #FFD700;margin-top:8px">':'';var selfieHtml=x.selfie_url?'<br><img src="'+x.selfie_url+'" style="width:70px;height:70px;object-fit:cover;border-radius:50%;border:2px solid #00D4FF;margin-top:6px">':'';return '<div class="item"><b class="clickName" onclick="showUser(\''+x.id+'\')">'+x.full_name+'</b> — '+x.role+' — '+(x.gender||'—')+'<br>Phone: '+x.phone+' | WhatsApp: '+(x.whatsapp||'—')+'<br>Phone Type: '+(x.phone_type||'—')+' | City: '+(x.city||'—')+'<br>ID Type: '+idTypeOf(x)+'<br>ID Number: '+idNumOf(x)+' | Area: '+(x.area||'—')+'<br>Email: '+(x.auth_email||'—')+selfieHtml+idHtml+'<br><button class="btn btn-go" onclick="approveUser(\''+x.id+'\')">✅ APPROVE</button><button class="btn btn-red" onclick="rejectUser(\''+x.id+'\')">❌ REJECT</button></div>';}).join(''):'<p>No pending users. ✅</p>';
   document.getElementById('payList').innerHTML=pays.length?pays.map(function(x){return '<div class="item"><b>'+x.plan_name+'</b><br>User ID: '+x.user_id+' | Tracks: '+x.tracks+' | Method: '+x.pay_method+'<br><button class="btn btn-gold" onclick="approvePay(\''+x.id+'\',\''+x.user_id+'\',\''+x.plan_id+'\','+x.tracks+','+(x.days||30)+')">✅ APPROVE + ADD KEYS</button><button class="btn btn-red" onclick="rejectPay(\''+x.id+'\')">❌ REJECT</button></div>';}).join(''):'<p>No pending payments. ✅</p>';
-  document.getElementById('allList').innerHTML=users.slice(0,20).map(function(x){return '<p>👤 '+x.full_name+' — '+x.role+' — '+(x.gender||'—')+' — '+x.status+' — iCODE: '+(x.icode||'—')+' — WA: '+(x.whatsapp||'—')+' — ID: '+(x.id_type||'—')+' '+(x.id_number||'—')+'</p>';}).join('')||'<p>No users.</p>';
+  var agents=users.filter(function(x){return x.role==='AGENT';});
+  document.getElementById('agentList').innerHTML=agents.length?agents.map(function(x){return '<p style="margin-top:8px">🕵️ <b class="clickName" onclick="showUser(\''+x.id+'\')">'+x.full_name+'</b> — '+x.status+' — iCODE: '+(x.icode||'Awaiting Bronze Key')+' — ID: '+idTypeOf(x)+' '+idNumOf(x)+'</p>';}).join(''):'<p>No agents yet.</p>';
+  document.getElementById('allList').innerHTML=users.map(function(x){return '<p style="margin-top:8px">👤 <b class="clickName" onclick="showUser(\''+x.id+'\')">'+x.full_name+'</b> — '+x.role+' — '+(x.gender||'—')+' — '+x.status+' — iCODE: '+(x.icode||'—')+' — WA: '+(x.whatsapp||'—')+' — ID: '+idTypeOf(x)+' '+idNumOf(x)+'</p>';}).join('')||'<p>No users.</p>';
   var s=await supabaseClient.from('ifind_settings').select('*').single();
   if(s.data&&s.data.family_max){document.getElementById('famMax').value=s.data.family_max;}
   loadStaff(); loadPricing();
 }
-async function approveUser(id){await supabaseClient.from('ifind_users').update({status:'APPROVED'}).eq('id',id);alert('✅ User APPROVED — Awaiting Bronze Key for iCODE.');loadAll();}
+async function approveUser(id){await supabaseClient.from('ifind_users').update({status:'APPROVED'}).eq('id',id);alert('✅ User APPROVED — Awaiting Bronze Key for iCODE. Record retained.');loadAll();}
 async function rejectUser(id){await supabaseClient.from('ifind_users').update({status:'REJECTED'}).eq('id',id);alert('User REJECTED.');loadAll();}
 async function approvePay(pid,uid,planId,tracks,days){
   var u=await supabaseClient.from('ifind_users').select('*').eq('id',uid).single();
