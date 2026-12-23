@@ -39,11 +39,11 @@ input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D
 <h1><i>i</i>FIND</h1>
 <div class="tag">KEY SHOP — PERSONAL USER — LIVE SUPABASE — NO LOCAL STORAGE</div>
 <div class="card"><h2>👤 MY BALANCE — LIVE</h2><p id="me">🛰 Connecting LIVE...</p><p id="bal" style="font-size:18px;color:#00FF88;font-weight:900;margin-top:8px"></p><button class="btn btn-ghost" onclick="location.href='home.html?v=2026'">← BACK TO PERSONAL HOME</button></div>
-<div class="card"><h2>🗝 CHOOSE YOUR KEY</h2><p id="planNote">Tap a plan to select. Then submit payment. Control Room approves → Keys added LIVE.</p>
-<div id="plans"></div>
+<div class="card"><h2>🗝 CHOOSE YOUR KEY — PERSONAL ONLY</h2><p id="planNote">Tap a plan to select. Price + Tracks set by Chairman / GM for PERSONAL ONLY. Agent price / tracks for same Naira are different. Then submit payment. Control Room approves → Keys added LIVE.</p>
+<div id="plans">Loading PERSONAL pricing LIVE...</div>
 </div><div class="card"><h2>💳 PAYMENT — SUBMIT REQUEST</h2>
 <label>PAYMENT METHOD *</label><select id="payMethod"><option>Bank Transfer</option><option>USSD</option><option>Agent Payment</option><option>Cash to Agent</option></select>
-<label>TRANSACTION REFERENCE / SENDER NAME</label><input id="payRef" placeholder="e.g. TRF-123456 / Sender Name">
+<label>TRANSACTION REFERENCE / SENDER NAME *</label><input id="payRef" placeholder="e.g. TRF-123456 / Sender Name">
 <label>AGENT iCODE (IF PAID VIA AGENT)</label><input id="agentCode" placeholder="Optional — Agent iCODE">
 <button class="btn btn-gold" onclick="submitPay()">🛰 SUBMIT PAYMENT FOR APPROVAL →</button>
 <div id="msg" style="margin-top:12px;font-size:12px;line-height:1.6"></div>
@@ -51,11 +51,19 @@ input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D
 <div class="card"><h2>📜 MY PAYMENT HISTORY — LIVE</h2><div id="history">Loading LIVE...</div></div>
 <div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — LIVE SUPABASE ONLY</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";
-var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+<script>var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-var ME=null;var SEL=null;
-var PLANS=[{id:'BRONZE',name:'BRONZE — Activation',tracks:1,desc:'Activation + iCODE issued. MUST buy to activate. First Key.'},{id:'KEY4',name:'KEY — 4 Tracks',tracks:4,desc:'Track 4 different times / 4 different Family iCODEs before expiry.'},{id:'KEY10',name:'KEY — 10 Tracks',tracks:10,desc:'Track 10 times before expiry.'},{id:'KEY_MONTHLY',name:'KEY — Monthly Unlimited',tracks:999,desc:'Unlimited Family tracks for 30 days.'}];
+var ME=null;var SEL=null;var PLANS=[];
+var FALLBACK=[
+  {id:'PERS_BRONZE',name:'PERS BRONZE — Activation',tracks:1,days:30,price_ngn:0,desc:'Activation + iCODE issued. MUST buy to activate. First Key.'},
+  {id:'PERS_SILVER',name:'PERS SILVER — 3 Tracks',tracks:3,days:30,price_ngn:0,desc:'Track 3 times.'},
+  {id:'PERS_GOLD',name:'PERS GOLD — 5 Tracks',tracks:5,days:60,price_ngn:0,desc:'Track 5 times.'},
+  {id:'PERS_DIAMOND',name:'PERS DIAMOND — 10 Tracks',tracks:10,days:90,price_ngn:0,desc:'Track 10 times.'},
+  {id:'PERS_SUB_50000',name:'PERS 50K',tracks:10,days:30,price_ngn:50000,desc:'Personal 50K — tracks different from Agent 50K.'},
+  {id:'PERS_SUB_100000',name:'PERS 100K',tracks:25,days:60,price_ngn:100000,desc:'Personal 100K.'},
+  {id:'PERS_SUB_500000',name:'PERS 500K',tracks:150,days:90,price_ngn:500000,desc:'Personal 500K.'},
+  {id:'PERS_SUB_1000000',name:'PERS 1M',tracks:350,days:90,price_ngn:1000000,desc:'Personal 1M.'}
+];
 async function loadMe(){
   var raw=sessionStorage.getItem('ifind_user')||sessionStorage.getItem('ifind_control_user');
   if(!raw){location.href='login.html?v=2026';return;}
@@ -68,12 +76,26 @@ async function loadMe(){
   ME=q.data;
   document.getElementById('me').innerHTML='Hello <b>'+ME.full_name+'</b> — Status: <b>'+ME.status+'</b> | iCODE: <b>'+(ME.icode||'PENDING')+'</b>';
   document.getElementById('bal').textContent='Keys / Tracks Left: '+(ME.key_balance||0)+' | Free Track: '+(ME.free_track_used?'Used — Wait 48h':'Available');
-  renderPlans();loadHistory();
+  await loadPlans(); loadHistory();
+}
+async function loadPlans(){
+  var q=await supabaseClient.from('ifind_pricing').select('*').order('price_ngn',{ascending:true});
+  var rows=q.data||[];
+  var persRows=rows.filter(function(r){return r.name&&r.name.indexOf('PERS_')===0;});
+  if(!persRows.length){ PLANS=FALLBACK; }
+  else{
+    PLANS=persRows.map(function(r){
+      var label=r.name.replace('PERS_','').replace('SUB_','').replace('BRONZE','BRONZE — Activation');
+      var priceTxt=r.price_ngn?('₦'+Number(r.price_ngn).toLocaleString()):'Price set by Chairman';
+      return {id:r.name,name:'PERS '+label+' — '+priceTxt,tracks:r.tracks||0,days:r.days||30,price_ngn:r.price_ngn||0,desc:'Personal Only — Tracks set by Chairman for Personal. Agent tracks for same price are different.'};
+    });
+  }
+  renderPlans();
 }
 function renderPlans(){
-  document.getElementById('plans').innerHTML=PLANS.map(function(p,i){return '<div class="plan" id="plan'+i+'" onclick="selectPlan('+i+')"><b>'+p.name+'</b><span>SELECT →</span><br><p>'+p.desc+'</p><p>Tracks: <b>'+p.tracks+'</b> | Price: Set by Chairman / GM Control Room</p></div>';}).join('');
+  document.getElementById('plans').innerHTML=PLANS.map(function(p,i){return '<div class="plan" id="plan'+i+'" onclick="selectPlan('+i+')"><b>'+p.name+'</b><span>SELECT →</span><br><p>'+p.desc+'</p><p>Price: <b>₦'+Number(p.price_ngn||0).toLocaleString()+'</b> | Tracks: <b>'+p.tracks+' iCODEs</b> | Days: <b>'+p.days+'</b></p></div>';}).join('');
 }
-function selectPlan(i){SEL=PLANS[i];var els=document.querySelectorAll('.plan');for(var k=0;k<els.length;k++){els[k].classList.remove('sel');}document.getElementById('plan'+i).classList.add('sel');document.getElementById('planNote').innerHTML='✅ Selected: <b>'+SEL.name+'</b> — Submit payment below.';}
+function selectPlan(i){SEL=PLANS[i];var els=document.querySelectorAll('.plan');for(var k=0;k<els.length;k++){els[k].classList.remove('sel');}document.getElementById('plan'+i).classList.add('sel');document.getElementById('planNote').innerHTML='✅ Selected: <b>'+SEL.name+'</b> — Price ₦'+Number(SEL.price_ngn||0).toLocaleString()+' — Tracks '+SEL.tracks+' — Submit payment below.';}
 async function loadHistory(){
   var q=await supabaseClient.from('ifind_payments').select('*').eq('user_id',ME.id).order('created_at',{ascending:false}).limit(10);
   var h=q.data||[];
@@ -82,9 +104,11 @@ async function loadHistory(){
 async function submitPay(){
   var m=document.getElementById('msg');
   if(!SEL){m.innerHTML='⚠️ Select a Plan first.';return;}
-  var r=await supabaseClient.from('ifind_payments').insert([{user_id:ME.id,plan_id:SEL.id,plan_name:SEL.name,tracks:SEL.tracks,pay_method:document.getElementById('payMethod').value,pay_ref:document.getElementById('payRef').value.trim(),agent_code:document.getElementById('agentCode').value.trim(),status:'PENDING'}]);
+  var ref=document.getElementById('payRef').value.trim();
+  if(!ref){m.innerHTML='⚠️ Enter Transaction Reference / Sender Name.';return;}
+  var r=await supabaseClient.from('ifind_payments').insert([{user_id:ME.id,plan_id:SEL.id,plan_name:SEL.name,tracks:SEL.tracks,days:SEL.days,amount_ngn:SEL.price_ngn||0,pay_method:document.getElementById('payMethod').value,pay_ref:ref,agent_code:document.getElementById('agentCode').value.trim(),status:'PENDING'}]);
   if(r.error){m.innerHTML='❌ '+r.error.message;return;}
-  m.innerHTML='✅ <b>🛰 PAYMENT SIGNAL RECEIVED</b><br>Plan: '+SEL.name+' sent to Control Room. Chairman / GM will approve → Keys added LIVE. Balance will update in Personal Home.';
+  m.innerHTML='✅ <b>🛰 PAYMENT SIGNAL RECEIVED</b><br>Plan: '+SEL.name+' — ₦'+Number(SEL.price_ngn||0).toLocaleString()+' sent to Control Room. Chairman / GM will approve → Keys added LIVE. Balance will update in Personal Home.';
   loadHistory();
 }
 loadMe();
