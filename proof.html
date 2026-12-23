@@ -65,7 +65,7 @@ var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";
 var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 function showMsg(t){var m=document.getElementById('msgBox');m.textContent=t;m.classList.add('show');}
-function cleanPhone(p){return String(p||'').replace(/[^0-9]/g,'');}
+function cleanPhone(p){var x=String(p||'').replace(/[^0-9]/g,'');if(x.length===10&&/^[789]/.test(x)){x='0'+x;}return x;}
 async function doProof(){
   var name=document.getElementById('proofName').value.trim();
   var phone=cleanPhone(document.getElementById('proofPhone').value);
