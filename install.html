@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iFIND - Install First</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#010614">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(500px 260px at 50% 0%, rgba(0,212,255,.28), transparent 60%),radial-gradient(400px 200px at 85% 20%, rgba(255,215,0,.16), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.04) 0 1px, transparent 1px 42px),repeating-linear-gradient(90deg, rgba(0,212,255,.04) 0 1px, transparent 1px 42px),#010614}
+.top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
+.wrap{max-width:480px;margin:0 auto;padding:10px 18px 30px;text-align:center}
+h1{font-size:36px;letter-spacing:3px;margin:14px 0 0;text-shadow:0 0 30px #00D4FF}
+h1 i{color:#FFD700;font-style:normal}
+.tag{color:#CDE8FF;letter-spacing:1px;margin:8px 0 14px;font-size:12px;line-height:1.6}
+.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:16px;text-align:left;margin-top:12px}
+.card h2{font-size:14px;letter-spacing:1px;color:#FFD700;margin-bottom:8px}
+.card p{font-size:13px;color:#CDE8FF;line-height:1.7}
+.step{display:flex;gap:10px;margin-top:12px;background:#010614;border:1px solid #1E2F4D;border-radius:12px;padding:12px}
+.step b{font-size:20px;color:#00D4FF}
+.step p{font-size:12px;color:#CDE8FF;line-height:1.6}
+.btn{display:block;width:100%;padding:15px;border-radius:14px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px;text-decoration:none;text-align:center}
+.btn-gold{background:#FFD700;color:#001}
+.btn-go{background:#00D4FF;color:#001}
+.btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
+.foot{font-size:10px;letter-spacing:2px;color:#7D93B0;text-align:center;margin-top:16px}
+.live{font-size:12px;color:#9FB6D8;margin-top:10px}
+.live b{color:#00FF88}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
+<div class="wrap">
+<h1><i>i</i>FIND</h1>
+<div class="tag">INSTALL iFIND FIRST<br>HIGH-TECH SCIENTIFIC INVENTION</div>
+<div class="card"><h2>📲 STEP 1 — INSTALL FIRST</h2><p>Install iFIND before Register. Install = iFIND lives in your phone. Install = GPS + WiFi + Bluetooth + Network + Cloud — works even with Data OFF / No SIM, as long as Device is ON.</p>
+<button class="btn btn-gold" id="installBtn" onclick="doInstall()">📲 INSTALL iFIND APP →</button>
+<div class="live" id="installState">Checking install status...</div></div>
+<div class="step"><b>01</b><p><b style="color:#FFD700">Install App</b><br>Tap INSTALL above. Add iFIND to Home Screen.</p></div>
+<div class="step"><b>02</b><p><b style="color:#FFD700">Allow Background</b><br>One Agreement = All Permission. No permission asked again when tracked.</p></div>
+<div class="step"><b>03</b><p><b style="color:#FFD700">GPS + WiFi + Bluetooth + Network + Cloud</b><br>Works with Data OFF / No SIM, as long as Device is ON.</p></div>
+<div class="card"><p><b style="color:#FFD700">DELETE = FREE. DELETE = REVOKE.</b><br>Delete iFIND anytime = Tracking stops. Delete = Revoke permission.</p></div>
+<a class="btn btn-go" href="register.html?v=2026">REGISTER AFTER INSTALL →</a>
+<a class="btn btn-ghost" href="index.html?v=2026">← BACK TO iFIND</a>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
+</div><script>var deferredPrompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;document.getElementById('installState').textContent='✅ Ready to Install — Tap INSTALL above.';});
+window.addEventListener('appinstalled',function(){document.getElementById('installState').textContent='✅ INSTALLED — Now Register.';});
+async function doInstall(){
+  if(deferredPrompt){deferredPrompt.prompt();var r=await deferredPrompt.userChoice;if(r.outcome==='accepted'){document.getElementById('installState').textContent='✅ INSTALLED — Now Register.';}else{document.getElementById('installState').textContent='⚠️ Install declined — iFIND will NOT work 100% without Install.';}deferredPrompt=null;return;}
+  if(window.matchMedia('(display-mode: standalone)').matches){document.getElementById('installState').textContent='✅ ALREADY INSTALLED — Now Register.';return;}
+  alert('On iPhone: Share → Add to Home Screen. On Android: Menu → Install App / Add to Home Screen. Then open iFIND from Home Screen and Register.');
+}
+if(window.matchMedia('(display-mode: standalone)').matches){document.getElementById('installState').textContent='✅ ALREADY INSTALLED — Now Register.';}else{document.getElementById('installState').textContent='⚠️ NOT INSTALLED YET — Install First for 100% Tracking.';}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+</script>
+</body>
+</html>
