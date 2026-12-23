@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND - Personal Home</title>
+<title>iFIND - Home</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#010614">
 <style>
@@ -29,33 +29,47 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;backgr
 .btn-off{background:#1E2F4D;color:#9FB6D8}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .grid2 .btn{margin-top:0}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#010614;border:1px solid #1E2F4D;border-radius:12px;padding:12px;text-align:center}
-.stat b{font-size:20px;color:#00FF88}
-.stat span{font-size:10px;color:#9FB6D8;letter-spacing:1px}
+.fam{background:#010614;border:1px solid #1E2F4D;border-radius:12px;padding:12px;margin-top:10px}
 .foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
-.fam{border:1px solid #1E2F4D;border-radius:12px;padding:12px;margin-top:10px;background:#010614}
-.fam b{color:#FFD700}
+/* FULL SCREEN TRACKING RADAR */
+#trackOverlay{position:fixed;inset:0;z-index:9999;background:radial-gradient(600px 400px at 50% 40%, rgba(0,212,255,.25), transparent 60%),#010614;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+#trackOverlay.show{display:flex}
+.radarWrap{position:relative;width:280px;height:280px;margin:10px auto}
+.globe{position:absolute;inset:60px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #00D4FF, #010614 70%);display:flex;align-items:center;justify-content:center;font-size:64px;animation:spinGlobe 6s linear infinite;box-shadow:0 0 40px #00D4FF, inset 0 0 30px #00D4FF}
+@keyframes spinGlobe{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.radarRing{position:absolute;inset:0;border:2px solid rgba(0,212,255,.5);border-radius:50%}
+.radarRing.r2{inset:25px;border-style:dashed;border-color:rgba(255,215,0,.5)}
+.radarRing.r3{inset:50px;border-color:rgba(0,255,136,.4)}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg, rgba(0,212,255,.7), transparent 70deg);animation:spinGlobe 2s linear infinite}
+.pulse{position:absolute;inset:0;border:2px solid #00FF88;border-radius:50%;animation:pulseOut 1.8s ease-out infinite}
+@keyframes pulseOut{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.blip{position:absolute;width:12px;height:12px;background:#FFD700;border-radius:50%;box-shadow:0 0 15px #FFD700;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.trackTxt{font-size:18px;font-weight:900;letter-spacing:2px;color:#FFD700;margin-top:14px}
+.trackSub{font-size:12px;color:#CDE8FF;margin-top:8px;line-height:1.7}
 </style>
 </head>
 <body>
 <div class="bg"></div><div class="ring"></div><div class="ring2"></div>
+<!-- FULL SCREEN TRACKING RADAR -->
+<div id="trackOverlay"><div style="font-size:11px;letter-spacing:2px;color:#9FB6D8">🛰 iFIND SAT-LINK ACTIVE</div><div class="radarWrap"><div class="radarRing"></div><div class="radarRing r2"></div><div class="radarRing r3"></div><div class="pulse"></div><div class="sweep"></div><div class="globe">🌍</div><div class="blip" style="top:30px;left:60px"></div><div class="blip" style="top:80px;right:30px"></div><div class="blip" style="bottom:40px;left:40px"></div></div><div class="trackTxt">🛰 SENDING iFIND SIGNAL…</div><div class="trackSub" id="trackOverlayTxt">Awakening device via GPS + WiFi + Bluetooth + Network + Cloud…<br>Receiving signal round the globe… Please wait…</div><div style="font-size:11px;color:#FFD700;margin-top:12px">● SENDING &nbsp; ● RECEIVING &nbsp; ● LOCATING</div></div>
 <div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
-<div class="tag">PERSONAL HOME — PROTECTED — LIVE SUPABASE — NO LOCAL STORAGE</div>
-<div class="card"><h2>👤 MY iFIND IDENTITY</h2><p id="me">🛰 Connecting LIVE to Supabase...</p><p id="icodeBox" style="font-size:16px;color:#FFD700;font-weight:900;margin-top:8px"></p><p id="installWarn"></p></div>
-<div class="card"><h2>📊 MY PROTECTION</h2><div class="row2"><div class="stat"><b id="keyBal">—</b><br><span>KEYS / TRACKS LEFT</span></div><div class="stat"><b id="famCount">—</b><br><span>FAMILY SAVED</span></div></div><p id="freeInfo" style="margin-top:10px"></p><div class="grid2"><button class="btn btn-gold" onclick="location.href='keyshop.html'">🗝 BUY KEYS →</button><button class="btn btn-go" onclick="location.href='keyshop.html'">💳 PAYMENT →</button></div></div><div class="card"><h2>👨‍👩‍👧 FAMILY + FRIENDS — ADD iCODE</h2><p>Add iCODE + Registered Name first. You can ONLY track iCODEs saved here. Max set by Chairman / GM Control Room.</p>
-<label>FAMILY NAME *</label><input id="famName" placeholder="Registered Name of family member">
-<label>FAMILY iCODE *</label><input id="famIcode" placeholder="e.g. 171XXXXXX">
-<button class="btn btn-go" onclick="addFamily()">+ ADD TO FAMILY LIST →</button><div id="famMsg" style="font-size:12px;margin-top:10px;line-height:1.6"></div></div>
-<div class="card"><h2>📍 TRACK FAMILY MEMBER</h2><p>Select a saved Family member below and track. Free: 1 track / 48h for your 1 free iCODE. Paid: Tracks by Key value.</p><div id="famList">Loading family LIVE...</div><div id="trackResult" style="margin-top:12px"></div></div>
-<div class="card"><h2>🔐 MY ACCOUNT</h2><div class="grid2"><button class="btn btn-ghost" onclick="location.href='settings.html'">⚙️ SETTINGS →</button><button class="btn btn-off" onclick="logout()">🚪 LOGOUT</button></div><p style="margin-top:10px">Delete iFIND = FREE. Delete = Revoke Permission. Your iCODE stops transmitting.</p></div>
+<div class="tag">PERSONAL HOME — LIVE SUPABASE — NO LOCAL STORAGE</div>
+<div id="installWarn"></div>
+<div class="card"><h2>👤 MY PROFILE — LIVE</h2><p id="me">🛰 Connecting LIVE...</p><p id="icodeBox" style="font-size:16px;color:#FFD700;font-weight:900;margin-top:8px"></p><p id="freeInfo" style="margin-top:8px"></p><div class="grid2"><button class="btn btn-gold" onclick="location.href='keyshop.html?v=2026'">🗝 BUY KEYS →</button><button class="btn btn-go" onclick="location.href='keyshop.html?v=2026'">💳 PAYMENT →</button></div></div>
+<div class="card"><h2>🗝 MY KEYS — LIVE</h2><p>Keys Left: <b id="keyBal" style="color:#00FF88;font-size:20px">—</b></p><p>1 Key = 1 Track. Free Track: 1 per 48h for your 1 free iCODE.</p></div>
+<div class="card"><h2>👨‍👩‍👧 MY FAMILY — 1 FREE iCODE</h2><p>Family Saved: <b id="famCount">0</b> / 7 Max</p><label>FAMILY NAME *</label><input id="famName" placeholder="e.g. Wife / Son / Daughter"><label>FAMILY iCODE *</label><input id="famIcode" placeholder="Enter Family iCODE"><button class="btn btn-go" onclick="addFamily()">➕ SAVE FAMILY iCODE →</button><div id="famMsg" style="font-size:12px;margin-top:10px"></div><div id="famList" style="margin-top:12px"></div></div>
+<div class="card"><h2>📍 TRACK RESULT — LIVE</h2><div id="trackResult" style="font-size:12px;line-height:1.7">No track yet. Tap TRACK NOW on a Family member.</div></div>
+<div class="card"><h2>🔐 MY ACCOUNT</h2><div class="grid2"><button class="btn btn-ghost" onclick="location.href='settings.html?v=2026'">⚙️ SETTINGS →</button><button class="btn btn-off" onclick="logout()">🚪 LOGOUT</button></div></div>
 <div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — LIVE SUPABASE ONLY</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var ME=null;var FAMILY=[];
+function showTracking(icode){document.getElementById('trackOverlayTxt').innerHTML='Sending signal to <b>'+icode+'</b>…<br>Awakening device via GPS + WiFi + Bluetooth + Network + Cloud…<br>Receiving signal round the globe… Please wait…';document.getElementById('trackOverlay').classList.add('show');}
+function hideTracking(){document.getElementById('trackOverlay').classList.remove('show');}
 async function getLiveUser(){
   var raw=sessionStorage.getItem('ifind_user')||sessionStorage.getItem('ifind_control_user');
   if(!raw){location.href='login.html';return null;}
@@ -98,8 +112,10 @@ async function addFamily(){
 }
 async function trackFamily(icode,name){
   var box=document.getElementById('trackResult');
+  showTracking(icode);
   box.innerHTML='🛰 <b>SENDING iFIND SIGNAL TO '+icode+'...</b><br>Awakening device via GPS + WiFi + Bluetooth + Network + Cloud...';
   var q=await supabaseClient.from('ifind_locations').select('*').eq('icode',icode).order('created_at',{ascending:false}).limit(1).single();
+  hideTracking();
   if(q.error||!q.data){box.innerHTML='⚠️ <b>NO SIGNAL YET</b><br>'+name+' device has not transmitted yet. Device may be OFF / Not Installed.';return;}
   var d=q.data;
   box.innerHTML='✅ <b>📍 iFIND LOCATE — '+name+'</b><br><b>iCODE:</b> '+icode+'<br><b>Location:</b> '+(d.address||d.latitude+', '+d.longitude)+'<br><b>Accuracy:</b> '+(d.accuracy||'—')+'<br><b>Phone Type:</b> '+(d.phone_type||'—')+'<br><b>Last Signal:</b> '+new Date(d.created_at).toLocaleString()+'<br><br><a class="btn btn-go" target="_blank" href="https://www.google.com/maps?q='+d.latitude+','+d.longitude+'">🗺 OPEN IN MAPS →</a>';
