@@ -54,7 +54,9 @@ input:focus{border-color:#00D4FF;box-shadow:0 0 0 2px rgba(0,212,255,.25)}
 <div class="selfieBox" onclick="document.getElementById('selfie').click()"><span id="selfieTxt">📸<br>SELFIE</span><img id="selfieImg" class="hide"></div>
 <input type="file" id="selfie" accept="image/*" capture="user" class="hide" onchange="previewSelfie(event)">
 <label>FULL REGISTERED NAME *</label><input id="fullName" placeholder="Name used for tracking — must match iCODE">
+<label>GENDER *</label><select id="gender"><option value="">Select Gender</option><option>Male</option><option>Female</option></select>
 <label>PHONE NUMBER *</label><input id="phone" placeholder="e.g. 0803XXXXXXX">
+<label>WHATSAPP NUMBER *</label><input id="whatsapp" placeholder="e.g. 0803XXXXXXX — For iFIND Management contact">
 <label>EMAIL</label><input id="email" placeholder="you@email.com">
 <label>PHONE NAME / PHONE TYPE *</label><input id="phoneType" placeholder="e.g. Tecno Spark 10 / iPhone 13 / Samsung A54">
 <label>STATE / CITY</label><input id="city" placeholder="e.g. Abuja / Lagos">
@@ -68,14 +70,13 @@ input:focus{border-color:#00D4FF;box-shadow:0 0 0 2px rgba(0,212,255,.25)}
 <button class="btn btn-go" id="regBtn" onclick="doRegister()">CREATE iFIND ACCOUNT →</button>
 <div id="msg" style="margin-top:12px;font-size:12px;line-height:1.6"></div>
 </div>
-<div class="card"><p>Already have account? <a href="login.html" style="color:#FFD700">LOGIN →</a><br>Back to <a href="index.html" style="color:#00D4FF">HOME →</a></p></div>
+<div class="card"><p>Already have account? <a href="login.html?v=2026" style="color:#FFD700">LOGIN →</a><br>Back to <a href="index.html?v=2026" style="color:#00D4FF">HOME →</a></p></div>
 <div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";
-var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+<script>var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var ROLE='PERSONAL';var selfieData='';
-function goInstall(){location.href='index.html';}
+function goInstall(){location.href='index.html?v=2026';}
 function checkInstall(){
   var inst=window.matchMedia('(display-mode: standalone)').matches;
   document.getElementById('installState').innerHTML=inst?'✅ <b>INSTALLED</b> — You are on 100% tracking path.':'⚠️ <b>NOT INSTALLED YET</b> — You can still register, but you will be marked WEB_ONLY until you Install. Install = 100% protection.';
@@ -113,15 +114,19 @@ function previewSelfie(e){
 async function doRegister(){
   var msg=document.getElementById('msg');
   var name=document.getElementById('fullName').value.trim();
+  var gender=document.getElementById('gender').value;
   var phone=document.getElementById('phone').value.trim().replace(/\s+/g,'');
+  var whatsapp=document.getElementById('whatsapp').value.trim().replace(/\s+/g,'');
   var email=document.getElementById('email').value.trim().toLowerCase();
   var ptype=document.getElementById('phoneType').value.trim();
   var city=document.getElementById('city').value.trim();
   var p1=document.getElementById('pass1').value;var p2=document.getElementById('pass2').value;
   var agree=document.getElementById('agree').checked;
-  if(!name||!phone||!ptype){msg.innerHTML='⚠️ Fill Name, Phone, Phone Name/Type.';return;}
+  if(!name||!gender||!phone||!whatsapp||!ptype){msg.innerHTML='⚠️ Fill Name, Gender, Phone, WhatsApp, Phone Name/Type.';return;}
   if(phone.length===10 && /^[789]/.test(phone)){ phone='0'+phone; document.getElementById('phone').value=phone; }
+  if(whatsapp.length===10 && /^[789]/.test(whatsapp)){ whatsapp='0'+whatsapp; document.getElementById('whatsapp').value=whatsapp; }
   if(phone.length!==11){msg.innerHTML='⚠️ Phone must be 11 digits, e.g. 0803XXXXXXX';return;}
+  if(whatsapp.length!==11){msg.innerHTML='⚠️ WhatsApp must be 11 digits, e.g. 0803XXXXXXX';return;}
   if(!selfieData){msg.innerHTML='⚠️ Selfie is REQUIRED. Tap selfie circle.';return;}
   if(p1.length<6){msg.innerHTML='⚠️ Password min 6 characters.';return;}
   if(p1!==p2){msg.innerHTML='⚠️ Passwords do not match.';return;}
@@ -130,11 +135,11 @@ async function doRegister(){
   document.getElementById('regBtn').textContent='🛰 TRANSMITTING TO CONTROL ROOM...';document.getElementById('regBtn').disabled=true;
   var inst=window.matchMedia('(display-mode: standalone)').matches?'INSTALLED':'WEB_ONLY';
   try{
-    var payload={full_name:name,phone:phone,auth_email:email,phone_type:ptype,city:city,password_text:p1,role:ROLE,status:'PENDING',install_status:inst,consent:'GRANTED_PERMANENT',selfie_url:selfieData,nin:document.getElementById('nin').value.trim(),area:document.getElementById('area').value.trim(),created_at:new Date().toISOString()};
+    var payload={full_name:name,gender:gender,phone:phone,whatsapp:whatsapp,auth_email:email,phone_type:ptype,city:city,password_text:p1,role:ROLE,status:'PENDING',install_status:inst,consent:'GRANTED_PERMANENT',selfie_url:selfieData,nin:document.getElementById('nin').value.trim(),area:document.getElementById('area').value.trim(),created_at:new Date().toISOString()};
     var res=await supabaseClient.from('ifind_users').insert([payload]).select().single();
     if(res.error){msg.innerHTML='❌ '+res.error.message;document.getElementById('regBtn').textContent='CREATE iFIND ACCOUNT →';document.getElementById('regBtn').disabled=false;return;}
-    msg.innerHTML='✅ <b>🛰 iFIND SIGNAL RECEIVED</b><br>Your registration is in Control Room queue. Chairman / GM review in progress. You will get iCODE after approval + Bronze Key activation.<br><br>Redirecting to Login...';
-    setTimeout(function(){location.href='login.html';},2500);
+    msg.innerHTML='✅ <b>🛰 iFIND SIGNAL RECEIVED</b><br>Your registration is in Control Room queue. Awaiting iFIND Management Approval. You will get iCODE after approval + Bronze Key activation.<br><br>Redirecting to Login...';
+    setTimeout(function(){location.href='login.html?v=2026';},2500);
   }catch(e){
     msg.innerHTML='❌ Connection failed: '+e.message+' — Check network / Supabase URL.';
     document.getElementById('regBtn').textContent='CREATE iFIND ACCOUNT →';document.getElementById('regBtn').disabled=false;
