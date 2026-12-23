@@ -152,7 +152,18 @@ async function submitPay(){
   var ref=document.getElementById('payRef').value.trim();
   if(!ref){m.innerHTML='⚠️ Enter Transaction Reference / Sender Name.';return;}
   if(!receiptData){m.innerHTML='⚠️ Upload Payment Receipt — Required for verification.';return;}
-  var r=await supabaseClient.from('ifind_payments').insert([{user_id:ME.id,plan_id:SEL.id,plan_name:SEL.name,tracks:SEL.tracks,days:SEL.days,amount_ngn:SEL.price_ngn||0,pay_method:document.getElementById('payMethod').value,pay_ref:ref,receipt_url:receiptData,account_used:SELACCT||'Control Room Account',agent_code:document.getElementById('agentCode').value.trim(),status:'PENDING'}]);
+  var agentIcode=document.getElementById('agentCode').value.trim();
+  var fullRef=agentIcode?(ref+' | Agent iCODE: '+agentIcode):ref;
+  var payload={user_id:ME.id,plan_id:SEL.id,plan_name:SEL.name,tracks:SEL.tracks,days:SEL.days,amount_ngn:SEL.price_ngn||0,pay_method:document.getElementById('payMethod').value,pay_ref:fullRef,receipt_url:receiptData,account_used:SELACCT||'Control Room Account',status:'PENDING'};
+  var r=await supabaseClient.from('ifind_payments').insert([payload]);
+  var guard=0;
+  while(r.error&&guard<10){
+    var match=String(r.error.message||'').match(/'([a-zA-Z0-9_]+)' column/);
+    if(!match||!(match[1] in payload)) break;
+    delete payload[match[1]];
+    guard++;
+    r=await supabaseClient.from('ifind_payments').insert([payload]);
+  }
   if(r.error){m.innerHTML='❌ '+r.error.message;return;}
   m.innerHTML='✅ <b>🛰 PAYMENT + RECEIPT RECEIVED</b><br>Plan: '+SEL.name+' — ₦'+Number(SEL.price_ngn||0).toLocaleString()+' sent to Chairman + GM for verification. After approval, Keys credited LIVE + Activation if Bronze.';
   if(timerInt) clearInterval(timerInt);
