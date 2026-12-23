@@ -29,7 +29,7 @@ button:disabled{opacity:.6}
 <body>
 <div class="top">
 <div><div class="logo">iFIND<span>.</span></div><div class="tag">ADMIN CONTROL ROOM</div></div>
-<a class="back" href="index.html">← Back to Home</a>
+<a class="back" href="index.html?v=2026">← Back to Home</a>
 </div>
 <div class="card">
 <div class="shield">🛡️</div>
@@ -44,8 +44,7 @@ button:disabled{opacity:.6}
 <p class="hint">Use the Username exactly as created in Supabase.<br>Example: GM, not gm@ifind.live</p>
 </div>
 <div class="foot">CONTROL ROOM ONLY • LIVE SUPABASE • NO LOCAL STORAGE</div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-// iFIND CONTROL LOGIN - LIVE SUPABASE ONLY - NO LOCALSTORAGE
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>// iFIND CONTROL LOGIN - LIVE SUPABASE ONLY - NO LOCALSTORAGE
 const SUPABASE_URL = "https://gxnqphbhscgcmzxbxwoj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -95,7 +94,7 @@ async function login(){
     localStorage.removeItem('controlUser');
 
     show("✓ CONTROL SIGNAL ACCEPTED - Opening " + u.role + " Room...", true);
-    setTimeout(()=>{ window.location.href = u.role.toLowerCase() + ".html"; }, 800);
+    setTimeout(()=>{ window.location.href = u.role.toLowerCase() + ".html?v=2026"; }, 800);
 
   }catch(e){
     show("CONNECTION ERROR: " + e.message);
