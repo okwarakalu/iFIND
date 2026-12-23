@@ -66,8 +66,9 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;backgr
 <div class="priceRow"><span>Pers 500K</span><input id="p_PERS_SUB_500000" type="number"><input id="t_PERS_SUB_500000" type="number"><input id="d_PERS_SUB_500000" type="number"></div>
 <div class="priceRow"><span>Pers 1M</span><input id="p_PERS_SUB_1000000" type="number"><input id="t_PERS_SUB_1000000" type="number"><input id="d_PERS_SUB_1000000" type="number"></div>
 <button class="btn btn-gold" onclick="savePricing()">💾 SAVE ALL PRICING → LIVE FOR ALL USERS</button><div id="priceMsg" style="font-size:12px;margin-top:10px"></div></div>
+<div class="card"><h2>💳 PAYMENT ACCOUNTS — CHAIRMAN CAN ADD / EDIT / DELETE</h2><p>Accounts shown in Agent + Personal Payment pages. NOT hardcoded. Add new bank anytime → Reflects LIVE for all users. Delete old account → Gone from payment pages.</p><div id="acctList">Loading accounts...</div><label>BANK NAME *</label><input id="newBank" placeholder="e.g. Zenith Bank"><label>ACCOUNT NUMBER *</label><input id="newAcctNum" placeholder="e.g. 2219681940"><label>ACCOUNT NAME *</label><input id="newAcctName" placeholder="e.g. Okwara Kalu"><button class="btn btn-gold" onclick="addAccount()">➕ ADD NEW ACCOUNT →</button><div id="acctMsg" style="font-size:12px;margin-top:10px"></div></div>
 <div class="card"><h2>⏳ PENDING USERS — APPROVE / REJECT</h2><p>Approve = User gets APPROVED status. After Bronze Key payment approval, iCODE issued. GM can also approve. SubAdmin CANNOT approve.</p><div id="pendList">Loading LIVE...</div></div>
-<div class="card"><h2>💳 PENDING PAYMENTS — APPROVE KEYS / TARIFF</h2><p>Approve = Keys / Tariff added LIVE to user. Bronze = Activation + iCODE issued.</p><div id="payList">Loading LIVE...</div></div>
+<div class="card"><h2>💳 PENDING PAYMENTS — VERIFY RECEIPT → APPROVE KEYS / TARIFF</h2><p>Check Receipt image + Reference + Amount + Account Paid To. Approve = Keys / Tariff added LIVE to user. Bronze = Activation + iCODE issued.</p><div id="payList">Loading LIVE...</div></div>
 <div class="card"><h2>🕵️ AGENT RECORDS — TAP NAME FOR FULL DETAILS</h2><p>All Agents — Pending + Approved + Activated. Record NEVER deletes. Tap name → Selfie + ID Card + ID Number + Phone + WhatsApp + Area + Tariff.</p><div id="detailBox" style="font-size:12px;line-height:1.7;margin-top:10px"></div><div id="agentList">Loading LIVE...</div></div>
 <div class="card"><h2>✏️ CHAIRMAN — EDIT GM / SUBADMIN</h2><p>Chairman is Supreme. Edit GM / SubAdmin username, email, status anytime.<br>Password is NEVER shown here — Tap Reset → Supabase sends reset email to them.</p><div id="staffList">Loading staff...</div></div>
 <div class="card"><h2>👥 ALL USERS — LIVE — TAP NAME</h2><div id="allList">Loading LIVE...</div></div>
@@ -109,6 +110,28 @@ async function savePricing(){
   document.getElementById('priceMsg').innerHTML='✅ <b>All Pricing Saved LIVE</b> — Agent + Personal separate. Same Naira ≠ Same Tracks.';
   loadPricing();
 }
+async function loadAccounts(){
+  var q=await supabaseClient.from('ifind_payment_accounts').select('*').order('created_at',{ascending:true});
+  var rows=q.data||[];
+  document.getElementById('acctList').innerHTML=rows.length?rows.map(function(a){return '<div class="item"><b>'+a.bank_name+'</b> — '+(a.is_active?'✅ ACTIVE':'⛔ OFF')+'<br>Acct: <b>'+a.account_number+'</b><br>Name: '+a.account_name+'<br><input id="bn_'+a.id+'" value="'+a.bank_name+'" style="margin-top:8px"><input id="an_'+a.id+'" value="'+a.account_number+'" style="margin-top:8px"><input id="nm_'+a.id+'" value="'+a.account_name+'" style="margin-top:8px"><button class="btn btn-go" onclick="saveAccount(\''+a.id+'\')">💾 SAVE EDIT</button><button class="btn btn-gold" onclick="toggleAccount(\''+a.id+'\','+a.is_active+')">⏸ ON / OFF</button><button class="btn btn-red" onclick="deleteAccount(\''+a.id+'\')">🗑 DELETE ACCOUNT</button></div>';}).join(''):'<p>No payment accounts yet. Add one below.</p>';
+}
+async function addAccount(){
+  var b=document.getElementById('newBank').value.trim();var n=document.getElementById('newAcctNum').value.trim();var nm=document.getElementById('newAcctName').value.trim();
+  if(!b||!n||!nm){document.getElementById('acctMsg').innerHTML='⚠️ Fill Bank + Account Number + Account Name.';return;}
+  var r=await supabaseClient.from('ifind_payment_accounts').insert([{bank_name:b,account_number:n,account_name:nm,is_active:true}]);
+  if(r.error){document.getElementById('acctMsg').innerHTML='❌ '+r.error.message;return;}
+  document.getElementById('acctMsg').innerHTML='✅ Account added LIVE — Now shows in Agent + Personal payment pages.';
+  document.getElementById('newBank').value='';document.getElementById('newAcctNum').value='';document.getElementById('newAcctName').value='';
+  loadAccounts();
+}
+async function saveAccount(id){
+  var b=document.getElementById('bn_'+id).value.trim();var n=document.getElementById('an_'+id).value.trim();var nm=document.getElementById('nm_'+id).value.trim();
+  var r=await supabaseClient.from('ifind_payment_accounts').update({bank_name:b,account_number:n,account_name:nm}).eq('id',id);
+  if(r.error){alert('❌ '+r.error.message);return;}
+  alert('✅ Account updated LIVE');loadAccounts();
+}
+async function toggleAccount(id,cur){await supabaseClient.from('ifind_payment_accounts').update({is_active:!cur}).eq('id',id);loadAccounts();}
+async function deleteAccount(id){if(!confirm('Delete this payment account? It will disappear from Agent + Personal payment pages.'))return;await supabaseClient.from('ifind_payment_accounts').delete().eq('id',id);loadAccounts();}
 function idTypeOf(x){ if(x.id_type) return x.id_type; if(x.nin||x.id_number) return 'NIN (OLD)'; return '—'; }
 function idNumOf(x){ return x.id_number||x.nin||'—'; }
 function showUser(id){
@@ -131,13 +154,13 @@ async function loadAll(){
   document.getElementById('cPay').textContent=pays.length;
   var pend=users.filter(function(x){return x.status==='PENDING';});
   document.getElementById('pendList').innerHTML=pend.length?pend.map(function(x){var idHtml=x.id_card_url?'<br><img src="'+x.id_card_url+'" style="width:100%;max-height:200px;object-fit:cover;border-radius:10px;border:1px solid #FFD700;margin-top:8px">':'';var selfieHtml=x.selfie_url?'<br><img src="'+x.selfie_url+'" style="width:70px;height:70px;object-fit:cover;border-radius:50%;border:2px solid #00D4FF;margin-top:6px">':'';return '<div class="item"><b class="clickName" onclick="showUser(\''+x.id+'\')">'+x.full_name+'</b> — '+x.role+' — '+(x.gender||'—')+'<br>Phone: '+x.phone+' | WhatsApp: '+(x.whatsapp||'—')+'<br>Phone Type: '+(x.phone_type||'—')+' | City: '+(x.city||'—')+'<br>ID Type: '+idTypeOf(x)+'<br>ID Number: '+idNumOf(x)+' | Area: '+(x.area||'—')+'<br>Email: '+(x.auth_email||'—')+selfieHtml+idHtml+'<br><button class="btn btn-go" onclick="approveUser(\''+x.id+'\')">✅ APPROVE</button><button class="btn btn-red" onclick="rejectUser(\''+x.id+'\')">❌ REJECT</button></div>';}).join(''):'<p>No pending users. ✅</p>';
-  document.getElementById('payList').innerHTML=pays.length?pays.map(function(x){return '<div class="item"><b>'+x.plan_name+'</b><br>User ID: '+x.user_id+' | Tracks: '+x.tracks+' | Method: '+x.pay_method+' | Ref: '+(x.pay_ref||'—')+' | Amount: ₦'+Number(x.amount_ngn||0).toLocaleString()+'<br><button class="btn btn-gold" onclick="approvePay(\''+x.id+'\',\''+x.user_id+'\',\''+x.plan_id+'\','+x.tracks+','+(x.days||30)+')">✅ APPROVE + ADD KEYS</button><button class="btn btn-red" onclick="rejectPay(\''+x.id+'\')">❌ REJECT</button></div>';}).join(''):'<p>No pending payments. ✅</p>';
+  document.getElementById('payList').innerHTML=pays.length?pays.map(function(x){var rec=x.receipt_url?'<br><b>🧾 PAYMENT RECEIPT — Tap to verify:</b><br><img src="'+x.receipt_url+'" style="width:100%;max-height:260px;object-fit:cover;border-radius:10px;border:2px solid #00FF88;margin-top:8px">':'<br>Receipt: — (Old payment, no receipt)';return '<div class="item"><b>'+x.plan_name+'</b><br>User ID: '+x.user_id+' | Tracks: '+x.tracks+' | Days: '+(x.days||30)+'<br>Method: '+x.pay_method+' | Ref / Sender: <b>'+(x.pay_ref||'—')+'</b><br>Amount: <b>₦'+Number(x.amount_ngn||0).toLocaleString()+'</b><br>Paid To: '+(x.account_used||'—')+'<br>Agent iCODE: '+(x.agent_code||'—')+rec+'<br><button class="btn btn-gold" onclick="approvePay(\''+x.id+'\',\''+x.user_id+'\',\''+x.plan_id+'\','+x.tracks+','+(x.days||30)+')">✅ VERIFIED — APPROVE + ADD KEYS</button><button class="btn btn-red" onclick="rejectPay(\''+x.id+'\')">❌ REJECT — RECEIPT NOT VALID</button></div>';}).join(''):'<p>No pending payments. ✅</p>';
   var agents=users.filter(function(x){return x.role==='AGENT';});
   document.getElementById('agentList').innerHTML=agents.length?agents.map(function(x){return '<p style="margin-top:8px">🕵️ <b class="clickName" onclick="showUser(\''+x.id+'\')">'+x.full_name+'</b> — '+x.status+' — iCODE: '+(x.icode||'Awaiting Bronze Key')+' — ID: '+idTypeOf(x)+' '+idNumOf(x)+'</p>';}).join(''):'<p>No agents yet.</p>';
   document.getElementById('allList').innerHTML=users.map(function(x){return '<p style="margin-top:8px">👤 <b class="clickName" onclick="showUser(\''+x.id+'\')">'+x.full_name+'</b> — '+x.role+' — '+(x.gender||'—')+' — '+x.status+' — iCODE: '+(x.icode||'—')+' — WA: '+(x.whatsapp||'—')+' — ID: '+idTypeOf(x)+' '+idNumOf(x)+'</p>';}).join('')||'<p>No users.</p>';
   var s=await supabaseClient.from('ifind_settings').select('*').single();
   if(s.data&&s.data.family_max){document.getElementById('famMax').value=s.data.family_max;}
-  loadStaff(); loadPricing();
+  loadStaff(); loadPricing(); loadAccounts();
 }
 async function approveUser(id){await supabaseClient.from('ifind_users').update({status:'APPROVED'}).eq('id',id);alert('✅ User APPROVED — Awaiting Bronze Key for iCODE. Record retained.');loadAll();}
 async function rejectUser(id){await supabaseClient.from('ifind_users').update({status:'REJECTED'}).eq('id',id);alert('User REJECTED.');loadAll();}
@@ -150,9 +173,9 @@ async function approvePay(pid,uid,planId,tracks,days){
   if(user.role==='AGENT'){upd.tariff_plan=planId;upd.tariff_left=(user.tariff_left||0)+tracks;var exp=new Date();exp.setDate(exp.getDate()+(days||30));upd.tariff_expiry=exp.toISOString();}else{upd.key_balance=(user.key_balance||0)+tracks;}
   await supabaseClient.from('ifind_users').update(upd).eq('id',uid);
   await supabaseClient.from('ifind_payments').update({status:'APPROVED'}).eq('id',pid);
-  alert('✅ Payment APPROVED — Keys / Tariff added LIVE. iCODE: '+icode);loadAll();
+  alert('✅ Payment VERIFIED + APPROVED — Keys / Tariff added LIVE. iCODE: '+icode);loadAll();
 }
-async function rejectPay(pid){await supabaseClient.from('ifind_payments').update({status:'REJECTED'}).eq('id',pid);alert('Payment REJECTED.');loadAll();}
+async function rejectPay(pid){await supabaseClient.from('ifind_payments').update({status:'REJECTED'}).eq('id',pid);alert('Payment REJECTED — Receipt not valid.');loadAll();}
 async function saveSettings(){
   var v=parseInt(document.getElementById('famMax').value||'7');
   var s=await supabaseClient.from('ifind_settings').select('*').single();
