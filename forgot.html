@@ -9,12 +9,9 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-1;background:
-radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),
-radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),
-repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
-repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),
-#010614}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(500px 260px at 50% 0%, rgba(0,212,255,.28), transparent 60%),radial-gradient(400px 200px at 85% 20%, rgba(255,215,0,.16), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.04) 0 1px, transparent 1px 42px),repeating-linear-gradient(90deg, rgba(0,212,255,.04) 0 1px, transparent 1px 42px),#010614}
+.ring{position:fixed;left:50%;top:110px;width:280px;height:280px;margin-left:-140px;border:1px solid rgba(0,212,255,.18);border-radius:50%;z-index:-1}
+.ring2{position:fixed;left:50%;top:130px;width:200px;height:200px;margin-left:-100px;border:1px dashed rgba(255,215,0,.22);border-radius:50%;z-index:-1}
 .top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
 .wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px;text-align:center}
 h1{font-size:58px;letter-spacing:4px;margin:10px 0 0;text-shadow:0 0 30px #00D4FF}
@@ -29,6 +26,8 @@ input:focus{border-color:#00D4FF}
 .btn{display:block;width:100%;padding:15px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:16px;cursor:pointer;font-size:15px}
 .btn-go{background:#00D4FF;color:#001}
 .btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.grid2 .btn{margin-top:0}
 .mini{font-size:11px;color:#7D93B0;margin-top:14px;line-height:1.7;text-align:center}
 .foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
 .msg{display:none;background:#111F38;border:1px solid #2A3F5F;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:12px}
@@ -36,11 +35,12 @@ input:focus{border-color:#00D4FF}
 </style>
 </head>
 <body>
-<div class="bg"></div>
+<div class="bg"></div><div class="ring"></div><div class="ring2"></div>
 <div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
-<div class="tag">Track Your Device.</div><div class="card">
+<div class="tag">Track Your Device.</div>
+<div class="card">
 <h2>🔑 FORGOT PASSWORD — PROOF FIRST</h2>
 <p>Prove it is you with Name + Phone + iCODE.<br>If Proof OK, you go to Reset to set New Password.</p>
 <label>REGISTERED NAME *</label>
@@ -52,14 +52,13 @@ input:focus{border-color:#00D4FF}
 <div class="msg" id="msgBox"></div>
 <button class="btn btn-go" id="forgotBtn" onclick="doForgot()">VERIFY PROOF →</button>
 <button class="btn btn-ghost" onclick="location.href='proof.html'">🛡 PROOF — RECOVER iCODE FIRST</button>
-<button class="btn btn-ghost" onclick="location.href='login.html'">← BACK TO LOGIN</button>
-<button class="btn btn-ghost" onclick="location.href='index.html'">← BACK TO HOME</button>
+<div class="grid2"><button class="btn btn-ghost" onclick="location.href='login.html'">← LOGIN</button><button class="btn btn-ghost" onclick="location.href='index.html'">← HOME</button></div>
 </div>
-<p class="mini">Forgot Password uses Proof, NOT Email link.<br>No Email in iFIND. Name + Phone + iCODE = Proof.</p>
+<p class="mini">Forgot Password uses Proof, NOT Email link.<br>Name + Phone + iCODE = Proof. Proof expires in 10 minutes.</p>
 <div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";
 var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 function showMsg(t){var m=document.getElementById('msgBox');m.textContent=t;m.classList.add('show');}
@@ -74,20 +73,15 @@ async function doForgot(){
   var btn=document.getElementById('forgotBtn');
   btn.disabled=true;btn.textContent='VERIFYING LIVE...';
   try{
-    var timeout=new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},15000);});
-    var work=(async function(){
-      var q=await supabaseClient.from('ifind_users').select('*').eq('registered_name',name).eq('phone',phone).eq('icode',icode).limit(1);
-      if(q.error) throw q.error;
-      if(!q.data||q.data.length===0) throw new Error('NOT_FOUND');
-      return q.data[0];
-    })();
-    await Promise.race([work,timeout]);
+    var q=await supabaseClient.from('ifind_users').select('id,full_name,phone,icode,status').eq('full_name',name).eq('phone',phone).eq('icode',icode).limit(1);
+    if(q.error) throw q.error;
+    if(!q.data||!q.data.length) throw new Error('NOT_FOUND');
+    if(q.data[0].status==='SUSPENDED'){showMsg('Account SUSPENDED. Contact Chairman / GM.');btn.disabled=false;btn.textContent='VERIFY PROOF →';return;}
+    sessionStorage.setItem('ifind_reset_proof',JSON.stringify({id:q.data[0].id,name:name,phone:phone,icode:icode,exp:Date.now()+10*60*1000}));
     showMsg('Proof OK. Opening Reset — Set New Password...');
-    // Pass identity via URL query, NOT localStorage. Reset re-checks LIVE.
-    setTimeout(function(){ location.href='reset.html?name='+encodeURIComponent(name)+'&icode='+encodeURIComponent(icode)+'&phone='+encodeURIComponent(phone); },1200);
+    setTimeout(function(){location.href='reset.html';},1200);
   }catch(e){
-    if(e && e.message==='NOT_FOUND') showMsg('Proof failed. Name + Phone + iCODE do not match any account. Try Proof page to recover iCODE.');
-    else if(e && e.message==='timeout') showMsg('Network slow. Try again.');
+    if(e&&e.message==='NOT_FOUND') showMsg('Proof failed. Name + Phone + iCODE do not match any account. Try Proof page to recover iCODE.');
     else showMsg('Could not verify. Try again.');
     btn.disabled=false;btn.textContent='VERIFY PROOF →';
   }
