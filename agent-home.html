@@ -39,27 +39,28 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;backgr
 <h1><i>i</i>FIND</h1>
 <div class="tag">AGENT HOME — INDEPENDENT VERIFIED — LIVE SUPABASE — NO LOCAL STORAGE</div>
 <div class="card"><h2>🕵️ AGENT IDENTITY</h2><p id="me">🛰 Connecting LIVE to Supabase...</p><p id="icodeBox" style="font-size:16px;color:#FFD700;font-weight:900;margin-top:8px"></p><p id="tariffBox" style="margin-top:8px"></p></div>
-<div class="card"><h2>📊 AGENT TARIFF</h2><div class="row2"><div class="stat"><b id="tariffLeft">—</b><br><span>TRACKS LEFT</span></div><div class="stat"><b id="tariffExp">—</b><br><span>TARIFF EXPIRY</span></div></div><p id="tariffInfo" style="margin-top:10px"></p><button class="btn btn-gold" onclick="location.href='agent-keys.html'">💳 BUY TARIFF PLAN →</button></div><div class="card"><h2>📍 TRACK ANY iCODE — UNLIMITED</h2><p>Agent does NOT need Family list. Enter <b>iCODE + Registered Name</b> presented by user. One Track = One Result. Tariff quota + expiry enforced LIVE by system.</p>
+<div class="card"><h2>📊 AGENT TARIFF</h2><div class="row2"><div class="stat"><b id="tariffLeft">—</b><br><span>TRACKS LEFT</span></div><div class="stat"><b id="tariffExp">—</b><br><span>TARIFF EXPIRY</span></div></div><p id="tariffInfo" style="margin-top:10px"></p><button class="btn btn-gold" onclick="location.href='agent-keys.html?v=2026'">💳 BUY TARIFF PLAN →</button></div><div class="card"><h2>📍 TRACK ANY iCODE — UNLIMITED</h2><p>Agent does NOT need Family list. Enter <b>iCODE + Registered Name</b> presented by user. One Track = One Result. Tariff quota + expiry enforced LIVE by system.</p>
 <label>USER iCODE *</label><input id="tIcode" placeholder="e.g. 171XXXXXX">
 <label>REGISTERED NAME *</label><input id="tName" placeholder="Name user used for registration">
 <button class="btn btn-go" onclick="trackAgent()">📍 TRACK NOW →</button>
 <div id="trackResult" style="margin-top:12px;font-size:12px;line-height:1.7"></div></div>
 <div class="card"><h2>📜 RECENT TRACKS — LIVE</h2><div id="history">Loading LIVE...</div></div>
-<div class="card"><h2>🔐 MY ACCOUNT</h2><button class="btn btn-ghost" onclick="location.href='settings.html'">SETTINGS →</button><button class="btn btn-off" onclick="logout()">LOGOUT</button></div>
+<div class="card"><h2>🔐 MY ACCOUNT</h2><button class="btn btn-ghost" onclick="location.href='settings.html?v=2026'">SETTINGS →</button><button class="btn btn-off" onclick="logout()">LOGOUT</button></div>
 <div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — LIVE SUPABASE ONLY</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
+<script>var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";
 var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var ME=null;
 async function getLiveUser(){
-  var s=await supabaseClient.auth.getUser();
-  if(!s.data||!s.data.user){location.href='login.html';return null;}
-  var email=s.data.user.email||'';
-  var q=await supabaseClient.from('ifind_users').select('*').eq('auth_email',email).single();
-  if(q.error||!q.data){location.href='login.html';return null;}
-  if(q.data.role!=='AGENT'){location.href='login.html';return null;}
+  var raw=sessionStorage.getItem('ifind_user')||sessionStorage.getItem('ifind_control_user');
+  if(!raw){location.href='login.html?v=2026';return null;}
+  var sess=null; try{sess=JSON.parse(raw);}catch(e){location.href='login.html?v=2026';return null;}
+  if(!sess||!sess.id){location.href='login.html?v=2026';return null;}
+  var q=await supabaseClient.from('ifind_users').select('*').eq('id',sess.id).single();
+  if(q.error||!q.data){location.href='login.html?v=2026';return null;}
+  if(q.data.role!=='AGENT'){location.href='login.html?v=2026';return null;}
+  if(q.data.status==='SUSPENDED'){alert('ACCOUNT SUSPENDED');location.href='login.html?v=2026';return null;}
   return q.data;
 }
 async function loadMe(){
@@ -102,7 +103,7 @@ async function trackAgent(){
   box.innerHTML='✅ <b>📍 iFIND LOCATE — '+name+'</b><br><b>iCODE:</b> '+icode+'<br><b>Location:</b> '+(d.address||d.latitude+', '+d.longitude)+'<br><b>Accuracy:</b> '+(d.accuracy||'—')+'<br><b>Phone Type:</b> '+(d.phone_type||'—')+'<br><b>Last Signal:</b> '+new Date(d.created_at).toLocaleString()+'<br><b>Tracks Left:</b> '+ME.tariff_left+'<br><br><a class="btn btn-go" target="_blank" href="https://www.google.com/maps?q='+d.latitude+','+d.longitude+'">🗺 OPEN IN MAPS →</a>';
   if(d.selfie_url){box.innerHTML+='<br><img src="'+d.selfie_url+'" style="width:90px;height:90px;object-fit:cover;border-radius:50%;border:2px solid #FFD700;margin-top:10px">';}
 }
-async function logout(){await supabaseClient.auth.signOut();location.href='login.html';}
+async function logout(){ sessionStorage.clear(); try{await supabaseClient.auth.signOut();}catch(e){} location.href='login.html?v=2026'; }
 loadMe();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
