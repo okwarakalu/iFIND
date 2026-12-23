@@ -34,10 +34,28 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;backgr
 .stat b{font-size:20px;color:#00FF88}
 .stat span{font-size:10px;color:#9FB6D8;letter-spacing:1px}
 .foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
+/* FULL SCREEN TRACKING RADAR */
+#trackOverlay{position:fixed;inset:0;z-index:9999;background:radial-gradient(600px 400px at 50% 40%, rgba(0,212,255,.25), transparent 60%),#010614;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+#trackOverlay.show{display:flex}
+.radarWrap{position:relative;width:280px;height:280px;margin:10px auto}
+.globe{position:absolute;inset:60px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #00D4FF, #010614 70%);display:flex;align-items:center;justify-content:center;font-size:64px;animation:spinGlobe 6s linear infinite;box-shadow:0 0 40px #00D4FF, inset 0 0 30px #00D4FF}
+@keyframes spinGlobe{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.radarRing{position:absolute;inset:0;border:2px solid rgba(0,212,255,.5);border-radius:50%}
+.radarRing.r2{inset:25px;border-style:dashed;border-color:rgba(255,215,0,.5)}
+.radarRing.r3{inset:50px;border-color:rgba(0,255,136,.4)}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg, rgba(0,212,255,.7), transparent 70deg);animation:spinGlobe 2s linear infinite}
+.pulse{position:absolute;inset:0;border:2px solid #00FF88;border-radius:50%;animation:pulseOut 1.8s ease-out infinite}
+@keyframes pulseOut{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.blip{position:absolute;width:12px;height:12px;background:#FFD700;border-radius:50%;box-shadow:0 0 15px #FFD700;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.trackTxt{font-size:18px;font-weight:900;letter-spacing:2px;color:#FFD700;margin-top:14px}
+.trackSub{font-size:12px;color:#CDE8FF;margin-top:8px;line-height:1.7}
 </style>
 </head>
 <body>
 <div class="bg"></div><div class="ring"></div><div class="ring2"></div>
+<!-- FULL SCREEN TRACKING RADAR -->
+<div id="trackOverlay"><div style="font-size:11px;letter-spacing:2px;color:#9FB6D8">🛰 iFIND SAT-LINK ACTIVE</div><div class="radarWrap"><div class="radarRing"></div><div class="radarRing r2"></div><div class="radarRing r3"></div><div class="pulse"></div><div class="sweep"></div><div class="globe">🌍</div><div class="blip" style="top:30px;left:60px"></div><div class="blip" style="top:80px;right:30px"></div><div class="blip" style="bottom:40px;left:40px"></div></div><div class="trackTxt">🛰 SENDING iFIND SIGNAL…</div><div class="trackSub" id="trackOverlayTxt">Awakening device via GPS + WiFi + Bluetooth + Network + Cloud…<br>Receiving signal round the globe… Please wait…</div><div style="font-size:11px;color:#FFD700;margin-top:12px">● SENDING &nbsp; ● RECEIVING &nbsp; ● LOCATING</div></div>
 <div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
@@ -55,6 +73,8 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;backgr
 <script>var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var ME=null;
+function showTracking(icode){document.getElementById('trackOverlayTxt').innerHTML='Sending signal to <b>'+icode+'</b>…<br>Awakening device via GPS + WiFi + Bluetooth + Network + Cloud…<br>Receiving signal round the globe… Please wait…';document.getElementById('trackOverlay').classList.add('show');}
+function hideTracking(){document.getElementById('trackOverlay').classList.remove('show');}
 async function getLiveUser(){
   var raw=sessionStorage.getItem('ifind_user')||sessionStorage.getItem('ifind_control_user');
   if(!raw){location.href='login.html?v=2026';return null;}
@@ -93,11 +113,13 @@ async function trackAgent(){
   if(fresh.data){ME=fresh.data;}
   if(!ME.tariff_plan||(ME.tariff_left||0)<=0){box.innerHTML='⚠️ <b>TARIFF LOCKED</b> — Buy Tariff Plan to track.';return;}
   if(ME.tariff_expiry&&new Date(ME.tariff_expiry)<new Date()){box.innerHTML='⚠️ <b>TARIFF EXPIRED</b> — Renew Tariff to track.';return;}
+  showTracking(icode);
   box.innerHTML='🛰 <b>SENDING iFIND SIGNAL TO '+icode+'...</b><br>Awakening device via GPS + WiFi + Bluetooth + Network + Cloud...';
   var u=await supabaseClient.from('ifind_users').select('*').eq('icode',icode).single();
-  if(u.error||!u.data){box.innerHTML='❌ <b>iCODE NOT FOUND</b> — Check iCODE and try again.';return;}
-  if((u.data.full_name||'').toLowerCase()!==name.toLowerCase()){box.innerHTML='❌ <b>NAME MISMATCH</b> — Registered Name does not match this iCODE. Tracking blocked for protection.';return;}
+  if(u.error||!u.data){hideTracking();box.innerHTML='❌ <b>iCODE NOT FOUND</b> — Check iCODE and try again.';return;}
+  if((u.data.full_name||'').toLowerCase()!==name.toLowerCase()){hideTracking();box.innerHTML='❌ <b>NAME MISMATCH</b> — Registered Name does not match this iCODE. Tracking blocked for protection.';return;}
   var q=await supabaseClient.from('ifind_locations').select('*').eq('icode',icode).order('created_at',{ascending:false}).limit(1).single();
+  hideTracking();
   if(q.error||!q.data){box.innerHTML='⚠️ <b>NO SIGNAL YET</b><br>Device has not transmitted. Device may be OFF / Not Installed.';return;}
   var d=q.data;
   await supabaseClient.from('ifind_users').update({tariff_left:(ME.tariff_left||1)-1}).eq('id',ME.id);
