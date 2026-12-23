@@ -9,58 +9,51 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),#010614}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(500px 260px at 50% 0%, rgba(0,212,255,.28), transparent 60%),radial-gradient(400px 200px at 85% 20%, rgba(255,215,0,.16), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.04) 0 1px, transparent 1px 42px),repeating-linear-gradient(90deg, rgba(0,212,255,.04) 0 1px, transparent 1px 42px),#010614}
+.ring{position:fixed;left:50%;top:118px;width:280px;height:280px;margin-left:-140px;border:1px solid rgba(0,212,255,.18);border-radius:50%;z-index:-1}
+.ring2{position:fixed;left:50%;top:138px;width:200px;height:200px;margin-left:-100px;border:1px dashed rgba(255,215,0,.22);border-radius:50%;z-index:-1}
 .top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
 .wrap{max-width:480px;margin:0 auto;padding:10px 18px 30px;text-align:center}
-h1{font-size:52px;letter-spacing:4px;margin:8px 0 0;text-shadow:0 0 30px #00D4FF}
+h1{font-size:56px;letter-spacing:4px;margin:14px 0 0;text-shadow:0 0 34px #00D4FF}
 h1 i{color:#FFD700;font-style:normal}
-.tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 14px}
-.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;text-align:left;margin-top:14px}
-.card p{font-size:13px;color:#CDE8FF;line-height:1.7}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px;text-decoration:none;text-align:center}
-.btn-go{background:#00D4FF;color:#001}
+.tag{color:#CDE8FF;letter-spacing:1px;margin:8px 0 6px;font-size:13px;line-height:1.5}
+.sub{font-size:11px;letter-spacing:2px;color:#9FB6D8;margin-bottom:12px}
+.liveBox{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:14px;padding:12px;font-size:12px;color:#CDE8FF;line-height:1.7}
+.liveBox b{color:#00FF88}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tile{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px 10px;text-decoration:none;color:#fff;display:block}
+.tile:active{border-color:#00D4FF;box-shadow:0 0 18px rgba(0,212,255,.35)}
+.tile .ic{font-size:30px;display:block;margin-bottom:8px}
+.tile b{font-size:14px;letter-spacing:1px;display:block}
+.tile span{font-size:11px;color:#9FB6D8;display:block;margin-top:4px;line-height:1.4}
+.tile.gold{border-color:#FFD700}
+.tile.cyan{border-color:#00D4FF}
+.btn{display:block;width:100%;padding:15px;border-radius:14px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px;text-decoration:none;text-align:center}
 .btn-gold{background:#FFD700;color:#001}
 .btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
-.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
-.live{font-size:11px;color:#9FB6D8;margin-top:10px}
-.live b{color:#00FF88}
+.foot{font-size:10px;letter-spacing:2px;color:#7D93B0;text-align:center;margin-top:16px;line-height:1.7}
 </style>
 </head>
 <body>
-<div class="bg"></div>
+<div class="bg"></div><div class="ring"></div><div class="ring2"></div>
 <div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
-<div class="tag">Find Your Phone. Find Your People. Find Peace.</div><div class="card">
-<p><b style="color:#FFD700">📲 STEP 1 — INSTALL FIRST.</b><br>Install iFIND before Register. Install = iFIND lives in your phone. Install = GPS + WiFi + Bluetooth + Network + Cloud — works even with Data OFF / No SIM, as long as Device is ON.</p>
-<button class="btn btn-gold" id="installBtn" onclick="doInstall()">📲 INSTALL iFIND FIRST →</button>
-<div class="live" id="installState">Checking install status...</div>
+<div class="tag">Find Your Phone. Find Your People.<br>Find Peace.</div>
+<div class="sub">HIGH-TECH SCIENTIFIC INVENTION</div>
+<div class="liveBox">● SYSTEM LIVE — Users: <b id="totalUsers">—</b> | Activated: <b id="totalAct">—</b><br>NETWORK: <b>ONLINE</b> | SATELLITES: <b>CONNECTED</b></div>
+<div class="grid">
+<a class="tile gold" href="install.html?v=2026"><span class="ic">📲</span><b>INSTALL</b><span>Get iFIND App<br>Install First</span></a>
+<a class="tile cyan" href="register.html?v=2026"><span class="ic">📝</span><b>REGISTER</b><span>Create Account<br>Personal / Agent</span></a>
+<a class="tile cyan" href="login.html?v=2026"><span class="ic">🔐</span><b>LOGIN</b><span>Welcome Back<br>Access Account</span></a>
+<a class="tile gold" href="legal.html?v=2026"><span class="ic">📜</span><b>LEGAL</b><span>Terms & Privacy<br>Read First</span></a>
 </div>
-<div class="card">
-<p><b style="color:#FFD700">ONE AGREEMENT = ALL PERMISSION.</b><br>Install + Register + Agree = iFIND works in background. No permission asked again when tracked. Delete = FREE. Delete = Revoke.</p>
-<div class="live">● SYSTEM LIVE — Users: <b id="totalUsers">—</b> | Activated: <b id="totalAct">—</b></div>
-<a class="btn btn-go" href="register.html">REGISTER →</a>
-<a class="btn btn-gold" href="login.html">LOGIN →</a>
-<a class="btn btn-ghost" href="legal.html">READ LEGAL →</a>
-</div>
-<div class="card">
-<p><b>HOW IT WORKS:</b><br>1. Install iFIND First<br>2. Register + Selfie + Phone Type<br>3. Buy Bronze Key = Activation<br>4. Get iCODE 171XXXXXX<br>5. Share Name + iCODE with Family / Agent<br>6. They track you — Search = Awake + Transmit</p>
-</div>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
+<a class="btn btn-ghost" href="how.html?v=2026">❓ HOW IT WORKS →</a>
+<a class="btn btn-gold" href="register.html?v=2026">START ACTIVATION →</a>
+<div class="foot">SECURE | REAL-TIME | GLOBAL<br>HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
-var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+<script>var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
 var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-var deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;document.getElementById('installState').textContent='✅ Ready to Install — Tap INSTALL above.';});
-window.addEventListener('appinstalled',function(){document.getElementById('installState').textContent='✅ INSTALLED — Now Register.';});
-async function doInstall(){
-  if(deferredPrompt){deferredPrompt.prompt();var r=await deferredPrompt.userChoice;if(r.outcome==='accepted'){document.getElementById('installState').textContent='✅ INSTALLED — Now Register.';}else{document.getElementById('installState').textContent='⚠️ Install declined — iFIND will NOT work 100% without Install.';}deferredPrompt=null;return;}
-  if(window.matchMedia('(display-mode: standalone)').matches){document.getElementById('installState').textContent='✅ ALREADY INSTALLED — Now Register.';return;}
-  alert('On iPhone: Share → Add to Home Screen. On Android: Menu → Install App / Add to Home Screen. Then open iFIND from Home Screen and Register.');
-}
-if(window.matchMedia('(display-mode: standalone)').matches){document.getElementById('installState').textContent='✅ ALREADY INSTALLED — Now Register.';}else{document.getElementById('installState').textContent='⚠️ NOT INSTALLED YET — Install First for 100% Tracking.';}
 async function loadCounts(){
   try{
     var q=await supabaseClient.from('ifind_users').select('status');
