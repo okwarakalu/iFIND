@@ -9,7 +9,9 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),#010614}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(500px 260px at 50% 0%, rgba(0,212,255,.28), transparent 60%),radial-gradient(400px 200px at 85% 20%, rgba(255,215,0,.16), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.04) 0 1px, transparent 1px 42px),repeating-linear-gradient(90deg, rgba(0,212,255,.04) 0 1px, transparent 1px 42px),#010614}
+.ring{position:fixed;left:50%;top:110px;width:280px;height:280px;margin-left:-140px;border:1px solid rgba(0,212,255,.18);border-radius:50%;z-index:-1}
+.ring2{position:fixed;left:50%;top:130px;width:200px;height:200px;margin-left:-100px;border:1px dashed rgba(255,215,0,.22);border-radius:50%;z-index:-1}
 .top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
 .wrap{max-width:480px;margin:0 auto;padding:10px 18px 30px}
 h1{font-size:42px;letter-spacing:4px;text-align:center;text-shadow:0 0 30px #00D4FF}
@@ -22,6 +24,8 @@ label{font-size:11px;letter-spacing:1px;color:#9FB6D8;display:block;margin:12px 
 input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;background:#010614;color:#fff;font-size:14px;outline:none}
 input:focus{border-color:#00D4FF;box-shadow:0 0 0 2px rgba(0,212,255,.25)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.grid2 .btn{margin-top:0}
 .pwbox{position:relative}
 .pwbox button{position:absolute;right:8px;top:8px;background:#0A1528;color:#FFD700;border:1px solid #1E2F4D;border-radius:8px;padding:6px 9px;cursor:pointer;font-size:12px}
 .btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px;text-decoration:none;text-align:center}
@@ -40,15 +44,14 @@ input:focus{border-color:#00D4FF;box-shadow:0 0 0 2px rgba(0,212,255,.25)}
 </style>
 </head>
 <body>
-<div class="bg"></div>
+<div class="bg"></div><div class="ring"></div><div class="ring2"></div>
 <div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
 <div class="wrap">
 <h1><i>i</i>FIND</h1>
 <div class="tag">REGISTER — ONE AGREEMENT = ALL PERMISSION</div>
 <div class="card" id="installCard"><h2>📲 INSTALL CHECK</h2><p id="installState">Checking...</p><button class="btn btn-gold" onclick="goInstall()">📲 INSTALL iFIND FIRST</button></div>
 <div class="card"><h2>CHOOSE YOUR PATH</h2>
-<button class="btn btn-go" id="btnPersonal" onclick="showForm('PERSONAL')">REGISTER AS PERSONAL USER →</button>
-<button class="btn btn-gold" id="btnAgent" onclick="showForm('AGENT')">REGISTER AS iFIND AGENT →<br><span style="font-size:11px;letter-spacing:2px">INDEPENDENT VERIFIED</span></button>
+<div class="grid2"><button class="btn btn-go" id="btnPersonal" onclick="showForm('PERSONAL')">👤 PERSONAL<br><span style="font-size:11px">Track Family</span></button><button class="btn btn-gold" id="btnAgent" onclick="showForm('AGENT')">🕵️ AGENT<br><span style="font-size:11px">INDEPENDENT VERIFIED</span></button></div>
 <p style="margin-top:10px">Personal = Track Family + Friends only. Agent = Track unlimited iCODEs with Name + iCODE. Roles are locked — Personal cannot enter Agent Home, Agent cannot enter Personal Home.</p>
 </div><div class="card hide" id="formCard">
 <h2 id="formTitle">PERSONAL REGISTRATION</h2>
@@ -68,15 +71,14 @@ input:focus{border-color:#00D4FF;box-shadow:0 0 0 2px rgba(0,212,255,.25)}
 <div class="pwbox"><input type="password" id="pass1" placeholder="Password"><button type="button" onclick="togglePw('pass1',this)">👁</button></div>
 <div class="pwbox"><input type="password" id="pass2" placeholder="Confirm Password"><button type="button" onclick="togglePw('pass2',this)">👁</button></div>
 </div>
-<p style="margin-top:10px"><input type="checkbox" id="agree" style="width:16px"> I AGREE — Install + Register + Agree = iFIND works in background. iFIND may share my Selfie + Phone Type + Name + Location when my iCODE is tracked by authorized Family / Agent. Delete = Revoke. I have read Legal.</p>
+<div style="margin-top:14px;background:#010614;border:1px solid #FFD700;border-radius:12px;padding:12px"><b style="color:#FFD700">📜 TERMS & CONDITIONS — CLICK TO READ, THEN AGREE</b><p style="margin-top:6px">Step 1: Click READ TERMS → Opens Legal Portal in new page.<br>Step 2: Read Terms, come back, tick I AGREE.<br>Step 3: Register — Without Agree, Register is blocked.</p><a class="btn btn-ghost" href="legal.html?v=2026">📜 READ TERMS & CONDITIONS →</a><p style="margin-top:10px"><input type="checkbox" id="agree" style="width:16px"> I AGREE — I have READ Terms. Install + Register + Agree = iFIND works in background. iFIND may share my Selfie + Phone Type + Name + Location when my iCODE is tracked by authorized Family / Agent. Delete = Revoke.</p></div>
 <button class="btn btn-go" id="regBtn" onclick="doRegister()">CREATE iFIND ACCOUNT →</button>
 <div id="msg" style="margin-top:12px;font-size:12px;line-height:1.6"></div>
 </div>
 <div class="card"><p>Already have account? <a href="login.html?v=2026" style="color:#FFD700">LOGIN →</a><br>Back to <a href="index.html?v=2026" style="color:#00D4FF">HOME →</a></p></div>
 <div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
-var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+<script>var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var ROLE='PERSONAL';var selfieData='';var idCardData='';
 function goInstall(){location.href='index.html?v=2026';}
 function checkInstall(){
@@ -150,7 +152,7 @@ async function doRegister(){
   if(!selfieData){msg.innerHTML='⚠️ Selfie is REQUIRED. Tap selfie circle.';return;}
   if(p1.length<6){msg.innerHTML='⚠️ Password min 6 characters.';return;}
   if(p1!==p2){msg.innerHTML='⚠️ Passwords do not match.';return;}
-  if(!agree){msg.innerHTML='⚠️ You must Agree to Terms — One Agreement = All Permission.';return;}
+  if(!agree){msg.innerHTML='⚠️ You must READ Terms + Tick I AGREE — One Agreement = All Permission. Tap READ TERMS above first.';return;}
   if(ROLE==='AGENT'){
     var idType=document.getElementById('idType').value;
     var idNumber=document.getElementById('idNumber').value.trim();
