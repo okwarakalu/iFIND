@@ -1,60 +1,63 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iFIND - Login</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>iFIND - Login</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{background:#000;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(160deg,#000 0 52%,#222 52.2%,#fff 53%,#e8e8e8 100%)}
-.bg:after{content:"";position:fixed;inset:0;background:radial-gradient(520px 300px at 50% 0,rgba(255,255,255,.22),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 42px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 42px)}
-.top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px}
-.wrap{max-width:480px;margin:0 auto;padding:10px 18px 30px}
-h1{font-size:42px;letter-spacing:4px;text-align:center}.tag{letter-spacing:2px;text-align:center;margin:6px 0 14px;font-size:12px}
-.card{background:rgba(0,0,0,.92);border:1px solid #fff;border-radius:16px;padding:18px;margin-top:14px}
-.card h2{font-size:14px;letter-spacing:1px;margin-bottom:8px}.card p{font-size:12px;line-height:1.7;color:#eee}
-label{font-size:11px;letter-spacing:1px;display:block;margin:12px 0 4px}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid #fff;background:#000;color:#fff;font-size:14px;outline:none}
-.pwbox{position:relative}.pwbox button{position:absolute;right:8px;top:8px;background:#fff;color:#000;border:0;border-radius:8px;padding:6px 9px;cursor:pointer;font-size:12px}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px;text-decoration:none;text-align:center}
-.white{background:#fff;color:#000}.black{background:#000;color:#fff;border:2px solid #fff}.off{background:#333;color:#aaa}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.grid2 .btn{margin-top:0}
-.beep{display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff0000;animation:beep .7s steps(1) infinite;vertical-align:middle}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100dvh;overflow:hidden}body{background:#000;color:#fff;font-family:Arial,sans-serif}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(600px 320px at 50% -60px,rgba(255,255,255,.28),transparent 65%),linear-gradient(165deg,#000 0 58%,#1a1a1a 58.2%,#f2f2f2 59%,#dcdcdc 100%)}
+.bg:after{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 34px)}
+.scan{position:fixed;left:0;right:0;height:90px;z-index:-1;background:linear-gradient(180deg,transparent,rgba(255,255,255,.14),transparent);animation:scan 5s linear infinite}
+@keyframes scan{0%{top:-90px}100%{top:100%}}
+.top{height:68px;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(0,0,0,.92);border-bottom:2px solid #fff}
+.sym{background:#000;border:1px solid #fff;color:#fff;font-size:20px;cursor:pointer;width:44px;height:44px;flex:none;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.wrap{max-width:480px;margin:0 auto;padding:14px 16px 12px;height:calc(100dvh - 68px);display:flex;flex-direction:column}
+.hud{position:relative;text-align:center;padding:16px 10px 10px;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.82);flex:none;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
+.hud:before,.hud:after{content:"⌖";position:absolute;font-size:18px}.hud:before{left:8px;top:4px}.hud:after{right:8px;bottom:4px}
+h1{font-size:38px;letter-spacing:7px}.tag{letter-spacing:3px;font-size:10px;margin-top:4px}
+.beep{display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff0000;animation:beep .7s steps(1) infinite;vertical-align:middle;margin-right:3px}
 @keyframes beep{0%,49%{background:#ff0000;box-shadow:0 0 14px #ff0000}50%,100%{background:#fff;box-shadow:0 0 14px #fff}}
-.foot{font-size:10px;letter-spacing:1px;color:#000;font-weight:700;text-align:center;margin-top:18px}
-</style></head><body><div class="bg"></div>
-<div class="top"><div>📍 <b>iFIND</b></div><div><span class="beep"></span> SAT-LINK ACTIVE</div></div>
-<div class="wrap"><h1>iFIND</h1><div class="tag">LOGIN — ROLE LOCKED — iFIND ALIVE</div>
-<div class="card"><h2>CHOOSE YOUR PORTAL</h2>
+.card{background:rgba(0,0,0,.94);border:1px solid #fff;padding:18px;margin-top:14px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.card h2{font-size:14px;letter-spacing:1px}.card p{font-size:12px;line-height:1.7;color:#eee}
+label{font-size:11px;letter-spacing:1px;display:block;margin:12px 0 4px}
+input{width:100%;padding:13px;border:1px solid #fff;background:#000;color:#fff;font-size:14px;outline:none}
+.pwbox{position:relative}.pwbox button{position:absolute;right:8px;top:8px;background:#fff;color:#000;border:0;padding:6px 9px;cursor:pointer}
+.btn{display:block;width:100%;padding:14px;border:0;font-weight:900;letter-spacing:1px;cursor:pointer;font-size:14px;text-align:center;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.white{background:#fff;color:#000}.off{background:#333;color:#aaa}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.foot{font-size:10px;letter-spacing:2px;text-align:center;margin-top:auto;padding-top:12px;color:#fff;font-weight:900;flex:none}
+</style></head><body><div class="bg"></div><div class="scan"></div>
+<div class="top"><button class="sym" onclick="location.href='index.html'">←</button><b style="letter-spacing:4px">⌖ iFIND</b><span style="font-size:10px;letter-spacing:1px"><span class="beep"></span> SATELLITE ACTIVE</span></div>
+<div class="wrap"><div class="hud"><h1>iFIND</h1><div class="tag"><span class="beep"></span> LOGIN — ROLE LOCKED — SYSTEM LIVE</div></div>
+<div class="card"><h2>⌖ CHOOSE YOUR PORTAL</h2>
 <div class="grid2"><button class="btn white" id="btnP" onclick="setRole('PERSONAL')">👤 PERSONAL<br><span style="font-size:11px">PORTAL →</span></button><button class="btn off" id="btnA" onclick="setRole('AGENT')">🕵️ AGENT<br><span style="font-size:11px">INDEPENDENT VERIFIED</span></button></div>
 <p style="margin-top:10px">Personal cannot enter Agent Home. Agent cannot enter Personal Home.</p></div>
 <div class="card"><h2 id="loginTitle">PERSONAL LOGIN</h2>
 <label>PHONE NUMBER *</label><input id="phone" placeholder="Phone used at registration">
 <label>PASSWORD *</label><div class="pwbox"><input type="password" id="pass" placeholder="Password"><button type="button" onclick="togglePw()">👁</button></div>
-<button class="btn white" id="loginBtn" onclick="doLogin()">ENTER PORTAL →</button>
-<button class="btn black" onclick="location.href='forgot.html'">🔑 FORGOT PASSWORD →</button>
-<button class="btn black" onclick="location.href='proof.html'">🛡 PROOF — RECOVER iCODE →</button>
+<button class="btn white" id="loginBtn" style="margin-top:14px" onclick="doLogin()">ENTER PORTAL →</button>
 <div id="msg" style="margin-top:12px;font-size:12px;line-height:1.6"></div></div>
-<div class="card"><div class="grid2"><a class="btn white" href="register.html">REGISTER →</a><a class="btn black" href="index.html">HOME →</a></div></div>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND</div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND</div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 var supabaseClient=supabase.createClient("https://gxnqphbhscgcmzxbxwoj.supabase.co","sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy");
 var ROLE='PERSONAL';
 function setRole(r){ROLE=r;loginTitle.textContent=r==='AGENT'?'AGENT LOGIN — INDEPENDENT VERIFIED':'PERSONAL LOGIN';btnP.className=ROLE==='PERSONAL'?'btn white':'btn off';btnA.className=ROLE==='AGENT'?'btn white':'btn off';}
 function togglePw(){pass.type=pass.type==='password'?'text':'password';}
+function resetBtn(){loginBtn.textContent='ENTER PORTAL →';loginBtn.disabled=false;}
+window.addEventListener('pageshow',resetBtn);
 async function doLogin(){
 var phoneVal=document.getElementById('phone').value.trim().replace(/\s+/g,''),passVal=pass.value;
 if(!phoneVal||!passVal){msg.innerHTML='⚠️ Enter Phone + Password.';return;}
 if(phoneVal.length===10&&/^[789]/.test(phoneVal)){phoneVal='0'+phoneVal;document.getElementById('phone').value=phoneVal;}
-loginBtn.textContent='🛰 VERIFYING iFIND SIGNAL...';loginBtn.disabled=true;
+loginBtn.innerHTML='<span class="beep"></span><span class="beep"></span><span class="beep"></span> VERIFYING iFIND SIGNAL...';loginBtn.disabled=true;
 try{
 var q=await supabaseClient.from('ifind_users').select('*').eq('phone',phoneVal).eq('password_text',passVal).single();
-if(q.error||!q.data){msg.innerHTML='❌ <b>ACCESS DENIED</b><br>Phone / Password not found.';loginBtn.textContent='ENTER PORTAL →';loginBtn.disabled=false;return;}
+if(q.error||!q.data){msg.innerHTML='❌ <b>ACCESS DENIED</b><br>Phone / Password not found.';resetBtn();return;}
 var u=q.data;
-if(u.role!==ROLE){msg.innerHTML='❌ <b>ROLE LOCK</b><br>You registered as <b>'+u.role+'</b>. You cannot enter '+ROLE+' portal.';loginBtn.textContent='ENTER PORTAL →';loginBtn.disabled=false;return;}
-if(u.status==='PENDING'){msg.innerHTML='⏳ <b>PENDING — AWAITING iFIND MANAGEMENT APPROVAL</b><br>Hello '+u.full_name+'. iCODE after approval + Bronze Key.';loginBtn.textContent='ENTER PORTAL →';loginBtn.disabled=false;return;}
-if(u.status==='REJECTED'){msg.innerHTML='❌ <b>ACCOUNT REJECTED</b> — Contact iFIND Management.';loginBtn.textContent='ENTER PORTAL →';loginBtn.disabled=false;return;}
-if(u.status==='SUSPENDED'){msg.innerHTML='⛔ <b>ACCOUNT SUSPENDED</b> — Contact iFIND Management.';loginBtn.textContent='ENTER PORTAL →';loginBtn.disabled=false;return;}
+if(u.role!==ROLE){msg.innerHTML='❌ <b>ROLE LOCK</b><br>You registered as <b>'+u.role+'</b>. You cannot enter '+ROLE+' portal.';resetBtn();return;}
+if(u.status==='PENDING'){msg.innerHTML='⏳ <b>PENDING — AWAITING iFIND MANAGEMENT APPROVAL</b><br>Hello '+u.full_name+'. iCODE after iFIND Management approval.';resetBtn();return;}
+if(u.status==='REJECTED'){msg.innerHTML='❌ <b>ACCOUNT REJECTED</b> — Contact iFIND Management.';resetBtn();return;}
+if(u.status==='SUSPENDED'){msg.innerHTML='⛔ <b>ACCOUNT SUSPENDED</b> — Contact iFIND Management.';resetBtn();return;}
 var sess=JSON.stringify({id:u.id,name:u.full_name,role:u.role,email:u.auth_email,status:u.status,phone:u.phone,icode:u.icode,loginAt:new Date().toISOString()});
 sessionStorage.setItem('ifind_user',sess);sessionStorage.setItem('ifind_control_user',sess);sessionStorage.setItem('userRole',u.role);
-msg.innerHTML='✅ <b>🛰 SIGNAL ACCEPTED</b><br>Welcome '+u.full_name+' — Opening '+ROLE+' Home... Status: '+u.status;
-setTimeout(function(){location.href=(ROLE==='AGENT'?'agent-home.html':'home.html')+'?v=2026';},1000);
-}catch(e){msg.innerHTML='❌ Connection failed. Check internet and retry.';loginBtn.textContent='ENTER PORTAL →';loginBtn.disabled=false;}
+msg.innerHTML='✅ <b><span class="beep"></span> SIGNAL ACCEPTED</b><br>Welcome '+u.full_name+' — Opening '+ROLE+' Home... Status: '+u.status;
+setTimeout(function(){location.replace((ROLE==='AGENT'?'agent-home.html':'home.html')+'?v=2026');},800);
+}catch(e){msg.innerHTML='❌ Connection failed. Check internet and retry.';resetBtn();}
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 </script></body></html>
