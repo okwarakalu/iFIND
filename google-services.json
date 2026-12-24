@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "52257382684",
+    "project_id": "ifind-fec77",
+    "storage_bucket": "ifind-fec77.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:52257382684:android:d6ad614732b3b1d0aedad9",
+        "android_client_info": {
+          "package_name": "com.ifind.alive"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCX4NcOvFP7hdHuP76JhuojPtf8L6q3Q40"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
