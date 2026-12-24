@@ -11,23 +11,24 @@
 .card{background:rgba(0,0,0,.92);border:1px solid #fff;border-radius:16px;padding:18px;margin-top:14px}.card h2{font-size:14px;letter-spacing:1px;margin-bottom:8px}.card p{font-size:12px;line-height:1.7;color:#eee}
 .dropBtn{width:100%;background:none;border:0;color:#fff;font-size:14px;font-weight:900;letter-spacing:1px;text-align:left;cursor:pointer}
 label{font-size:11px;letter-spacing:1px;display:block;margin:12px 0 4px}input{width:100%;padding:12px;border-radius:10px;border:1px solid #fff;background:#000;color:#fff}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;text-align:center;text-decoration:none}.white{background:#fff;color:#000}.black{background:#000;color:#fff;border:2px solid #fff}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;text-align:center;text-decoration:none}.white{background:#fff;color:#000}
 .fam{border:1px solid #fff;border-radius:12px;padding:12px;margin-top:10px}.foot{font-size:10px;letter-spacing:1px;text-align:center;margin-top:18px;color:#000;font-weight:700}
 .ann{padding:12px;margin-top:10px;border-radius:12px;cursor:pointer}.unread{background:#fff;color:#000;border:2px solid #fff;font-weight:700}.read{background:#111;color:#999;border:1px solid #555}.ann small{display:block;margin-top:4px}
-.portal{position:fixed;inset:0;z-index:9999;background:#000;display:none;overflow-y:auto;padding:18px}.portal.show{display:block}
+.portal{position:fixed;inset:0;z-index:9999;background:#000;display:none;overflow-y:auto;padding:16px}.portal.show{display:block}
 .portalTop{display:flex;justify-content:space-between;align-items:center;letter-spacing:2px;font-weight:900;position:sticky;top:0;background:#000;padding:6px 0;z-index:5}
 .beep{display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff0000;animation:beep .7s steps(1) infinite;vertical-align:middle}
 @keyframes beep{0%,49%{background:#ff0000;box-shadow:0 0 14px #ff0000}50%,100%{background:#fff;box-shadow:0 0 14px #fff}}
-.radarWrap{position:relative;width:260px;height:260px;margin:14px auto;flex:none}
-.globe{position:absolute;inset:58px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#000 72%);display:flex;align-items:center;justify-content:center;font-size:58px;animation:spin 6s linear infinite;overflow:hidden}
+.radarWrap{position:relative;width:220px;height:220px;margin:10px auto;flex:none}
+.globe{position:absolute;inset:50px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#000 72%);display:flex;align-items:center;justify-content:center;font-size:50px;animation:spin 6s linear infinite;overflow:hidden}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.6);opacity:0}}
-.rr{position:absolute;inset:0;border:2px solid #fff;border-radius:50%}.rr2{inset:24px;border-style:dashed}.rr3{inset:48px}
+.rr{position:absolute;inset:0;border:2px solid #fff;border-radius:50%}.rr2{inset:20px;border-style:dashed}.rr3{inset:40px}
 .sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,.8),transparent 70deg);animation:spin 2s linear infinite}
 .dot{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#ff0000;z-index:3;box-shadow:0 0 16px #ff0000}
 .dot:after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #ff0000;animation:pulse 1s ease-out infinite}
-.live{max-width:520px;margin:0 auto;font-size:13px;line-height:2}
+.live{max-width:520px;margin:0 auto;font-size:13px;line-height:1.9}
 .status{max-width:520px;margin:0 auto;text-align:center;font-weight:900;letter-spacing:1px;min-height:24px}
+.interp{border:2px solid #fff;border-radius:12px;padding:12px;margin-top:12px;line-height:1.7}
 .waiting{color:#888}
 </style></head><body><div class="bg"></div>
 
@@ -67,7 +68,7 @@ label{font-size:11px;letter-spacing:1px;display:block;margin:12px 0 4px}input{wi
 <div class="card"><button class="dropBtn" onclick="openPortal('famPortal')">👨‍👩‍👧 MY FAMILY →</button></div>
 <div class="foot">HIGH TECH TRACKING SYSTEM — iFIND — BLACK & WHITE</div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 var supabaseClient=supabase.createClient("https://gxnqphbhscgcmzxbxwoj.supabase.co","sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy");
-var ME=null,FAMILY=[],ANN=[],READS=[],locWatch=null,locBest=null,locSaved=false,lastGeo=0,GEO={};
+var ME=null,FAMILY=[],ANN=[],READS=[],locWatch=null,BEST=null,locSaved=false,lastGeo=0,GEO={},concluded=false;
 function toggle(id){document.getElementById(id).classList.toggle('show');}
 function openPortal(id){document.getElementById(id).classList.add('show');}
 function closePortal(id){document.getElementById(id).classList.remove('show');}
@@ -84,57 +85,66 @@ keyBal.textContent=ME.key_balance||0;
 freeInfo.textContent='Free Track: same iCODE twice per 48h, then subscription Keys required.';
 loadFamily();loadAnn();loadSettings();myLocation(false);}
 function distM(a,b,c,d){var R=6371000,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;var h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)*Math.sin(y/2);return Math.round(2*R*Math.asin(Math.sqrt(h)));}
+function bearing(a,b,c,d){var y=Math.sin((d-b)*Math.PI/180)*Math.cos(c*Math.PI/180);var x=Math.cos(a*Math.PI/180)*Math.sin(c*Math.PI/180)-Math.sin(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.cos((d-b)*Math.PI/180);var br=(Math.atan2(y,x)*180/Math.PI+360)%360;return ['North','North-East','East','South-East','South','South-West','West','North-West'][Math.round(br/45)%8];}
+function plusCode(lat,lng){var A='23456789CFGHJMPQRVWX',la=Math.min(89.999999,Math.max(-90,lat))+90,lo=((lng+540)%360)-180+180,code='',res=[20,1,0.05,0.0025,0.000125];
+for(var i=0;i<5;i++){var r=res[i];var d1=Math.floor(la/r);la-=d1*r;var d2=Math.floor(lo/r);lo-=d2*r;code+=A[d1]+A[d2];if(i===3)code+='+';}return code;}
 async function readMap(lat,lng){
 setStatus('locStatus','READING MAP… COUNTRY / TOWN…');
 try{var r=await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lng+'&localityLanguage=en');var j=await r.json();
-if(j.countryName)GEO.country=j.countryName;
-if(j.city||j.locality)GEO.city=j.city||j.locality;
-if(j.locality&&j.locality!==GEO.city)GEO.area=j.locality;
-if(j.principalSubdivision)GEO.state=j.principalSubdivision;
-if(j.postcode)GEO.postcode=j.postcode;}catch(e){}
+if(j.countryName)GEO.country=j.countryName;if(j.city||j.locality)GEO.city=j.city||j.locality;
+if(j.locality&&j.locality!==GEO.city)GEO.area=j.locality;if(j.principalSubdivision)GEO.state=j.principalSubdivision;if(j.postcode)GEO.postcode=j.postcode;}catch(e){}
 try{var r2=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng+'&zoom=18&addressdetails=1');var j2=await r2.json();var a=j2.address||{};
-if(a.country)GEO.country=a.country;
-if(a.city||a.town||a.village)GEO.city=a.city||a.town||a.village;
-if(a.suburb||a.neighbourhood)GEO.area=a.suburb||a.neighbourhood;
-if(a.road||a.pedestrian)GEO.street=a.road||a.pedestrian;
-if(a.house_number)GEO.house=a.house_number;
-if(a.postcode)GEO.postcode=a.postcode;
+if(a.country)GEO.country=a.country;if(a.city||a.town||a.village)GEO.city=a.city||a.town||a.village;
+if(a.suburb||a.neighbourhood)GEO.area=a.suburb||a.neighbourhood;if(a.road||a.pedestrian)GEO.street=a.road||a.pedestrian;
+if(a.house_number)GEO.house=a.house_number;if(a.postcode)GEO.postcode=a.postcode;
 if(j2.display_name&&j2.display_name.length>10)GEO.address=j2.display_name;}catch(e){}
-if(!GEO.street||!GEO.near){
 setStatus('locStatus','LOCKING STREET / NEAREST LANDMARK…');
-try{var q='[out:json][timeout:8];(node(around:600,'+lat+','+lng+')[name];way(around:600,'+lat+','+lng+')[name][highway];);out center 30;';
-var r3=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q)});var j3=await r3.json();
-var best=null,bestD=999999,bestRoad=null,bestRoadD=999999;
+try{var q='[out:json][timeout:10];(node(around:1000,'+lat+','+lng+')[name];way(around:1000,'+lat+','+lng+')[name];);out center 60;';
+var r3=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q));var j3=await r3.json();
+var items=[];
 (j3.elements||[]).forEach(function(e){var la=e.lat||(e.center&&e.center.lat),lo=e.lon||(e.center&&e.center.lon);if(!la||!e.tags||!e.tags.name)return;
-var d=distM(lat,lng,la,lo);
-if(e.tags.highway&&d<bestRoadD){bestRoadD=d;bestRoad=e.tags.name;}
-if(d<bestD){bestD=d;best=e.tags.name;}});
-if(bestRoad&&!GEO.street)GEO.street=bestRoad+' (approx '+bestRoadD+'m)';
-if(best)GEO.near=best+' (approx '+bestD+'m)';}catch(e){}
-}}
-function renderLoc(lat,lng,acc){
-locResult.innerHTML='✅ <b>iFIND ALIVE IN THIS PHONE</b><br><b>Name:</b> '+ME.full_name+'<br><b>iCODE:</b> '+(ME.icode||'PENDING — After Activation')+'<br><b>Phone Type:</b> '+(ME.phone_type||'—')+'<br><b>Country:</b> '+(GEO.country||'searching…')+'<br><b>Town/City:</b> '+(GEO.city||'searching…')+(GEO.area?'<br><b>Area:</b> '+GEO.area:'')+(GEO.state?'<br><b>State:</b> '+GEO.state:'')+'<br><b>Street:</b> '+(GEO.street||'searching nearest street…')+(GEO.house?'<br><b>House No:</b> '+GEO.house:'')+(GEO.near?'<br><b>Nearest Landmark:</b> '+GEO.near:'')+'<br><b>Exact Address:</b> '+(GEO.address||[GEO.street,GEO.area,GEO.city,GEO.postcode,GEO.country].filter(Boolean).join(', ')||'reading map…')+'<br><b>Coordinates:</b> '+lat.toFixed(6)+', '+lng.toFixed(6)+'<br><b>Accuracy:</b> ±'+acc+' meters '+(acc>10?'(refining…)':'✅ LOCKED')+'<br><b>Signal:</b> '+new Date().toLocaleString()+(ME.icode?'':'<br>ℹ️ Location proof free. Activate to receive iCODE and be tracked.')+'<a class="btn white" target="_blank" href="https://www.google.com/maps?q='+lat+','+lng+'">🗺 OPEN IN MAPS →</a>';
+items.push({name:e.tags.name,d:distM(lat,lng,la,lo),dir:bearing(lat,lng,la,lo),road:!!e.tags.highway});});
+items.sort(function(x,y){return x.d-y.d});
+var seen={},uniq=[];items.forEach(function(x){if(!seen[x.name]){seen[x.name]=1;uniq.push(x);}});
+var roads=uniq.filter(function(x){return x.road});
+if(roads.length&&!GEO.street)GEO.street=roads[0].name+' (approx '+roads[0].d+'m '+roads[0].dir+')';
+GEO.landmarks=uniq.filter(function(x){return !x.road}).slice(0,3).map(function(x){return x.name+' — approx '+x.d+'m '+x.dir;});
+}catch(e){}
+if(!GEO.landmarks||!GEO.landmarks.length){
+try{var r4=await fetch('https://photon.komoot.io/reverse?lat='+lat+'&lon='+lng);var j4=await r4.json();
+var f=(j4.features||[])[0];if(f&&f.properties){if(f.properties.street&&!GEO.street)GEO.street=f.properties.street;if(f.properties.name)GEO.landmarks=[f.properties.name];}}catch(e){}
+}
+GEO.done=true;
+}
+function renderLoc(){
+if(!BEST)return;var lat=BEST.latitude,lng=BEST.longitude,acc=Math.round(BEST.accuracy);
+var streetTxt=GEO.street||(GEO.done?'No named street mapped at exact pin':'searching nearest street…');
+var interp='';
+if(GEO.done){
+interp='<div class="interp"><b>🧭 iFIND INTERPRETATION</b><br>Device is within <b>±'+acc+' meters</b> of <b>'+lat.toFixed(6)+', '+lng.toFixed(6)+'</b>'+(GEO.area?', inside <b>'+GEO.area+'</b>':'')+(GEO.city?', <b>'+GEO.city+'</b>':'')+'.<br>'+(GEO.house?'House No: <b>'+GEO.house+'</b> on '+(GEO.street||'this street')+'.':(GEO.street?'Nearest street: <b>'+GEO.street+'</b>. House number not listed in map data for this building.':'No named street / house number is listed in map data for this exact building, even Google shows Unnamed location here. Use coordinate + Plus Code + nearest landmark below to locate exact spot.'))+'</div>';
+}
+locResult.innerHTML='✅ <b>iFIND ALIVE IN THIS PHONE</b><br><b>Name:</b> '+ME.full_name+'<br><b>iCODE:</b> '+(ME.icode||'PENDING — After Activation')+'<br><b>Phone Type:</b> '+(ME.phone_type||'—')+'<br><b>Country:</b> '+(GEO.country||'searching…')+'<br><b>Town/City:</b> '+(GEO.city||'searching…')+(GEO.area?'<br><b>Area:</b> '+GEO.area:'')+(GEO.state?'<br><b>State:</b> '+GEO.state:'')+'<br><b>Street:</b> '+streetTxt+(GEO.house?'<br><b>House No:</b> '+GEO.house:'')+((GEO.landmarks&&GEO.landmarks.length)?'<br><b>Nearest Landmarks:</b><br>• '+GEO.landmarks.join('<br>• '):'')+'<br><b>Exact Address:</b> '+(GEO.address||[GEO.area,GEO.city,GEO.postcode,GEO.country].filter(Boolean).join(', ')||'reading map…')+'<br><b>Plus Code:</b> '+plusCode(lat,lng)+' '+(GEO.city||'')+'<br><b>Coordinates:</b> '+lat.toFixed(6)+', '+lng.toFixed(6)+'<br><b>Best Accuracy:</b> ±'+acc+' meters '+(acc<=10?'✅ LOCKED':'(refining…)')+'<br><b>Signal:</b> '+new Date().toLocaleString()+interp+(ME.icode?'':'<br>ℹ️ Location proof free. Activate to receive iCODE and be tracked.')+'<a class="btn white" target="_blank" href="https://www.google.com/maps?q='+lat+','+lng+'">🗺 OPEN IN MAPS →</a>';
 }
 function myLocation(manual){
 if(!ME)return;
 if(!navigator.geolocation){if(manual)locResult.textContent='❌ Location not supported.';return}
-GEO={};lastGeo=0;
+GEO={};BEST=null;lastGeo=0;concluded=false;
 if(manual){setStatus('locStatus','SEARCHING GPS + WiFi + NETWORK…');
 locResult.innerHTML='🛰 <b>iFIND READING THIS DEVICE…</b><br>Name: '+ME.full_name+'<br><span class="waiting">Country: searching…<br>Town/City: searching…<br>Street: searching…<br>Accuracy: locking…</span>';}
-locBest=null;locSaved=false;if(locWatch)navigator.geolocation.clearWatch(locWatch);
+locSaved=false;if(locWatch)navigator.geolocation.clearWatch(locWatch);
 locWatch=navigator.geolocation.watchPosition(async function(pos){var c=pos.coords;
-if(locBest&&c.accuracy>=locBest.accuracy&&Date.now()-lastGeo<5000)return;
-var improved=!locBest||c.accuracy<locBest.accuracy;locBest=c;
-var lat=c.latitude,lng=c.longitude,acc=Math.round(c.accuracy);
-renderLoc(lat,lng,acc);
-if(improved&&Date.now()-lastGeo>=5000){lastGeo=Date.now();await readMap(lat,lng);renderLoc(lat,lng,acc);
-setStatus('locStatus',acc<=10?'LOCATION LOCKED ±'+acc+'m':'REFINING ACCURACY ±'+acc+'m…');}
-if(ME.icode&&(!locSaved||acc<=10)){locSaved=true;
-var payload={icode:ME.icode,latitude:lat,longitude:lng,accuracy:acc,address:GEO.address||[GEO.street,GEO.area,GEO.city,GEO.country].filter(Boolean).join(', '),phone_type:ME.phone_type||'',selfie_url:ME.selfie_url||''};
+if(BEST&&c.accuracy>=BEST.accuracy)return;
+BEST=c;renderLoc();
+if(Date.now()-lastGeo>=6000){lastGeo=Date.now();await readMap(c.latitude,c.longitude);renderLoc();
+if(!concluded)setStatus('locStatus',Math.round(BEST.accuracy)<=10?'LOCATION LOCKED ±'+Math.round(BEST.accuracy)+'m — READING COMPLETE':'REFINING ACCURACY ±'+Math.round(BEST.accuracy)+'m…');}
+if(ME.icode&&(!locSaved||c.accuracy<=10)){locSaved=true;
+var payload={icode:ME.icode,latitude:c.latitude,longitude:c.longitude,accuracy:Math.round(c.accuracy),address:GEO.address||'',phone_type:ME.phone_type||'',selfie_url:ME.selfie_url||''};
 var res=await supabaseClient.from('ifind_locations').insert([payload]),g=0;
 while(res.error&&g<10){var m=String(res.error.message||'').match(/'([a-zA-Z0-9_]+)' column/);if(!m||!(m[1] in payload))break;delete payload[m[1]];g++;res=await supabaseClient.from('ifind_locations').insert([payload]);}}
 },function(){if(manual){setStatus('locStatus','GPS DENIED / OFF');locResult.innerHTML='⚠️ Location denied / GPS off. Turn ON Location, Allow iFIND, tap REFRESH.';}},{enableHighAccuracy:true,timeout:20000,maximumAge:0});
-setTimeout(function(){if(locWatch){navigator.geolocation.clearWatch(locWatch);locWatch=null;setStatus('locStatus','SEARCH COMPLETE — FULL RESULT');}},90000);}
+setTimeout(async function(){if(locWatch){navigator.geolocation.clearWatch(locWatch);locWatch=null;}
+if(BEST&&!GEO.done){await readMap(BEST.latitude,BEST.longitude);}
+concluded=true;renderLoc();setStatus('locStatus','SEARCH COMPLETE — FULL RESULT ±'+(BEST?Math.round(BEST.accuracy):'—')+'m');},45000);}
 async function loadSettings(){var s=await supabaseClient.from('ifind_settings').select('*').limit(1).single();if(!s.data)return;
 if(s.data.feedback_telegram)fbTg.href=s.data.feedback_telegram;if(s.data.feedback_google)fbGc.href=s.data.feedback_google;if(s.data.feedback_email)fbEm.href='mailto:'+s.data.feedback_email;}
 async function loadAnn(){var a=await supabaseClient.from('ifind_announcements').select('*').eq('is_active',true).in('target',['ALL','PERSONAL']).order('created_at',{ascending:false});
@@ -157,7 +167,7 @@ famMsg.textContent=r.error?'❌ '+r.error.message:'✅ FAMILY SIGNAL SAVED LIVE 
 function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 async function trackFamily(icode,name){
 openPortal('trackPortal');setStatus('trackStatus','SENDING iFIND SIGNAL…');
-trackResult.innerHTML='🛰 <b>iFIND SIGNAL SENT…</b><br>Name: '+name+'<br>iCODE: '+icode+'<br><span class="waiting">Country: reading…<br>Town/City: reading…<br>Street: reading…<br>Map: reading…</span>';
+trackResult.innerHTML='🛰 <b>iFIND SIGNAL SENT…</b><br>Name: '+name+'<br>iCODE: '+icode+'<br><span class="waiting">Country: reading…<br>Town/City: reading…<br>Street: reading…</span>';
 var fresh=await supabaseClient.from('ifind_users').select('*').eq('id',ME.id).single();if(fresh.data)ME=fresh.data;
 var today=new Date();today.setHours(0,0,0,0);
 var hist=await supabaseClient.from('ifind_tracks').select('*').eq('agent_id',ME.id).order('created_at',{ascending:false}).limit(50);
@@ -181,7 +191,7 @@ if(q.error||!q.data){setStatus('trackStatus','NO SIGNAL');trackResult.innerHTML=
 var d=q.data;
 await supabaseClient.from('ifind_tracks').insert([{agent_id:ME.id,target_icode:icode,target_name:name,latitude:d.latitude,longitude:d.longitude}]);
 setStatus('trackStatus','LOCATION LOCKED — FULL RESULT');
-trackResult.innerHTML='✅ <b>📍 iFIND LOCATE — FULL RESULT</b><br><b>Name:</b> '+name+'<br><b>iCODE:</b> '+icode+'<br><b>Location:</b> '+(d.address||d.latitude+', '+d.longitude)+'<br><b>Coordinates:</b> '+d.latitude+', '+d.longitude+'<br><b>Accuracy:</b> ±'+(d.accuracy||'—')+' meters<br><b>Phone Type:</b> '+(d.phone_type||'—')+'<br><b>Last Signal:</b> '+new Date(d.created_at).toLocaleString()+'<br>'+chargeNote+'<a class="btn white" target="_blank" href="https://www.google.com/maps?q='+d.latitude+','+d.longitude+'">🗺 OPEN IN MAPS →</a>'+(d.selfie_url?'<img src="'+d.selfie_url+'" style="width:90px;height:90px;object-fit:cover;border-radius:50%;border:2px solid #fff;margin-top:10px">':'');}
+trackResult.innerHTML='✅ <b>📍 iFIND LOCATE — FULL RESULT</b><br><b>Name:</b> '+name+'<br><b>iCODE:</b> '+icode+'<br><b>Location:</b> '+(d.address||d.latitude+', '+d.longitude)+'<br><b>Plus Code:</b> '+plusCode(Number(d.latitude),Number(d.longitude))+'<br><b>Coordinates:</b> '+d.latitude+', '+d.longitude+'<br><b>Accuracy:</b> ±'+(d.accuracy||'—')+' meters<br><b>Phone Type:</b> '+(d.phone_type||'—')+'<br><b>Last Signal:</b> '+new Date(d.created_at).toLocaleString()+'<br>'+chargeNote+'<a class="btn white" target="_blank" href="https://www.google.com/maps?q='+d.latitude+','+d.longitude+'">🗺 OPEN IN MAPS →</a>'+(d.selfie_url?'<img src="'+d.selfie_url+'" style="width:90px;height:90px;object-fit:cover;border-radius:50%;border:2px solid #fff;margin-top:10px">':'');}
 async function logout(){sessionStorage.clear();try{await supabaseClient.auth.signOut()}catch(e){}location.href='login.html';}
 loadMe();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 </script></body></html>
