@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iFIND - Home</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>iFIND - Home</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}body{background:#000;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
 .bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(160deg,#000 0 52%,#222 52.2%,#fff 53%,#e8e8e8 100%)}
@@ -11,41 +11,45 @@
 .card{background:rgba(0,0,0,.92);border:1px solid #fff;border-radius:16px;padding:18px;margin-top:14px}.card h2{font-size:14px;letter-spacing:1px;margin-bottom:8px}.card p{font-size:12px;line-height:1.7;color:#eee}
 .dropBtn{width:100%;background:none;border:0;color:#fff;font-size:14px;font-weight:900;letter-spacing:1px;text-align:left;cursor:pointer}
 label{font-size:11px;letter-spacing:1px;display:block;margin:12px 0 4px}input{width:100%;padding:12px;border-radius:10px;border:1px solid #fff;background:#000;color:#fff}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;text-align:center;text-decoration:none}.white{background:#fff;color:#000}
+.btn{display:block;width:100%;padding:12px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:8px;cursor:pointer;text-align:center;text-decoration:none}.white{background:#fff;color:#000}
 .fam{border:1px solid #fff;border-radius:12px;padding:12px;margin-top:10px}.foot{font-size:10px;letter-spacing:1px;text-align:center;margin-top:18px;color:#000;font-weight:700}
 .ann{padding:12px;margin-top:10px;border-radius:12px;cursor:pointer}.unread{background:#fff;color:#000;border:2px solid #fff;font-weight:700}.read{background:#111;color:#999;border:1px solid #555}.ann small{display:block;margin-top:4px}
-.portal{position:fixed;inset:0;z-index:9999;background:#000;display:none;overflow-y:auto;padding:16px}.portal.show{display:block}
-.portalTop{display:flex;justify-content:space-between;align-items:center;letter-spacing:2px;font-weight:900;position:sticky;top:0;background:#000;padding:6px 0;z-index:5}
-.beep{display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff0000;animation:beep .7s steps(1) infinite;vertical-align:middle}
+.portal{position:fixed;inset:0;z-index:9999;background:#000;display:none;height:100dvh;overflow:hidden;padding:12px 16px;flex-direction:column}
+.portal.show{display:flex}
+.portalScroll{overflow-y:auto;flex:1}
+.portalTop{display:flex;justify-content:space-between;align-items:center;letter-spacing:2px;font-weight:900;background:#000;padding:4px 0;flex:none}
+.beep{display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff0000;animation:beep .7s steps(1) infinite;vertical-align:middle}
 @keyframes beep{0%,49%{background:#ff0000;box-shadow:0 0 14px #ff0000}50%,100%{background:#fff;box-shadow:0 0 14px #fff}}
-.radarWrap{position:relative;width:220px;height:220px;margin:10px auto;flex:none}
-.globe{position:absolute;inset:50px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#000 72%);display:flex;align-items:center;justify-content:center;font-size:50px;animation:spin 6s linear infinite;overflow:hidden}
+.radarWrap{position:relative;width:150px;height:150px;margin:6px auto;flex:none}
+.globe{position:absolute;inset:36px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#000 72%);display:flex;align-items:center;justify-content:center;font-size:38px;animation:spin 6s linear infinite;overflow:hidden}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.6);opacity:0}}
-.rr{position:absolute;inset:0;border:2px solid #fff;border-radius:50%}.rr2{inset:20px;border-style:dashed}.rr3{inset:40px}
+.rr{position:absolute;inset:0;border:2px solid #fff;border-radius:50%}.rr2{inset:16px;border-style:dashed}.rr3{inset:32px}
 .sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,.8),transparent 70deg);animation:spin 2s linear infinite}
-.dot{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#ff0000;z-index:3;box-shadow:0 0 16px #ff0000}
+.dot{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#ff0000;z-index:3;box-shadow:0 0 16px #ff0000}
 .dot:after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #ff0000;animation:pulse 1s ease-out infinite}
-.live{max-width:520px;margin:0 auto;font-size:13px;line-height:1.9}
-.status{max-width:520px;margin:0 auto;text-align:center;font-weight:900;letter-spacing:1px;min-height:24px}
-.interp{border:2px solid #fff;border-radius:12px;padding:12px;margin-top:12px;line-height:1.7}
-.waiting{color:#888}
+.live{max-width:520px;width:100%;margin:0 auto;font-size:12.5px;line-height:1.55;flex:1;overflow:hidden}
+.status{max-width:520px;width:100%;margin:0 auto;text-align:center;font-weight:900;letter-spacing:1px;font-size:13px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.interp{border:2px solid #fff;border-radius:10px;padding:8px 10px;margin-top:8px;line-height:1.5}
+.dist{border:2px solid #ff0000;border-radius:10px;padding:8px 10px;margin-top:8px;font-weight:900}
+.waiting{color:#888}.btnRow{max-width:520px;width:100%;margin:0 auto;flex:none}
 </style></head><body><div class="bg"></div>
 
 <div class="portal" id="locPortal"><div class="portalTop"><button class="sym" onclick="closePortal('locPortal')">←</button><span>📍 MY LOCATION</span><span><span class="beep"></span> ALIVE</span></div>
 <div class="radarWrap"><div class="rr"></div><div class="rr rr2"></div><div class="rr rr3"></div><div class="sweep"></div><div class="globe">🌍</div><div class="dot"></div></div>
 <div class="status" id="locStatus"><span class="beep"></span> SEARCHING…</div>
 <div class="live" id="locResult">🛰 iFIND awakening in this device…</div>
-<div class="live"><button class="btn white" onclick="myLocation(true)">📍 REFRESH MY LOCATION</button></div></div>
+<div class="btnRow" id="locBtns"></div></div>
 
 <div class="portal" id="famPortal"><div class="portalTop"><button class="sym" onclick="closePortal('famPortal')">←</button><span>👨‍👩‍👧 MY FAMILY</span><span id="famCount">0/7</span></div>
-<div class="live"><label>FAMILY NAME *</label><input id="famName" placeholder="e.g. Wife / Son"><label>FAMILY iCODE *</label><input id="famIcode" placeholder="Enter Family iCODE">
-<button class="btn white" onclick="addFamily()">➕ SAVE FAMILY iCODE →</button><div id="famMsg" style="font-size:12px;margin-top:10px"></div><div id="famList"></div></div></div>
+<div class="portalScroll"><div class="live" style="overflow:visible"><label>FAMILY NAME *</label><input id="famName" placeholder="e.g. Wife / Son"><label>FAMILY iCODE *</label><input id="famIcode" placeholder="Enter Family iCODE">
+<button class="btn white" onclick="addFamily()">➕ SAVE FAMILY iCODE →</button><div id="famMsg" style="font-size:12px;margin-top:10px"></div><div id="famList"></div></div></div></div>
 
 <div class="portal" id="trackPortal"><div class="portalTop"><button class="sym" onclick="closePortal('trackPortal')">←</button><span>🛰 iFIND TRACKING</span><span><span class="beep"></span> LIVE</span></div>
 <div class="radarWrap"><div class="rr"></div><div class="rr rr2"></div><div class="rr rr3"></div><div class="sweep"></div><div class="globe">🌍</div><div class="dot"></div></div>
 <div class="status" id="trackStatus"><span class="beep"></span> SEARCHING…</div>
-<div class="live" id="trackResult">🛰 Sending iFIND signal…</div></div>
+<div class="live" id="trackResult">🛰 Sending iFIND signal…</div>
+<div class="btnRow" id="trackBtns"></div></div>
 
 <div class="top"><button class="sym" onclick="toggle('menu')">⋮</button><b style="letter-spacing:3px">iFIND</b><button class="sym" onclick="toggle('bellBox')">🔔<span class="badge" id="bellBadge" style="display:none">0</span></button></div>
 <div id="menu">
@@ -85,33 +89,39 @@ keyBal.textContent=ME.key_balance||0;
 freeInfo.textContent='Free Track: same iCODE twice per 48h, then subscription Keys required.';
 loadFamily();loadAnn();loadSettings();myLocation(false);}
 function distM(a,b,c,d){var R=6371000,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;var h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)*Math.sin(y/2);return Math.round(2*R*Math.asin(Math.sqrt(h)));}
+function fmtDist(m){return m>=1000?(m/1000).toFixed(2)+' km':m+' meters';}
 function bearing(a,b,c,d){var y=Math.sin((d-b)*Math.PI/180)*Math.cos(c*Math.PI/180);var x=Math.cos(a*Math.PI/180)*Math.sin(c*Math.PI/180)-Math.sin(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.cos((d-b)*Math.PI/180);var br=(Math.atan2(y,x)*180/Math.PI+360)%360;return ['North','North-East','East','South-East','South','South-West','West','North-West'][Math.round(br/45)%8];}
 function plusCode(lat,lng){var A='23456789CFGHJMPQRVWX',la=Math.min(89.999999,Math.max(-90,lat))+90,lo=((lng+540)%360)-180+180,code='',res=[20,1,0.05,0.0025,0.000125];
 for(var i=0;i<5;i++){var r=res[i];var d1=Math.floor(la/r);la-=d1*r;var d2=Math.floor(lo/r);lo-=d2*r;code+=A[d1]+A[d2];if(i===3)code+='+';}return code;}
+function fetchT(url,ms){return Promise.race([fetch(url),new Promise(function(_,rej){setTimeout(rej,ms)})]);}
 async function readMap(lat,lng){
 setStatus('locStatus','READING MAP… COUNTRY / TOWN…');
-try{var r=await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lng+'&localityLanguage=en');var j=await r.json();
+try{var r=await fetchT('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lng+'&localityLanguage=en',6000);var j=await r.json();
 if(j.countryName)GEO.country=j.countryName;if(j.city||j.locality)GEO.city=j.city||j.locality;
 if(j.locality&&j.locality!==GEO.city)GEO.area=j.locality;if(j.principalSubdivision)GEO.state=j.principalSubdivision;if(j.postcode)GEO.postcode=j.postcode;}catch(e){}
-try{var r2=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng+'&zoom=18&addressdetails=1');var j2=await r2.json();var a=j2.address||{};
+try{var r2=await fetchT('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng+'&zoom=18&addressdetails=1',6000);var j2=await r2.json();var a=j2.address||{};
 if(a.country)GEO.country=a.country;if(a.city||a.town||a.village)GEO.city=a.city||a.town||a.village;
 if(a.suburb||a.neighbourhood)GEO.area=a.suburb||a.neighbourhood;if(a.road||a.pedestrian)GEO.street=a.road||a.pedestrian;
 if(a.house_number)GEO.house=a.house_number;if(a.postcode)GEO.postcode=a.postcode;
 if(j2.display_name&&j2.display_name.length>10)GEO.address=j2.display_name;}catch(e){}
 setStatus('locStatus','LOCKING STREET / NEAREST LANDMARK…');
-try{var q='[out:json][timeout:10];(node(around:1000,'+lat+','+lng+')[name];way(around:1000,'+lat+','+lng+')[name];);out center 60;';
-var r3=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q));var j3=await r3.json();
+var q='[out:json][timeout:8];(node(around:1200,'+lat+','+lng+')[name];way(around:1200,'+lat+','+lng+')[name];);out center 80;';
+var mirrors=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.nchc.org.tw/api/interpreter'];
+for(var mi=0;mi<mirrors.length;mi++){
+try{var r3=await fetchT(mirrors[mi]+'?data='+encodeURIComponent(q),9000);var j3=await r3.json();
 var items=[];
 (j3.elements||[]).forEach(function(e){var la=e.lat||(e.center&&e.center.lat),lo=e.lon||(e.center&&e.center.lon);if(!la||!e.tags||!e.tags.name)return;
 items.push({name:e.tags.name,d:distM(lat,lng,la,lo),dir:bearing(lat,lng,la,lo),road:!!e.tags.highway});});
+if(!items.length)continue;
 items.sort(function(x,y){return x.d-y.d});
 var seen={},uniq=[];items.forEach(function(x){if(!seen[x.name]){seen[x.name]=1;uniq.push(x);}});
 var roads=uniq.filter(function(x){return x.road});
-if(roads.length&&!GEO.street)GEO.street=roads[0].name+' (approx '+roads[0].d+'m '+roads[0].dir+')';
-GEO.landmarks=uniq.filter(function(x){return !x.road}).slice(0,3).map(function(x){return x.name+' — approx '+x.d+'m '+x.dir;});
-}catch(e){}
+if(roads.length&&!GEO.street)GEO.street=roads[0].name+' ('+fmtDist(roads[0].d)+' '+roads[0].dir+')';
+GEO.landmarks=uniq.filter(function(x){return !x.road}).slice(0,3).map(function(x){return x.name+' — '+fmtDist(x.d)+' '+x.dir;});
+break;}catch(e){}
+}
 if(!GEO.landmarks||!GEO.landmarks.length){
-try{var r4=await fetch('https://photon.komoot.io/reverse?lat='+lat+'&lon='+lng);var j4=await r4.json();
+try{var r4=await fetchT('https://photon.komoot.io/reverse?lat='+lat+'&lon='+lng,6000);var j4=await r4.json();
 var f=(j4.features||[])[0];if(f&&f.properties){if(f.properties.street&&!GEO.street)GEO.street=f.properties.street;if(f.properties.name)GEO.landmarks=[f.properties.name];}}catch(e){}
 }
 GEO.done=true;
@@ -121,22 +131,23 @@ if(!BEST)return;var lat=BEST.latitude,lng=BEST.longitude,acc=Math.round(BEST.acc
 var streetTxt=GEO.street||(GEO.done?'No named street mapped at exact pin':'searching nearest street…');
 var interp='';
 if(GEO.done){
-interp='<div class="interp"><b>🧭 iFIND INTERPRETATION</b><br>Device is within <b>±'+acc+' meters</b> of <b>'+lat.toFixed(6)+', '+lng.toFixed(6)+'</b>'+(GEO.area?', inside <b>'+GEO.area+'</b>':'')+(GEO.city?', <b>'+GEO.city+'</b>':'')+'.<br>'+(GEO.house?'House No: <b>'+GEO.house+'</b> on '+(GEO.street||'this street')+'.':(GEO.street?'Nearest street: <b>'+GEO.street+'</b>. House number not listed in map data for this building.':'No named street / house number is listed in map data for this exact building, even Google shows Unnamed location here. Use coordinate + Plus Code + nearest landmark below to locate exact spot.'))+'</div>';
+interp='<div class="interp"><b>🧭 INTERPRETATION:</b> Within <b>±'+acc+'m</b> of <b>'+lat.toFixed(6)+', '+lng.toFixed(6)+'</b>'+(GEO.area?', <b>'+GEO.area+'</b>':'')+(GEO.city?', <b>'+GEO.city+'</b>':'')+'. '+(GEO.house?'House <b>'+GEO.house+'</b>, '+(GEO.street||'')+'.':(GEO.street?'Nearest street above. House number not listed in map data.':'No street/house number listed in map data here, Google also Unnamed. Use Plus Code + nearest landmark.'))+'</div>';
 }
-locResult.innerHTML='✅ <b>iFIND ALIVE IN THIS PHONE</b><br><b>Name:</b> '+ME.full_name+'<br><b>iCODE:</b> '+(ME.icode||'PENDING — After Activation')+'<br><b>Phone Type:</b> '+(ME.phone_type||'—')+'<br><b>Country:</b> '+(GEO.country||'searching…')+'<br><b>Town/City:</b> '+(GEO.city||'searching…')+(GEO.area?'<br><b>Area:</b> '+GEO.area:'')+(GEO.state?'<br><b>State:</b> '+GEO.state:'')+'<br><b>Street:</b> '+streetTxt+(GEO.house?'<br><b>House No:</b> '+GEO.house:'')+((GEO.landmarks&&GEO.landmarks.length)?'<br><b>Nearest Landmarks:</b><br>• '+GEO.landmarks.join('<br>• '):'')+'<br><b>Exact Address:</b> '+(GEO.address||[GEO.area,GEO.city,GEO.postcode,GEO.country].filter(Boolean).join(', ')||'reading map…')+'<br><b>Plus Code:</b> '+plusCode(lat,lng)+' '+(GEO.city||'')+'<br><b>Coordinates:</b> '+lat.toFixed(6)+', '+lng.toFixed(6)+'<br><b>Best Accuracy:</b> ±'+acc+' meters '+(acc<=10?'✅ LOCKED':'(refining…)')+'<br><b>Signal:</b> '+new Date().toLocaleString()+interp+(ME.icode?'':'<br>ℹ️ Location proof free. Activate to receive iCODE and be tracked.')+'<a class="btn white" target="_blank" href="https://www.google.com/maps?q='+lat+','+lng+'">🗺 OPEN IN MAPS →</a>';
+locResult.innerHTML='✅ <b>iFIND ALIVE</b> — '+ME.full_name+' | '+(ME.phone_type||'—')+'<br><b>iCODE:</b> '+(ME.icode||'PENDING — After Activation')+'<br><b>Country:</b> '+(GEO.country||'searching…')+' | <b>Town/City:</b> '+(GEO.city||'searching…')+'<br><b>Area:</b> '+(GEO.area||'—')+' | <b>State:</b> '+(GEO.state||'—')+'<br><b>Street:</b> '+streetTxt+(GEO.house?'<br><b>House No:</b> '+GEO.house:'')+((GEO.landmarks&&GEO.landmarks.length)?'<br><b>Nearest Landmarks:</b> '+GEO.landmarks.join(' • '):(GEO.done?'<br><b>Nearest Landmarks:</b> none named in free map data within 1.2km':''))+'<br><b>Exact Address:</b> '+(GEO.address||[GEO.area,GEO.city,GEO.postcode,GEO.country].filter(Boolean).join(', ')||'reading map…')+'<br><b>Plus Code:</b> '+plusCode(lat,lng)+' '+(GEO.city||'')+'<br><b>Coordinates:</b> '+lat.toFixed(6)+', '+lng.toFixed(6)+' | <b>±'+acc+'m</b> '+(acc<=10?'✅ LOCKED':'refining…')+'<br><b>Signal:</b> '+new Date().toLocaleString()+interp;
+locBtns.innerHTML='<a class="btn white" target="_blank" href="https://www.google.com/maps?q='+lat+','+lng+'">🗺 OPEN IN MAPS →</a><button class="btn white" onclick="myLocation(true)">📍 REFRESH MY LOCATION</button>';
 }
 function myLocation(manual){
 if(!ME)return;
 if(!navigator.geolocation){if(manual)locResult.textContent='❌ Location not supported.';return}
 GEO={};BEST=null;lastGeo=0;concluded=false;
 if(manual){setStatus('locStatus','SEARCHING GPS + WiFi + NETWORK…');
-locResult.innerHTML='🛰 <b>iFIND READING THIS DEVICE…</b><br>Name: '+ME.full_name+'<br><span class="waiting">Country: searching…<br>Town/City: searching…<br>Street: searching…<br>Accuracy: locking…</span>';}
+locResult.innerHTML='🛰 <b>iFIND READING THIS DEVICE…</b><br>Name: '+ME.full_name+'<br><span class="waiting">Country: searching… Town/City: searching…<br>Street: searching… Accuracy: locking…</span>';locBtns.innerHTML='';}
 locSaved=false;if(locWatch)navigator.geolocation.clearWatch(locWatch);
 locWatch=navigator.geolocation.watchPosition(async function(pos){var c=pos.coords;
 if(BEST&&c.accuracy>=BEST.accuracy)return;
 BEST=c;renderLoc();
 if(Date.now()-lastGeo>=6000){lastGeo=Date.now();await readMap(c.latitude,c.longitude);renderLoc();
-if(!concluded)setStatus('locStatus',Math.round(BEST.accuracy)<=10?'LOCATION LOCKED ±'+Math.round(BEST.accuracy)+'m — READING COMPLETE':'REFINING ACCURACY ±'+Math.round(BEST.accuracy)+'m…');}
+if(!concluded)setStatus('locStatus',Math.round(BEST.accuracy)<=10?'LOCATION LOCKED ±'+Math.round(BEST.accuracy)+'m — READING COMPLETE':'REFINING ±'+Math.round(BEST.accuracy)+'m…');}
 if(ME.icode&&(!locSaved||c.accuracy<=10)){locSaved=true;
 var payload={icode:ME.icode,latitude:c.latitude,longitude:c.longitude,accuracy:Math.round(c.accuracy),address:GEO.address||'',phone_type:ME.phone_type||'',selfie_url:ME.selfie_url||''};
 var res=await supabaseClient.from('ifind_locations').insert([payload]),g=0;
@@ -165,9 +176,11 @@ if(FAMILY.length>=max){famMsg.textContent='⚠️ Family Max reached: '+max;retu
 var r=await supabaseClient.from('ifind_family').insert([{owner_id:ME.id,fam_name:n,fam_icode:c}]);
 famMsg.textContent=r.error?'❌ '+r.error.message:'✅ FAMILY SIGNAL SAVED LIVE — '+n;if(!r.error){famName.value='';famIcode.value='';loadFamily();}}
 function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function myPos(){return new Promise(function(res){if(!navigator.geolocation){res(null);return}
+navigator.geolocation.getCurrentPosition(function(p){res(p.coords)},function(){res(null)},{enableHighAccuracy:true,timeout:10000,maximumAge:60000});});}
 async function trackFamily(icode,name){
-openPortal('trackPortal');setStatus('trackStatus','SENDING iFIND SIGNAL…');
-trackResult.innerHTML='🛰 <b>iFIND SIGNAL SENT…</b><br>Name: '+name+'<br>iCODE: '+icode+'<br><span class="waiting">Country: reading…<br>Town/City: reading…<br>Street: reading…</span>';
+openPortal('trackPortal');setStatus('trackStatus','SENDING iFIND SIGNAL…');trackBtns.innerHTML='';
+trackResult.innerHTML='🛰 <b>iFIND SIGNAL SENT…</b><br>Name: '+name+'<br>iCODE: '+icode+'<br><span class="waiting">Reading target + your location for distance…</span>';
 var fresh=await supabaseClient.from('ifind_users').select('*').eq('id',ME.id).single();if(fresh.data)ME=fresh.data;
 var today=new Date();today.setHours(0,0,0,0);
 var hist=await supabaseClient.from('ifind_tracks').select('*').eq('agent_id',ME.id).order('created_at',{ascending:false}).limit(50);
@@ -177,7 +190,7 @@ if(todaySame.length){chargeNote='✅ Already charged today — FREE re-track til
 else if((ME.key_balance||0)>0){
 await supabaseClient.from('ifind_users').update({key_balance:(ME.key_balance||1)-1}).eq('id',ME.id);
 ME.key_balance=(ME.key_balance||1)-1;keyBal.textContent=ME.key_balance;
-chargeNote='🗝 1 Subscription Key charged — FREE till 12AM. Keys Left: '+ME.key_balance;
+chargeNote='🗝 1 Key charged — FREE till 12AM. Keys Left: '+ME.key_balance;
 }else{
 var since=new Date(Date.now()-48*3600*1000);
 var freeTracks=tracks.filter(function(x){return new Date(x.created_at)>=since});
@@ -185,13 +198,15 @@ if(freeTracks.length>=2||(freeTracks.length===1&&freeTracks[0].target_icode!==ic
 setStatus('trackStatus','FREE TRACK USED');trackResult.innerHTML='⚠️ <b>FREE TRACK USED</b><br>Same iCODE twice per 48h only. Buy Subscription Keys.';return}
 chargeNote='🎁 FREE TRACK '+(freeTracks.length+1)+'/2 — same iCODE.';
 }
-await wait(1000);setStatus('trackStatus','READING MAP… LOCATING…');
+setStatus('trackStatus','READING MAP… LOCATING…');
 var q=await supabaseClient.from('ifind_locations').select('*').eq('icode',icode).order('created_at',{ascending:false}).limit(1).single();
 if(q.error||!q.data){setStatus('trackStatus','NO SIGNAL');trackResult.innerHTML='⚠️ <b>NO SIGNAL YET</b><br>'+name+' device has not transmitted yet.<br>'+chargeNote;return}
-var d=q.data;
+var d=q.data,me=await myPos();
 await supabaseClient.from('ifind_tracks').insert([{agent_id:ME.id,target_icode:icode,target_name:name,latitude:d.latitude,longitude:d.longitude}]);
+var distTxt=me?'<div class="dist">📏 DISTANCE FROM YOU: '+fmtDist(distM(me.latitude,me.longitude,Number(d.latitude),Number(d.longitude)))+' '+bearing(me.latitude,me.longitude,Number(d.latitude),Number(d.longitude))+'</div>':'<div class="dist">📏 DISTANCE: Allow your Location to calculate</div>';
 setStatus('trackStatus','LOCATION LOCKED — FULL RESULT');
-trackResult.innerHTML='✅ <b>📍 iFIND LOCATE — FULL RESULT</b><br><b>Name:</b> '+name+'<br><b>iCODE:</b> '+icode+'<br><b>Location:</b> '+(d.address||d.latitude+', '+d.longitude)+'<br><b>Plus Code:</b> '+plusCode(Number(d.latitude),Number(d.longitude))+'<br><b>Coordinates:</b> '+d.latitude+', '+d.longitude+'<br><b>Accuracy:</b> ±'+(d.accuracy||'—')+' meters<br><b>Phone Type:</b> '+(d.phone_type||'—')+'<br><b>Last Signal:</b> '+new Date(d.created_at).toLocaleString()+'<br>'+chargeNote+'<a class="btn white" target="_blank" href="https://www.google.com/maps?q='+d.latitude+','+d.longitude+'">🗺 OPEN IN MAPS →</a>'+(d.selfie_url?'<img src="'+d.selfie_url+'" style="width:90px;height:90px;object-fit:cover;border-radius:50%;border:2px solid #fff;margin-top:10px">':'');}
+trackResult.innerHTML='✅ <b>📍 iFIND LOCATE</b> — '+name+' | '+(d.phone_type||'—')+'<br><b>iCODE:</b> '+icode+'<br><b>Location:</b> '+(d.address||d.latitude+', '+d.longitude)+'<br><b>Plus Code:</b> '+plusCode(Number(d.latitude),Number(d.longitude))+'<br><b>Coordinates:</b> '+d.latitude+', '+d.longitude+' | <b>±'+(d.accuracy||'—')+'m</b><br><b>Last Signal:</b> '+new Date(d.created_at).toLocaleString()+'<br>'+chargeNote+distTxt;
+trackBtns.innerHTML='<a class="btn white" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination='+d.latitude+','+d.longitude+'">🧭 DIRECTIONS TO DEVICE →</a><a class="btn white" target="_blank" href="https://www.google.com/maps?q='+d.latitude+','+d.longitude+'">🗺 OPEN IN MAPS →</a>';}
 async function logout(){sessionStorage.clear();try{await supabaseClient.auth.signOut()}catch(e){}location.href='login.html';}
 loadMe();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 </script></body></html>
