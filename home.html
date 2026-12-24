@@ -36,7 +36,7 @@ label{font-size:11px;letter-spacing:1px;display:block;margin:12px 0 4px}input{wi
 <div class="wrap"><h1>iFIND</h1><div class="tag">PERSONAL HOME — LIVE SUPABASE</div><div id="installWarn"></div>
 <div class="card"><h2>👤 MY PROFILE — LIVE</h2><p id="me">🛰 Connecting LIVE...</p><p id="icodeBox" style="font-size:16px;font-weight:900;margin-top:8px"></p><p id="freeInfo"></p>
 <button class="btn white" onclick="location.href='keyshop.html?v=2026'">🗝 BUY KEYS →</button></div>
-<div class="card"><h2>🗝 MY KEYS — LIVE</h2><p>Keys Left: <b id="keyBal" style="font-size:22px">—</b><br>1 Key = 1 Track. Free Track: 1 per 48h.</p></div>
+<div class="card"><h2>🗝 MY SUBSCRIPTION KEYS — LIVE</h2><p>Keys Left: <b id="keyBal" style="font-size:22px">—</b><br>1 Key = 1 iCODE tracked for today till 12AM. Free Track: same iCODE twice per 48h.</p></div>
 <div class="card"><button class="dropBtn" onclick="toggleLoc()">📍 MY LOCATION — iFIND ALIVE ▾</button>
 <div id="locBody" style="display:none;margin-top:12px"><div id="locResult" style="font-size:12px;line-height:1.8">🛰 iFIND reading this device…</div>
 <button class="btn white" onclick="myLocation(true)">📍 REFRESH MY LOCATION</button></div></div>
@@ -53,15 +53,15 @@ async function getLiveUser(){var raw=sessionStorage.getItem('ifind_user')||sessi
 var q=await supabaseClient.from('ifind_users').select('*').eq('id',s.id).single();if(q.error||!q.data||q.data.role!=='PERSONAL'){location.href='login.html';return null}
 if(q.data.status==='SUSPENDED'){alert('ACCOUNT SUSPENDED');location.href='login.html';return null}return q.data;}
 async function loadMe(){ME=await getLiveUser();if(!ME)return;
-document.getElementById('me').innerHTML='Hello <b>'+ME.full_name+'</b><br>Phone: '+ME.phone+'<br>Phone Type: '+(ME.phone_type||'—')+'<br>Status: <b>'+ME.status+'</b> | Install: <b>'+(isInstalled()?'INSTALLED ✅':'NOT INSTALLED')+'</b>';
-document.getElementById('icodeBox').textContent='My iCODE: '+(ME.icode||'PENDING — After Approval + Bronze Key');
-if(!isInstalled())document.getElementById('installWarn').innerHTML='<div class="card">⚠️ <b>NOT INSTALLED</b> — Install iFIND for 100% protection. <a href="index.html" style="color:#fff">INSTALL →</a></div>';
-document.getElementById('keyBal').textContent=ME.key_balance||0;
-document.getElementById('freeInfo').textContent='Free Track: '+(ME.free_track_used?'Used — Wait 48h.':'Available — 1 Free Track / 48h.');
+me.innerHTML='Hello <b>'+ME.full_name+'</b><br>Phone: '+ME.phone+'<br>Phone Type: '+(ME.phone_type||'—')+'<br>Status: <b>'+ME.status+'</b> | Install: <b>'+(isInstalled()?'INSTALLED ✅':'NOT INSTALLED')+'</b>';
+icodeBox.textContent='My iCODE: '+(ME.icode||'PENDING — After Activation');
+if(!isInstalled())installWarn.innerHTML='<div class="card">⚠️ <b>NOT INSTALLED</b> — Install iFIND for 100% protection. <a href="index.html" style="color:#fff">INSTALL →</a></div>';
+keyBal.textContent=ME.key_balance||0;
+freeInfo.textContent='Free Track: same iCODE twice per 48h, then subscription Keys required.';
 loadFamily();loadAnn();loadSettings();myLocation(false);}
 function toggleLoc(){var b=document.getElementById('locBody');var open=b.style.display!=='block';b.style.display=open?'block':'none';if(open)myLocation(true);}
 function myLocation(manual){
-if(!ME||!ME.icode){if(manual)locResult.innerHTML='⚠️ iCODE pending — After Approval + Bronze Key, iFIND saves this device location.';return}
+if(!ME)return;
 if(!navigator.geolocation){if(manual)locResult.textContent='❌ Location not supported.';return}
 if(manual)locResult.innerHTML='🛰 iFIND awakening in this device… GPS + WiFi + Network…';
 locBest=null;locSaved=false;if(locWatch)navigator.geolocation.clearWatch(locWatch);
@@ -69,8 +69,8 @@ locWatch=navigator.geolocation.watchPosition(async function(pos){var c=pos.coord
 if(locBest&&c.accuracy>=locBest.accuracy)return;locBest=c;
 var lat=c.latitude,lng=c.longitude,acc=Math.round(c.accuracy),addr='',country='',city='',street='',house='';
 try{var r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng+'&zoom=18&addressdetails=1');var j=await r.json();addr=j.display_name||'';var a=j.address||{};country=a.country||'';city=a.city||a.town||a.village||a.state||'';street=a.road||a.pedestrian||a.neighbourhood||a.suburb||'';house=a.house_number||'';}catch(e){}
-locResult.innerHTML='✅ <b>iFIND ALIVE IN THIS PHONE</b><br><b>Name:</b> '+ME.full_name+'<br><b>iCODE:</b> '+ME.icode+'<br><b>Phone Type:</b> '+(ME.phone_type||'—')+'<br><b>Country:</b> '+(country||'—')+'<br><b>City:</b> '+(city||'—')+'<br><b>Street/Area:</b> '+(street||'—')+(house?'<br><b>House No:</b> '+house:'')+'<br><b>Exact Address:</b> '+(addr||lat+', '+lng)+'<br><b>Coordinates:</b> '+lat.toFixed(6)+', '+lng.toFixed(6)+'<br><b>Accuracy:</b> ±'+acc+' meters<br><b>Signal:</b> '+new Date().toLocaleString()+'<a class="btn white" target="_blank" href="https://www.google.com/maps?q='+lat+','+lng+'">🗺 OPEN IN MAPS →</a>';
-if(!locSaved||acc<=10){locSaved=true;
+locResult.innerHTML='✅ <b>iFIND ALIVE IN THIS PHONE</b><br><b>Name:</b> '+ME.full_name+'<br><b>iCODE:</b> '+(ME.icode||'PENDING — After Activation')+'<br><b>Phone Type:</b> '+(ME.phone_type||'—')+'<br><b>Country:</b> '+(country||'—')+'<br><b>City:</b> '+(city||'—')+'<br><b>Street/Area:</b> '+(street||'—')+(house?'<br><b>House No:</b> '+house:'')+'<br><b>Exact Address:</b> '+(addr||lat+', '+lng)+'<br><b>Coordinates:</b> '+lat.toFixed(6)+', '+lng.toFixed(6)+'<br><b>Accuracy:</b> ±'+acc+' meters<br><b>Signal:</b> '+new Date().toLocaleString()+(ME.icode?'':'<br>ℹ️ Location proof free. Activate to receive iCODE and be tracked.')+'<a class="btn white" target="_blank" href="https://www.google.com/maps?q='+lat+','+lng+'">🗺 OPEN IN MAPS →</a>';
+if(ME.icode&&(!locSaved||acc<=10)){locSaved=true;
 var payload={icode:ME.icode,latitude:lat,longitude:lng,accuracy:acc,address:addr||(lat+', '+lng),phone_type:ME.phone_type||'',selfie_url:ME.selfie_url||''};
 var res=await supabaseClient.from('ifind_locations').insert([payload]),g=0;
 while(res.error&&g<10){var m=String(res.error.message||'').match(/'([a-zA-Z0-9_]+)' column/);if(!m||!(m[1] in payload))break;delete payload[m[1]];g++;res=await supabaseClient.from('ifind_locations').insert([payload]);}
@@ -96,10 +96,30 @@ var s=await supabaseClient.from('ifind_settings').select('*').limit(1).single();
 if(FAMILY.length>=max){famMsg.textContent='⚠️ Family Max reached: '+max;return}
 var r=await supabaseClient.from('ifind_family').insert([{owner_id:ME.id,fam_name:n,fam_icode:c}]);
 famMsg.textContent=r.error?'❌ '+r.error.message:'✅ FAMILY SIGNAL SAVED LIVE — '+n;if(!r.error){famName.value='';famIcode.value='';loadFamily();}}
-async function trackFamily(icode,name){trackOverlayTxt.innerHTML='Sending signal to <b>'+icode+'</b>…<br>GPS + WiFi + Bluetooth + Network + Cloud…';trackOverlay.classList.add('show');
+async function trackFamily(icode,name){
+var fresh=await supabaseClient.from('ifind_users').select('*').eq('id',ME.id).single();if(fresh.data)ME=fresh.data;
+var today=new Date();today.setHours(0,0,0,0);
+var hist=await supabaseClient.from('ifind_tracks').select('*').eq('agent_id',ME.id).order('created_at',{ascending:false}).limit(50);
+var tracks=hist.data||[];
+var todaySame=tracks.filter(function(x){return x.target_icode===icode&&new Date(x.created_at)>=today});
+var chargeNote='';
+if(todaySame.length){chargeNote='✅ Already charged today — FREE re-track till 12AM.';}
+else if((ME.key_balance||0)>0){
+await supabaseClient.from('ifind_users').update({key_balance:(ME.key_balance||1)-1}).eq('id',ME.id);
+ME.key_balance=(ME.key_balance||1)-1;keyBal.textContent=ME.key_balance;
+chargeNote='🗝 1 Subscription Key charged — this iCODE FREE till 12AM. Keys Left: '+ME.key_balance;
+}else{
+var since=new Date(Date.now()-48*3600*1000);
+var freeTracks=tracks.filter(function(x){return new Date(x.created_at)>=since});
+if(freeTracks.length>=2||(freeTracks.length===1&&freeTracks[0].target_icode!==icode)){
+trackResult.innerHTML='⚠️ <b>FREE TRACK USED</b> — Same iCODE twice per 48h only. Buy Subscription Keys to continue.';return}
+chargeNote='🎁 FREE TRACK '+(freeTracks.length+1)+'/2 — same iCODE, next free after 48h.';
+}
+trackOverlayTxt.innerHTML='Sending signal to <b>'+icode+'</b>…';trackOverlay.classList.add('show');
 var q=await supabaseClient.from('ifind_locations').select('*').eq('icode',icode).order('created_at',{ascending:false}).limit(1).single();trackOverlay.classList.remove('show');
-if(q.error||!q.data){trackResult.innerHTML='⚠️ <b>NO SIGNAL YET</b><br>'+name+' device has not transmitted yet.';return}var d=q.data;
-trackResult.innerHTML='✅ <b>📍 iFIND LOCATE — '+name+'</b><br>iCODE: '+icode+'<br>Location: '+(d.address||d.latitude+', '+d.longitude)+'<br>Accuracy: '+(d.accuracy||'—')+'<br>Last Signal: '+new Date(d.created_at).toLocaleString()+'<a class="btn white" target="_blank" href="https://www.google.com/maps?q='+d.latitude+','+d.longitude+'">🗺 OPEN IN MAPS →</a>'+(d.selfie_url?'<img src="'+d.selfie_url+'" style="width:90px;height:90px;object-fit:cover;border-radius:50%;border:2px solid #fff;margin-top:10px">':'');}
+if(q.error||!q.data){trackResult.innerHTML='⚠️ <b>NO SIGNAL YET</b><br>'+name+' device has not transmitted yet.<br>'+chargeNote;return}var d=q.data;
+await supabaseClient.from('ifind_tracks').insert([{agent_id:ME.id,target_icode:icode,target_name:name,latitude:d.latitude,longitude:d.longitude}]);
+trackResult.innerHTML='✅ <b>📍 iFIND LOCATE — '+name+'</b><br>iCODE: '+icode+'<br>Location: '+(d.address||d.latitude+', '+d.longitude)+'<br>Accuracy: '+(d.accuracy||'—')+'<br>Last Signal: '+new Date(d.created_at).toLocaleString()+'<br>'+chargeNote+'<a class="btn white" target="_blank" href="https://www.google.com/maps?q='+d.latitude+','+d.longitude+'">🗺 OPEN IN MAPS →</a>'+(d.selfie_url?'<img src="'+d.selfie_url+'" style="width:90px;height:90px;object-fit:cover;border-radius:50%;border:2px solid #fff;margin-top:10px">':'');}
 async function logout(){sessionStorage.clear();try{await supabaseClient.auth.signOut()}catch(e){}location.href='login.html';}
 loadMe();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 </script></body></html>
