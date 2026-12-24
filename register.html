@@ -1,179 +1,100 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND - Register</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#010614">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iFIND - Register</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(500px 260px at 50% 0%, rgba(0,212,255,.28), transparent 60%),radial-gradient(400px 200px at 85% 20%, rgba(255,215,0,.16), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.04) 0 1px, transparent 1px 42px),repeating-linear-gradient(90deg, rgba(0,212,255,.04) 0 1px, transparent 1px 42px),#010614}
-.ring{position:fixed;left:50%;top:110px;width:280px;height:280px;margin-left:-140px;border:1px solid rgba(0,212,255,.18);border-radius:50%;z-index:-1}
-.ring2{position:fixed;left:50%;top:130px;width:200px;height:200px;margin-left:-100px;border:1px dashed rgba(255,215,0,.22);border-radius:50%;z-index:-1}
-.top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
-.wrap{max-width:480px;margin:0 auto;padding:10px 18px 30px}
-h1{font-size:42px;letter-spacing:4px;text-align:center;text-shadow:0 0 30px #00D4FF}
-h1 i{color:#FFD700;font-style:normal}
-.tag{color:#CDE8FF;letter-spacing:2px;text-align:center;margin:6px 0 14px;font-size:12px}
-.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;margin-top:14px}
-.card h2{font-size:14px;letter-spacing:1px;color:#FFD700;margin-bottom:8px}
-.card p{font-size:12px;color:#CDE8FF;line-height:1.7}
-label{font-size:11px;letter-spacing:1px;color:#9FB6D8;display:block;margin:12px 0 4px}
-input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;background:#010614;color:#fff;font-size:14px;outline:none}
-input:focus{border-color:#00D4FF;box-shadow:0 0 0 2px rgba(0,212,255,.25)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.grid2 .btn{margin-top:0}
-.pwbox{position:relative}
-.pwbox button{position:absolute;right:8px;top:8px;background:#0A1528;color:#FFD700;border:1px solid #1E2F4D;border-radius:8px;padding:6px 9px;cursor:pointer;font-size:12px}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px;text-decoration:none;text-align:center}
-.btn-go{background:#00D4FF;color:#001}
-.btn-gold{background:#FFD700;color:#001}
-.btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
-.btn-off{background:#1E2F4D;color:#9FB6D8}
-.hide{display:none}
-.warn{background:#2A0A0A;border:1px solid #FF3B30;border-radius:12px;padding:12px;font-size:12px;line-height:1.6;color:#FFD8D8}
-.ok{background:#06281A;border:1px solid #00FF88;border-radius:12px;padding:12px;font-size:12px;line-height:1.6;color:#D8FFE8}
-.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
-.selfieBox{width:110px;height:110px;border-radius:50%;border:2px dashed #00D4FF;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:8px auto;background:#010614;cursor:pointer}
-.selfieBox img{width:100%;height:100%;object-fit:cover}
-.idBox{width:100%;min-height:110px;border-radius:12px;border:2px dashed #FFD700;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:8px auto;background:#010614;cursor:pointer;text-align:center;padding:8px}
-.idBox img{width:100%;max-height:220px;object-fit:cover}
-</style>
-</head>
-<body>
-<div class="bg"></div><div class="ring"></div><div class="ring2"></div>
-<div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
-<div class="wrap">
-<h1><i>i</i>FIND</h1>
-<div class="tag">REGISTER — ONE AGREEMENT = ALL PERMISSION</div>
-<div class="card" id="installCard"><h2>📲 INSTALL CHECK</h2><p id="installState">Checking...</p><button class="btn btn-gold" onclick="goInstall()">📲 INSTALL iFIND FIRST</button></div>
-<div class="card"><h2>CHOOSE YOUR PATH</h2>
-<div class="grid2"><button class="btn btn-go" id="btnPersonal" onclick="showForm('PERSONAL')">👤 PERSONAL<br><span style="font-size:11px">Track Family</span></button><button class="btn btn-gold" id="btnAgent" onclick="showForm('AGENT')">🕵️ AGENT<br><span style="font-size:11px">INDEPENDENT VERIFIED</span></button></div>
-<p style="margin-top:10px">Personal = Track Family + Friends only. Agent = Track unlimited iCODEs with Name + iCODE. Roles are locked — Personal cannot enter Agent Home, Agent cannot enter Personal Home.</p>
-</div><div class="card hide" id="formCard">
-<h2 id="formTitle">PERSONAL REGISTRATION</h2>
-<p id="formSub">Selfie + Phone Type are required. When your iCODE is tracked, Selfie + Phone Name/Type + Registered Name + Location are transmitted.</p>
-<div class="selfieBox" onclick="document.getElementById('selfie').click()"><span id="selfieTxt">📸<br>SELFIE</span><img id="selfieImg" class="hide"></div>
-<input type="file" id="selfie" accept="image/*" capture="user" class="hide" onchange="previewSelfie(event)">
-<label>FULL REGISTERED NAME *</label><input id="fullName" placeholder="Name used for tracking — must match iCODE">
+*{box-sizing:border-box;margin:0;padding:0}body{background:#000;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+.bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(160deg,#000 0 52%,#222 52.2%,#fff 53%,#e8e8e8 100%)}
+.bg:after{content:"";position:fixed;inset:0;background:radial-gradient(520px 300px at 50% 0,rgba(255,255,255,.22),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 42px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 42px)}
+.top{display:flex;justify-content:space-between;padding:12px 18px;background:rgba(0,0,0,.92);border-bottom:1px solid #fff}
+.wrap{max-width:480px;margin:0 auto;padding:16px 18px 34px}h1{font-size:42px;letter-spacing:4px;text-align:center}.tag{text-align:center;letter-spacing:2px;font-size:11px;margin:6px 0 14px}
+.card{background:rgba(0,0,0,.95);border:1px solid #fff;border-radius:16px;padding:18px;margin-top:14px}.card h2{font-size:14px;letter-spacing:1px;margin-bottom:8px}.card p{font-size:12px;line-height:1.7;color:#eee}
+label{font-size:11px;letter-spacing:1px;display:block;margin:12px 0 4px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #fff;background:#000;color:#fff}
+.row2,.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pwbox{position:relative}.pwbox button{position:absolute;right:8px;top:8px;background:#000;color:#fff;border:1px solid #fff;border-radius:8px;padding:6px 9px}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;text-align:center;text-decoration:none}.white{background:#fff;color:#000}.black{background:#000;color:#fff;border:2px solid #fff}.off{background:#333;color:#aaa}
+.hide{display:none}.foot{font-size:10px;letter-spacing:1px;text-align:center;margin-top:18px;color:#000;font-weight:700}
+.selfieBox{width:110px;height:110px;border-radius:50%;border:2px dashed #fff;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:8px auto;cursor:pointer;text-align:center}
+.selfieBox img{width:100%;height:100%;object-fit:cover}.idBox{width:100%;min-height:110px;border-radius:12px;border:2px dashed #fff;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:8px auto;cursor:pointer;text-align:center;padding:8px}.idBox img{width:100%;max-height:220px;object-fit:cover}
+a{color:#fff;font-weight:900}
+</style></head><body><div class="bg"></div>
+<div class="top"><b>iFIND</b><span>🛰 SAT-LINK ACTIVE</span></div>
+<div class="wrap"><h1>iFIND</h1><div class="tag">REGISTER — ONE AGREEMENT = ALL PERMISSION</div>
+
+<div class="card"><h2>📲 INSTALL CHECK</h2><p id="installState">Checking...</p>
+<button class="btn white" onclick="location.href='index.html?v=2026'">📲 INSTALL iFIND FIRST</button></div>
+
+<div class="card"><h2>CHOOSE YOUR PATH</h2><div class="grid2">
+<button class="btn white" id="btnPersonal" onclick="showForm('PERSONAL')">👤 PERSONAL<br><small>Track Family</small></button>
+<button class="btn black" id="btnAgent" onclick="showForm('AGENT')">🕵️ AGENT<br><small>INDEPENDENT VERIFIED</small></button></div>
+<p style="margin-top:10px">Roles locked — Personal cannot enter Agent Home, Agent cannot enter Personal Home.</p></div>
+
+<div class="card hide" id="formCard"><h2 id="formTitle">PERSONAL REGISTRATION</h2><p id="formSub"></p>
+<div class="selfieBox" onclick="selfie.click()"><span id="selfieTxt">📸<br>SELFIE</span><img id="selfieImg" class="hide"></div>
+<input type="file" id="selfie" accept="image/*" capture="user" class="hide" onchange="previewImg(event,'selfie')">
+<label>FULL REGISTERED NAME *</label><input id="fullName">
 <label>GENDER *</label><select id="gender"><option value="">Select Gender</option><option>Male</option><option>Female</option></select>
-<label>PHONE NUMBER *</label><input id="phone" placeholder="e.g. 0803XXXXXXX">
-<label>WHATSAPP NUMBER *</label><input id="whatsapp" placeholder="e.g. 0803XXXXXXX — For iFIND Management contact">
+<label>PHONE NUMBER *</label><input id="phone" placeholder="0803XXXXXXX">
+<label>WHATSAPP NUMBER *</label><input id="whatsapp" placeholder="0803XXXXXXX">
 <label>EMAIL</label><input id="email" placeholder="you@email.com">
-<label>PHONE NAME / PHONE TYPE *</label><input id="phoneType" placeholder="e.g. Tecno Spark 10 / iPhone 13 / Samsung A54">
-<label>STATE / CITY</label><input id="city" placeholder="e.g. Abuja / Lagos">
-<div id="agentExtra" class="hide"><label>VALID ID CARD TYPE * (AGENT)</label><select id="idType"><option value="">Select Valid ID Type</option><option>NIN</option><option>Voters Card</option><option>Driver's License</option><option>International Passport</option></select><label>ID CARD NUMBER * (AGENT)</label><input id="idNumber" placeholder="Enter ID Card Number as on card"><label>UPLOAD VALID ID CARD PHOTO * (AGENT)</label><div class="idBox" onclick="document.getElementById('idCard').click()"><span id="idTxt">🪪<br>TAP TO UPLOAD ID CARD<br><span style="font-size:10px">Front of card — Clear photo</span></span><img id="idImg" class="hide"></div><input type="file" id="idCard" accept="image/*" class="hide" onchange="previewId(event)"><label>AGENT AREA / TERRITORY</label><input id="area" placeholder="e.g. Abuja — Wuse 2"></div>
-<label>SET PASSWORD — TWO COLUMNS *</label>
-<div class="row2">
+<label>PHONE NAME / TYPE *</label><input id="phoneType" placeholder="Tecno Spark 10 / iPhone 13">
+<label>STATE / CITY</label><input id="city">
+<div id="agentExtra" class="hide">
+<label>VALID ID TYPE * (AGENT)</label><select id="idType"><option value="">Select ID Type</option><option>NIN</option><option>Voters Card</option><option>Driver's License</option><option>International Passport</option></select>
+<label>ID NUMBER * (AGENT)</label><input id="idNumber">
+<label>ID CARD PHOTO * (AGENT)</label>
+<div class="idBox" onclick="idCard.click()"><span id="idTxt">🪪 TAP TO UPLOAD ID CARD</span><img id="idImg" class="hide"></div>
+<input type="file" id="idCard" accept="image/*" class="hide" onchange="previewImg(event,'id')">
+<label>AGENT AREA</label><input id="area"></div>
+
+<label>SET PASSWORD *</label><div class="row2">
 <div class="pwbox"><input type="password" id="pass1" placeholder="Password"><button type="button" onclick="togglePw('pass1',this)">👁</button></div>
-<div class="pwbox"><input type="password" id="pass2" placeholder="Confirm Password"><button type="button" onclick="togglePw('pass2',this)">👁</button></div>
-</div>
-<div style="margin-top:14px;background:#010614;border:1px solid #FFD700;border-radius:12px;padding:12px"><b style="color:#FFD700">📜 TERMS & CONDITIONS — CLICK TO READ, THEN AGREE</b><p style="margin-top:6px">Step 1: Click READ TERMS → Opens Legal Portal in new page.<br>Step 2: Read Terms, come back, tick I AGREE.<br>Step 3: Register — Without Agree, Register is blocked.</p><a class="btn btn-ghost" href="legal.html?v=2026">📜 READ TERMS & CONDITIONS →</a><p style="margin-top:10px"><input type="checkbox" id="agree" style="width:16px"> I AGREE — I have READ Terms. Install + Register + Agree = iFIND works in background. iFIND may share my Selfie + Phone Type + Name + Location when my iCODE is tracked by authorized Family / Agent. Delete = Revoke.</p></div>
-<button class="btn btn-go" id="regBtn" onclick="doRegister()">CREATE iFIND ACCOUNT →</button>
-<div id="msg" style="margin-top:12px;font-size:12px;line-height:1.6"></div>
-</div>
-<div class="card"><p>Already have account? <a href="login.html?v=2026" style="color:#FFD700">LOGIN →</a><br>Back to <a href="index.html?v=2026" style="color:#00D4FF">HOME →</a></p></div>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3</div>
-</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-var ROLE='PERSONAL';var selfieData='';var idCardData='';
-function goInstall(){location.href='index.html?v=2026';}
-function checkInstall(){
-  var inst=window.matchMedia('(display-mode: standalone)').matches;
-  document.getElementById('installState').innerHTML=inst?'✅ <b>INSTALLED</b> — You are on 100% tracking path.':'⚠️ <b>NOT INSTALLED YET</b> — You can still register, but you will be marked WEB_ONLY until you Install. Install = 100% protection.';
-}
-checkInstall();
-function showForm(r){
-  ROLE=r;
-  document.getElementById('formCard').classList.remove('hide');
-  document.getElementById('formTitle').textContent=r==='AGENT'?'AGENT REGISTRATION — INDEPENDENT VERIFIED':'PERSONAL REGISTRATION';
-  document.getElementById('formSub').textContent=r==='AGENT'?'Agent tracks unlimited iCODEs with Name + iCODE. Valid ID Card + Tariff + Approval required.':'Selfie + Phone Type required. When tracked, Selfie + Phone Type + Name + Location are transmitted.';
-  document.getElementById('agentExtra').classList.toggle('hide',r!=='AGENT');
-  document.getElementById('btnPersonal').className=r==='PERSONAL'?'btn btn-go':'btn btn-off';
-  document.getElementById('btnAgent').className=r==='AGENT'?'btn btn-gold':'btn btn-off';
-  document.getElementById('formCard').scrollIntoView({behavior:'smooth'});
-}
+<div class="pwbox"><input type="password" id="pass2" placeholder="Confirm"><button type="button" onclick="togglePw('pass2',this)">👁</button></div></div>
+
+<div style="margin-top:14px;border:1px solid #fff;border-radius:12px;padding:12px"><b>📜 TERMS & CONDITIONS</b>
+<p>Read Terms, come back, tick I AGREE. Without Agree, Register blocked.</p>
+<a class="btn black" href="legal.html?v=2026">📜 READ TERMS →</a>
+<p style="margin-top:10px"><input type="checkbox" id="agree" style="width:16px"> I AGREE — iFIND may share my Selfie + Phone Type + Name + Location when my iCODE is tracked by authorized Family / Agent. Delete = Revoke.</p></div>
+
+<button class="btn white" id="regBtn" onclick="doRegister()">CREATE iFIND ACCOUNT →</button>
+<div id="msg" style="margin-top:12px;font-size:12px;line-height:1.6"></div></div>
+
+<div class="card"><p>Already have account? <a href="login.html?v=2026">LOGIN →</a><br>Back to <a href="index.html?v=2026">HOME →</a></p></div>
+<div class="foot">iFIND — BLACK & WHITE</div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+var supabaseClient=supabase.createClient("https://gxnqphbhscgcmzxbxwoj.supabase.co","sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy");
+var ROLE='PERSONAL',selfieData='',idCardData='';
+function isInstalled(){return window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true||document.referrer.indexOf('android-app://')===0;}
+installState.innerHTML=isInstalled()?'✅ <b>INSTALLED</b> — 100% tracking path. Same result will show on Home.':'⚠️ <b>NOT INSTALLED YET</b> — You can register, marked WEB_ONLY until Install. Same result will show on Home.';
+function showForm(r){ROLE=r;formCard.classList.remove('hide');
+formTitle.textContent=r==='AGENT'?'AGENT REGISTRATION — INDEPENDENT VERIFIED':'PERSONAL REGISTRATION';
+formSub.textContent=r==='AGENT'?'Agent tracks unlimited iCODEs. Valid ID + Tariff + Approval required.':'Selfie + Phone Type required. When tracked, Selfie + Phone Type + Name + Location transmitted.';
+agentExtra.classList.toggle('hide',r!=='AGENT');
+btnPersonal.className='btn '+(r==='PERSONAL'?'white':'off');btnAgent.className='btn '+(r==='AGENT'?'white':'off');
+formCard.scrollIntoView({behavior:'smooth'});}
 function togglePw(id,btn){var el=document.getElementById(id);el.type=el.type==='password'?'text':'password';btn.textContent=el.type==='password'?'👁':'🙈';}
-function previewSelfie(e){
-  var f=e.target.files[0]; if(!f) return;
-  var r=new FileReader();
-  r.onload=function(ev){
-    var imgEl=new Image();
-    imgEl.onload=function(){
-      var max=400, w=imgEl.width, h=imgEl.height;
-      var scale=Math.min(1, max/Math.max(w,h));
-      var c=document.createElement('canvas'); c.width=Math.round(w*scale); c.height=Math.round(h*scale);
-      c.getContext('2d').drawImage(imgEl,0,0,c.width,c.height);
-      selfieData=c.toDataURL('image/jpeg',0.6);
-      var img=document.getElementById('selfieImg'); img.src=selfieData; img.classList.remove('hide');
-      document.getElementById('selfieTxt').classList.add('hide');
-    };
-    imgEl.src=ev.target.result;
-  };
-  r.readAsDataURL(f);
-}
-function previewId(e){
-  var f=e.target.files[0]; if(!f) return;
-  var r=new FileReader();
-  r.onload=function(ev){
-    var imgEl=new Image();
-    imgEl.onload=function(){
-      var max=800, w=imgEl.width, h=imgEl.height;
-      var scale=Math.min(1, max/Math.max(w,h));
-      var c=document.createElement('canvas'); c.width=Math.round(w*scale); c.height=Math.round(h*scale);
-      c.getContext('2d').drawImage(imgEl,0,0,c.width,c.height);
-      idCardData=c.toDataURL('image/jpeg',0.7);
-      var img=document.getElementById('idImg'); img.src=idCardData; img.classList.remove('hide');
-      document.getElementById('idTxt').classList.add('hide');
-    };
-    imgEl.src=ev.target.result;
-  };
-  r.readAsDataURL(f);
-}
+function previewImg(e,kind){var f=e.target.files[0];if(!f)return;var r=new FileReader();
+r.onload=function(ev){var im=new Image();im.onload=function(){var max=kind==='selfie'?400:800;
+var sc=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');
+c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+var data=c.toDataURL('image/jpeg',kind==='selfie'?.6:.7);
+if(kind==='selfie'){selfieData=data;selfieImg.src=data;selfieImg.classList.remove('hide');selfieTxt.classList.add('hide');}
+else{idCardData=data;idImg.src=data;idImg.classList.remove('hide');idTxt.classList.add('hide');}};
+im.src=ev.target.result};r.readAsDataURL(f);}
 async function doRegister(){
-  var msg=document.getElementById('msg');
-  var name=document.getElementById('fullName').value.trim();
-  var gender=document.getElementById('gender').value;
-  var phone=document.getElementById('phone').value.trim().replace(/\s+/g,'');
-  var whatsapp=document.getElementById('whatsapp').value.trim().replace(/\s+/g,'');
-  var email=document.getElementById('email').value.trim().toLowerCase();
-  var ptype=document.getElementById('phoneType').value.trim();
-  var city=document.getElementById('city').value.trim();
-  var p1=document.getElementById('pass1').value;var p2=document.getElementById('pass2').value;
-  var agree=document.getElementById('agree').checked;
-  if(!name||!gender||!phone||!whatsapp||!ptype){msg.innerHTML='⚠️ Fill Name, Gender, Phone, WhatsApp, Phone Name/Type.';return;}
-  if(phone.length===10 && /^[789]/.test(phone)){ phone='0'+phone; document.getElementById('phone').value=phone; }
-  if(whatsapp.length===10 && /^[789]/.test(whatsapp)){ whatsapp='0'+whatsapp; document.getElementById('whatsapp').value=whatsapp; }
-  if(phone.length!==11){msg.innerHTML='⚠️ Phone must be 11 digits, e.g. 0803XXXXXXX';return;}
-  if(whatsapp.length!==11){msg.innerHTML='⚠️ WhatsApp must be 11 digits, e.g. 0803XXXXXXX';return;}
-  if(!selfieData){msg.innerHTML='⚠️ Selfie is REQUIRED. Tap selfie circle.';return;}
-  if(p1.length<6){msg.innerHTML='⚠️ Password min 6 characters.';return;}
-  if(p1!==p2){msg.innerHTML='⚠️ Passwords do not match.';return;}
-  if(!agree){msg.innerHTML='⚠️ You must READ Terms + Tick I AGREE — One Agreement = All Permission. Tap READ TERMS above first.';return;}
-  if(ROLE==='AGENT'){
-    var idType=document.getElementById('idType').value;
-    var idNumber=document.getElementById('idNumber').value.trim();
-    if(!idType){msg.innerHTML='⚠️ Agent: Select Valid ID Card Type — NIN / Voters Card / Driver\'s License / International Passport.';return;}
-    if(!idNumber){msg.innerHTML='⚠️ Agent: Enter ID Card Number.';return;}
-    if(!idCardData){msg.innerHTML='⚠️ Agent: Upload Valid ID Card photo.';return;}
-  }
-  document.getElementById('regBtn').textContent='🛰 TRANSMITTING TO CONTROL ROOM...';document.getElementById('regBtn').disabled=true;
-  var inst=window.matchMedia('(display-mode: standalone)').matches?'INSTALLED':'WEB_ONLY';
-  try{
-    var payload={full_name:name,gender:gender,phone:phone,whatsapp:whatsapp,auth_email:email,phone_type:ptype,city:city,password_text:p1,role:ROLE,status:'PENDING',install_status:inst,consent:'GRANTED_PERMANENT',selfie_url:selfieData,nin:document.getElementById('idNumber').value.trim(),id_type:ROLE==='AGENT'?document.getElementById('idType').value:'',id_number:ROLE==='AGENT'?document.getElementById('idNumber').value.trim():'',id_card_url:ROLE==='AGENT'?idCardData:'',area:document.getElementById('area').value.trim(),created_at:new Date().toISOString()};
-    var res=await supabaseClient.from('ifind_users').insert([payload]).select().single();
-    if(res.error){msg.innerHTML='❌ '+res.error.message;document.getElementById('regBtn').textContent='CREATE iFIND ACCOUNT →';document.getElementById('regBtn').disabled=false;return;}
-    msg.innerHTML='✅ <b>🛰 iFIND SIGNAL RECEIVED</b><br>Your registration is in Control Room queue. Awaiting iFIND Management Approval. You will get iCODE after approval + Bronze Key activation.<br><br>Redirecting to Login...';
-    setTimeout(function(){location.href='login.html?v=2026';},2500);
-  }catch(e){
-    msg.innerHTML='❌ Connection failed: '+e.message+' — Check network / Supabase URL.';
-    document.getElementById('regBtn').textContent='CREATE iFIND ACCOUNT →';document.getElementById('regBtn').disabled=false;
-  }
-}
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
-</script>
-</body>
-</html>
+var name=fullName.value.trim(),phone=phoneEl(),whatsapp=waEl();
+function phoneEl(){return document.getElementById('phone').value.trim().replace(/\s+/g,'');}
+function waEl(){return document.getElementById('whatsapp').value.trim().replace(/\s+/g,'');}
+if(phone.length===10&&/^[789]/.test(phone))phone='0'+phone;
+if(whatsapp.length===10&&/^[789]/.test(whatsapp))whatsapp='0'+whatsapp;
+if(!name||!gender.value||!phone||!whatsapp||!phoneType.value.trim()){msg.textContent='⚠️ Fill Name, Gender, Phone, WhatsApp, Phone Type.';return}
+if(phone.length!==11||whatsapp.length!==11){msg.textContent='⚠️ Phone + WhatsApp must be 11 digits.';return}
+if(!selfieData){msg.textContent='⚠️ Selfie REQUIRED.';return}
+if(pass1.value.length<6){msg.textContent='⚠️ Password min 6 characters.';return}
+if(pass1.value!==pass2.value){msg.textContent='⚠️ Passwords do not match.';return}
+if(!agree.checked){msg.textContent='⚠️ READ Terms + Tick I AGREE.';return}
+if(ROLE==='AGENT'&&(!idType.value||!idNumber.value.trim()||!idCardData)){msg.textContent='⚠️ Agent: ID Type + ID Number + ID Photo required.';return}
+regBtn.textContent='🛰 TRANSMITTING...';regBtn.disabled=true;
+var payload={full_name:name,gender:gender.value,phone:phone,whatsapp:whatsapp,auth_email:email.value.trim().toLowerCase(),phone_type:phoneType.value.trim(),city:city.value.trim(),password_text:pass1.value,role:ROLE,status:'PENDING',install_status:isInstalled()?'INSTALLED':'WEB_ONLY',consent:'GRANTED_PERMANENT',selfie_url:selfieData,nin:ROLE==='AGENT'?idNumber.value.trim():'',id_type:ROLE==='AGENT'?idType.value:'',id_number:ROLE==='AGENT'?idNumber.value.trim():'',id_card_url:ROLE==='AGENT'?idCardData:'',area:area.value.trim()};
+var res=await supabaseClient.from('ifind_users').insert([payload]).select().single(),g=0;
+while(res.error&&g<10){var m=String(res.error.message||'').match(/'([a-zA-Z0-9_]+)' column/);if(!m||!(m[1] in payload))break;delete payload[m[1]];g++;res=await supabaseClient.from('ifind_users').insert([payload]).select().single();}
+if(res.error){msg.textContent='❌ '+res.error.message;regBtn.textContent='CREATE iFIND ACCOUNT →';regBtn.disabled=false;return}
+msg.innerHTML='✅ <b>🛰 iFIND SIGNAL RECEIVED</b><br>Awaiting Management Approval. iCODE after approval + Bronze Key.<br>Redirecting to Login...';
+setTimeout(function(){location.href='login.html?v=2026'},2500);}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+</script></body></html>
