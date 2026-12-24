@@ -1,136 +1,102 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND - Agent Home</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#010614">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iFIND - Agent Home</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(500px 260px at 50% 0%, rgba(0,212,255,.28), transparent 60%),radial-gradient(400px 200px at 85% 20%, rgba(255,215,0,.16), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.04) 0 1px, transparent 1px 42px),repeating-linear-gradient(90deg, rgba(0,212,255,.04) 0 1px, transparent 1px 42px),#010614}
-.ring{position:fixed;left:50%;top:110px;width:280px;height:280px;margin-left:-140px;border:1px solid rgba(0,212,255,.18);border-radius:50%;z-index:-1}
-.ring2{position:fixed;left:50%;top:130px;width:200px;height:200px;margin-left:-100px;border:1px dashed rgba(255,215,0,.22);border-radius:50%;z-index:-1}
-.top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
-.wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px}
-h1{font-size:32px;letter-spacing:4px;text-align:center;text-shadow:0 0 30px #00D4FF}
-h1 i{color:#FFD700;font-style:normal}
-.tag{color:#CDE8FF;letter-spacing:2px;text-align:center;margin:6px 0 14px;font-size:11px}
-.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;margin-top:14px}
-.card h2{font-size:14px;letter-spacing:1px;color:#FFD700;margin-bottom:8px}
-.card p{font-size:12px;color:#CDE8FF;line-height:1.7}
-label{font-size:11px;letter-spacing:1px;color:#9FB6D8;display:block;margin:12px 0 4px}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;background:#010614;color:#fff;font-size:14px;outline:none}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px;text-decoration:none;text-align:center}
-.btn-go{background:#00D4FF;color:#001}
-.btn-gold{background:#FFD700;color:#001}
-.btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
-.btn-off{background:#1E2F4D;color:#9FB6D8}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.grid2 .btn{margin-top:0}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#010614;border:1px solid #1E2F4D;border-radius:12px;padding:12px;text-align:center}
-.stat b{font-size:20px;color:#00FF88}
-.stat span{font-size:10px;color:#9FB6D8;letter-spacing:1px}
-.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
-/* FULL SCREEN TRACKING RADAR */
-#trackOverlay{position:fixed;inset:0;z-index:9999;background:radial-gradient(600px 400px at 50% 40%, rgba(0,212,255,.25), transparent 60%),#010614;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
-#trackOverlay.show{display:flex}
-.radarWrap{position:relative;width:280px;height:280px;margin:10px auto}
-.globe{position:absolute;inset:60px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #00D4FF, #010614 70%);display:flex;align-items:center;justify-content:center;font-size:64px;animation:spinGlobe 6s linear infinite;box-shadow:0 0 40px #00D4FF, inset 0 0 30px #00D4FF}
-@keyframes spinGlobe{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.radarRing{position:absolute;inset:0;border:2px solid rgba(0,212,255,.5);border-radius:50%}
-.radarRing.r2{inset:25px;border-style:dashed;border-color:rgba(255,215,0,.5)}
-.radarRing.r3{inset:50px;border-color:rgba(0,255,136,.4)}
-.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg, rgba(0,212,255,.7), transparent 70deg);animation:spinGlobe 2s linear infinite}
-.pulse{position:absolute;inset:0;border:2px solid #00FF88;border-radius:50%;animation:pulseOut 1.8s ease-out infinite}
-@keyframes pulseOut{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.4);opacity:0}}
-.blip{position:absolute;width:12px;height:12px;background:#FFD700;border-radius:50%;box-shadow:0 0 15px #FFD700;animation:blink 1s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
-.trackTxt{font-size:18px;font-weight:900;letter-spacing:2px;color:#FFD700;margin-top:14px}
-.trackSub{font-size:12px;color:#CDE8FF;margin-top:8px;line-height:1.7}
-</style>
-</head>
-<body>
-<div class="bg"></div><div class="ring"></div><div class="ring2"></div>
-<!-- FULL SCREEN TRACKING RADAR -->
-<div id="trackOverlay"><div style="font-size:11px;letter-spacing:2px;color:#9FB6D8">🛰 iFIND SAT-LINK ACTIVE</div><div class="radarWrap"><div class="radarRing"></div><div class="radarRing r2"></div><div class="radarRing r3"></div><div class="pulse"></div><div class="sweep"></div><div class="globe">🌍</div><div class="blip" style="top:30px;left:60px"></div><div class="blip" style="top:80px;right:30px"></div><div class="blip" style="bottom:40px;left:40px"></div></div><div class="trackTxt">🛰 SENDING iFIND SIGNAL…</div><div class="trackSub" id="trackOverlayTxt">Awakening device via GPS + WiFi + Bluetooth + Network + Cloud…<br>Receiving signal round the globe… Please wait…</div><div style="font-size:11px;color:#FFD700;margin-top:12px">● SENDING &nbsp; ● RECEIVING &nbsp; ● LOCATING</div></div>
-<div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
-<div class="wrap">
-<h1><i>i</i>FIND</h1>
-<div class="tag">AGENT HOME — INDEPENDENT VERIFIED — LIVE SUPABASE — NO LOCAL STORAGE</div>
-<div class="card"><h2>🕵️ AGENT IDENTITY</h2><p id="me">🛰 Connecting LIVE to Supabase...</p><p id="icodeBox" style="font-size:16px;color:#FFD700;font-weight:900;margin-top:8px"></p><p id="tariffBox" style="margin-top:8px"></p></div>
-<div class="card"><h2>📊 AGENT TARIFF</h2><div class="row2"><div class="stat"><b id="tariffLeft">—</b><br><span>TRACKS LEFT</span></div><div class="stat"><b id="tariffExp">—</b><br><span>TARIFF EXPIRY</span></div></div><p id="tariffInfo" style="margin-top:10px"></p><div class="grid2"><button class="btn btn-gold" onclick="location.href='agent-keys.html?v=2026'">💳 BUY TARIFF →</button><button class="btn btn-go" onclick="location.href='agent-keys.html?v=2026'">🧾 PAYMENT →</button></div></div><div class="card"><h2>📍 TRACK ANY iCODE — UNLIMITED</h2><p>Agent does NOT need Family list. Enter <b>iCODE + Registered Name</b> presented by user. One Track = One Result. Tariff quota + expiry enforced LIVE by system.</p>
-<label>USER iCODE *</label><input id="tIcode" placeholder="e.g. 171XXXXXX">
-<label>REGISTERED NAME *</label><input id="tName" placeholder="Name user used for registration">
-<button class="btn btn-go" onclick="trackAgent()">📍 TRACK NOW →</button>
+*{box-sizing:border-box;margin:0;padding:0}body{background:#000;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+.bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(160deg,#000 0 52%,#222 52.2%,#fff 53%,#e8e8e8 100%)}
+.bg:after{content:"";position:fixed;inset:0;background:radial-gradient(520px 300px at 50% 0,rgba(255,255,255,.22),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 42px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 42px)}
+.top{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:rgba(0,0,0,.92);border-bottom:1px solid #fff}
+.sym{background:none;border:0;color:#fff;font-size:26px;cursor:pointer;position:relative}.badge{position:absolute;top:-4px;right:-10px;background:#fff;color:#000;font-size:10px;font-weight:900;border-radius:50%;padding:2px 6px}
+#menu,#bellBox{display:none;background:#000;border-bottom:2px solid #fff;padding:8px 18px}.show{display:block!important}
+.mi{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #333;color:#fff;padding:14px 2px;letter-spacing:1px;cursor:pointer;text-decoration:none}
+.wrap{max-width:520px;margin:0 auto;padding:16px 18px 34px}h1{font-size:34px;letter-spacing:5px;text-align:center}.tag{text-align:center;letter-spacing:2px;font-size:11px;margin:6px 0 14px}
+.card{background:rgba(0,0,0,.94);border:1px solid #fff;border-radius:16px;padding:18px;margin-top:14px}.card h2{font-size:14px;letter-spacing:1px;margin-bottom:8px}.card p{font-size:12px;line-height:1.7;color:#eee}
+label{font-size:11px;letter-spacing:1px;display:block;margin:12px 0 4px}input{width:100%;padding:12px;border-radius:10px;border:1px solid #fff;background:#000;color:#fff}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;text-align:center;text-decoration:none}.white{background:#fff;color:#000}.black{background:#000;color:#fff;border:2px solid #fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{border:1px solid #fff;border-radius:12px;padding:12px;text-align:center}.stat b{font-size:20px}.stat span{font-size:10px;letter-spacing:1px}
+.ann{padding:12px;margin-top:10px;border-radius:12px;cursor:pointer}.unread{background:#fff;color:#000;font-weight:700}.read{background:#111;color:#999;border:1px solid #555}.ann small{display:block;margin-top:4px}
+.foot{font-size:10px;letter-spacing:1px;text-align:center;margin-top:18px;color:#000;font-weight:700}
+#trackOverlay{position:fixed;inset:0;z-index:9999;background:#000;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}#trackOverlay.show{display:flex}
+.radarWrap{position:relative;width:280px;height:280px}.globe{position:absolute;inset:60px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#000 72%);display:flex;align-items:center;justify-content:center;font-size:64px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}.rr{position:absolute;inset:0;border:2px solid #fff;border-radius:50%}.rr2{inset:25px;border-style:dashed}.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,.75),transparent 70deg);animation:spin 2s linear infinite}
+</style></head><body><div class="bg"></div>
+<div id="trackOverlay"><div>🛰 iFIND SAT-LINK ACTIVE</div><div class="radarWrap"><div class="rr"></div><div class="rr rr2"></div><div class="sweep"></div><div class="globe">🌍</div></div><h3>🛰 SENDING iFIND SIGNAL…</h3><p id="trackOverlayTxt"></p></div>
+
+<div class="top"><button class="sym" onclick="toggle('menu')">⋮</button><b style="letter-spacing:3px">iFIND</b><button class="sym" onclick="toggle('bellBox')">🔔<span class="badge" id="bellBadge" style="display:none">0</span></button></div>
+<div id="menu">
+<a class="mi" href="settings.html?v=2026">👤 My Account / Settings</a>
+<a class="mi" href="reset.html?v=2026">🔑 Change Password</a>
+<a class="mi" href="agent-keys.html?v=2026">🗝 Buy Tariff</a>
+<button class="mi" onclick="toggle('feedBox')">💬 Feedback</button>
+<div id="feedBox" style="display:none;padding-left:16px">
+<a class="mi" id="fbTg" target="_blank" href="https://t.me/ifind">✈️ Telegram</a>
+<a class="mi" id="fbGc" target="_blank" href="https://chat.google.com/">💬 Google Chat</a>
+<a class="mi" id="fbEm" href="mailto:support@ifind.example">✉️ Email</a></div>
+<button class="mi" onclick="logout()">🚪 Logout</button></div>
+<div id="bellBox"><b>📢 ANNOUNCEMENTS</b><div id="annList">Loading…</div></div>
+
+<div class="wrap"><h1>iFIND</h1><div class="tag">AGENT HOME — INDEPENDENT VERIFIED</div>
+<div class="card"><h2>🕵️ AGENT IDENTITY</h2><p id="me">🛰 Connecting LIVE...</p><p id="icodeBox" style="font-size:16px;font-weight:900;margin-top:8px"></p></div>
+
+<div class="card"><h2>📊 AGENT TARIFF</h2><div class="row2">
+<div class="stat"><b id="tariffLeft">—</b><br><span>TRACKS LEFT</span></div>
+<div class="stat"><b id="tariffExp">—</b><br><span>EXPIRY</span></div></div>
+<p id="tariffInfo" style="margin-top:10px"></p>
+<button class="btn white" onclick="location.href='agent-keys.html?v=2026'">🗝 BUY TARIFF →</button></div>
+
+<div class="card"><h2>📍 TRACK ANY iCODE — UNLIMITED</h2>
+<p>Enter iCODE + Registered Name. Tariff quota + expiry enforced LIVE.</p>
+<label>USER iCODE *</label><input id="tIcode" placeholder="171XXXXXX">
+<label>REGISTERED NAME *</label><input id="tName">
+<button class="btn white" onclick="trackAgent()">📍 TRACK NOW →</button>
 <div id="trackResult" style="margin-top:12px;font-size:12px;line-height:1.7"></div></div>
-<div class="card"><h2>📜 RECENT TRACKS — LIVE</h2><div id="history">Loading LIVE...</div></div>
-<div class="card"><h2>🔐 MY ACCOUNT</h2><div class="grid2"><button class="btn btn-ghost" onclick="location.href='settings.html?v=2026'">⚙️ SETTINGS →</button><button class="btn btn-off" onclick="logout()">🚪 LOGOUT</button></div></div>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — LIVE SUPABASE ONLY</div>
-</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
-var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-var ME=null;
-function showTracking(icode){document.getElementById('trackOverlayTxt').innerHTML='Sending signal to <b>'+icode+'</b>…<br>Awakening device via GPS + WiFi + Bluetooth + Network + Cloud…<br>Receiving signal round the globe… Please wait…';document.getElementById('trackOverlay').classList.add('show');}
-function hideTracking(){document.getElementById('trackOverlay').classList.remove('show');}
-async function getLiveUser(){
-  var raw=sessionStorage.getItem('ifind_user')||sessionStorage.getItem('ifind_control_user');
-  if(!raw){location.href='login.html?v=2026';return null;}
-  var sess=null; try{sess=JSON.parse(raw);}catch(e){location.href='login.html?v=2026';return null;}
-  if(!sess||!sess.id){location.href='login.html?v=2026';return null;}
-  var q=await supabaseClient.from('ifind_users').select('*').eq('id',sess.id).single();
-  if(q.error||!q.data){location.href='login.html?v=2026';return null;}
-  if(q.data.role!=='AGENT'){location.href='login.html?v=2026';return null;}
-  if(q.data.status==='SUSPENDED'){alert('ACCOUNT SUSPENDED');location.href='login.html?v=2026';return null;}
-  return q.data;
-}
-async function loadMe(){
-  ME=await getLiveUser();if(!ME)return;
-  document.getElementById('me').innerHTML='Hello <b>'+ME.full_name+'</b><br>Phone: '+ME.phone+'<br>Status: <b>'+ME.status+'</b> | Tariff: <b>'+(ME.tariff_plan||'NONE')+'</b>';
-  document.getElementById('icodeBox').textContent='My iCODE: '+(ME.icode||'PENDING — After Approval + Tariff');
-  var left=ME.tariff_left||0;var exp=ME.tariff_expiry||'—';
-  document.getElementById('tariffLeft').textContent=left;
-  document.getElementById('tariffExp').textContent=exp==='—'?'—':new Date(exp).toLocaleDateString();
-  var locked=false;
-  if(!ME.tariff_plan||left<=0){locked=true;}
-  if(ME.tariff_expiry&&new Date(ME.tariff_expiry)<new Date()){locked=true;}
-  document.getElementById('tariffInfo').innerHTML=locked?'⚠️ <b style="color:#FF3B30">TARIFF LOCKED</b> — Buy / Renew Tariff to track. System locks on expiry.':'✅ <b style="color:#00FF88">TARIFF ACTIVE</b> — You can track. '+left+' tracks left.';
-  loadHistory();
-}
-async function loadHistory(){
-  var q=await supabaseClient.from('ifind_tracks').select('*').eq('agent_id',ME.id).order('created_at',{ascending:false}).limit(5);
-  var h=q.data||[];
-  document.getElementById('history').innerHTML=h.length?h.map(function(x){return '<p>📍 '+x.target_icode+' — '+x.target_name+' — '+new Date(x.created_at).toLocaleString()+'</p>';}).join(''):'<p>No tracks yet.</p>';
-}
-async function trackAgent(){
-  var icode=document.getElementById('tIcode').value.trim();
-  var name=document.getElementById('tName').value.trim();
-  var box=document.getElementById('trackResult');
-  if(!icode||!name){box.innerHTML='⚠️ Enter iCODE + Registered Name.';return;}
-  var fresh=await supabaseClient.from('ifind_users').select('*').eq('id',ME.id).single();
-  if(fresh.data){ME=fresh.data;}
-  if(!ME.tariff_plan||(ME.tariff_left||0)<=0){box.innerHTML='⚠️ <b>TARIFF LOCKED</b> — Buy Tariff Plan to track.';return;}
-  if(ME.tariff_expiry&&new Date(ME.tariff_expiry)<new Date()){box.innerHTML='⚠️ <b>TARIFF EXPIRED</b> — Renew Tariff to track.';return;}
-  showTracking(icode);
-  box.innerHTML='🛰 <b>SENDING iFIND SIGNAL TO '+icode+'...</b><br>Awakening device via GPS + WiFi + Bluetooth + Network + Cloud...';
-  var u=await supabaseClient.from('ifind_users').select('*').eq('icode',icode).single();
-  if(u.error||!u.data){hideTracking();box.innerHTML='❌ <b>iCODE NOT FOUND</b> — Check iCODE and try again.';return;}
-  if((u.data.full_name||'').toLowerCase()!==name.toLowerCase()){hideTracking();box.innerHTML='❌ <b>NAME MISMATCH</b> — Registered Name does not match this iCODE. Tracking blocked for protection.';return;}
-  var q=await supabaseClient.from('ifind_locations').select('*').eq('icode',icode).order('created_at',{ascending:false}).limit(1).single();
-  hideTracking();
-  if(q.error||!q.data){box.innerHTML='⚠️ <b>NO SIGNAL YET</b><br>Device has not transmitted. Device may be OFF / Not Installed.';return;}
-  var d=q.data;
-  await supabaseClient.from('ifind_users').update({tariff_left:(ME.tariff_left||1)-1}).eq('id',ME.id);
-  await supabaseClient.from('ifind_tracks').insert([{agent_id:ME.id,target_icode:icode,target_name:name,latitude:d.latitude,longitude:d.longitude}]);
-  ME.tariff_left=(ME.tariff_left||1)-1;document.getElementById('tariffLeft').textContent=ME.tariff_left;loadHistory();
-  box.innerHTML='✅ <b>📍 iFIND LOCATE — '+name+'</b><br><b>iCODE:</b> '+icode+'<br><b>Location:</b> '+(d.address||d.latitude+', '+d.longitude)+'<br><b>Accuracy:</b> '+(d.accuracy||'—')+'<br><b>Phone Type:</b> '+(d.phone_type||'—')+'<br><b>Last Signal:</b> '+new Date(d.created_at).toLocaleString()+'<br><b>Tracks Left:</b> '+ME.tariff_left+'<br><br><a class="btn btn-go" target="_blank" href="https://www.google.com/maps?q='+d.latitude+','+d.longitude+'">🗺 OPEN IN MAPS →</a>';
-  if(d.selfie_url){box.innerHTML+='<br><img src="'+d.selfie_url+'" style="width:90px;height:90px;object-fit:cover;border-radius:50%;border:2px solid #FFD700;margin-top:10px">';}
-}
-async function logout(){ sessionStorage.clear(); try{await supabaseClient.auth.signOut();}catch(e){} location.href='login.html?v=2026'; }
-loadMe();
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
-</script>
-</body>
-</html>
+
+<div class="card"><h2>📜 RECENT TRACKS — LIVE</h2><div id="history">Loading…</div></div>
+<div class="foot">iFIND — AGENT — BLACK & WHITE</div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+var supabaseClient=supabase.createClient("https://gxnqphbhscgcmzxbxwoj.supabase.co","sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy");
+var ME=null,ANN=[],READS=[];
+function toggle(id){document.getElementById(id).classList.toggle('show');}
+async function getLiveUser(){var raw=sessionStorage.getItem('ifind_user')||sessionStorage.getItem('ifind_control_user');if(!raw){location.href='login.html';return null}
+var s;try{s=JSON.parse(raw)}catch(e){location.href='login.html';return null}
+var q=await supabaseClient.from('ifind_users').select('*').eq('id',s.id).single();
+if(q.error||!q.data||q.data.role!=='AGENT'||q.data.status==='SUSPENDED'){location.href='login.html';return null}return q.data;}
+async function loadMe(){ME=await getLiveUser();if(!ME)return;
+me.innerHTML='Hello <b>'+ME.full_name+'</b><br>Phone: '+ME.phone+'<br>Status: <b>'+ME.status+'</b> | Tariff: <b>'+(ME.tariff_plan||'NONE')+'</b>';
+icodeBox.textContent='My iCODE: '+(ME.icode||'PENDING — After Approval + Tariff');
+tariffLeft.textContent=ME.tariff_left||0;
+tariffExp.textContent=ME.tariff_expiry?new Date(ME.tariff_expiry).toLocaleDateString():'—';
+var locked=!ME.tariff_plan||(ME.tariff_left||0)<=0||(ME.tariff_expiry&&new Date(ME.tariff_expiry)<new Date());
+tariffInfo.innerHTML=locked?'⚠️ <b>TARIFF LOCKED</b> — Buy / Renew Tariff to track.':'✅ <b>TARIFF ACTIVE</b> — '+(ME.tariff_left||0)+' tracks left.';
+loadHistory();loadAnn();loadSettings();}
+async function loadSettings(){var s=await supabaseClient.from('ifind_settings').select('*').limit(1).single();if(!s.data)return;
+if(s.data.feedback_telegram)fbTg.href=s.data.feedback_telegram;if(s.data.feedback_google)fbGc.href=s.data.feedback_google;if(s.data.feedback_email)fbEm.href='mailto:'+s.data.feedback_email;}
+async function loadAnn(){var a=await supabaseClient.from('ifind_announcements').select('*').eq('is_active',true).in('target',['ALL','AGENT']).order('created_at',{ascending:false});
+var r=await supabaseClient.from('ifind_announcement_reads').select('announcement_id').eq('user_id',ME.id);
+ANN=a.data||[];READS=(r.data||[]).map(function(x){return x.announcement_id});renderAnn();}
+function renderAnn(){var unread=ANN.filter(function(x){return READS.indexOf(x.id)<0});
+bellBadge.style.display=unread.length?'block':'none';bellBadge.textContent=unread.length;
+var sorted=unread.concat(ANN.filter(function(x){return READS.indexOf(x.id)>=0}));
+annList.innerHTML=sorted.length?sorted.map(function(x){var rd=READS.indexOf(x.id)>=0;
+return '<div class="ann '+(rd?'read':'unread')+'" onclick="openAnn(\''+x.id+'\')">'+(rd?'○ ':'● ')+x.title+'<small>'+(x.message||'').slice(0,60)+'…</small><small>'+new Date(x.created_at).toLocaleString()+' — '+(rd?'READ':'UNREAD')+'</small><div id="ann-'+x.id+'" style="display:none;margin-top:8px">'+x.message+'</div></div>'}).join(''):'<p>No announcement.</p>';}
+async function openAnn(id){var el=document.getElementById('ann-'+id);el.style.display=el.style.display==='block'?'none':'block';
+if(READS.indexOf(id)<0){await supabaseClient.from('ifind_announcement_reads').insert([{user_id:ME.id,announcement_id:id}]);READS.push(id);setTimeout(renderAnn,600);}}
+async function loadHistory(){var q=await supabaseClient.from('ifind_tracks').select('*').eq('agent_id',ME.id).order('created_at',{ascending:false}).limit(5);
+history.innerHTML=(q.data||[]).length?q.data.map(function(x){return '<p>📍 '+x.target_icode+' — '+x.target_name+'<br>'+new Date(x.created_at).toLocaleString()+'</p>'}).join(''):'<p>No tracks yet.</p>';}
+async function trackAgent(){var icode=tIcode.value.trim(),name=tName.value.trim();
+if(!icode||!name){trackResult.textContent='⚠️ Enter iCODE + Registered Name.';return}
+var fresh=await supabaseClient.from('ifind_users').select('*').eq('id',ME.id).single();if(fresh.data)ME=fresh.data;
+if(!ME.tariff_plan||(ME.tariff_left||0)<=0){trackResult.innerHTML='⚠️ <b>TARIFF LOCKED</b> — Buy Tariff.';return}
+if(ME.tariff_expiry&&new Date(ME.tariff_expiry)<new Date()){trackResult.innerHTML='⚠️ <b>TARIFF EXPIRED</b> — Renew.';return}
+trackOverlayTxt.innerHTML='Sending signal to <b>'+icode+'</b>…';trackOverlay.classList.add('show');
+var u=await supabaseClient.from('ifind_users').select('*').eq('icode',icode).single();
+if(u.error||!u.data){trackOverlay.classList.remove('show');trackResult.innerHTML='❌ <b>iCODE NOT FOUND</b>';return}
+if((u.data.full_name||'').toLowerCase()!==name.toLowerCase()){trackOverlay.classList.remove('show');trackResult.innerHTML='❌ <b>NAME MISMATCH</b> — Tracking blocked.';return}
+var q=await supabaseClient.from('ifind_locations').select('*').eq('icode',icode).order('created_at',{ascending:false}).limit(1).single();
+trackOverlay.classList.remove('show');
+if(q.error||!q.data){trackResult.innerHTML='⚠️ <b>NO SIGNAL YET</b> — Device OFF / Not Installed.';return}
+var d=q.data;
+await supabaseClient.from('ifind_users').update({tariff_left:(ME.tariff_left||1)-1}).eq('id',ME.id);
+await supabaseClient.from('ifind_tracks').insert([{agent_id:ME.id,target_icode:icode,target_name:name,latitude:d.latitude,longitude:d.longitude}]);
+ME.tariff_left=(ME.tariff_left||1)-1;tariffLeft.textContent=ME.tariff_left;loadHistory();
+trackResult.innerHTML='✅ <b>📍 LOCATE — '+name+'</b><br>iCODE: '+icode+'<br>Location: '+(d.address||d.latitude+', '+d.longitude)+'<br>Accuracy: '+(d.accuracy||'—')+'<br>Phone Type: '+(d.phone_type||'—')+'<br>Last Signal: '+new Date(d.created_at).toLocaleString()+'<br>Tracks Left: '+ME.tariff_left+'<a class="btn white" target="_blank" href="https://www.google.com/maps?q='+d.latitude+','+d.longitude+'">🗺 OPEN IN MAPS →</a>'+(d.selfie_url?'<img src="'+d.selfie_url+'" style="width:90px;height:90px;object-fit:cover;border-radius:50%;border:2px solid #fff;margin-top:10px">':'');}
+async function logout(){sessionStorage.clear();try{await supabaseClient.auth.signOut()}catch(e){}location.href='login.html';}
+loadMe();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+</script></body></html>
