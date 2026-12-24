@@ -1,224 +1,125 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND - Chairman Control Room</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#010614">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iFIND - Chairman</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(500px 260px at 50% 0%, rgba(0,212,255,.28), transparent 60%),radial-gradient(400px 200px at 85% 20%, rgba(255,215,0,.16), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.04) 0 1px, transparent 1px 42px),repeating-linear-gradient(90deg, rgba(0,212,255,.04) 0 1px, transparent 1px 42px),#010614}
-.ring{position:fixed;left:50%;top:110px;width:280px;height:280px;margin-left:-140px;border:1px solid rgba(0,212,255,.18);border-radius:50%;z-index:-1}
-.ring2{position:fixed;left:50%;top:130px;width:200px;height:200px;margin-left:-100px;border:1px dashed rgba(255,215,0,.22);border-radius:50%;z-index:-1}
-.top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
-.wrap{max-width:560px;margin:0 auto;padding:10px 18px 30px}
-h1{font-size:28px;letter-spacing:3px;text-align:center;text-shadow:0 0 30px #FFD700}
-.tag{color:#CDE8FF;letter-spacing:2px;text-align:center;margin:6px 0 14px;font-size:11px}
-.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;margin-top:14px}
-.card h2{font-size:14px;letter-spacing:1px;color:#FFD700;margin-bottom:8px}
-.card p{font-size:12px;color:#CDE8FF;line-height:1.7}
-label{font-size:11px;letter-spacing:1px;color:#9FB6D8;display:block;margin:12px 0 4px}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;background:#010614;color:#fff;font-size:14px;outline:none}
-.btn{display:block;width:100%;padding:12px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:10px;cursor:pointer;font-size:13px;text-decoration:none;text-align:center}
-.btn-go{background:#00D4FF;color:#001}
-.btn-gold{background:#FFD700;color:#001}
-.btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
-.btn-red{background:#FF3B30;color:#fff}
-.btn-off{background:#1E2F4D;color:#9FB6D8}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.grid2 .btn{margin-top:0}
-.stat{background:#010614;border:1px solid #1E2F4D;border-radius:12px;padding:12px;text-align:center}
-.stat b{font-size:20px;color:#00FF88}
-.stat span{font-size:10px;color:#9FB6D8;letter-spacing:1px}
-.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
-.item{border:1px solid #1E2F4D;border-radius:12px;padding:12px;margin-top:10px;background:#010614}
-.item b{color:#FFD700}
-.priceRow{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;align-items:end;margin-top:10px}
-.priceRow b{font-size:12px;color:#FFD700}
-.priceRow span{font-size:10px;color:#9FB6D8}
-.clickName{cursor:pointer;text-decoration:underline}
-</style>
-</head>
-<body>
-<div class="bg"></div><div class="ring"></div><div class="ring2"></div>
-<div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>👑 CHAIRMAN SUPREME</div></div>
-<div class="wrap">
-<h1>👑 CHAIRMAN</h1>
-<div class="tag">SUPREME CONTROL ROOM — LIVE SUPABASE — NO LOCAL STORAGE</div>
-<div class="card"><h2>👤 CHAIRMAN IDENTITY — LIVE</h2><p id="me">🛰 Connecting LIVE...</p></div>
-<div class="card"><h2>📊 LIVE COUNTS</h2><div class="row2"><div class="stat"><b id="cTotal">—</b><br><span>TOTAL USERS</span></div><div class="stat"><b id="cPend">—</b><br><span>PENDING USERS</span></div></div><div class="row2" style="margin-top:10px"><div class="stat"><b id="cAgents">—</b><br><span>TOTAL AGENTS</span></div><div class="stat"><b id="cPay">—</b><br><span>PENDING PAYMENTS</span></div></div><button class="btn btn-go" onclick="loadAll()">🔄 REFRESH LIVE →</button></div>
-<div class="card"><h2>⚙️ SYSTEM SETTINGS — CHAIRMAN / GM</h2><p>Family Max currently set by you. Edit → Save → Reflects for ALL users instantly.</p><label>FAMILY MAX (CURRENTLY 7)</label><input id="famMax" type="number" placeholder="7"><button class="btn btn-gold" onclick="saveSettings()">💾 SAVE SETTINGS →</button><div id="setMsg" style="font-size:12px;margin-top:10px"></div></div>
-<div class="card"><h2>💰 CHAIRMAN PRICING — AGENT vs PERSONAL — SEPARATE</h2><p><b style="color:#FFD700">SAME NAIRA ≠ SAME TRACKS.</b> Agent 50K tracks ≠ Personal 50K tracks. Edit Agent without touching Personal, and vice versa. Users see it LIVE.</p>
-<h2 style="margin-top:14px">📡 AGENT TARIFFS — AGENT ONLY</h2>
-<div class="priceRow"><span><b>PLAN</b></span><span>Price ₦</span><span>Tracks</span><span>Days</span></div>
-<div class="priceRow"><span>Agent Bronze</span><input id="p_AGENT_BRONZE" type="number"><input id="t_AGENT_BRONZE" type="number"><input id="d_AGENT_BRONZE" type="number"></div>
-<div class="priceRow"><span>Agent 50K</span><input id="p_AGENT_SUB_50000" type="number"><input id="t_AGENT_SUB_50000" type="number"><input id="d_AGENT_SUB_50000" type="number"></div>
-<div class="priceRow"><span>Agent 100K</span><input id="p_AGENT_SUB_100000" type="number"><input id="t_AGENT_SUB_100000" type="number"><input id="d_AGENT_SUB_100000" type="number"></div>
-<div class="priceRow"><span>Agent 500K</span><input id="p_AGENT_SUB_500000" type="number"><input id="t_AGENT_SUB_500000" type="number"><input id="d_AGENT_SUB_500000" type="number"></div>
-<div class="priceRow"><span>Agent 1M</span><input id="p_AGENT_SUB_1000000" type="number"><input id="t_AGENT_SUB_1000000" type="number"><input id="d_AGENT_SUB_1000000" type="number"></div>
-<h2 style="margin-top:16px">🔑 PERSONAL KEYS / TARIFFS — PERSONAL ONLY</h2>
-<div class="priceRow"><span><b>PLAN</b></span><span>Price ₦</span><span>Tracks</span><span>Days</span></div>
-<div class="priceRow"><span>Pers Bronze</span><input id="p_PERS_BRONZE" type="number"><input id="t_PERS_BRONZE" type="number"><input id="d_PERS_BRONZE" type="number"></div>
-<div class="priceRow"><span>Pers Silver</span><input id="p_PERS_SILVER" type="number"><input id="t_PERS_SILVER" type="number"><input id="d_PERS_SILVER" type="number"></div>
-<div class="priceRow"><span>Pers Gold</span><input id="p_PERS_GOLD" type="number"><input id="t_PERS_GOLD" type="number"><input id="d_PERS_GOLD" type="number"></div>
-<div class="priceRow"><span>Pers Diamond</span><input id="p_PERS_DIAMOND" type="number"><input id="t_PERS_DIAMOND" type="number"><input id="d_PERS_DIAMOND" type="number"></div>
-<div class="priceRow"><span>Pers 50K</span><input id="p_PERS_SUB_50000" type="number"><input id="t_PERS_SUB_50000" type="number"><input id="d_PERS_SUB_50000" type="number"></div>
-<div class="priceRow"><span>Pers 100K</span><input id="p_PERS_SUB_100000" type="number"><input id="t_PERS_SUB_100000" type="number"><input id="d_PERS_SUB_100000" type="number"></div>
-<div class="priceRow"><span>Pers 500K</span><input id="p_PERS_SUB_500000" type="number"><input id="t_PERS_SUB_500000" type="number"><input id="d_PERS_SUB_500000" type="number"></div>
-<div class="priceRow"><span>Pers 1M</span><input id="p_PERS_SUB_1000000" type="number"><input id="t_PERS_SUB_1000000" type="number"><input id="d_PERS_SUB_1000000" type="number"></div>
-<button class="btn btn-gold" onclick="savePricing()">💾 SAVE ALL PRICING → LIVE FOR ALL USERS</button><div id="priceMsg" style="font-size:12px;margin-top:10px"></div></div>
-<div class="card"><h2>💳 PAYMENT ACCOUNTS — CHAIRMAN CAN ADD / EDIT / DELETE</h2><p>Accounts shown in Agent + Personal Payment pages. NOT hardcoded. Add new bank anytime → Reflects LIVE for all users. Delete old account → Gone from payment pages.</p><div id="acctList">Loading accounts...</div><label>BANK NAME *</label><input id="newBank" placeholder="e.g. Zenith Bank"><label>ACCOUNT NUMBER *</label><input id="newAcctNum" placeholder="e.g. 2219681940"><label>ACCOUNT NAME *</label><input id="newAcctName" placeholder="e.g. Okwara Kalu"><button class="btn btn-gold" onclick="addAccount()">➕ ADD NEW ACCOUNT →</button><div id="acctMsg" style="font-size:12px;margin-top:10px"></div></div>
-<div class="card"><h2>⏳ PENDING USERS — APPROVE / REJECT</h2><p>Approve = User gets APPROVED status. After Bronze Key payment approval, iCODE issued. GM can also approve. SubAdmin CANNOT approve.</p><div id="pendList">Loading LIVE...</div></div>
-<div class="card"><h2>💳 PENDING PAYMENTS — VERIFY RECEIPT → APPROVE KEYS / TARIFF</h2><p>Check Receipt image + Reference + Amount + Account Paid To. Approve = Keys / Tariff added LIVE to user. Bronze = Activation + iCODE issued.</p><div id="payList">Loading LIVE...</div></div>
-<div class="card"><h2>🕵️ AGENT RECORDS — TAP NAME FOR FULL DETAILS</h2><p>All Agents — Pending + Approved + Activated. Record NEVER deletes. Tap name → Selfie + ID Card + ID Number + Phone + WhatsApp + Area + Tariff.</p><div id="detailBox" style="font-size:12px;line-height:1.7;margin-top:10px"></div><div id="agentList">Loading LIVE...</div></div>
-<div class="card"><h2>✏️ CHAIRMAN — EDIT GM / SUBADMIN</h2><p>Chairman is Supreme. Edit GM / SubAdmin username, email, status anytime.<br>Password is NEVER shown here — Tap Reset → Supabase sends reset email to them.</p><div id="staffList">Loading staff...</div></div>
-<div class="card"><h2>👥 ALL USERS — LIVE — TAP NAME</h2><div id="allList">Loading LIVE...</div></div>
-<div class="card"><h2>🔐 CHAIRMAN</h2><div class="grid2"><button class="btn btn-ghost" onclick="location.href='gm.html?v=2026'">GM ROOM →</button><button class="btn btn-ghost" onclick="location.href='subadmin.html?v=2026'">SUBADMIN ROOM →</button></div><button class="btn btn-off" onclick="logout()">LOGOUT</button></div>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — CHAIRMAN SUPREME</div>
-</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
-var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-var ME=null; var ALLUSERS=[];
+*{box-sizing:border-box;margin:0;padding:0}body{background:#000;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+.bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(160deg,#000 0 52%,#222 52.2%,#fff 53%,#e8e8e8 100%)}
+.bg:after{content:"";position:fixed;inset:0;background:radial-gradient(520px 300px at 50% 0,rgba(255,255,255,.22),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 42px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 42px)}
+.top{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;padding:12px 18px;background:rgba(0,0,0,.92);border-bottom:1px solid #fff}
+.wrap{max-width:560px;margin:0 auto;padding:16px 18px 34px}h1{font-size:28px;letter-spacing:3px;text-align:center}.tag{text-align:center;letter-spacing:2px;font-size:11px;margin:6px 0 14px}
+.card{background:rgba(0,0,0,.95);border:1px solid #fff;border-radius:16px;padding:18px;margin-top:14px}.card h2{font-size:14px;letter-spacing:1px;margin-bottom:8px}.card p{font-size:12px;line-height:1.7;color:#eee}
+label{font-size:11px;letter-spacing:1px;display:block;margin:12px 0 4px}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #fff;background:#000;color:#fff}
+.btn{display:block;width:100%;padding:12px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:10px;cursor:pointer;text-align:center}.white{background:#fff;color:#000}.black{background:#000;color:#fff;border:2px solid #fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{border:1px solid #fff;border-radius:12px;padding:12px;text-align:center}.stat b{font-size:20px}.stat span{font-size:10px;letter-spacing:1px}
+.item{border:1px solid #777;border-radius:12px;padding:12px;margin-top:10px}.priceRow{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:8px;align-items:end;margin-top:10px;font-size:12px}
+.click{cursor:pointer;text-decoration:underline;font-weight:900}.foot{font-size:10px;letter-spacing:1px;text-align:center;margin-top:18px;color:#000;font-weight:700}
+</style></head><body><div class="bg"></div>
+<div class="top"><b>iFIND</b><span>👑 CHAIRMAN SUPREME</span></div>
+<div class="wrap"><h1>👑 CHAIRMAN</h1><div class="tag">SUPREME CONTROL ROOM — LIVE SUPABASE</div>
+<div class="card"><h2>👤 CHAIRMAN IDENTITY</h2><p id="me">🛰 Connecting LIVE...</p></div>
+
+<div class="card"><h2>📢 BROADCAST ANNOUNCEMENT</h2>
+<label>TITLE *</label><input id="annTitle" placeholder="Announcement title">
+<label>MESSAGE *</label><textarea id="annMsg" rows="4" placeholder="Type message"></textarea>
+<label>RECIPIENT *</label><select id="annTarget"><option value="ALL">ALL — Agent + Personal</option><option value="AGENT">AGENT ONLY</option><option value="PERSONAL">PERSONAL ONLY</option></select>
+<button class="btn white" onclick="sendAnn()">📢 SEND BROADCAST →</button><div id="annMsgBox" style="font-size:12px;margin-top:10px"></div>
+<div id="annList"></div>
+<button class="btn black" id="gmBlockBtn" onclick="toggleGmBlock()">🚫 BLOCK GM BROADCAST</button></div>
+
+<div class="card"><h2>⚙️ SYSTEM SETTINGS</h2>
+<label>FAMILY MAX</label><input id="famMax" type="number">
+<label>💱 USD RATE — ₦ PER $1</label><input id="usdRate" type="number" placeholder="1500">
+<label>💬 FEEDBACK TELEGRAM LINK</label><input id="fbTg">
+<label>💬 FEEDBACK GOOGLE CHAT LINK</label><input id="fbGc">
+<label>✉️ FEEDBACK EMAIL</label><input id="fbEm">
+<button class="btn white" onclick="saveSettings()">💾 SAVE SETTINGS → LIVE</button><div id="setMsg" style="font-size:12px;margin-top:10px"></div></div>
+
+<div class="card"><h2>📊 LIVE COUNTS</h2><div class="row2">
+<div class="stat"><b id="cTotal">—</b><br><span>TOTAL USERS</span></div><div class="stat"><b id="cPend">—</b><br><span>PENDING</span></div>
+<div class="stat"><b id="cAgents">—</b><br><span>AGENTS</span></div><div class="stat"><b id="cPay">—</b><br><span>PENDING PAYMENTS</span></div></div>
+<button class="btn white" onclick="loadAll()">🔄 REFRESH LIVE</button></div>
+
+<div class="card"><h2>💰 PRICING — AGENT vs PERSONAL SEPARATE</h2><p>Same ₦ ≠ Same Tracks. Price ₦ / Tracks / Days.</p><div id="priceBox"></div>
+<button class="btn white" onclick="savePricing()">💾 SAVE ALL PRICING → LIVE</button><div id="priceMsg" style="font-size:12px;margin-top:10px"></div></div>
+
+<div class="card"><h2>💳 PAYMENT ACCOUNTS</h2><div id="acctList"></div>
+<label>BANK NAME</label><input id="newBank"><label>ACCOUNT NUMBER</label><input id="newAcctNum"><label>ACCOUNT NAME</label><input id="newAcctName">
+<button class="btn white" onclick="addAccount()">➕ ADD ACCOUNT</button><div id="acctMsg" style="font-size:12px;margin-top:10px"></div></div>
+
+<div class="card"><h2>⏳ PENDING USERS</h2><div id="pendList"></div></div>
+<div class="card"><h2>💳 PENDING PAYMENTS — VERIFY RECEIPT</h2><div id="payList"></div></div>
+<div class="card"><h2>🕵️ AGENT RECORDS — TAP NAME</h2><div id="detailBox"></div><div id="agentList"></div></div>
+<div class="card"><h2>✏️ EDIT GM / SUBADMIN</h2><div id="staffList"></div></div>
+<div class="card"><h2>👥 ALL USERS — TAP NAME</h2><div id="allList"></div></div>
+<div class="card"><button class="btn black" onclick="location.href='gm.html?v=2026'">GM ROOM →</button>
+<button class="btn black" onclick="location.href='subadmin.html?v=2026'">SUBADMIN ROOM →</button>
+<button class="btn white" onclick="logout()">LOGOUT</button></div>
+<div class="foot">iFIND — CHAIRMAN SUPREME — BLACK & WHITE</div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+var supabaseClient=supabase.createClient("https://gxnqphbhscgcmzxbxwoj.supabase.co","sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy");
+var ME=null,ALLUSERS=[],SETTINGS=null,GM_BLOCKED=false;
 var PRICING_NAMES=['AGENT_BRONZE','AGENT_SUB_50000','AGENT_SUB_100000','AGENT_SUB_500000','AGENT_SUB_1000000','PERS_BRONZE','PERS_SILVER','PERS_GOLD','PERS_DIAMOND','PERS_SUB_50000','PERS_SUB_100000','PERS_SUB_500000','PERS_SUB_1000000'];
-async function getLiveUser(){
-  var raw=sessionStorage.getItem('ifind_control_user')||sessionStorage.getItem('ifind_user')||sessionStorage.getItem('controlUser');
-  if(!raw){location.href='control-login.html?v=2026';return null;}
-  var sess=null; try{sess=JSON.parse(raw);}catch(e){location.href='control-login.html?v=2026';return null;}
-  if(!sess||sess.role!=='CHAIRMAN'||!sess.id){location.href='control-login.html?v=2026';return null;}
-  var q=await supabaseClient.from('ifind_users').select('*').eq('id',sess.id).eq('role','CHAIRMAN').single();
-  if(q.error||!q.data){location.href='control-login.html?v=2026';return null;}
-  if(q.data.status==='SUSPENDED'){alert('ACCOUNT SUSPENDED');location.href='control-login.html?v=2026';return null;}
-  return q.data;
-}
-async function loadPricing(){
-  var q=await supabaseClient.from('ifind_pricing').select('*');
-  var rows=q.data||[];
-  rows.forEach(function(r){
-    var pe=document.getElementById('p_'+r.name); if(pe) pe.value=r.price_ngn;
-    var te=document.getElementById('t_'+r.name); if(te) te.value=r.tracks;
-    var de=document.getElementById('d_'+r.name); if(de) de.value=r.days||30;
-  });
-}
-async function savePricing(){
-  for(var i=0;i<PRICING_NAMES.length;i++){
-    var n=PRICING_NAMES[i];
-    var price=parseInt(document.getElementById('p_'+n).value||'0');
-    var tracks=parseInt(document.getElementById('t_'+n).value||'0');
-    var days=parseInt(document.getElementById('d_'+n).value||'30');
-    var ex=await supabaseClient.from('ifind_pricing').select('id').eq('name',n).single();
-    if(ex.data){ var r=await supabaseClient.from('ifind_pricing').update({price_ngn:price,tracks:tracks,days:days,updated_at:new Date().toISOString()}).eq('name',n); if(r.error){document.getElementById('priceMsg').innerHTML='Error '+n+': '+r.error.message; return;} }
-    else{ var r2=await supabaseClient.from('ifind_pricing').insert([{name:n,price_ngn:price,tracks:tracks,days:days}]); if(r2.error){document.getElementById('priceMsg').innerHTML='Error '+n+': '+r2.error.message; return;} }
-  }
-  document.getElementById('priceMsg').innerHTML='✅ <b>All Pricing Saved LIVE</b> — Agent + Personal separate. Same Naira ≠ Same Tracks.';
-  loadPricing();
-}
-async function loadAccounts(){
-  var q=await supabaseClient.from('ifind_payment_accounts').select('*').order('created_at',{ascending:true});
-  var rows=q.data||[];
-  document.getElementById('acctList').innerHTML=rows.length?rows.map(function(a){return '<div class="item"><b>'+a.bank_name+'</b> — '+(a.is_active?'✅ ACTIVE':'⛔ OFF')+'<br>Acct: <b>'+a.account_number+'</b><br>Name: '+a.account_name+'<br><input id="bn_'+a.id+'" value="'+a.bank_name+'" style="margin-top:8px"><input id="an_'+a.id+'" value="'+a.account_number+'" style="margin-top:8px"><input id="nm_'+a.id+'" value="'+a.account_name+'" style="margin-top:8px"><button class="btn btn-go" onclick="saveAccount(\''+a.id+'\')">💾 SAVE EDIT</button><button class="btn btn-gold" onclick="toggleAccount(\''+a.id+'\','+a.is_active+')">⏸ ON / OFF</button><button class="btn btn-red" onclick="deleteAccount(\''+a.id+'\')">🗑 DELETE ACCOUNT</button></div>';}).join(''):'<p>No payment accounts yet. Add one below.</p>';
-}
-async function addAccount(){
-  var b=document.getElementById('newBank').value.trim();var n=document.getElementById('newAcctNum').value.trim();var nm=document.getElementById('newAcctName').value.trim();
-  if(!b||!n||!nm){document.getElementById('acctMsg').innerHTML='⚠️ Fill Bank + Account Number + Account Name.';return;}
-  var r=await supabaseClient.from('ifind_payment_accounts').insert([{bank_name:b,account_number:n,account_name:nm,is_active:true}]);
-  if(r.error){document.getElementById('acctMsg').innerHTML='❌ '+r.error.message;return;}
-  document.getElementById('acctMsg').innerHTML='✅ Account added LIVE — Now shows in Agent + Personal payment pages.';
-  document.getElementById('newBank').value='';document.getElementById('newAcctNum').value='';document.getElementById('newAcctName').value='';
-  loadAccounts();
-}
-async function saveAccount(id){
-  var b=document.getElementById('bn_'+id).value.trim();var n=document.getElementById('an_'+id).value.trim();var nm=document.getElementById('nm_'+id).value.trim();
-  var r=await supabaseClient.from('ifind_payment_accounts').update({bank_name:b,account_number:n,account_name:nm}).eq('id',id);
-  if(r.error){alert('❌ '+r.error.message);return;}
-  alert('✅ Account updated LIVE');loadAccounts();
-}
-async function toggleAccount(id,cur){await supabaseClient.from('ifind_payment_accounts').update({is_active:!cur}).eq('id',id);loadAccounts();}
-async function deleteAccount(id){if(!confirm('Delete this payment account? It will disappear from Agent + Personal payment pages.'))return;await supabaseClient.from('ifind_payment_accounts').delete().eq('id',id);loadAccounts();}
-function idTypeOf(x){ if(x.id_type) return x.id_type; if(x.nin||x.id_number) return 'NIN (OLD)'; return '—'; }
-function idNumOf(x){ return x.id_number||x.nin||'—'; }
-function showUser(id){
-  var x=ALLUSERS.find(function(u){return u.id===id;}); if(!x) return;
-  var selfie=x.selfie_url?'<br><b>Selfie:</b><br><img src="'+x.selfie_url+'" style="width:110px;height:110px;object-fit:cover;border-radius:50%;border:2px solid #FFD700;margin-top:6px">':'<br>Selfie: —';
-  var idimg=x.id_card_url?'<br><b>Valid ID Card Photo:</b><br><img src="'+x.id_card_url+'" style="width:100%;max-height:240px;object-fit:cover;border-radius:10px;border:1px solid #FFD700;margin-top:6px">':'<br>Valid ID Card Photo: — (Old registration)';
-  document.getElementById('detailBox').innerHTML='<div class="item" style="border-color:#FFD700"><b style="font-size:15px">'+x.full_name+'</b> — '+x.role+' — '+x.status+'<br>Gender: '+(x.gender||'—')+' | iCODE: '+(x.icode||'PENDING — Awaiting Bronze Key')+'<br>Phone: '+x.phone+' | WhatsApp: '+(x.whatsapp||'—')+'<br>Email: '+(x.auth_email||'—')+' | City: '+(x.city||'—')+'<br>Phone Type: '+(x.phone_type||'—')+'<br>ID Type: '+idTypeOf(x)+' | ID Number: '+idNumOf(x)+' | Area: '+(x.area||'—')+'<br>Tariff: '+(x.tariff_plan||'—')+' | Tracks Left: '+(x.tariff_left||0)+' | Key Balance: '+(x.key_balance||0)+'<br>Registered: '+new Date(x.created_at).toLocaleString()+selfie+idimg+'</div>';
-  document.getElementById('detailBox').scrollIntoView({behavior:'smooth'});
-}
-async function loadAll(){
-  ME=await getLiveUser();if(!ME)return;
-  document.getElementById('me').innerHTML='Hello <b>'+ME.full_name+'</b> — 👑 CHAIRMAN SUPREME<br>Phone: '+ME.phone;
-  var u=await supabaseClient.from('ifind_users').select('*').order('created_at',{ascending:false});
-  var users=u.data||[]; ALLUSERS=users;
-  document.getElementById('cTotal').textContent=users.length;
-  document.getElementById('cPend').textContent=users.filter(function(x){return x.status==='PENDING';}).length;
-  document.getElementById('cAgents').textContent=users.filter(function(x){return x.role==='AGENT';}).length;
-  var p=await supabaseClient.from('ifind_payments').select('*').eq('status','PENDING');
-  var pays=p.data||[];
-  document.getElementById('cPay').textContent=pays.length;
-  var pend=users.filter(function(x){return x.status==='PENDING';});
-  document.getElementById('pendList').innerHTML=pend.length?pend.map(function(x){var idHtml=x.id_card_url?'<br><img src="'+x.id_card_url+'" style="width:100%;max-height:200px;object-fit:cover;border-radius:10px;border:1px solid #FFD700;margin-top:8px">':'';var selfieHtml=x.selfie_url?'<br><img src="'+x.selfie_url+'" style="width:70px;height:70px;object-fit:cover;border-radius:50%;border:2px solid #00D4FF;margin-top:6px">':'';return '<div class="item"><b class="clickName" onclick="showUser(\''+x.id+'\')">'+x.full_name+'</b> — '+x.role+' — '+(x.gender||'—')+'<br>Phone: '+x.phone+' | WhatsApp: '+(x.whatsapp||'—')+'<br>Phone Type: '+(x.phone_type||'—')+' | City: '+(x.city||'—')+'<br>ID Type: '+idTypeOf(x)+'<br>ID Number: '+idNumOf(x)+' | Area: '+(x.area||'—')+'<br>Email: '+(x.auth_email||'—')+selfieHtml+idHtml+'<br><button class="btn btn-go" onclick="approveUser(\''+x.id+'\')">✅ APPROVE</button><button class="btn btn-red" onclick="rejectUser(\''+x.id+'\')">❌ REJECT</button></div>';}).join(''):'<p>No pending users. ✅</p>';
-  document.getElementById('payList').innerHTML=pays.length?pays.map(function(x){var rec=x.receipt_url?'<br><b>🧾 PAYMENT RECEIPT — Tap to verify:</b><br><img src="'+x.receipt_url+'" style="width:100%;max-height:260px;object-fit:cover;border-radius:10px;border:2px solid #00FF88;margin-top:8px">':'<br>Receipt: — (Old payment, no receipt)';return '<div class="item"><b>'+x.plan_name+'</b><br>User ID: '+x.user_id+' | Tracks: '+x.tracks+' | Days: '+(x.days||30)+'<br>Method: '+x.pay_method+' | Ref / Sender: <b>'+(x.pay_ref||'—')+'</b><br>Amount: <b>₦'+Number(x.amount_ngn||0).toLocaleString()+'</b><br>Paid To: '+(x.account_used||'—')+'<br>Agent iCODE: '+(x.agent_code||'—')+rec+'<br><button class="btn btn-gold" onclick="approvePay(\''+x.id+'\',\''+x.user_id+'\',\''+x.plan_id+'\','+x.tracks+','+(x.days||30)+')">✅ VERIFIED — APPROVE + ADD KEYS</button><button class="btn btn-red" onclick="rejectPay(\''+x.id+'\')">❌ REJECT — RECEIPT NOT VALID</button></div>';}).join(''):'<p>No pending payments. ✅</p>';
-  var agents=users.filter(function(x){return x.role==='AGENT';});
-  document.getElementById('agentList').innerHTML=agents.length?agents.map(function(x){return '<p style="margin-top:8px">🕵️ <b class="clickName" onclick="showUser(\''+x.id+'\')">'+x.full_name+'</b> — '+x.status+' — iCODE: '+(x.icode||'Awaiting Bronze Key')+' — ID: '+idTypeOf(x)+' '+idNumOf(x)+'</p>';}).join(''):'<p>No agents yet.</p>';
-  document.getElementById('allList').innerHTML=users.map(function(x){return '<p style="margin-top:8px">👤 <b class="clickName" onclick="showUser(\''+x.id+'\')">'+x.full_name+'</b> — '+x.role+' — '+(x.gender||'—')+' — '+x.status+' — iCODE: '+(x.icode||'—')+' — WA: '+(x.whatsapp||'—')+' — ID: '+idTypeOf(x)+' '+idNumOf(x)+'</p>';}).join('')||'<p>No users.</p>';
-  var s=await supabaseClient.from('ifind_settings').select('*').single();
-  if(s.data&&s.data.family_max){document.getElementById('famMax').value=s.data.family_max;}
-  loadStaff(); loadPricing(); loadAccounts();
-}
-async function approveUser(id){await supabaseClient.from('ifind_users').update({status:'APPROVED'}).eq('id',id);alert('✅ User APPROVED — Awaiting Bronze Key for iCODE. Record retained.');loadAll();}
-async function rejectUser(id){await supabaseClient.from('ifind_users').update({status:'REJECTED'}).eq('id',id);alert('User REJECTED.');loadAll();}
-async function approvePay(pid,uid,planId,tracks,days){
-  var u=await supabaseClient.from('ifind_users').select('*').eq('id',uid).single();
-  if(!u.data){alert('User not found');return;}
-  var user=u.data;var icode=user.icode;
-  if(!icode){icode='171'+Math.floor(1000000+Math.random()*8999999).toString().slice(0,7);icode=icode.slice(0,10);}
-  var upd={status:'ACTIVATED',icode:icode};
-  if(user.role==='AGENT'){upd.tariff_plan=planId;upd.tariff_left=(user.tariff_left||0)+tracks;var exp=new Date();exp.setDate(exp.getDate()+(days||30));upd.tariff_expiry=exp.toISOString();}else{upd.key_balance=(user.key_balance||0)+tracks;}
-  await supabaseClient.from('ifind_users').update(upd).eq('id',uid);
-  await supabaseClient.from('ifind_payments').update({status:'APPROVED'}).eq('id',pid);
-  alert('✅ Payment VERIFIED + APPROVED — Keys / Tariff added LIVE. iCODE: '+icode);loadAll();
-}
-async function rejectPay(pid){await supabaseClient.from('ifind_payments').update({status:'REJECTED'}).eq('id',pid);alert('Payment REJECTED — Receipt not valid.');loadAll();}
-async function saveSettings(){
-  var v=parseInt(document.getElementById('famMax').value||'7');
-  var s=await supabaseClient.from('ifind_settings').select('*').single();
-  if(s.data){await supabaseClient.from('ifind_settings').update({family_max:v}).eq('id',s.data.id);}else{await supabaseClient.from('ifind_settings').insert([{family_max:v}]);}
-  document.getElementById('setMsg').innerHTML='✅ <b>Family Max saved = '+v+'</b> — Reflects for ALL users LIVE.';
-}
-async function loadStaff(){
-  var box=document.getElementById('staffList'); if(!box)return;
-  var q=await supabaseClient.from('ifind_users').select('*').in('role',['GM','SUBADMIN']).order('created_at',{ascending:false});
-  if(q.error||!q.data||!q.data.length){box.innerHTML='<p>No GM / SubAdmin found yet.</p>';return;}
-  box.innerHTML=q.data.map(function(u){
-    return '<div class="item"><b>'+u.full_name+'</b> — '+u.role+' — '+u.status+'<br>Email: '+u.auth_email+'<br>iCODE: '+(u.icode||'—')
-    +'<br><input id="nm_'+u.id+'" value="'+u.full_name+'" style="margin-top:8px">'
-    +'<input id="em_'+u.id+'" value="'+u.auth_email+'" style="margin-top:8px">'
-    +'<button class="btn btn-go" onclick="saveStaff(\''+u.id+'\')">💾 SAVE NAME / EMAIL</button>'
-    +'<button class="btn btn-gold" onclick="toggleStaff(\''+u.id+'\',\''+u.status+'\')">⏸ SUSPEND / ACTIVATE</button>'
-    +'<button class="btn btn-ghost" onclick="resetStaffPass(\''+u.auth_email+'\')">🔑 SEND PASSWORD RESET EMAIL</button></div>';
-  }).join('');
-}
-async function saveStaff(id){
-  var nm=document.getElementById('nm_'+id).value.trim(); var em=document.getElementById('em_'+id).value.trim();
-  if(!nm||!em){alert('Enter Name + Email');return;}
-  var r=await supabaseClient.from('ifind_users').update({full_name:nm,auth_email:em}).eq('id',id);
-  if(r.error){alert('Error: '+r.error.message);return;}
-  alert('✅ Saved — GM / SubAdmin updated by Chairman');loadAll();
-}
-async function toggleStaff(id,status){
-  var ns=status==='ACTIVATED'?'SUSPENDED':'ACTIVATED';
-  await supabaseClient.from('ifind_users').update({status:ns}).eq('id',id);
-  alert('✅ Status changed to '+ns);loadAll();
-}
-async function resetStaffPass(email){
-  var r=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/login.html'});
-  if(r.error){alert('Error: '+r.error.message);return;}
-  alert('✅ Password reset email sent to '+email+' — They set new password themselves. Chairman never sees password.');
-}
-async function logout(){ sessionStorage.clear(); try{await supabaseClient.auth.signOut();}catch(e){} location.href='control-login.html?v=2026'; }
-loadAll();
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
-</script>
-</body>
-</html>
+priceBox.innerHTML=PRICING_NAMES.map(function(n){return '<div class="priceRow"><span>'+n+'</span><input id="p_'+n+'" type="number" placeholder="₦"><input id="t_'+n+'" type="number" placeholder="Tracks"><input id="d_'+n+'" type="number" placeholder="Days"></div>'}).join('');
+async function getLiveUser(){var raw=sessionStorage.getItem('ifind_control_user')||sessionStorage.getItem('ifind_user');if(!raw){location.href='control-login.html';return null}
+var s;try{s=JSON.parse(raw)}catch(e){location.href='control-login.html';return null}
+if(!s||s.role!=='CHAIRMAN'||!s.id){location.href='control-login.html';return null}
+var q=await supabaseClient.from('ifind_users').select('*').eq('id',s.id).eq('role','CHAIRMAN').single();
+if(q.error||!q.data||q.data.status==='SUSPENDED'){location.href='control-login.html';return null}return q.data;}
+async function sendAnn(){if(!annTitle.value.trim()||!annMsg.value.trim()){annMsgBox.textContent='⚠️ Enter Title + Message.';return}
+var r=await supabaseClient.from('ifind_announcements').insert([{title:annTitle.value.trim(),message:annMsg.value.trim(),target:annTarget.value,sender_role:'CHAIRMAN',is_active:true}]);
+annMsgBox.textContent=r.error?'❌ '+r.error.message:'✅ Broadcast sent to '+annTarget.value;if(!r.error){annTitle.value='';annMsg.value='';loadAnn();}}
+async function loadAnn(){var q=await supabaseClient.from('ifind_announcements').select('*').order('created_at',{ascending:false}).limit(10);
+annList.innerHTML=(q.data||[]).map(function(a){return '<div class="item"><b>'+a.title+'</b> — '+a.target+' — '+(a.is_active?'ACTIVE':'OFF')+'<br>'+a.message+'<br><small>'+a.sender_role+' | '+new Date(a.created_at).toLocaleString()+'</small><button class="btn black" onclick="toggleAnn(\''+a.id+'\','+a.is_active+')">'+(a.is_active?'DEACTIVATE':'ACTIVATE')+'</button></div>'}).join('')||'<p>No announcements.</p>';}
+async function toggleAnn(id,cur){await supabaseClient.from('ifind_announcements').update({is_active:!cur}).eq('id',id);loadAnn();}
+async function toggleGmBlock(){if(!SETTINGS)return;var r=await supabaseClient.from('ifind_settings').update({gm_broadcast_blocked:!GM_BLOCKED}).eq('id',SETTINGS.id);
+if(r.error){alert(r.error.message);return}GM_BLOCKED=!GM_BLOCKED;renderBlock();alert(GM_BLOCKED?'🚫 GM Broadcast BLOCKED':'✅ GM Broadcast ALLOWED');}
+function renderBlock(){gmBlockBtn.textContent=GM_BLOCKED?'✅ UNBLOCK GM BROADCAST (Currently BLOCKED)':'🚫 BLOCK GM BROADCAST (Currently ALLOWED)';}
+async function saveSettings(){var payload={family_max:parseInt(famMax.value||'7'),usd_rate:parseFloat(usdRate.value||'1500'),feedback_telegram:fbTg.value.trim(),feedback_google:fbGc.value.trim(),feedback_email:fbEm.value.trim()};
+var r=SETTINGS?await supabaseClient.from('ifind_settings').update(payload).eq('id',SETTINGS.id):await supabaseClient.from('ifind_settings').insert([payload]);
+setMsg.textContent=r.error?'❌ '+r.error.message:'✅ Settings saved LIVE — USD $1=₦'+payload.usd_rate;loadAll();}
+async function loadPricing(){var q=await supabaseClient.from('ifind_pricing').select('*');(q.data||[]).forEach(function(r){
+if(document.getElementById('p_'+r.name)){document.getElementById('p_'+r.name).value=r.price_ngn;document.getElementById('t_'+r.name).value=r.tracks;document.getElementById('d_'+r.name).value=r.days||30}});}
+async function savePricing(){for(var i=0;i<PRICING_NAMES.length;i++){var n=PRICING_NAMES[i];
+var payload={name:n,price_ngn:parseInt(document.getElementById('p_'+n).value||'0'),tracks:parseInt(document.getElementById('t_'+n).value||'0'),days:parseInt(document.getElementById('d_'+n).value||'30')};
+var ex=await supabaseClient.from('ifind_pricing').select('id').eq('name',n).single();
+var r=ex.data?await supabaseClient.from('ifind_pricing').update(payload).eq('name',n):await supabaseClient.from('ifind_pricing').insert([payload]);
+if(r.error){priceMsg.textContent='❌ '+n+': '+r.error.message;return}}priceMsg.textContent='✅ All Pricing Saved LIVE';}
+async function loadAccounts(){var q=await supabaseClient.from('ifind_payment_accounts').select('*').order('created_at');
+acctList.innerHTML=(q.data||[]).map(function(a){return '<div class="item"><b>'+a.bank_name+'</b> '+(a.is_active?'✅':'⛔')+'<br>'+a.account_number+' — '+a.account_name+'<input id="bn_'+a.id+'" value="'+a.bank_name+'"><input id="an_'+a.id+'" value="'+a.account_number+'"><input id="nm_'+a.id+'" value="'+a.account_name+'"><button class="btn white" onclick="saveAccount(\''+a.id+'\')">💾 SAVE</button><button class="btn black" onclick="toggleAccount(\''+a.id+'\','+a.is_active+')">ON/OFF</button><button class="btn black" onclick="deleteAccount(\''+a.id+'\')">🗑 DELETE</button></div>'}).join('')||'<p>No accounts.</p>';}
+async function addAccount(){if(!newBank.value||!newAcctNum.value||!newAcctName.value){acctMsg.textContent='⚠️ Fill all.';return}
+var r=await supabaseClient.from('ifind_payment_accounts').insert([{bank_name:newBank.value.trim(),account_number:newAcctNum.value.trim(),account_name:newAcctName.value.trim(),is_active:true}]);
+acctMsg.textContent=r.error?'❌ '+r.error.message:'✅ Account added LIVE';loadAccounts();}
+async function saveAccount(id){await supabaseClient.from('ifind_payment_accounts').update({bank_name:document.getElementById('bn_'+id).value,account_number:document.getElementById('an_'+id).value,account_name:document.getElementById('nm_'+id).value}).eq('id',id);alert('✅ Updated');loadAccounts();}
+async function toggleAccount(id,c){await supabaseClient.from('ifind_payment_accounts').update({is_active:!c}).eq('id',id);loadAccounts();}
+async function deleteAccount(id){if(confirm('Delete account?')){await supabaseClient.from('ifind_payment_accounts').delete().eq('id',id);loadAccounts();}}
+function idT(x){return x.id_type||(x.id_number||x.nin?'NIN (OLD)':'—')}function idN(x){return x.id_number||x.nin||'—'}
+function showUser(id){var x=ALLUSERS.find(function(u){return u.id===id});if(!x)return;
+detailBox.innerHTML='<div class="item"><b>'+x.full_name+'</b> — '+x.role+' — '+x.status+'<br>iCODE: '+(x.icode||'PENDING')+'<br>Phone: '+x.phone+' | WhatsApp: '+(x.whatsapp||'—')+'<br>Email: '+(x.auth_email||'—')+' | City: '+(x.city||'—')+'<br>ID: '+idT(x)+' '+idN(x)+' | Area: '+(x.area||'—')+'<br>Tariff: '+(x.tariff_plan||'—')+' Left: '+(x.tariff_left||0)+' | Keys: '+(x.key_balance||0)+(x.selfie_url?'<br><img src="'+x.selfie_url+'" style="width:110px;height:110px;object-fit:cover;border-radius:50%;border:2px solid #fff">':'')+(x.id_card_url?'<br><img src="'+x.id_card_url+'" style="width:100%;max-height:240px;object-fit:cover;border-radius:10px">':'')+'</div>';
+detailBox.scrollIntoView({behavior:'smooth'});}
+async function loadAll(){ME=await getLiveUser();if(!ME)return;me.innerHTML='Hello <b>'+ME.full_name+'</b> — 👑 CHAIRMAN<br>Phone: '+ME.phone;
+var u=await supabaseClient.from('ifind_users').select('*').order('created_at',{ascending:false});var users=u.data||[];ALLUSERS=users;
+cTotal.textContent=users.length;cPend.textContent=users.filter(function(x){return x.status==='PENDING'}).length;cAgents.textContent=users.filter(function(x){return x.role==='AGENT'}).length;
+var p=await supabaseClient.from('ifind_payments').select('*').eq('status','PENDING');var pays=p.data||[];cPay.textContent=pays.length;
+var pend=users.filter(function(x){return x.status==='PENDING'});
+pendList.innerHTML=pend.length?pend.map(function(x){return '<div class="item"><span class="click" onclick="showUser(\''+x.id+'\')">'+x.full_name+'</span> — '+x.role+'<br>'+x.phone+' | WA '+(x.whatsapp||'—')+'<br>ID: '+idT(x)+' '+idN(x)+(x.selfie_url?'<br><img src="'+x.selfie_url+'" style="width:70px;height:70px;object-fit:cover;border-radius:50%">':'')+(x.id_card_url?'<br><img src="'+x.id_card_url+'" style="width:100%;max-height:200px;object-fit:cover">':'')+'<button class="btn white" onclick="approveUser(\''+x.id+'\')">✅ APPROVE</button><button class="btn black" onclick="rejectUser(\''+x.id+'\')">❌ REJECT</button></div>'}).join(''):'<p>No pending users ✅</p>';
+payList.innerHTML=pays.length?pays.map(function(x){return '<div class="item"><b>'+x.plan_name+'</b><br>User: '+x.user_id+'<br>₦'+Number(x.amount_ngn||0).toLocaleString()+' | Tracks '+x.tracks+'<br>Ref: '+(x.pay_ref||'—')+'<br>Paid To: '+(x.account_used||'—')+(x.receipt_url?'<br><img src="'+x.receipt_url+'" style="width:100%;max-height:260px;object-fit:cover;border:2px solid #fff">':'')+'<button class="btn white" onclick="approvePay(\''+x.id+'\',\''+x.user_id+'\',\''+x.plan_id+'\','+x.tracks+','+(x.days||30)+')">✅ VERIFIED — APPROVE</button><button class="btn black" onclick="rejectPay(\''+x.id+'\')">❌ REJECT</button></div>'}).join(''):'<p>No pending payments ✅</p>';
+agentList.innerHTML=users.filter(function(x){return x.role==='AGENT'}).map(function(x){return '<p>🕵️ <span class="click" onclick="showUser(\''+x.id+'\')">'+x.full_name+'</span> — '+x.status+' — '+(x.icode||'Awaiting Bronze')+'</p>'}).join('')||'<p>No agents.</p>';
+allList.innerHTML=users.map(function(x){return '<p>👤 <span class="click" onclick="showUser(\''+x.id+'\')">'+x.full_name+'</span> — '+x.role+' — '+x.status+' — '+(x.icode||'—')+'</p>'}).join('');
+var s=await supabaseClient.from('ifind_settings').select('*').limit(1).single();SETTINGS=s.data||null;
+if(SETTINGS){famMax.value=SETTINGS.family_max||7;usdRate.value=SETTINGS.usd_rate||1500;fbTg.value=SETTINGS.feedback_telegram||'https://t.me/ifind';fbGc.value=SETTINGS.feedback_google||'';fbEm.value=SETTINGS.feedback_email||'';GM_BLOCKED=!!SETTINGS.gm_broadcast_blocked;renderBlock();}
+loadStaff();loadPricing();loadAccounts();loadAnn();}
+async function approveUser(id){await supabaseClient.from('ifind_users').update({status:'APPROVED'}).eq('id',id);alert('✅ APPROVED');loadAll();}
+async function rejectUser(id){await supabaseClient.from('ifind_users').update({status:'REJECTED'}).eq('id',id);loadAll();}
+async function approvePay(pid,uid,planId,tracks,days){var u=await supabaseClient.from('ifind_users').select('*').eq('id',uid).single();if(!u.data)return;var user=u.data,icode=user.icode;
+if(!icode)icode=('171'+Math.floor(1000000+Math.random()*8999999)).slice(0,10);
+var upd={status:'ACTIVATED',icode:icode};
+if(user.role==='AGENT'){upd.tariff_plan=planId;upd.tariff_left=(user.tariff_left||0)+tracks;var e=new Date();e.setDate(e.getDate()+(days||30));upd.tariff_expiry=e.toISOString();}
+else upd.key_balance=(user.key_balance||0)+tracks;
+await supabaseClient.from('ifind_users').update(upd).eq('id',uid);await supabaseClient.from('ifind_payments').update({status:'APPROVED'}).eq('id',pid);
+alert('✅ APPROVED — iCODE: '+icode);loadAll();}
+async function rejectPay(id){await supabaseClient.from('ifind_payments').update({status:'REJECTED'}).eq('id',id);loadAll();}
+async function loadStaff(){var q=await supabaseClient.from('ifind_users').select('*').in('role',['GM','SUBADMIN']);
+staffList.innerHTML=(q.data||[]).length?q.data.map(function(u){return '<div class="item"><b>'+u.full_name+'</b> — '+u.role+' — '+u.status+'<input id="snm_'+u.id+'" value="'+u.full_name+'"><input id="sem_'+u.id+'" value="'+(u.auth_email||'')+'"><button class="btn white" onclick="saveStaff(\''+u.id+'\')">💾 SAVE</button><button class="btn black" onclick="toggleStaff(\''+u.id+'\',\''+u.status+'\')">SUSPEND/ACTIVATE</button><button class="btn black" onclick="resetStaffPass(\''+u.auth_email+'\')">🔑 RESET PASSWORD EMAIL</button></div>'}).join(''):'<p>No GM/SubAdmin.</p>';}
+async function saveStaff(id){var r=await supabaseClient.from('ifind_users').update({full_name:document.getElementById('snm_'+id).value,auth_email:document.getElementById('sem_'+id).value}).eq('id',id);alert(r.error?r.error.message:'✅ Saved');loadAll();}
+async function toggleStaff(id,st){await supabaseClient.from('ifind_users').update({status:st==='ACTIVATED'?'SUSPENDED':'ACTIVATED'}).eq('id',id);loadAll();}
+async function resetStaffPass(email){var r=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/login.html'});alert(r.error?r.error.message:'✅ Reset email sent to '+email);}
+async function logout(){sessionStorage.clear();try{await supabaseClient.auth.signOut()}catch(e){}location.href='control-login.html';}
+loadAll();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+</script></body></html>
