@@ -9,6 +9,7 @@
 .mi{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #333;color:#fff;padding:14px 2px;letter-spacing:1px;cursor:pointer;text-decoration:none}
 .wrap{max-width:520px;margin:0 auto;padding:16px 18px 34px}h1{font-size:34px;letter-spacing:5px;text-align:center}.tag{text-align:center;letter-spacing:2px;font-size:11px;margin:6px 0 14px}
 .card{background:rgba(0,0,0,.94);border:1px solid #fff;border-radius:16px;padding:18px;margin-top:14px}.card h2{font-size:14px;letter-spacing:1px;margin-bottom:8px}.card p{font-size:12px;line-height:1.7;color:#eee}
+.dropBtn{width:100%;background:none;border:0;color:#fff;font-size:14px;font-weight:900;letter-spacing:1px;text-align:left;cursor:pointer}
 label{font-size:11px;letter-spacing:1px;display:block;margin:12px 0 4px}input{width:100%;padding:12px;border-radius:10px;border:1px solid #fff;background:#000;color:#fff}
 .btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;text-align:center;text-decoration:none}.white{background:#fff;color:#000}.black{background:#000;color:#fff;border:2px solid #fff}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{border:1px solid #fff;border-radius:12px;padding:12px;text-align:center}.stat b{font-size:20px}.stat span{font-size:10px;letter-spacing:1px}
@@ -19,7 +20,6 @@ label{font-size:11px;letter-spacing:1px;display:block;margin:12px 0 4px}input{wi
 @keyframes spin{to{transform:rotate(360deg)}}.rr{position:absolute;inset:0;border:2px solid #fff;border-radius:50%}.rr2{inset:25px;border-style:dashed}.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,.75),transparent 70deg);animation:spin 2s linear infinite}
 </style></head><body><div class="bg"></div>
 <div id="trackOverlay"><div>🛰 iFIND SAT-LINK ACTIVE</div><div class="radarWrap"><div class="rr"></div><div class="rr rr2"></div><div class="sweep"></div><div class="globe">🌍</div></div><h3>🛰 SENDING iFIND SIGNAL…</h3><p id="trackOverlayTxt"></p></div>
-
 <div class="top"><button class="sym" onclick="toggle('menu')">⋮</button><b style="letter-spacing:3px">iFIND</b><button class="sym" onclick="toggle('bellBox')">🔔<span class="badge" id="bellBadge" style="display:none">0</span></button></div>
 <div id="menu">
 <a class="mi" href="settings.html?v=2026">👤 My Account / Settings</a>
@@ -32,27 +32,26 @@ label{font-size:11px;letter-spacing:1px;display:block;margin:12px 0 4px}input{wi
 <a class="mi" id="fbEm" href="mailto:support@ifind.example">✉️ Email</a></div>
 <button class="mi" onclick="logout()">🚪 Logout</button></div>
 <div id="bellBox"><b>📢 ANNOUNCEMENTS</b><div id="annList">Loading…</div></div>
-
 <div class="wrap"><h1>iFIND</h1><div class="tag">AGENT HOME — INDEPENDENT VERIFIED</div>
 <div class="card"><h2>🕵️ AGENT IDENTITY</h2><p id="me">🛰 Connecting LIVE...</p><p id="icodeBox" style="font-size:16px;font-weight:900;margin-top:8px"></p></div>
-
+<div class="card"><button class="dropBtn" onclick="toggleLoc()">📍 MY LOCATION — iFIND ALIVE ▾</button>
+<div id="locBody" style="display:none;margin-top:12px"><div id="locResult" style="font-size:12px;line-height:1.8">🛰 iFIND reading this device…</div>
+<button class="btn white" onclick="myLocation(true)">📍 REFRESH MY LOCATION</button></div></div>
 <div class="card"><h2>📊 AGENT TARIFF</h2><div class="row2">
 <div class="stat"><b id="tariffLeft">—</b><br><span>TRACKS LEFT</span></div>
 <div class="stat"><b id="tariffExp">—</b><br><span>EXPIRY</span></div></div>
 <p id="tariffInfo" style="margin-top:10px"></p>
 <button class="btn white" onclick="location.href='agent-keys.html?v=2026'">🗝 BUY TARIFF →</button></div>
-
 <div class="card"><h2>📍 TRACK ANY iCODE — UNLIMITED</h2>
 <p>Enter iCODE + Registered Name. Tariff quota + expiry enforced LIVE.</p>
 <label>USER iCODE *</label><input id="tIcode" placeholder="171XXXXXX">
 <label>REGISTERED NAME *</label><input id="tName">
 <button class="btn white" onclick="trackAgent()">📍 TRACK NOW →</button>
 <div id="trackResult" style="margin-top:12px;font-size:12px;line-height:1.7"></div></div>
-
 <div class="card"><h2>📜 RECENT TRACKS — LIVE</h2><div id="history">Loading…</div></div>
 <div class="foot">iFIND — AGENT — BLACK & WHITE</div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 var supabaseClient=supabase.createClient("https://gxnqphbhscgcmzxbxwoj.supabase.co","sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy");
-var ME=null,ANN=[],READS=[];
+var ME=null,ANN=[],READS=[],locWatch=null,locBest=null,locSaved=false;
 function toggle(id){document.getElementById(id).classList.toggle('show');}
 async function getLiveUser(){var raw=sessionStorage.getItem('ifind_user')||sessionStorage.getItem('ifind_control_user');if(!raw){location.href='login.html';return null}
 var s;try{s=JSON.parse(raw)}catch(e){location.href='login.html';return null}
@@ -61,11 +60,28 @@ if(q.error||!q.data||q.data.role!=='AGENT'||q.data.status==='SUSPENDED'){locatio
 async function loadMe(){ME=await getLiveUser();if(!ME)return;
 me.innerHTML='Hello <b>'+ME.full_name+'</b><br>Phone: '+ME.phone+'<br>Status: <b>'+ME.status+'</b> | Tariff: <b>'+(ME.tariff_plan||'NONE')+'</b>';
 icodeBox.textContent='My iCODE: '+(ME.icode||'PENDING — After Approval + Tariff');
-tariffLeft.textContent=ME.tariff_left||0;
-tariffExp.textContent=ME.tariff_expiry?new Date(ME.tariff_expiry).toLocaleDateString():'—';
+tariffLeft.textContent=ME.tariff_left||0;tariffExp.textContent=ME.tariff_expiry?new Date(ME.tariff_expiry).toLocaleDateString():'—';
 var locked=!ME.tariff_plan||(ME.tariff_left||0)<=0||(ME.tariff_expiry&&new Date(ME.tariff_expiry)<new Date());
 tariffInfo.innerHTML=locked?'⚠️ <b>TARIFF LOCKED</b> — Buy / Renew Tariff to track.':'✅ <b>TARIFF ACTIVE</b> — '+(ME.tariff_left||0)+' tracks left.';
-loadHistory();loadAnn();loadSettings();}
+loadHistory();loadAnn();loadSettings();myLocation(false);}
+function toggleLoc(){var b=document.getElementById('locBody');var open=b.style.display!=='block';b.style.display=open?'block':'none';if(open)myLocation(true);}
+function myLocation(manual){
+if(!ME||!ME.icode){if(manual)locResult.innerHTML='⚠️ iCODE pending — iFIND cannot save this device location yet.';return}
+if(!navigator.geolocation){if(manual)locResult.textContent='❌ Location not supported.';return}
+if(manual)locResult.innerHTML='🛰 iFIND awakening in this device… GPS + WiFi + Network…';
+locBest=null;locSaved=false;if(locWatch)navigator.geolocation.clearWatch(locWatch);
+locWatch=navigator.geolocation.watchPosition(async function(pos){var c=pos.coords;
+if(locBest&&c.accuracy>=locBest.accuracy)return;locBest=c;
+var lat=c.latitude,lng=c.longitude,acc=Math.round(c.accuracy),addr='',country='',city='',street='',house='';
+try{var r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng+'&zoom=18&addressdetails=1');var j=await r.json();addr=j.display_name||'';var a=j.address||{};country=a.country||'';city=a.city||a.town||a.village||a.state||'';street=a.road||a.pedestrian||a.neighbourhood||a.suburb||'';house=a.house_number||'';}catch(e){}
+locResult.innerHTML='✅ <b>iFIND ALIVE IN THIS PHONE</b><br><b>Name:</b> '+ME.full_name+'<br><b>iCODE:</b> '+ME.icode+'<br><b>Phone Type:</b> '+(ME.phone_type||'—')+'<br><b>Country:</b> '+(country||'—')+'<br><b>City:</b> '+(city||'—')+'<br><b>Street/Area:</b> '+(street||'—')+(house?'<br><b>House No:</b> '+house:'')+'<br><b>Exact Address:</b> '+(addr||lat+', '+lng)+'<br><b>Coordinates:</b> '+lat.toFixed(6)+', '+lng.toFixed(6)+'<br><b>Accuracy:</b> ±'+acc+' meters<br><b>Signal:</b> '+new Date().toLocaleString()+'<a class="btn white" target="_blank" href="https://www.google.com/maps?q='+lat+','+lng+'">🗺 OPEN IN MAPS →</a>';
+if(!locSaved||acc<=10){locSaved=true;
+var payload={icode:ME.icode,latitude:lat,longitude:lng,accuracy:acc,address:addr||(lat+', '+lng),phone_type:ME.phone_type||'',selfie_url:ME.selfie_url||''};
+var res=await supabaseClient.from('ifind_locations').insert([payload]),g=0;
+while(res.error&&g<10){var m=String(res.error.message||'').match(/'([a-zA-Z0-9_]+)' column/);if(!m||!(m[1] in payload))break;delete payload[m[1]];g++;res=await supabaseClient.from('ifind_locations').insert([payload]);}
+if(acc<=10&&locWatch){navigator.geolocation.clearWatch(locWatch);locWatch=null;}}
+},function(){if(manual)locResult.innerHTML='⚠️ Location denied / GPS off. Turn ON Location, Allow iFIND, tap REFRESH.';},{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+setTimeout(function(){if(locWatch){navigator.geolocation.clearWatch(locWatch);locWatch=null;}},25000);}
 async function loadSettings(){var s=await supabaseClient.from('ifind_settings').select('*').limit(1).single();if(!s.data)return;
 if(s.data.feedback_telegram)fbTg.href=s.data.feedback_telegram;if(s.data.feedback_google)fbGc.href=s.data.feedback_google;if(s.data.feedback_email)fbEm.href='mailto:'+s.data.feedback_email;}
 async function loadAnn(){var a=await supabaseClient.from('ifind_announcements').select('*').eq('is_active',true).in('target',['ALL','AGENT']).order('created_at',{ascending:false});
