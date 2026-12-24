@@ -1,114 +1,22 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>iFIND - Agent Home</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}body{background:#000;color:#fff;font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden}
-.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(600px 320px at 50% -60px,rgba(255,255,255,.28),transparent 65%),linear-gradient(165deg,#000 0 58%,#1a1a1a 58.2%,#f2f2f2 59%,#dcdcdc 100%)}
-.bg:after{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 34px)}
-.scan{position:fixed;left:0;right:0;height:90px;z-index:-1;background:linear-gradient(180deg,transparent,rgba(255,255,255,.14),transparent);animation:scan 5s linear infinite}
-@keyframes scan{0%{top:-90px}100%{top:100%}}
-.top{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(0,0,0,.92);border-bottom:2px solid #fff;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 10px))}
-.sym{background:#000;border:1px solid #fff;color:#fff;font-size:20px;cursor:pointer;position:relative;width:44px;height:44px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
-.badge{position:absolute;top:2px;right:2px;background:#ff0000;color:#fff;font-size:10px;font-weight:900;border-radius:50%;padding:2px 6px}
-.wrap{max-width:520px;margin:0 auto;padding:16px 16px 30px}
-.hud{position:relative;text-align:center;padding:18px 10px 12px;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.82);clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
-.hud:before,.hud:after{content:"⌖";position:absolute;font-size:18px}.hud:before{left:8px;top:4px}.hud:after{right:8px;bottom:4px}
-h1{font-size:38px;letter-spacing:7px}.tag{letter-spacing:3px;font-size:10px;margin-top:4px}
-.beep{display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff0000;animation:beep .7s steps(1) infinite;vertical-align:middle}
-@keyframes beep{0%,49%{background:#ff0000;box-shadow:0 0 14px #ff0000}50%,100%{background:#fff;box-shadow:0 0 14px #fff}}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.tile{position:relative;background:rgba(0,0,0,.94);color:#fff;border:1px solid #fff;padding:20px 12px 16px;cursor:pointer;text-align:left;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
-.tile:active{background:#fff;color:#000}.tile .ic{font-size:28px;display:block}.tile b{display:block;letter-spacing:1px;font-size:13px;margin-top:8px}.tile span{font-size:10px;letter-spacing:1px;opacity:.85}
-.tile.wide{grid-column:1/-1;background:#fff;color:#000}.tile .corner{position:absolute;right:8px;top:6px;font-size:11px}
-.card{background:rgba(0,0,0,.94);border:1px solid #fff;padding:16px;margin-top:14px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
-.card p{font-size:12px;line-height:1.7}
-label{font-size:11px;letter-spacing:1px;display:block;margin:12px 0 4px}input{width:100%;padding:12px;border:1px solid #fff;background:#000;color:#fff}
-.btn{display:block;width:100%;padding:13px;border:0;font-weight:900;letter-spacing:1px;margin-top:10px;cursor:pointer;text-align:center;text-decoration:none;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}.white{background:#fff;color:#000}
-.mi{display:block;width:100%;text-align:left;background:#000;border:1px solid #fff;color:#fff;padding:16px;margin-top:10px;letter-spacing:1px;cursor:pointer;text-decoration:none;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{border:1px solid #fff;padding:12px;text-align:center}.stat b{font-size:20px}.stat span{font-size:10px;letter-spacing:1px}
-.foot{font-size:10px;letter-spacing:2px;text-align:center;margin-top:18px;color:#000;font-weight:900}
-.ann{padding:12px;margin-top:10px;cursor:pointer}.unread{background:#fff;color:#000;font-weight:700}.read{background:#111;color:#999;border:1px solid #555}.ann small{display:block;margin-top:4px}
-.portal{position:fixed;inset:0;z-index:9999;background:#000;display:none;height:100dvh;overflow:hidden;padding:12px 16px;flex-direction:column}.portal.show{display:flex}
-.portal:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 34px);pointer-events:none}
-.portalScroll{overflow-y:auto;flex:1;position:relative}
-.portalTop{display:flex;justify-content:space-between;align-items:center;letter-spacing:2px;font-weight:900;padding:4px 0;flex:none;position:relative}
-.radarWrap{position:relative;width:150px;height:150px;margin:6px auto;flex:none}
-.globe{position:absolute;inset:36px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#000 72%);display:flex;align-items:center;justify-content:center;font-size:38px;animation:spin 6s linear infinite;overflow:hidden}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.6);opacity:0}}
-.rr{position:absolute;inset:0;border:2px solid #fff;border-radius:50%}.rr2{inset:16px;border-style:dashed}.rr3{inset:32px}
-.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,.8),transparent 70deg);animation:spin 2s linear infinite}
-.dot{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#ff0000;z-index:3;box-shadow:0 0 16px #ff0000}
-.dot:after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #ff0000;animation:pulse 1s ease-out infinite}
-.live{max-width:520px;width:100%;margin:0 auto;font-size:12.5px;line-height:1.55;flex:1;overflow:hidden;position:relative}
-.status{max-width:520px;width:100%;margin:0 auto;text-align:center;font-weight:900;font-size:13px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
-.interp{border:2px solid #fff;padding:8px 10px;margin-top:8px;line-height:1.5}
-.dist{border:2px solid #ff0000;padding:8px 10px;margin-top:8px;font-weight:900}
-.waiting{color:#888}.btnRow{max-width:520px;width:100%;margin:0 auto;flex:none;position:relative}
-</style></head><body><div class="bg"></div><div class="scan"></div>
-
-<div class="portal" id="locPortal"><div class="portalTop"><button class="sym" onclick="closePortal('locPortal')">←</button><span>📍 MY LOCATION</span><span><span class="beep"></span> ALIVE</span></div>
-<div class="radarWrap"><div class="rr"></div><div class="rr rr2"></div><div class="rr rr3"></div><div class="sweep"></div><div class="globe">🌍</div><div class="dot"></div></div>
-<div class="status" id="locStatus"><span class="beep"></span> SEARCHING…</div><div class="live" id="locResult">🛰 iFIND awakening…</div><div class="btnRow" id="locBtns"></div></div>
-
-<div class="portal" id="trackPortal"><div class="portalTop"><button class="sym" onclick="closePortal('trackPortal')">←</button><span>🛰 iFIND TRACKING</span><span><span class="beep"></span> LIVE</span></div>
-<div class="radarWrap"><div class="rr"></div><div class="rr rr2"></div><div class="rr rr3"></div><div class="sweep"></div><div class="globe">🌍</div><div class="dot"></div></div>
-<div class="status" id="trackStatus"><span class="beep"></span> SEARCHING…</div><div class="live" id="trackResult">🛰 Sending iFIND signal…</div><div class="btnRow" id="trackBtns"></div></div>
-
-<div class="portal" id="searchPortal"><div class="portalTop"><button class="sym" onclick="closePortal('searchPortal')">←</button><span>📍 TRACK ANY iCODE</span><span><span class="beep"></span></span></div>
-<div class="portalScroll"><div class="card"><p>Enter iCODE + Registered Name. Tariff quota + expiry enforced.</p>
-<label>USER iCODE *</label><input id="tIcode" placeholder="171XXXXXX"><label>REGISTERED NAME *</label><input id="tName">
-<button class="btn white" onclick="trackAgent()">📍 TRACK NOW →</button></div></div></div>
-
-<div class="portal" id="profilePortal"><div class="portalTop"><button class="sym" onclick="closePortal('profilePortal')">←</button><span>🕵️ AGENT IDENTITY</span><span><span class="beep"></span></span></div>
-<div class="portalScroll"><div class="card"><p id="me"><span class="beep"></span> Connecting iFIND...</p><p id="icodeBox" style="font-size:16px;font-weight:900;margin-top:8px"></p></div>
-<a class="mi" href="settings.html?v=2026">⚙️ ACCOUNT / SETTINGS →</a><a class="mi" href="reset.html?v=2026">🔑 CHANGE PASSWORD →</a></div></div>
-
-<div class="portal" id="tariffPortal"><div class="portalTop"><button class="sym" onclick="closePortal('tariffPortal')">←</button><span>📊 AGENT TARIFF</span><span><span class="beep"></span></span></div>
-<div class="portalScroll"><div class="card"><div class="row2">
-<div class="stat"><b id="tariffLeft">—</b><br><span>TRACKS LEFT</span></div>
-<div class="stat"><b id="tariffExp">—</b><br><span>EXPIRY</span></div></div>
-<p id="tariffInfo" style="margin-top:10px"></p></div>
-<button class="btn white" onclick="location.href='agent-keys.html?v=2026'">🗝 BUY TARIFF →</button></div></div>
-
-<div class="portal" id="historyPortal"><div class="portalTop"><button class="sym" onclick="closePortal('historyPortal')">←</button><span>📜 RECENT TRACKS</span><span><span class="beep"></span></span></div>
-<div class="portalScroll"><div id="historyList"><span class="beep"></span> Loading…</div></div></div>
-
-<div class="portal" id="menuPortal"><div class="portalTop"><button class="sym" onclick="closePortal('menuPortal')">←</button><span>⌖ COMMAND</span><span><span class="beep"></span></span></div>
-<div class="portalScroll">
-<button class="mi" onclick="closePortal('menuPortal');openPortal('profilePortal')">🕵️ AGENT IDENTITY →</button>
-<button class="mi" onclick="closePortal('menuPortal');openPortal('tariffPortal')">📊 MY TARIFF →</button>
-<button class="mi" onclick="closePortal('menuPortal');openPortal('searchPortal')">📍 TRACK ANY iCODE →</button>
-<button class="mi" onclick="closePortal('menuPortal');openPortal('historyPortal')">📜 RECENT TRACKS →</button>
-<a class="mi" href="settings.html?v=2026">⚙️ SETTINGS →</a><a class="mi" href="reset.html?v=2026">🔑 CHANGE PASSWORD →</a>
-<a class="mi" id="fbTg" target="_blank" href="https://t.me/ifind">✈️ FEEDBACK — TELEGRAM →</a>
-<a class="mi" id="fbGc" target="_blank" href="https://chat.google.com/">💬 FEEDBACK — GOOGLE CHAT →</a>
-<a class="mi" id="fbEm" href="mailto:support@ifind.example">✉️ FEEDBACK — EMAIL →</a>
-<button class="mi" onclick="logout()">🚪 LOGOUT →</button></div></div>
-
-<div class="portal" id="annPortal"><div class="portalTop"><button class="sym" onclick="closePortal('annPortal')">←</button><span>📢 ANNOUNCEMENTS</span><span><span class="beep"></span></span></div>
-<div class="portalScroll"><div id="annList"><span class="beep"></span> Loading…</div></div></div>
-
-<div class="top"><button class="sym" onclick="openPortal('menuPortal')">⋮</button><b style="letter-spacing:4px">⌖ iFIND</b><button class="sym" onclick="openPortal('annPortal')">🔔<span class="badge" id="bellBadge" style="display:none">0</span></button></div>
-<div class="wrap"><div class="hud"><h1>iFIND</h1><div class="tag"><span class="beep"></span> AGENT COMMAND — INDEPENDENT VERIFIED</div></div>
-<div class="tiles">
-<button class="tile wide" onclick="openPortal('searchPortal')"><span class="corner">⌖</span><span class="ic">📍</span><b>TRACK ANY iCODE</b><span>SEARCH DEVICE NOW →</span></button>
-<button class="tile" onclick="openPortal('locPortal');myLocation(true)"><span class="corner">01</span><span class="ic">🛰</span><b>MY LOCATION</b><span>iFIND ALIVE →</span></button>
-<button class="tile" onclick="openPortal('profilePortal')"><span class="corner">02</span><span class="ic">🕵️</span><b>AGENT IDENTITY</b><span>iCODE / STATUS →</span></button>
-<button class="tile" onclick="openPortal('tariffPortal')"><span class="corner">03</span><span class="ic">📊</span><b>MY TARIFF</b><span id="tariffTile">TRACKS LEFT →</span></button>
-<button class="tile" onclick="openPortal('historyPortal')"><span class="corner">04</span><span class="ic">📜</span><b>RECENT TRACKS</b><span>HISTORY →</span></button>
-<button class="tile" onclick="openPortal('annPortal')"><span class="corner">05</span><span class="ic">📢</span><b>ANNOUNCEMENTS</b><span id="annTile">MESSAGES →</span></button>
-</div>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND</div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 var supabaseClient=supabase.createClient("https://gxnqphbhscgcmzxbxwoj.supabase.co","sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy");
-var ME=null,ANN=[],READS=[],locWatch=null,BEST=null,locSaved=false,lastGeo=0,GEO={},concluded=false;
-function openPortal(id){document.getElementById(id).classList.add('show');}
-function closePortal(id){document.getElementById(id).classList.remove('show');}
+var ME=null,ANN=[],READS=[],locWatch=null,BEST=null,locSaved=false,lastGeo=0,GEO={},concluded=false,portalStack=[];
+function openPortal(id){document.getElementById(id).classList.add('show');
+if(portalStack[portalStack.length-1]!==id){portalStack.push(id);history.pushState({portal:id},'');}}
+function goBack(){history.back();}
+window.addEventListener('popstate',function(){
+var top=portalStack.pop();
+if(top)document.getElementById(top).classList.remove('show');
+history.pushState({home:true},'');});
+history.pushState({home:true},'');
 function setStatus(el,txt){document.getElementById(el).innerHTML='<span class="beep"></span> '+txt;}
-async function getLiveUser(){var raw=sessionStorage.getItem('ifind_user')||sessionStorage.getItem('ifind_control_user');if(!raw){location.href='login.html';return null}
-var s;try{s=JSON.parse(raw)}catch(e){location.href='login.html';return null}
+async function getLiveUser(){var raw=sessionStorage.getItem('ifind_user')||sessionStorage.getItem('ifind_control_user');if(!raw){location.replace('login.html');return null}
+var s;try{s=JSON.parse(raw)}catch(e){location.replace('login.html');return null}
 var q=await supabaseClient.from('ifind_users').select('*').eq('id',s.id).single();
-if(q.error||!q.data||q.data.role!=='AGENT'||q.data.status==='SUSPENDED'){location.href='login.html';return null}return q.data;}
+if(q.error||!q.data||q.data.role!=='AGENT'||q.data.status==='SUSPENDED'){location.replace('login.html');return null}return q.data;}
 async function loadMe(){ME=await getLiveUser();if(!ME)return;
 me.innerHTML='Hello <b>'+ME.full_name+'</b><br>Phone: '+ME.phone+'<br>Phone Type: '+(ME.phone_type||'—')+'<br>Status: <b>'+ME.status+'</b> | Tariff: <b>'+(ME.tariff_plan||'NONE')+'</b>';
-icodeBox.textContent='My iCODE: '+(ME.icode||'PENDING — After Approval + Tariff');
+icodeBox.textContent='My iCODE: '+(ME.icode||'PENDING — After iFIND Management Approval + Tariff');
 tariffLeft.textContent=ME.tariff_left||0;tariffTile.textContent=(ME.tariff_left||0)+' TRACKS LEFT →';
 tariffExp.textContent=ME.tariff_expiry?new Date(ME.tariff_expiry).toLocaleDateString():'—';
 var locked=!ME.tariff_plan||(ME.tariff_left||0)<=0||(ME.tariff_expiry&&new Date(ME.tariff_expiry)<new Date());
@@ -153,7 +61,7 @@ function fullResult(title,name,icode,phoneType,lat,lng,acc,signal,G,extra){
 return '✅ <b>'+title+'</b> — '+name+' | '+(phoneType||'—')+'<br><b>iCODE:</b> '+icode+'<br><b>Country:</b> '+(G.country||'searching…')+' | <b>Town/City:</b> '+(G.city||'searching…')+'<br><b>Area:</b> '+(G.area||'—')+' | <b>State:</b> '+(G.state||'—')+'<br><b>Street:</b> '+(G.street||(G.done?'No named street mapped at exact pin':'searching nearest street…'))+(G.house?'<br><b>House No:</b> '+G.house:'')+((G.landmarks&&G.landmarks.length)?'<br><b>Nearest Landmarks:</b> '+G.landmarks.join(' • '):(G.done?'<br><b>Nearest Landmarks:</b> none named in free map data within 1.2km':''))+'<br><b>Exact Address:</b> '+(G.address||[G.area,G.city,G.postcode,G.country].filter(Boolean).join(', ')||'reading map…')+'<br><b>Plus Code:</b> '+plusCode(lat,lng)+' '+(G.city||'')+'<br><b>Coordinates:</b> '+Number(lat).toFixed(6)+', '+Number(lng).toFixed(6)+' | <b>±'+acc+'m</b>'+(acc<=10?' ✅ LOCKED':'')+'<br><b>Signal:</b> '+signal+(extra||'')+(G.done?'<div class="interp"><b>🧭 INTERPRETATION:</b> Device within <b>±'+acc+'m</b> of <b>'+Number(lat).toFixed(6)+', '+Number(lng).toFixed(6)+'</b>'+(G.area?', <b>'+G.area+'</b>':'')+(G.city?', <b>'+G.city+'</b>':'')+'. '+(G.house?'House <b>'+G.house+'</b>.':(G.street?'Nearest street above. House number not listed in map data.':'No street/house number listed in map data here. Use Plus Code + nearest landmark.'))+'</div>':'');
 }
 function renderLoc(){if(!BEST)return;
-locResult.innerHTML=fullResult('iFIND ALIVE',ME.full_name,ME.icode||'PENDING — After Approval + Tariff',ME.phone_type,BEST.latitude,BEST.longitude,Math.round(BEST.accuracy),new Date().toLocaleString(),GEO,'');
+locResult.innerHTML=fullResult('iFIND ALIVE',ME.full_name,ME.icode||'PENDING — After iFIND Management Approval + Tariff',ME.phone_type,BEST.latitude,BEST.longitude,Math.round(BEST.accuracy),new Date().toLocaleString(),GEO,'');
 locBtns.innerHTML='<a class="btn white" target="_blank" href="https://www.google.com/maps?q='+BEST.latitude+','+BEST.longitude+'">🗺 OPEN IN MAPS →</a><button class="btn white" onclick="myLocation(true)">📍 REFRESH MY LOCATION</button>';}
 function myLocation(manual){if(!ME||!navigator.geolocation)return;
 GEO={};BEST=null;lastGeo=0;concluded=false;
@@ -180,7 +88,6 @@ var r=await supabaseClient.from('ifind_announcement_reads').select('announcement
 ANN=a.data||[];READS=(r.data||[]).map(function(x){return x.announcement_id});renderAnn();}
 function renderAnn(){var unread=ANN.filter(function(x){return READS.indexOf(x.id)<0});
 bellBadge.style.display=unread.length?'block':'none';bellBadge.textContent=unread.length;
-annTile.textContent=unread.length?unread.length+' UNREAD →':'MESSAGES →';
 var sorted=unread.concat(ANN.filter(function(x){return READS.indexOf(x.id)>=0}));
 annList.innerHTML=sorted.length?sorted.map(function(x){var rd=READS.indexOf(x.id)>=0;
 return '<div class="ann '+(rd?'read':'unread')+'" onclick="openAnn(\''+x.id+'\')">'+(rd?'○ ':'● ')+x.title+'<small>'+(x.message||'').slice(0,60)+'…</small><small>'+new Date(x.created_at).toLocaleString()+' — '+(rd?'READ':'UNREAD')+'</small><div id="ann-'+x.id+'" style="display:none;margin-top:8px">'+x.message+'</div></div>'}).join(''):'<p>No announcement.</p>';}
@@ -191,7 +98,7 @@ historyList.innerHTML=(q.data||[]).length?q.data.map(function(x){return '<div cl
 function myPos(){return new Promise(function(res){if(BEST){res(BEST);return}if(!navigator.geolocation){res(null);return}
 navigator.geolocation.getCurrentPosition(function(p){res(p.coords)},function(){res(null)},{enableHighAccuracy:true,timeout:10000,maximumAge:60000});});}
 async function trackAgent(){var icode=tIcode.value.trim(),name=tName.value.trim();
-closePortal('searchPortal');openPortal('trackPortal');trackBtns.innerHTML='';
+openPortal('trackPortal');trackBtns.innerHTML='';
 if(!icode||!name){setStatus('trackStatus','ENTER iCODE + NAME');trackResult.textContent='⚠️ Enter iCODE + Registered Name.';return}
 setStatus('trackStatus','SENDING iFIND SIGNAL…');
 trackResult.innerHTML='🛰 <b>iFIND SIGNAL SENT…</b><br>Name: '+name+'<br>iCODE: '+icode+'<br><span class="waiting">Same iFIND search mechanism reading target…</span>';
@@ -213,6 +120,6 @@ var distTxt=me?'<div class="dist">📏 DISTANCE FROM YOU (AGENT): '+fmtDist(dist
 setStatus('trackStatus','LOCATION LOCKED — FULL RESULT');
 trackResult.innerHTML=fullResult('📍 iFIND LOCATE',name,icode,d.phone_type,d.latitude,d.longitude,d.accuracy||'—',new Date(d.created_at).toLocaleString(),G,'<br>🕵️ Tracks Left: '+ME.tariff_left)+distTxt;
 trackBtns.innerHTML='<a class="btn white" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination='+d.latitude+','+d.longitude+'">🧭 DIRECTIONS TO DEVICE →</a><a class="btn white" target="_blank" href="https://www.google.com/maps?q='+d.latitude+','+d.longitude+'">🗺 OPEN IN MAPS →</a>';}
-async function logout(){sessionStorage.clear();try{await supabaseClient.auth.signOut()}catch(e){}location.href='login.html';}
+async function logout(){sessionStorage.clear();try{await supabaseClient.auth.signOut()}catch(e){}location.replace('login.html');}
 loadMe();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 </script></body></html>
