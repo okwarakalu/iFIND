@@ -118,6 +118,7 @@ var px=lng*kx,py=lat*ky,ax=a.lon*kx,ay=a.lat*ky,bx=b.lon*kx,by=b.lat*ky;
 var dx=bx-ax,dy=by-ay,t=(dx||dy)?((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy):0;
 t=Math.max(0,Math.min(1,t));var cx=ax+t*dx,cy=ay+t*dy;
 return {d:Math.round(Math.hypot(px-cx,py-cy)),lat:cy/ky,lng:cx/kx};}
+function cleanName(n){return n&&n.indexOf('+')<0&&!/^[0-9A-Z]{2,}\s/.test(n);}
 async function overpass(q){
 var mirrors=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.nchc.org.tw/api/interpreter'];
 for(var round=0;round<2;round++){
@@ -126,6 +127,13 @@ try{var r=await fetchT(mirrors[i]+'?data='+encodeURIComponent(q),8000);
 if(!r.ok)continue;var j=await r.json();
 if(j&&j.elements&&j.elements.length)return j;}catch(e){}}}
 return null;}
+function roadList(jr,lat,lng){var roads=[];
+(jr.elements||[]).forEach(function(e){if(!e.geometry||e.geometry.length<2)return;var best=null;
+for(var i=0;i<e.geometry.length-1;i++){var s=segDistM(lat,lng,e.geometry[i],e.geometry[i+1]);if(!best||s.d<best.d)best=s;}
+if(best)roads.push({name:(e.tags&&e.tags.name)||null,d:best.d,dir:bearing(lat,lng,best.lat,best.lng)});});
+roads.sort(function(x,y){return x.d-y.d});return roads;}
+function namedRoads(roads){var seen={},named=[];
+roads.forEach(function(x){if(x.name&&cleanName(x.name)&&!seen[x.name]){seen[x.name]=1;named.push(x);}});return named;}
 async function readMap(lat,lng,statusId){
 var G={};setStatus(statusId,'READING MAP… COUNTRY / TOWN…');
 try{var r=await fetchT('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lng+'&localityLanguage=en',6000);var j=await r.json();
@@ -138,15 +146,7 @@ if(a.house_number)G.house=a.house_number;if(a.postcode)G.postcode=a.postcode;
 if(j2.display_name&&j2.display_name.length>10)G.address=j2.display_name;}catch(e){}
 setStatus(statusId,'LOCKING CLOSEST STREET…');
 var jr=await overpass('[out:json][timeout:7];way(around:350,'+lat+','+lng+')[highway];out geom 40;');
-if(!jr)jr=await overpass('[out:json][timeout:7];way(around:800,'+lat+','+lng+')[highway][name];out geom 40;');
-if(jr){var roads=[];
-(jr.elements||[]).forEach(function(e){if(!e.geometry||e.geometry.length<2)return;var best=null;
-for(var i=0;i<e.geometry.length-1;i++){var s=segDistM(lat,lng,e.geometry[i],e.geometry[i+1]);if(!best||s.d<best.d)best=s;}
-if(best)roads.push({name:(e.tags&&e.tags.name)||null,d:best.d,dir:bearing(lat,lng,best.lat,best.lng)});});
-roads.sort(function(x,y){return x.d-y.d});
-var seenR={},named=[];
-roads.forEach(function(x){if(x.name&&!seenR[x.name]){seenR[x.name]=1;named.push(x);}});
-var closest=roads[0];
+if(jr){var roads=roadList(jr,lat,lng),named=namedRoads(roads),closest=roads[0];
 if(closest&&!closest.name&&closest.d<=120&&(!named.length||closest.d<named[0].d)){
 G.street='Unnamed local street ('+fmtDist(closest.d)+' '+closest.dir+') - name not in free map data';
 G.streetName='an unnamed local street';
@@ -158,10 +158,19 @@ if(named[1])G.junction=named[1].name+' ('+fmtDist(named[1].d)+' '+named[1].dir+'
 }else if(closest){
 G.street='Unnamed local street ('+fmtDist(closest.d)+' '+closest.dir+') - name not in free map data';
 G.streetName='an unnamed local street';}}
+if(!G.junction){
+setStatus(statusId,'LOCKING NEXT STREET / JUNCTION…');
+var jn=await overpass('[out:json][timeout:7];way(around:1000,'+lat+','+lng+')[highway][name];out geom 40;');
+if(jn){var named2=namedRoads(roadList(jn,lat,lng)).filter(function(x){return x.name!==G.streetName;});
+if(named2.length){
+if(!G.street){G.street=named2[0].name+' ('+fmtDist(named2[0].d)+' '+named2[0].dir+')';G.streetName=named2[0].name;
+if(named2[1])G.junction=named2[1].name+' ('+fmtDist(named2[1].d)+' '+named2[1].dir+')';}
+else{G.junction='Nearest named road: '+named2[0].name+' ('+fmtDist(named2[0].d)+' '+named2[0].dir+')';
+if(named2[1])G.junction+=' | Next: '+named2[1].name+' ('+fmtDist(named2[1].d)+' '+named2[1].dir+')';}}}}
 setStatus(statusId,'LOCKING NEAREST LANDMARK…');
 var j3=await overpass('[out:json][timeout:7];(node(around:800,'+lat+','+lng+')[name];way(around:800,'+lat+','+lng+')[name][!highway];);out center 60;');
 if(j3){var items=[];
-(j3.elements||[]).forEach(function(e){var la=e.lat||(e.center&&e.center.lat),lo=e.lon||(e.center&&e.center.lon);if(!la||!e.tags||!e.tags.name)return;
+(j3.elements||[]).forEach(function(e){var la=e.lat||(e.center&&e.center.lat),lo=e.lon||(e.center&&e.center.lon);if(!la||!e.tags||!cleanName(e.tags.name))return;
 items.push({name:e.tags.name,lat:la,lng:lo,d:distM(lat,lng,la,lo),dir:bearing(lat,lng,la,lo)});});
 items.sort(function(x,y){return x.d-y.d});var seen={},uniq=[];
 items.forEach(function(x){if(!seen[x.name]){seen[x.name]=1;uniq.push(x);}});
@@ -170,8 +179,8 @@ G.landmarks=G.landmarkItems.map(function(x){return x.name+' - '+fmtDist(x.d)+' '
 if(!G.landmarks||!G.landmarks.length){
 try{var r4=await fetchT('https://photon.komoot.io/reverse?lat='+lat+'&lon='+lng,6000);var j4=await r4.json();var names=[];
 (j4.features||[]).forEach(function(f){var p=f.properties||{};var nm=p.name||p.street;
-if(nm&&names.indexOf(nm)<0&&nm!==G.city&&nm!==G.area)names.push(nm);
-if(p.street&&!G.street){G.street=p.street;G.streetName=p.street;}});
+if(cleanName(nm)&&names.indexOf(nm)<0&&nm!==G.city&&nm!==G.area)names.push(nm);
+if(p.street&&cleanName(p.street)&&!G.street){G.street=p.street;G.streetName=p.street;}});
 if(names.length)G.landmarks=names.slice(0,3);}catch(e){}}
 if(!G.street&&G.nomStreet){G.street=G.nomStreet+' (address data)';G.streetName=G.nomStreet;}
 if(!G.street)G.street='Map street service busy - tap REFRESH to retry';
