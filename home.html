@@ -1,4 +1,11 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>iFIND - Home</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iFIND - Home</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100dvh;overflow:hidden}body{background:#000;color:#fff;font-family:Arial,sans-serif}
 .bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(600px 320px at 50% -60px,rgba(255,255,255,.28),transparent 65%),linear-gradient(165deg,#000 0 58%,#1a1a1a 58.2%,#f2f2f2 59%,#dcdcdc 100%)}
@@ -43,7 +50,11 @@ label{font-size:11px;letter-spacing:1px;display:block;margin:12px 0 4px}input{wi
 .dist{border:2px solid #ff0000;padding:8px 10px;margin-top:8px;font-weight:900}
 .waiting{color:#888}.btnRow{max-width:520px;width:100%;margin:0 auto;flex:none;position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding-top:8px}
 .btnRow .btn{margin-top:0;padding:11px 4px;font-size:11px;white-space:nowrap}
-</style></head><body><div class="bg"></div><div class="scan"></div>
+@media(max-height:640px){html,body{overflow-y:auto}.wrap{height:auto;min-height:calc(100dvh - 68px)}.tiles{grid-auto-rows:minmax(110px,1fr)}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="scan"></div>
 <div class="portal" id="locPortal"><div class="portalTop"><button class="sym" onclick="goBack()">←</button><span>📍 MY LOCATION</span><span><span class="beep"></span> ALIVE</span></div>
 <div class="radarWrap"><div class="rr"></div><div class="rr rr2"></div><div class="rr rr3"></div><div class="sweep"></div><div class="globe">🌍</div><div class="dot"></div></div>
 <div class="status" id="locStatus"><span class="beep"></span> SEARCHING…</div><div class="live" id="locResult">🛰 iFIND awakening…</div><div class="btnRow" id="locBtns"></div></div>
@@ -76,193 +87,98 @@ label{font-size:11px;letter-spacing:1px;display:block;margin:12px 0 4px}input{wi
 <div id="installWarn"></div>
 <div class="tiles">
 <button class="tile wide" onclick="openPortal('locPortal');myLocation(true)"><span class="corner">⌖</span><span class="ic">📍</span><b>MY LOCATION</b><span>iFIND ALIVE - SEARCH NOW →</span></button>
-<button class="tile" onclick="openPortal('profilePortal')"><span class="corner">01</span><span class="ic">👤</span><b>MY PROFILE</b><span>IDENTITY / iCODE →</span></button><button class="tile" onclick="openPortal('keysPortal')"><span class="corner">02</span><span class="ic">🗝</span><b>MY KEYS</b><span id="keyTile">BALANCE →</span></button><button class="tile wide" onclick="openPortal('famPortal')"><span class="corner">03</span><span class="ic">👨‍👩‍👧</span><b>MY FAMILY</b><span>TRACK iCODES →</span></button>
+<button class="tile" onclick="openPortal('profilePortal')"><span class="corner">01</span><span class="ic">👤</span><b>MY PROFILE</b><span>IDENTITY / iCODE →</span></button>
+<button class="tile" onclick="openPortal('keysPortal')"><span class="corner">02</span><span class="ic">🗝</span><b>MY KEYS</b><span id="keyTile">BALANCE →</span></button>
+<button class="tile wide" onclick="openPortal('famPortal')"><span class="corner">03</span><span class="ic">👨‍👩‍👧</span><b>MY FAMILY</b><span>TRACK iCODES →</span></button>
 </div>
-<div class="foot">HIGH TECH TRACKING SYSTEM - iFIND</div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<div class="foot">HIGH TECH TRACKING SYSTEM - iFIND V5.9.3</div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
 var supabaseClient=supabase.createClient("https://gxnqphbhscgcmzxbxwoj.supabase.co","sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy");
-var ME=null,FAMILY=[],ANN=[],READS=[],locWatch=null,BEST=null,locSaved=false,lastGeo=0,GEO={},concluded=false,portalStack=[],locTimer=null,FAMMAX=7;
+var ME=null,FAMILY=[],ANN=[],READS=[],locWatch=null,BEST=null,locSaved=false,lastGeo=0,GEO={},concluded=false,portalStack=[],locTimer=null,FAMMAX=7,LAST_TRACK=null;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function openPortal(id){document.getElementById(id).classList.add('show');
-if(portalStack[portalStack.length-1]!==id){portalStack.push(id);history.pushState({portal:id},'');}}
+function openPortal(id){document.getElementById(id).classList.add('show');if(portalStack[portalStack.length-1]!==id){portalStack.push(id);history.pushState({portal:id},'');}}
 function goBack(){if(portalStack.length)history.back();}
 window.addEventListener('popstate',function(){var top=portalStack.pop();if(top)document.getElementById(top).classList.remove('show');});
 function setStatus(el,txt){document.getElementById(el).innerHTML='<span class="beep"></span> '+txt;}
 function isNativeApp(){try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());}catch(e){return false;}}
 function isInstalled(){return isNativeApp()||location.hostname==='localhost'||location.protocol==='capacitor:'||window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}
-async function insertStrip(table,payload){var p=Object.assign({},payload);var res=await supabaseClient.from(table).insert([p]),g=0;
-while(res.error&&g<10){var m=String(res.error.message||'').match(/'([a-zA-Z0-9_]+)' column/);if(!m||!(m[1] in p))break;delete p[m[1]];g++;res=await supabaseClient.from(table).insert([p]);}return res;}
+async function insertStrip(table,payload){var p=Object.assign({},payload);var res=await supabaseClient.from(table).insert([p]),g=0;while(res.error&&g<10){var m=String(res.error.message||'').match(/'([a-zA-Z0-9_]+)' column/);if(!m||!(m[1] in p))break;delete p[m[1]];g++;res=await supabaseClient.from(table).insert([p]);}return res;}
 function queueLoc(payload){try{var q=JSON.parse(localStorage.getItem('ifind_queue')||'[]');q.push(payload);localStorage.setItem('ifind_queue',JSON.stringify(q.slice(-20)));}catch(e){}}
-async function flushQueue(){if(!navigator.onLine)return;var q=[];try{q=JSON.parse(localStorage.getItem('ifind_queue')||'[]')}catch(e){}
-if(!q.length)return;var left=[];for(var i=0;i<q.length;i++){var r=await insertStrip('ifind_locations',q[i]);if(r.error)left.push(q[i]);}
-try{localStorage.setItem('ifind_queue',JSON.stringify(left))}catch(e){}}
+async function flushQueue(){if(!navigator.onLine)return;var q=[];try{q=JSON.parse(localStorage.getItem('ifind_queue')||'[]')}catch(e){}if(!q.length)return;var left=[];for(var i=0;i<q.length;i++){var r=await insertStrip('ifind_locations',q[i]);if(r.error)left.push(q[i]);}try{localStorage.setItem('ifind_queue',JSON.stringify(left))}catch(e){}}
 window.addEventListener('online',flushQueue);
-async function getLiveUser(){var raw=sessionStorage.getItem('ifind_user')||sessionStorage.getItem('ifind_control_user');if(!raw){location.replace('login.html');return null}var s;try{s=JSON.parse(raw)}catch(e){location.replace('login.html');return null}
-var q=await supabaseClient.from('ifind_users').select('*').eq('id',s.id).single();if(q.error||!q.data||q.data.role!=='PERSONAL'){location.replace('login.html');return null}
-if(['SUSPENDED','PENDING','REJECTED'].indexOf(q.data.status)>=0){alert('ACCOUNT '+q.data.status);sessionStorage.clear();location.replace('login.html');return null}return q.data;}
-async function loadMe(){ME=await getLiveUser();if(!ME)return;
-me.innerHTML='Hello <b>'+esc(ME.full_name)+'</b><br>Phone: '+esc(ME.phone)+'<br>Phone Type: '+esc(ME.phone_type||'-')+'<br>Status: <b>'+esc(ME.status)+'</b> | Install: <b>'+(isInstalled()?'INSTALLED ✅':'NOT INSTALLED')+'</b>';
-icodeBox.textContent='My iCODE: '+(ME.icode||'PENDING - After Activation');
-installWarn.innerHTML=isInstalled()?'':'<div class="card">⚠️ <b>NOT INSTALLED</b> - Install iFIND. <a href="install.html?v=2026" style="color:#fff">INSTALL →</a></div>';
-keyBal.textContent=ME.key_balance||0;keyTile.textContent=(ME.key_balance||0)+' KEYS LEFT →';
-freeInfo.textContent='Free Track: same iCODE twice per 48h, then subscription Keys required.';
-flushQueue();loadFamily();loadAnn();loadSettings();myLocation(false);}
+async function getLiveUser(){var raw=sessionStorage.getItem('ifind_user')||sessionStorage.getItem('ifind_control_user');if(!raw){location.replace('login.html');return null}var s;try{s=JSON.parse(raw)}catch(e){location.replace('login.html');return null}var q=await supabaseClient.from('ifind_users').select('*').eq('id',s.id).single();if(q.error||!q.data||q.data.role!=='PERSONAL'){location.replace('login.html');return null}if(['SUSPENDED','PENDING','REJECTED'].indexOf(q.data.status)>=0){alert('ACCOUNT '+q.data.status);sessionStorage.clear();location.replace('login.html');return null}return q.data;}
+async function loadMe(){ME=await getLiveUser();if(!ME)return;me.innerHTML='Hello <b>'+esc(ME.full_name)+'</b><br>Phone: '+esc(ME.phone)+'<br>Phone Type: '+esc(ME.phone_type||'-')+'<br>Status: <b>'+esc(ME.status)+'</b> | Install: <b>'+(isInstalled()?'INSTALLED ✅':'NOT INSTALLED')+'</b>';icodeBox.textContent='My iCODE: '+(ME.icode||'PENDING - After Activation');installWarn.innerHTML=isInstalled()?'':'<div class="card">⚠️ <b>NOT INSTALLED</b> - Install iFIND. <a href="install.html?v=2026" style="color:#fff">INSTALL →</a></div>';keyBal.textContent=ME.key_balance||0;keyTile.textContent=(ME.key_balance||0)+' KEYS LEFT →';freeInfo.textContent='Free Track: same iCODE twice per 48h, then subscription Keys required.';flushQueue();loadFamily();loadAnn();loadSettings();myLocation(false);}
 function distM(a,b,c,d){var R=6371000,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;var h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)*Math.sin(y/2);return Math.round(2*R*Math.asin(Math.sqrt(h)));}
 function fmtDist(m){return m>=1000?(m/1000).toFixed(2)+' km':m+' meters';}
 function bearing(a,b,c,d){var y=Math.sin((d-b)*Math.PI/180)*Math.cos(c*Math.PI/180);var x=Math.cos(a*Math.PI/180)*Math.sin(c*Math.PI/180)-Math.sin(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.cos((d-b)*Math.PI/180);var br=(Math.atan2(y,x)*180/Math.PI+360)%360;return ['North','North-East','East','South-East','South','South-West','West','North-West'][Math.round(br/45)%8];}
-function plusCode(lat,lng){var A='23456789CFGHJMPQRVWX',la=Math.min(89.999999,Math.max(-90,lat))+90,lo=((lng+540)%360)-180+180,code='',res=[20,1,0.05,0.0025,0.000125];
-for(var i=0;i<5;i++){var r=res[i];var d1=Math.floor(la/r);la-=d1*r;var d2=Math.floor(lo/r);lo-=d2*r;code+=A[d1]+A[d2];if(i===3)code+='+';}return code;}
+function plusCode(lat,lng){var A='23456789CFGHJMPQRVWX',la=Math.min(89.999999,Math.max(-90,lat))+90,lo=((lng+540)%360)-180+180,code='',res=[20,1,0.05,0.0025,0.000125];for(var i=0;i<5;i++){var r=res[i];var d1=Math.floor(la/r);la-=d1*r;var d2=Math.floor(lo/r);lo-=d2*r;code+=A[d1]+A[d2];if(i===3)code+='+';}return code;}
 function fetchT(url,ms){return Promise.race([fetch(url),new Promise(function(_,rej){setTimeout(rej,ms)})]);}
-function segDistM(lat,lng,a,b){
-var kx=111320*Math.cos(lat*Math.PI/180),ky=110540;
-var px=lng*kx,py=lat*ky,ax=a.lon*kx,ay=a.lat*ky,bx=b.lon*kx,by=b.lat*ky;
-var dx=bx-ax,dy=by-ay,t=(dx||dy)?((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy):0;
-t=Math.max(0,Math.min(1,t));var cx=ax+t*dx,cy=ay+t*dy;
-return {d:Math.round(Math.hypot(px-cx,py-cy)),lat:cy/ky,lng:cx/kx};}
+function segDistM(lat,lng,a,b){var kx=111320*Math.cos(lat*Math.PI/180),ky=110540;var px=lng*kx,py=lat*ky,ax=a.lon*kx,ay=a.lat*ky,bx=b.lon*kx,by=b.lat*ky;var dx=bx-ax,dy=by-ay,t=(dx||dy)?((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy):0;t=Math.max(0,Math.min(1,t));var cx=ax+t*dx,cy=ay+t*dy;return {d:Math.round(Math.hypot(px-cx,py-cy)),lat:cy/ky,lng:cx/kx};}
 function cleanName(n){return n&&n.indexOf('+')<0&&!/^[0-9A-Z]{2,}\s/.test(n);}
-async function overpass(q){
-var mirrors=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.nchc.org.tw/api/interpreter'];
-for(var round=0;round<2;round++){
-for(var i=0;i<mirrors.length;i++){
-try{var r=await fetchT(mirrors[i]+'?data='+encodeURIComponent(q),8000);
-if(!r.ok)continue;var j=await r.json();
-if(j&&j.elements&&j.elements.length)return j;}catch(e){}}}
-return null;}
-function roadList(jr,lat,lng){var roads=[];
-(jr.elements||[]).forEach(function(e){if(!e.geometry||e.geometry.length<2)return;var best=null;
-for(var i=0;i<e.geometry.length-1;i++){var s=segDistM(lat,lng,e.geometry[i],e.geometry[i+1]);if(!best||s.d<best.d)best=s;}
-if(best)roads.push({name:(e.tags&&e.tags.name)||null,d:best.d,dir:bearing(lat,lng,best.lat,best.lng)});});
-roads.sort(function(x,y){return x.d-y.d});return roads;}
-function namedRoads(roads){var seen={},named=[];
-roads.forEach(function(x){if(x.name&&cleanName(x.name)&&!seen[x.name]){seen[x.name]=1;named.push(x);}});return named;}
+async function overpass(q){var mirrors=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.nchc.org.tw/api/interpreter'];for(var round=0;round<2;round++){for(var i=0;i<mirrors.length;i++){try{var r=await fetchT(mirrors[i]+'?data='+encodeURIComponent(q),8000);if(!r.ok)continue;var j=await r.json();if(j&&j.elements&&j.elements.length)return j;}catch(e){}}}return null;}
+function roadList(jr,lat,lng){var roads=[];(jr.elements||[]).forEach(function(e){if(!e.geometry||e.geometry.length<2)return;var best=null;for(var i=0;i<e.geometry.length-1;i++){var s=segDistM(lat,lng,e.geometry[i],e.geometry[i+1]);if(!best||s.d<best.d)best=s;}if(best)roads.push({name:(e.tags&&e.tags.name)||null,d:best.d,dir:bearing(lat,lng,best.lat,best.lng)});});roads.sort(function(x,y){return x.d-y.d});return roads;}
+function namedRoads(roads){var seen={},named=[];roads.forEach(function(x){if(x.name&&cleanName(x.name)&&!seen[x.name]){seen[x.name]=1;named.push(x);}});return named;}
 async function readMap(lat,lng,statusId){
 var G={};setStatus(statusId,'READING MAP… COUNTRY / TOWN…');
-try{var r=await fetchT('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lng+'&localityLanguage=en',6000);var j=await r.json();
-if(j.countryName)G.country=j.countryName;if(j.city||j.locality)G.city=j.city||j.locality;
-if(j.locality&&j.locality!==G.city)G.area=j.locality;if(j.principalSubdivision)G.state=j.principalSubdivision;if(j.postcode)G.postcode=j.postcode;}catch(e){}
-try{var r2=await fetchT('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng+'&zoom=18&addressdetails=1',6000);var j2=await r2.json();var a=j2.address||{};
-if(a.country)G.country=a.country;if(a.city||a.town||a.village)G.city=a.city||a.town||a.village;
-if(a.suburb||a.neighbourhood)G.area=a.suburb||a.neighbourhood;if(a.road||a.pedestrian)G.nomStreet=a.road||a.pedestrian;
-if(a.house_number)G.house=a.house_number;if(a.postcode)G.postcode=a.postcode;
-if(j2.display_name&&j2.display_name.length>10)G.address=j2.display_name;}catch(e){}
+try{var r=await fetchT('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lng+'&localityLanguage=en',6000);var j=await r.json();if(j.countryName)G.country=j.countryName;if(j.city||j.locality)G.city=j.city||j.locality;if(j.locality&&j.locality!==G.city)G.area=j.locality;if(j.principalSubdivision)G.state=j.principalSubdivision;if(j.postcode)G.postcode=j.postcode;}catch(e){}
+try{var r2=await fetchT('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng+'&zoom=18&addressdetails=1',6000);var j2=await r2.json();var a=j2.address||{};if(a.country)G.country=a.country;if(a.city||a.town||a.village)G.city=a.city||a.town||a.village;if(a.suburb||a.neighbourhood)G.area=a.suburb||a.neighbourhood;if(a.road||a.pedestrian)G.nomStreet=a.road||a.pedestrian;if(a.house_number)G.house=a.house_number;if(a.postcode)G.postcode=a.postcode;if(j2.display_name&&j2.display_name.length>10)G.address=j2.display_name;}catch(e){}
 setStatus(statusId,'LOCKING CLOSEST STREET…');
 var jr=await overpass('[out:json][timeout:7];way(around:350,'+lat+','+lng+')[highway];out geom 40;');
 if(jr){var roads=roadList(jr,lat,lng),named=namedRoads(roads),closest=roads[0];
-if(closest&&!closest.name&&closest.d<=120&&(!named.length||closest.d<named[0].d)){
-G.street='Unnamed local street ('+fmtDist(closest.d)+' '+closest.dir+') - name not in free map data';
-G.streetName='an unnamed local street';
-if(named[0])G.junction='Nearest named road: '+named[0].name+' ('+fmtDist(named[0].d)+' '+named[0].dir+')';
-if(named[1])G.junction+=(G.junction?' | Next: ':'')+named[1].name+' ('+fmtDist(named[1].d)+' '+named[1].dir+')';
-}else if(named.length){
-G.street=named[0].name+' ('+fmtDist(named[0].d)+' '+named[0].dir+')';G.streetName=named[0].name;
-if(named[1])G.junction=named[1].name+' ('+fmtDist(named[1].d)+' '+named[1].dir+')';
-}else if(closest){
-G.street='Unnamed local street ('+fmtDist(closest.d)+' '+closest.dir+') - name not in free map data';
-G.streetName='an unnamed local street';}}
-if(!G.junction){
-setStatus(statusId,'LOCKING NEXT STREET / JUNCTION…');
-var jn=await overpass('[out:json][timeout:7];way(around:1000,'+lat+','+lng+')[highway][name];out geom 40;');
+if(closest&&!closest.name&&closest.d<=120&&(!named.length||closest.d<named[0].d)){G.street='Unnamed local street ('+fmtDist(closest.d)+' '+closest.dir+') - name not in free map data';G.streetName='an unnamed local street';if(named[0])G.junction='Nearest named road: '+named[0].name+' ('+fmtDist(named[0].d)+' '+named[0].dir+')';if(named[1])G.junction+=(G.junction?' | Next: ':'')+named[1].name+' ('+fmtDist(named[1].d)+' '+named[1].dir+')';}
+else if(named.length){G.street=named[0].name+' ('+fmtDist(named[0].d)+' '+named[0].dir+')';G.streetName=named[0].name;if(named[1])G.junction=named[1].name+' ('+fmtDist(named[1].d)+' '+named[1].dir+')';}
+else if(closest){G.street='Unnamed local street ('+fmtDist(closest.d)+' '+closest.dir+') - name not in free map data';G.streetName='an unnamed local street';}}
+if(!G.junction){setStatus(statusId,'LOCKING NEXT STREET / JUNCTION…');var jn=await overpass('[out:json][timeout:7];way(around:1000,'+lat+','+lng+')[highway][name];out geom 40;');
 if(jn){var named2=namedRoads(roadList(jn,lat,lng)).filter(function(x){return x.name!==G.streetName;});
-if(named2.length){
-if(!G.street){G.street=named2[0].name+' ('+fmtDist(named2[0].d)+' '+named2[0].dir+')';G.streetName=named2[0].name;
-if(named2[1])G.junction=named2[1].name+' ('+fmtDist(named2[1].d)+' '+named2[1].dir+')';}
-else{G.junction='Nearest named road: '+named2[0].name+' ('+fmtDist(named2[0].d)+' '+named2[0].dir+')';
-if(named2[1])G.junction+=' | Next: '+named2[1].name+' ('+fmtDist(named2[1].d)+' '+named2[1].dir+')';}}}}
+if(named2.length){if(!G.street){G.street=named2[0].name+' ('+fmtDist(named2[0].d)+' '+named2[0].dir+')';G.streetName=named2[0].name;if(named2[1])G.junction=named2[1].name+' ('+fmtDist(named2[1].d)+' '+named2[1].dir+')';}
+else{G.junction='Nearest named road: '+named2[0].name+' ('+fmtDist(named2[0].d)+' '+named2[0].dir+')';if(named2[1])G.junction+=' | Next: '+named2[1].name+' ('+fmtDist(named2[1].d)+' '+named2[1].dir+')';}}}}
 setStatus(statusId,'LOCKING NEAREST LANDMARK…');
 var j3=await overpass('[out:json][timeout:7];(node(around:800,'+lat+','+lng+')[name];way(around:800,'+lat+','+lng+')[name][!highway];);out center 60;');
-if(j3){var items=[];
-(j3.elements||[]).forEach(function(e){var la=e.lat||(e.center&&e.center.lat),lo=e.lon||(e.center&&e.center.lon);if(!la||!e.tags||!cleanName(e.tags.name))return;
-items.push({name:e.tags.name,lat:la,lng:lo,d:distM(lat,lng,la,lo),dir:bearing(lat,lng,la,lo)});});
-items.sort(function(x,y){return x.d-y.d});var seen={},uniq=[];
-items.forEach(function(x){if(!seen[x.name]){seen[x.name]=1;uniq.push(x);}});
-if(uniq.length){G.landmarkItems=uniq.slice(0,3);
-G.landmarks=G.landmarkItems.map(function(x){return x.name+' - '+fmtDist(x.d)+' '+x.dir;});}}
-if(!G.landmarks||!G.landmarks.length){
-try{var r4=await fetchT('https://photon.komoot.io/reverse?lat='+lat+'&lon='+lng,6000);var j4=await r4.json();var names=[];
-(j4.features||[]).forEach(function(f){var p=f.properties||{};var nm=p.name||p.street;
-if(cleanName(nm)&&names.indexOf(nm)<0&&nm!==G.city&&nm!==G.area)names.push(nm);
-if(p.street&&cleanName(p.street)&&!G.street){G.street=p.street;G.streetName=p.street;}});
-if(names.length)G.landmarks=names.slice(0,3);}catch(e){}}
+if(j3){var items=[];(j3.elements||[]).forEach(function(e){var la=e.lat||(e.center&&e.center.lat),lo=e.lon||(e.center&&e.center.lon);if(!la||!e.tags||!cleanName(e.tags.name))return;items.push({name:e.tags.name,lat:la,lng:lo,d:distM(lat,lng,la,lo),dir:bearing(lat,lng,la,lo)});});items.sort(function(x,y){return x.d-y.d});var seen={},uniq=[];items.forEach(function(x){if(!seen[x.name]){seen[x.name]=1;uniq.push(x);}});if(uniq.length){G.landmarkItems=uniq.slice(0,3);G.landmarks=G.landmarkItems.map(function(x){return x.name+' - '+fmtDist(x.d)+' '+x.dir;});}}
+if(!G.landmarks||!G.landmarks.length){try{var r4=await fetchT('https://photon.komoot.io/reverse?lat='+lat+'&lon='+lng,6000);var j4=await r4.json();var names=[];(j4.features||[]).forEach(function(f){var p=f.properties||{};var nm=p.name||p.street;if(cleanName(nm)&&names.indexOf(nm)<0&&nm!==G.city&&nm!==G.area)names.push(nm);if(p.street&&cleanName(p.street)&&!G.street){G.street=p.street;G.streetName=p.street;}});if(names.length)G.landmarks=names.slice(0,3);}catch(e){}}
 if(!G.street&&G.nomStreet){G.street=G.nomStreet+' (address data)';G.streetName=G.nomStreet;}
 if(!G.street)G.street='Map street service busy - tap REFRESH to retry';
-G.done=true;return G;}function fullResult(title,name,icode,phoneType,lat,lng,acc,signal,G,extra){
+G.done=true;return G;}
+function fullResult(title,name,icode,phoneType,lat,lng,acc,signal,G,extra){
 var lm='';
 if(G.landmarkItems&&G.landmarkItems.length){lm='<br><b>Nearest Landmarks (tap):</b><br>'+G.landmarkItems.map(function(x){return '📍 <a target="_blank" style="color:#fff;text-decoration:underline" href="https://www.google.com/maps/dir/?api=1&destination='+x.lat+','+x.lng+'">'+esc(x.name)+' - '+fmtDist(x.d)+' '+x.dir+' →</a>';}).join('<br>');}
 else if(G.landmarks&&G.landmarks.length){lm='<br><b>Nearest Landmarks:</b> '+esc(G.landmarks.join(' • '));}
 else if(G.done){lm='<br><b>Nearest Landmarks:</b> none named in free map data within 800m';}
 return '✅ <b>'+esc(title)+'</b> - '+esc(name)+' | '+esc(phoneType||'-')+'<br><b>iCODE:</b> '+esc(icode)+'<br><b>Country:</b> '+esc(G.country||'searching…')+' | <b>Town/City:</b> '+esc(G.city||'searching…')+'<br><b>Area:</b> '+esc(G.area||'-')+' | <b>State:</b> '+esc(G.state||'-')+'<br><b>Closest Street:</b> '+esc(G.street||'searching closest street…')+(G.junction?'<br><b>Next Street / Junction:</b> '+esc(G.junction):'')+(G.house?'<br><b>House No:</b> '+esc(G.house):'')+lm+'<br><b>Exact Address:</b> '+esc(G.address||[G.area,G.city,G.postcode,G.country].filter(Boolean).join(', ')||'reading map…')+'<br><b>Plus Code:</b> '+plusCode(lat,lng)+' '+esc(G.city||'')+'<br><b>Coordinates:</b> '+Number(lat).toFixed(6)+', '+Number(lng).toFixed(6)+' | <b>±'+esc(acc)+'m</b>'+(acc<=10?' ✅ LOCKED':'')+'<br><b>Signal:</b> '+esc(signal)+(extra||'')+(G.done?'<div class="interp"><b>🧭 INTERPRETATION:</b> Device within <b>±'+esc(acc)+'m</b> of this pin'+(G.streetName?', closest street <b>'+esc(G.streetName)+'</b>':'')+(G.junction?', '+esc(G.junction):'')+(G.area?', <b>'+esc(G.area)+'</b>':'')+(G.city?', <b>'+esc(G.city)+'</b>':'')+'. '+(G.landmarks&&G.landmarks.length?'Closest landmark: <b>'+esc(G.landmarks[0])+'</b>.':'Use Plus Code + DIRECTIONS below.')+'</div>':'');}
-function renderLoc(){if(!BEST)return;
-locResult.innerHTML=fullResult('iFIND ALIVE',ME.full_name,ME.icode||'PENDING - After Activation',ME.phone_type,BEST.latitude,BEST.longitude,Math.round(BEST.accuracy),new Date().toLocaleString(),GEO,'');
-locBtns.innerHTML='<a class="btn white" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination='+BEST.latitude+','+BEST.longitude+'">🧭 DIRECTIONS</a><a class="btn white" target="_blank" href="https://www.google.com/maps?q='+BEST.latitude+','+BEST.longitude+'&z=19">🗺 STREET MAP</a><button class="btn white" onclick="myLocation(true)">📍 REFRESH</button>';}
-function myLocation(manual){if(!ME||!navigator.geolocation)return;
-GEO={};BEST=null;lastGeo=0;concluded=false;if(locTimer)clearTimeout(locTimer);
-if(manual){setStatus('locStatus','SEARCHING GPS + WiFi + NETWORK…');
-locResult.innerHTML='🛰 <b>iFIND READING THIS DEVICE…</b><br>Name: '+esc(ME.full_name)+'<br><span class="waiting">Country: searching… Town/City: searching…<br>Street: searching… Accuracy: locking…</span>';locBtns.innerHTML='';}
+function renderLoc(){if(!BEST)return;locResult.innerHTML=fullResult('iFIND ALIVE',ME.full_name,ME.icode||'PENDING - After Activation',ME.phone_type,BEST.latitude,BEST.longitude,Math.round(BEST.accuracy),new Date().toLocaleString(),GEO,'');locBtns.innerHTML='<a class="btn white" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination='+BEST.latitude+','+BEST.longitude+'">🧭 DIRECTIONS</a><a class="btn white" target="_blank" href="https://www.google.com/maps?q='+BEST.latitude+','+BEST.longitude+'&z=19">🗺 STREET MAP</a><button class="btn white" onclick="myLocation(true)">📍 REFRESH</button>';}
+function myLocation(manual){if(!ME||!navigator.geolocation)return;GEO={};BEST=null;lastGeo=0;concluded=false;if(locTimer)clearTimeout(locTimer);
+if(manual){setStatus('locStatus','SEARCHING GPS + WiFi + NETWORK…');locResult.innerHTML='🛰 <b>iFIND READING THIS DEVICE…</b><br>Name: '+esc(ME.full_name)+'<br><span class="waiting">Country: searching… Town/City: searching…<br>Street: searching… Accuracy: locking…</span>';locBtns.innerHTML='';}
 locSaved=false;if(locWatch)navigator.geolocation.clearWatch(locWatch);
-locWatch=navigator.geolocation.watchPosition(async function(pos){var c=pos.coords;
-if(BEST&&c.accuracy>=BEST.accuracy)return;BEST=c;renderLoc();
-if(!GEO.done&&Date.now()-lastGeo>=6000){lastGeo=Date.now();GEO=await readMap(c.latitude,c.longitude,'locStatus');renderLoc();
-if(!concluded)setStatus('locStatus',Math.round(BEST.accuracy)<=10?'LOCATION LOCKED ±'+Math.round(BEST.accuracy)+'m - READING COMPLETE':'REFINING ±'+Math.round(BEST.accuracy)+'m…');}
+locWatch=navigator.geolocation.watchPosition(async function(pos){var c=pos.coords;if(BEST&&c.accuracy>=BEST.accuracy)return;BEST=c;renderLoc();
+if(!GEO.done&&Date.now()-lastGeo>=6000){lastGeo=Date.now();GEO=await readMap(c.latitude,c.longitude,'locStatus');renderLoc();if(!concluded)setStatus('locStatus',Math.round(BEST.accuracy)<=10?'LOCATION LOCKED ±'+Math.round(BEST.accuracy)+'m - READING COMPLETE':'REFINING ±'+Math.round(BEST.accuracy)+'m…');}
 else if(GEO.done&&!concluded){setStatus('locStatus','LOCATION LOCKED ±'+Math.round(BEST.accuracy)+'m - READING COMPLETE');}
-if(ME.icode&&(!locSaved||c.accuracy<=10)){locSaved=true;
-var payload={icode:ME.icode,latitude:c.latitude,longitude:c.longitude,accuracy:Math.round(c.accuracy),address:GEO.address||'',phone_type:ME.phone_type||'',selfie_url:ME.selfie_url||''};
-if(!navigator.onLine){queueLoc(payload);}else{var res=await insertStrip('ifind_locations',payload);if(res.error)queueLoc(payload);}}
+if(ME.icode&&(!locSaved||c.accuracy<=10)){locSaved=true;var payload={icode:ME.icode,latitude:c.latitude,longitude:c.longitude,accuracy:Math.round(c.accuracy),address:GEO.address||'',phone_type:ME.phone_type||''};if(!navigator.onLine){queueLoc(payload);}else{var res=await insertStrip('ifind_locations',payload);if(res.error)queueLoc(payload);}}
 },function(){if(manual){setStatus('locStatus','GPS DENIED / OFF');locResult.innerHTML='⚠️ Location denied / GPS off. Turn ON Location, Allow iFIND, tap REFRESH.';}},{enableHighAccuracy:true,timeout:20000,maximumAge:0});
-locTimer=setTimeout(async function(){if(locWatch){navigator.geolocation.clearWatch(locWatch);locWatch=null;}
-if(BEST&&!GEO.done)GEO=await readMap(BEST.latitude,BEST.longitude,'locStatus');
-concluded=true;renderLoc();setStatus('locStatus','SEARCH COMPLETE - FULL RESULT ±'+(BEST?Math.round(BEST.accuracy):'-')+'m');},45000);}
-async function loadSettings(){var s=await supabaseClient.from('ifind_settings').select('*').limit(1).single();if(!s.data)return;
-FAMMAX=s.data.family_max||7;famCount.textContent=FAMILY.length+'/'+FAMMAX;
-if(s.data.feedback_telegram){fbTg.href=s.data.feedback_telegram;fbTg.style.display='block';}
-if(s.data.feedback_google){fbGc.href=s.data.feedback_google;fbGc.style.display='block';}
-if(s.data.feedback_email){fbEm.href='mailto:'+s.data.feedback_email;fbEm.style.display='block';}}
-async function loadAnn(){var a=await supabaseClient.from('ifind_announcements').select('*').eq('is_active',true).in('target',['ALL','PERSONAL']).order('created_at',{ascending:false});
-var r=await supabaseClient.from('ifind_announcement_reads').select('announcement_id').eq('user_id',ME.id);
-ANN=a.data||[];READS=(r.data||[]).map(function(x){return x.announcement_id});renderAnn();}
-function renderAnn(){var unread=ANN.filter(function(x){return READS.indexOf(x.id)<0});
-bellBadge.style.display=unread.length?'block':'none';bellBadge.textContent=unread.length;
-var sorted=unread.concat(ANN.filter(function(x){return READS.indexOf(x.id)>=0}));
-annList.innerHTML=sorted.length?sorted.map(function(x){var rd=READS.indexOf(x.id)>=0;
-return '<div class="ann '+(rd?'read':'unread')+'" onclick="openAnn(\''+x.id+'\')">'+(rd?'○ ':'● ')+esc(x.title)+'<small>'+esc((x.message||'').slice(0,60))+'…</small><small>'+new Date(x.created_at).toLocaleString()+' - '+(rd?'READ':'UNREAD')+'</small><div id="ann-'+x.id+'" style="display:none;margin-top:8px">'+esc(x.message)+'</div></div>'}).join(''):'<p>No announcement.</p>';}
-async function openAnn(id){var el=document.getElementById('ann-'+id);el.style.display=el.style.display==='block'?'none':'block';
-if(READS.indexOf(id)<0){await supabaseClient.from('ifind_announcement_reads').insert([{user_id:ME.id,announcement_id:id}]);READS.push(id);setTimeout(renderAnn,600);}}
-async function loadFamily(){var q=await supabaseClient.from('ifind_family').select('*').eq('owner_id',ME.id).order('created_at',{ascending:false});FAMILY=q.data||[];famCount.textContent=FAMILY.length+'/'+FAMMAX;
-famList.innerHTML=FAMILY.length?FAMILY.map(function(f){return '<div class="fam"><b>'+esc(f.fam_name)+'</b><br>iCODE: '+esc(f.fam_icode)+'<button class="btn white" onclick="trackFamily(decodeURIComponent(\''+encodeURIComponent(f.fam_icode)+'\'),decodeURIComponent(\''+encodeURIComponent(f.fam_name)+'\'))">📍 TRACK NOW →</button></div>'}).join(''):'<p style="margin-top:10px">No Family saved yet.</p>';}
-async function addFamily(){var n=famName.value.trim(),c=famIcode.value.trim();if(!n||!c){famMsg.textContent='⚠️ Enter Name + iCODE.';return}
-if(ME.icode&&c===ME.icode){famMsg.textContent='⚠️ That is your own iCODE.';return}
-if(FAMILY.some(function(f){return f.fam_icode===c})){famMsg.textContent='⚠️ iCODE already saved in Family.';return}
-var s=await supabaseClient.from('ifind_settings').select('*').limit(1).single();FAMMAX=(s.data&&s.data.family_max)||7;
-if(FAMILY.length>=FAMMAX){famMsg.textContent='⚠️ Family Max reached: '+FAMMAX;return}
-famMsg.textContent='⌖ Verifying iCODE…';
-var v=await supabaseClient.from('ifind_users').select('icode,status').eq('icode',c).limit(1);
-if(v.error||!v.data||!v.data.length){famMsg.textContent='⚠️ iCODE not found in iFIND system. Check and retry.';return}
-var r=await supabaseClient.from('ifind_family').insert([{owner_id:ME.id,fam_name:n,fam_icode:c}]);
-famMsg.textContent=r.error?'❌ '+r.error.message:'✅ FAMILY SIGNAL SAVED - '+n;if(!r.error){famName.value='';famIcode.value='';loadFamily();}}
-function myPos(){return new Promise(function(res){if(!navigator.geolocation){res(null);return}
-navigator.geolocation.getCurrentPosition(function(p){res(p.coords)},function(){res(null)},{enableHighAccuracy:true,timeout:10000,maximumAge:60000});});}
+locTimer=setTimeout(async function(){if(locWatch){navigator.geolocation.clearWatch(locWatch);locWatch=null;}if(BEST&&!GEO.done)GEO=await readMap(BEST.latitude,BEST.longitude,'locStatus');concluded=true;renderLoc();setStatus('locStatus','SEARCH COMPLETE - FULL RESULT ±'+(BEST?Math.round(BEST.accuracy):'-')+'m');},45000);}async function loadSettings(){var s=await supabaseClient.from('ifind_settings').select('*').limit(1).single();if(!s.data)return;FAMMAX=s.data.family_max||7;famCount.textContent=FAMILY.length+'/'+FAMMAX;if(s.data.feedback_telegram){fbTg.href=s.data.feedback_telegram;fbTg.style.display='block';}if(s.data.feedback_google){fbGc.href=s.data.feedback_google;fbGc.style.display='block';}if(s.data.feedback_email){fbEm.href='mailto:'+s.data.feedback_email;fbEm.style.display='block';}}
+async function loadAnn(){var a=await supabaseClient.from('ifind_announcements').select('*').eq('is_active',true).in('target',['ALL','PERSONAL']).order('created_at',{ascending:false});var r=await supabaseClient.from('ifind_announcement_reads').select('announcement_id').eq('user_id',ME.id);ANN=a.data||[];READS=(r.data||[]).map(function(x){return x.announcement_id});renderAnn();}
+function renderAnn(){var unread=ANN.filter(function(x){return READS.indexOf(x.id)<0});bellBadge.style.display=unread.length?'block':'none';bellBadge.textContent=unread.length;var sorted=unread.concat(ANN.filter(function(x){return READS.indexOf(x.id)>=0}));annList.innerHTML=sorted.length?sorted.map(function(x){var rd=READS.indexOf(x.id)>=0;return '<div class="ann '+(rd?'read':'unread')+'" onclick="openAnn(\''+x.id+'\')">'+(rd?'○ ':'● ')+esc(x.title)+'<small>'+esc((x.message||'').slice(0,60))+'…</small><small>'+new Date(x.created_at).toLocaleString()+' - '+(rd?'READ':'UNREAD')+'</small><div id="ann-'+x.id+'" style="display:none;margin-top:8px">'+esc(x.message)+'</div></div>'}).join(''):'<p>No announcement.</p>';}
+async function openAnn(id){var el=document.getElementById('ann-'+id);el.style.display=el.style.display==='block'?'none':'block';if(READS.indexOf(id)<0){await supabaseClient.from('ifind_announcement_reads').insert([{user_id:ME.id,announcement_id:id}]);READS.push(id);setTimeout(renderAnn,600);}}
+async function loadFamily(){var q=await supabaseClient.from('ifind_family').select('*').eq('owner_id',ME.id).order('created_at',{ascending:false});FAMILY=q.data||[];famCount.textContent=FAMILY.length+'/'+FAMMAX;famList.innerHTML=FAMILY.length?FAMILY.map(function(f,i){return '<div class="fam"><b>'+esc(f.fam_name)+'</b><br>iCODE: '+esc(f.fam_icode)+'<button class="btn white" onclick="trackFamilyByIndex('+i+')">📍 TRACK NOW →</button></div>'}).join(''):'<p style="margin-top:10px">No Family saved yet.</p>';}
+function trackFamilyByIndex(i){var f=FAMILY[i];if(f)trackFamily(f.fam_icode,f.fam_name);}
+async function addFamily(){var n=famName.value.trim(),c=famIcode.value.trim();if(!n||!c){famMsg.textContent='⚠️ Enter Name + iCODE.';return}if(ME.icode&&c===ME.icode){famMsg.textContent='⚠️ That is your own iCODE.';return}if(FAMILY.some(function(f){return f.fam_icode===c})){famMsg.textContent='⚠️ iCODE already saved in Family.';return}var s=await supabaseClient.from('ifind_settings').select('*').limit(1).single();FAMMAX=(s.data&&s.data.family_max)||7;if(FAMILY.length>=FAMMAX){famMsg.textContent='⚠️ Family Max reached: '+FAMMAX;return}famMsg.textContent='⌖ Verifying iCODE…';var v=await supabaseClient.from('ifind_users').select('icode,status').eq('icode',c).limit(1);if(v.error||!v.data||!v.data.length){famMsg.textContent='⚠️ iCODE not found in iFIND system. Check and retry.';return}var r=await supabaseClient.from('ifind_family').insert([{owner_id:ME.id,fam_name:n,fam_icode:c}]);famMsg.textContent=r.error?'❌ '+r.error.message:'✅ FAMILY SIGNAL SAVED - '+n;if(!r.error){famName.value='';famIcode.value='';loadFamily();}}
+function myPos(){return new Promise(function(res){if(!navigator.geolocation){res(null);return}navigator.geolocation.getCurrentPosition(function(p){res(p.coords)},function(){res(null)},{enableHighAccuracy:true,timeout:10000,maximumAge:60000});});}
 async function trackFamily(icode,name){
+LAST_TRACK={icode:icode,name:name};
 openPortal('trackPortal');setStatus('trackStatus','SENDING iFIND SIGNAL…');trackBtns.innerHTML='';
 trackResult.innerHTML='🛰 <b>iFIND SIGNAL SENT…</b><br>Name: '+esc(name)+'<br>iCODE: '+esc(icode)+'<br><span class="waiting">Same iFIND search mechanism reading target…</span>';
 var q=await supabaseClient.from('ifind_locations').select('*').eq('icode',icode).order('created_at',{ascending:false}).limit(1).single();
 if(q.error||!q.data){setStatus('trackStatus','NO SIGNAL - NO KEY CHARGED');trackResult.innerHTML='⚠️ <b>NO SIGNAL YET</b><br>'+esc(name)+' device has not transmitted yet.<br>✅ No Key charged.';return}
 var d=q.data;
-var fresh=await supabaseClient.from('ifind_users').select('*').eq('id',ME.id).single();if(fresh.data)ME=fresh.data;
-var today=new Date();today.setHours(0,0,0,0);
-var hist=await supabaseClient.from('ifind_tracks').select('*').eq('agent_id',ME.id).order('created_at',{ascending:false}).limit(50);
-var tracks=hist.data||[],chargeNote='',chargeType='FREE';
-var todaySame=tracks.filter(function(x){return x.target_icode===icode&&new Date(x.created_at)>=today&&x.charge_type!=='FREE'});
-if(todaySame.length){chargeType='KEY';chargeNote='<br>✅ Already charged today - FREE re-track till 12AM.';}
-else if((ME.key_balance||0)>0){
-await supabaseClient.from('ifind_users').update({key_balance:(ME.key_balance||1)-1}).eq('id',ME.id);
-ME.key_balance=(ME.key_balance||1)-1;keyBal.textContent=ME.key_balance;keyTile.textContent=ME.key_balance+' KEYS LEFT →';
-chargeType='KEY';chargeNote='<br>🗝 1 Key charged - FREE till 12AM. Keys Left: '+ME.key_balance;
-}else{
-var since=new Date(Date.now()-48*3600*1000);
-var freeTracks=tracks.filter(function(x){return new Date(x.created_at)>=since&&x.charge_type!=='KEY'});
-if(freeTracks.length>=2||(freeTracks.length===1&&freeTracks[0].target_icode!==icode)){
-setStatus('trackStatus','FREE TRACK USED');trackResult.innerHTML='⚠️ <b>FREE TRACK USED</b><br>Same iCODE twice per 48h only. Buy Subscription Keys.';return}
-chargeNote='<br>🎁 FREE TRACK '+(freeTracks.length+1)+'/2 - same iCODE.';}
+var charge=await supabaseClient.rpc('ifind_charge_track',{p_user_id:ME.id,p_target_icode:icode,p_target_name:name,p_latitude:Number(d.latitude),p_longitude:Number(d.longitude)});
+if(charge.error){setStatus('trackStatus','CHARGE CHECK FAILED - NO KEY CHARGED');trackResult.innerHTML='⚠️ <b>SYSTEM CHECK FAILED</b><br>'+esc(charge.error.message)+'<br>✅ No Key charged by this page.';return}
+var result=charge.data||{};
+if(!result.ok){
+if(result.reason==='FREE_TRACK_USED'){setStatus('trackStatus','FREE TRACK USED');trackResult.innerHTML='⚠️ <b>FREE TRACK USED</b><br>Same iCODE twice per 48h only. Buy Subscription Keys.';}
+else{setStatus('trackStatus','TRACK NOT APPROVED');trackResult.innerHTML='⚠️ <b>TRACK NOT APPROVED</b><br>'+esc(result.reason||'Unknown reason');}
+return}
+ME.key_balance=result.key_balance;keyBal.textContent=ME.key_balance;keyTile.textContent=ME.key_balance+' KEYS LEFT →';
+var chargeNote='<br>'+(result.charge_type==='KEY'?'🗝 ':'🎁 ')+esc(result.note||'');
 var me=await myPos();
-await insertStrip('ifind_tracks',{agent_id:ME.id,target_icode:icode,target_name:name,latitude:d.latitude,longitude:d.longitude,charge_type:chargeType});
 var ageH=Math.round((Date.now()-new Date(d.created_at))/3600000);
 var ageNote=ageH>=1?'<br>⚠️ <b>LAST KNOWN LOCATION</b> - signal '+ageH+'h ago. Device transmits fresh when iFIND opened / Android ALIVE awakes it.':'<br>🟢 <b>FRESH SIGNAL</b> - within last hour.';
 var G=await readMap(Number(d.latitude),Number(d.longitude),'trackStatus');
@@ -270,7 +186,10 @@ if(!G.address&&d.address)G.address=d.address;
 var distTxt=me?'<div class="dist">📏 DISTANCE FROM YOU: '+fmtDist(distM(me.latitude,me.longitude,Number(d.latitude),Number(d.longitude)))+' '+bearing(me.latitude,me.longitude,Number(d.latitude),Number(d.longitude))+'</div>':'<div class="dist">📏 DISTANCE: Allow your Location to calculate</div>';
 setStatus('trackStatus','LOCATION LOCKED - FULL RESULT');
 trackResult.innerHTML=fullResult('📍 iFIND LOCATE',name,icode,d.phone_type,d.latitude,d.longitude,d.accuracy||'-',new Date(d.created_at).toLocaleString(),G,chargeNote+ageNote)+distTxt;
-trackBtns.innerHTML='<a class="btn white" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination='+d.latitude+','+d.longitude+'">🧭 DIRECTIONS</a><a class="btn white" target="_blank" href="https://www.google.com/maps?q='+d.latitude+','+d.longitude+'&z=19">🗺 STREET MAP</a><button class="btn white" onclick="trackFamily(decodeURIComponent(\''+encodeURIComponent(icode)+'\'),decodeURIComponent(\''+encodeURIComponent(name)+'\'))">📍 RE-TRACK</button>';}
+trackBtns.innerHTML='<a class="btn white" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination='+d.latitude+','+d.longitude+'">🧭 DIRECTIONS</a><a class="btn white" target="_blank" href="https://www.google.com/maps?q='+d.latitude+','+d.longitude+'&z=19">🗺 STREET MAP</a><button class="btn white" onclick="reTrack()">📍 RE-TRACK</button>';}
+function reTrack(){if(LAST_TRACK)trackFamily(LAST_TRACK.icode,LAST_TRACK.name);}
 async function logout(){sessionStorage.clear();try{await supabaseClient.auth.signOut()}catch(e){}location.replace('login.html');}
 loadMe();if('serviceWorker' in navigator&&!isNativeApp())navigator.serviceWorker.register('sw.js').catch(function(){});
-</script></body></html>
+</script>
+</body>
+</html>
