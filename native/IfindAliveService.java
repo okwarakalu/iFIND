@@ -17,21 +17,40 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
+import android.os.SystemClock;
 
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class IfindAliveService extends Service implements LocationListener {
     private static final String PREFS = "ifind_alive";
     private static final String SUPABASE_URL = "https://gxnqphbhscgcmzxbxwoj.supabase.co";
     private static final String SUPABASE_KEY = "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
+    private static final long MAX_LOCATION_AGE_MS = 120000L;
+    private static final long HEARTBEAT_MS = 300000L;
+    private static final float MIN_MOVE_METERS = 15f;
+
     private LocationManager locationManager;
     private final Handler handler = new Handler(Looper.getMainLooper());
+    private final ExecutorService sender = Executors.newSingleThreadExecutor();
+    private boolean updatesStarted = false;
+    private boolean sending = false;
+    private Location lastAccepted = null;
+    private double lastSentLat = 0;
+    private double lastSentLng = 0;
+    private long lastSentAt = 0;
+
     private final Runnable retryTask = new Runnable() {
         @Override public void run() {
+            if (!isEnabled()) { stopSelf(); return; }
             retryPending();
+            if (lastAccepted != null && System.currentTimeMillis() - lastSentAt >= HEARTBEAT_MS) {
+                queueLocation(lastAccepted, true);
+            }
             handler.postDelayed(this, 60000);
         }
     };
@@ -46,37 +65,72 @@ public class IfindAliveService extends Service implements LocationListener {
             startForeground(1001, notification);
         }
         locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
-        startLocationUpdates();
         handler.postDelayed(retryTask, 60000);
     }
 
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
+        if (!isEnabled()) {
+            stopForeground(true);
+            stopSelf();
+            return START_NOT_STICKY;
+        }
         startLocationUpdates();
         retryPending();
         return START_STICKY;
     }
 
-    private void startLocationUpdates() {
-        if (locationManager == null) return;
-        try {
-            if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
-                locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 60000, 25f, this, Looper.getMainLooper());
-                Location last = locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER);
-                if (last != null) onLocationChanged(last);
-            }
-        } catch (SecurityException ignored) {}
-        try {
-            if (locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
-                locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 60000, 25f, this, Looper.getMainLooper());
-                Location last = locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
-                if (last != null) onLocationChanged(last);
-            }
-        } catch (SecurityException ignored) {}
+    private boolean isEnabled() {
+        SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        String icode = prefs.getString("icode", "");
+        return prefs.getBoolean("enabled", false) && icode != null && !icode.isEmpty();
     }
 
-    @Override public void onLocationChanged(Location location) {
+    private synchronized void startLocationUpdates() {
+        if (locationManager == null || updatesStarted || !isEnabled()) return;
+        boolean started = false;
+        if (Build.VERSION.SDK_INT >= 31) {
+            started = requestProvider(LocationManager.FUSED_PROVIDER);
+        }
+        if (!started) {
+            boolean gps = requestProvider(LocationManager.GPS_PROVIDER);
+            boolean network = requestProvider(LocationManager.NETWORK_PROVIDER);
+            started = gps || network;
+        }
+        updatesStarted = started;
+    }
+
+    private boolean requestProvider(String provider) {
+        try {
+            if (locationManager.getProvider(provider) == null) return false;
+            if (!locationManager.isProviderEnabled(provider)) return false;
+            locationManager.requestLocationUpdates(provider, 60000, 10f, this, Looper.getMainLooper());
+            return true;
+        } catch (Exception ignored) {
+            return false;
+        }
+    }    @Override public synchronized void onLocationChanged(Location location) {
+        if (location == null || !isEnabled()) return;
+        long age = System.currentTimeMillis() - location.getTime();
+        if (location.getTime() <= 0 || age > MAX_LOCATION_AGE_MS || age < -30000) return;
+        if (!location.hasAccuracy() || location.getAccuracy() <= 0 || location.getAccuracy() > 1000) return;
+        if (lastAccepted != null) {
+            long gap = location.getTime() - lastAccepted.getTime();
+            if (gap >= 0 && gap < 30000 && location.getAccuracy() > lastAccepted.getAccuracy() + 20) return;
+            if (gap < 0) return;
+        }
+        lastAccepted = new Location(location);
+        queueLocation(location, false);
+    }
+
+    private synchronized void queueLocation(Location location, boolean heartbeat) {
+        if (!isEnabled()) return;
+        long now = System.currentTimeMillis();
+        if (!heartbeat && lastSentAt > 0 && now - lastSentAt < HEARTBEAT_MS) {
+            float[] result = new float[1];
+            Location.distanceBetween(lastSentLat, lastSentLng, location.getLatitude(), location.getLongitude(), result);
+            if (result[0] < MIN_MOVE_METERS) return;
+        }
         SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
-        if (!prefs.getBoolean("enabled", false)) return;
         String icode = prefs.getString("icode", "");
         if (icode == null || icode.isEmpty()) return;
         String phoneType = prefs.getString("phone_type", "");
@@ -88,6 +142,9 @@ public class IfindAliveService extends Service implements LocationListener {
             + "\"address\":\"\","
             + "\"phone_type\":\"" + esc(phoneType) + "\""
             + "}";
+        lastSentLat = location.getLatitude();
+        lastSentLng = location.getLongitude();
+        lastSentAt = now;
         prefs.edit().putString("pending_json", json).apply();
         send(json);
     }
@@ -98,10 +155,13 @@ public class IfindAliveService extends Service implements LocationListener {
         if (json != null && !json.isEmpty()) send(json);
     }
 
-    private void send(final String json) {
-        new Thread(new Runnable() {
+    private synchronized void send(final String json) {
+        if (sending || sender.isShutdown()) return;
+        sending = true;
+        sender.execute(new Runnable() {
             @Override public void run() {
                 HttpURLConnection conn = null;
+                boolean success = false;
                 try {
                     URL url = new URL(SUPABASE_URL + "/rest/v1/ifind_locations");
                     conn = (HttpURLConnection) url.openConnection();
@@ -117,24 +177,31 @@ public class IfindAliveService extends Service implements LocationListener {
                     out.write(json.getBytes(StandardCharsets.UTF_8));
                     out.close();
                     int code = conn.getResponseCode();
-                    if (code >= 200 && code < 300) {
-                        SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
-                        if (json.equals(prefs.getString("pending_json", ""))) {
-                            prefs.edit().remove("pending_json").apply();
-                        }
-                    }
+                    success = code >= 200 && code < 300;
                 } catch (Exception ignored) {
                 } finally {
                     if (conn != null) conn.disconnect();
                 }
+                synchronized (IfindAliveService.this) { sending = false; }
+                SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+                String pending = prefs.getString("pending_json", "");
+                if (success && json.equals(pending)) {
+                    prefs.edit().remove("pending_json").apply();
+                } else if (pending != null && !pending.isEmpty() && !pending.equals(json)) {
+                    send(pending);
+                }
             }
-        }).start();
-    }    private String esc(String s) {
-        if (s == null) return "";
-        return s.replace("\\", "\\\\").replace("\"", "\\\"");
+        });
     }
 
-    private void createChannel() {
+    private String esc(String s) {
+        if (s == null) return "";
+        return s.replace("\\", "\\\\")
+                .replace("\"", "\\\"")
+                .replace("\n", "\\n")
+                .replace("\r", "\\r")
+                .replace("\t", "\\t");
+    }    private void createChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel channel = new NotificationChannel(
                 "ifind_alive",
@@ -178,6 +245,8 @@ public class IfindAliveService extends Service implements LocationListener {
         if (locationManager != null) {
             try { locationManager.removeUpdates(this); } catch (Exception ignored) {}
         }
+        updatesStarted = false;
+        sender.shutdown();
         super.onDestroy();
     }
 
@@ -186,6 +255,14 @@ public class IfindAliveService extends Service implements LocationListener {
     }
 
     @Override public void onStatusChanged(String provider, int status, Bundle extras) {}
-    @Override public void onProviderEnabled(String provider) { startLocationUpdates(); }
-    @Override public void onProviderDisabled(String provider) {}
+
+    @Override public void onProviderEnabled(String provider) {
+        updatesStarted = false;
+        startLocationUpdates();
+    }
+
+    @Override public void onProviderDisabled(String provider) {
+        updatesStarted = false;
+        startLocationUpdates();
+    }
 }
