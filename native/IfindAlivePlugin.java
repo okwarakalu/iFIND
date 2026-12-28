@@ -10,19 +10,38 @@ import android.os.Build;
 import android.os.PowerManager;
 import android.provider.Settings;
 
-import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
+import com.getcapacitor.PluginResult;
+import androidx.activity.result.ActivityResult;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@CapacitorPlugin(name = "IfindAlive")
+@CapacitorPlugin(
+    name = "IfindAlive",
+    permissions = {
+        @Permission(
+            alias = "location",
+            strings = {
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION
+            }
+        ),
+        @Permission(
+            alias = "notifications",
+            strings = { Manifest.permission.POST_NOTIFICATIONS }
+        )
+    }
+)
 public class IfindAlivePlugin extends Plugin {
 
     private boolean granted(String permission) {
@@ -47,7 +66,8 @@ public class IfindAlivePlugin extends Plugin {
         result.put("batteryUnrestricted", power != null && power.isIgnoringBatteryOptimizations(getContext().getPackageName()));
         SharedPreferences prefs = getContext().getSharedPreferences("ifind_alive", Context.MODE_PRIVATE);
         result.put("enabled", prefs.getBoolean("enabled", false));
-        result.put("icodeSaved", prefs.getString("icode", "") != null && !prefs.getString("icode", "").isEmpty());
+        String saved = prefs.getString("icode", "");
+        result.put("icodeSaved", saved != null && !saved.isEmpty());
         return result;
     }
 
@@ -59,62 +79,103 @@ public class IfindAlivePlugin extends Plugin {
     @PluginMethod
     public void requestAlivePermissions(PluginCall call) {
         String stage = call.getString("stage", "foreground");
-        List<String> permissions = new ArrayList<>();
         if ("background".equals(stage)) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
-                && !granted(Manifest.permission.ACCESS_BACKGROUND_LOCATION)) {
-                permissions.add(Manifest.permission.ACCESS_BACKGROUND_LOCATION);
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q
+                || granted(Manifest.permission.ACCESS_BACKGROUND_LOCATION)) {
+                call.resolve(status());
+                return;
             }
-        } else {
-            if (!granted(Manifest.permission.ACCESS_FINE_LOCATION)) permissions.add(Manifest.permission.ACCESS_FINE_LOCATION);
-            if (!granted(Manifest.permission.ACCESS_COARSE_LOCATION)) permissions.add(Manifest.permission.ACCESS_COARSE_LOCATION);
-            if (Build.VERSION.SDK_INT >= 33 && !granted(Manifest.permission.POST_NOTIFICATIONS)) {
-                permissions.add(Manifest.permission.POST_NOTIFICATIONS);
+            if (!granted(Manifest.permission.ACCESS_FINE_LOCATION)
+                && !granted(Manifest.permission.ACCESS_COARSE_LOCATION)) {
+                call.reject("Grant foreground location first");
+                return;
             }
+            try {
+                Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                intent.setData(Uri.parse("package:" + getContext().getPackageName()));
+                startActivityForResult(call, intent, "settingsCallback");
+            } catch (Exception e) {
+                call.reject("Could not open iFIND settings");
+            }
+            return;
         }
-        if (!permissions.isEmpty() && getActivity() != null) {
-            ActivityCompat.requestPermissions(
-                getActivity(),
-                permissions.toArray(new String[0]),
-                4101
-            );
+        List<String> aliases = new ArrayList<>();
+        if (!granted(Manifest.permission.ACCESS_FINE_LOCATION)) aliases.add("location");
+        if (Build.VERSION.SDK_INT >= 33 && !granted(Manifest.permission.POST_NOTIFICATIONS)) {
+            aliases.add("notifications");
         }
+        if (aliases.isEmpty()) {
+            call.resolve(status());
+            return;
+        }
+        requestPermissionForAliases(aliases.toArray(new String[0]), call, "permissionCallback");
+    }
+
+    @PermissionCallback
+    private void permissionCallback(PluginCall call) {
         call.resolve(status());
     }
 
-    @PluginMethod
+    @ActivityCallback
+    private void settingsCallback(PluginCall call, ActivityResult result) {
+        if (call != null) call.resolve(status());
+    }    @PluginMethod
     public void requestBatteryUnrestricted(PluginCall call) {
         PowerManager power = (PowerManager) getContext().getSystemService(Context.POWER_SERVICE);
         boolean unrestricted = power != null && power.isIgnoringBatteryOptimizations(getContext().getPackageName());
-        if (!unrestricted && getActivity() != null) {
-            try {
-                Intent intent = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
-                intent.setData(Uri.parse("package:" + getContext().getPackageName()));
-                getActivity().startActivity(intent);
-            } catch (Exception ignored) {}
+        if (unrestricted) {
+            call.resolve(status());
+            return;
         }
-        call.resolve(status());
+        try {
+            Intent intent = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
+            intent.setData(Uri.parse("package:" + getContext().getPackageName()));
+            startActivityForResult(call, intent, "settingsCallback");
+        } catch (Exception e) {
+            try {
+                Intent fallback = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                fallback.setData(Uri.parse("package:" + getContext().getPackageName()));
+                startActivityForResult(call, fallback, "settingsCallback");
+            } catch (Exception ignored) {
+                call.reject("Could not open battery settings");
+            }
+        }
     }
 
     @PluginMethod
     public void startAlive(PluginCall call) {
         String icode = call.getString("icode", "");
         String phoneType = call.getString("phoneType", "");
-        if (icode == null || icode.isEmpty()) {
+        if (icode == null || icode.trim().isEmpty()) {
             call.reject("iCODE required");
             return;
         }
+        if (!granted(Manifest.permission.ACCESS_FINE_LOCATION)
+            && !granted(Manifest.permission.ACCESS_COARSE_LOCATION)) {
+            call.reject("Location permission required");
+            return;
+        }
         SharedPreferences prefs = getContext().getSharedPreferences("ifind_alive", Context.MODE_PRIVATE);
-        prefs.edit()
+        String oldIcode = prefs.getString("icode", "");
+        SharedPreferences.Editor editor = prefs.edit()
             .putBoolean("enabled", true)
-            .putString("icode", icode)
-            .putString("phone_type", phoneType == null ? "" : phoneType)
-            .apply();
-        Intent service = new Intent(getContext(), IfindAliveService.class);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            getContext().startForegroundService(service);
-        } else {
-            getContext().startService(service);
+            .putString("icode", icode.trim())
+            .putString("phone_type", phoneType == null ? "" : phoneType);
+        if (oldIcode == null || !oldIcode.equals(icode.trim())) {
+            editor.remove("pending_json");
+        }
+        editor.apply();
+        try {
+            Intent service = new Intent(getContext(), IfindAliveService.class);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                getContext().startForegroundService(service);
+            } else {
+                getContext().startService(service);
+            }
+        } catch (Exception e) {
+            prefs.edit().putBoolean("enabled", false).apply();
+            call.reject("iFIND ALIVE could not start: " + e.getMessage());
+            return;
         }
         call.resolve(status());
     }
@@ -122,8 +183,13 @@ public class IfindAlivePlugin extends Plugin {
     @PluginMethod
     public void stopAlive(PluginCall call) {
         SharedPreferences prefs = getContext().getSharedPreferences("ifind_alive", Context.MODE_PRIVATE);
-        prefs.edit().putBoolean("enabled", false).apply();
-        getContext().stopService(new Intent(getContext(), IfindAliveService.class));
+        prefs.edit()
+            .putBoolean("enabled", false)
+            .remove("pending_json")
+            .apply();
+        try {
+            getContext().stopService(new Intent(getContext(), IfindAliveService.class));
+        } catch (Exception ignored) {}
         call.resolve(status());
     }
 }
