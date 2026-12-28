@@ -1,30 +1,50 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iFIND - Register</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iFIND - Register</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{background:#000;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(160deg,#000 0 52%,#222 52.2%,#fff 53%,#e8e8e8 100%)}
-.bg:after{content:"";position:fixed;inset:0;background:radial-gradient(520px 300px at 50% 0,rgba(255,255,255,.22),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 42px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 42px)}
-.top{display:flex;justify-content:space-between;padding:12px 18px;background:rgba(0,0,0,.92);border-bottom:1px solid #fff}
-.wrap{max-width:480px;margin:0 auto;padding:16px 18px 34px}h1{font-size:42px;letter-spacing:4px;text-align:center}.tag{text-align:center;letter-spacing:2px;font-size:11px;margin:6px 0 14px}
-.card{background:rgba(0,0,0,.95);border:1px solid #fff;border-radius:16px;padding:18px;margin-top:14px}.card h2{font-size:14px;letter-spacing:1px;margin-bottom:8px}.card p{font-size:12px;line-height:1.7;color:#eee}
-label{font-size:11px;letter-spacing:1px;display:block;margin:12px 0 4px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #fff;background:#000;color:#fff}
-.row2,.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pwbox{position:relative}.pwbox button{position:absolute;right:8px;top:8px;background:#000;color:#fff;border:1px solid #fff;border-radius:8px;padding:6px 9px}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;text-align:center;text-decoration:none}.white{background:#fff;color:#000}.black{background:#000;color:#fff;border:2px solid #fff}.off{background:#333;color:#aaa}
-.hide{display:none}.foot{font-size:10px;letter-spacing:1px;text-align:center;margin-top:18px;color:#000;font-weight:700}
-.selfieBox{width:110px;height:110px;border-radius:50%;border:2px dashed #fff;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:8px auto;cursor:pointer;text-align:center}
-.selfieBox img{width:100%;height:100%;object-fit:cover}.idBox{width:100%;min-height:110px;border-radius:12px;border:2px dashed #fff;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:8px auto;cursor:pointer;text-align:center;padding:8px}.idBox img{width:100%;max-height:220px;object-fit:cover}
+*{box-sizing:border-box;margin:0;padding:0}body{background:#000;color:#fff;font-family:Arial,sans-serif;min-height:100dvh}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(600px 320px at 50% -60px,rgba(255,255,255,.28),transparent 65%),linear-gradient(165deg,#000 0 58%,#1a1a1a 58.2%,#f2f2f2 59%,#dcdcdc 100%)}
+.bg:after{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 34px)}
+.scan{position:fixed;left:0;right:0;height:90px;z-index:-1;background:linear-gradient(180deg,transparent,rgba(255,255,255,.14),transparent);animation:scan 5s linear infinite}
+@keyframes scan{0%{top:-90px}100%{top:100%}}
+.top{height:64px;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(0,0,0,.94);border-bottom:2px solid #fff;letter-spacing:3px;font-weight:900;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 10px))}
+.wrap{max-width:520px;margin:0 auto;padding:14px 16px 28px}
+.hud{position:relative;text-align:center;padding:16px 10px 10px;border:1px solid #fff;background:rgba(0,0,0,.88);clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
+h1{font-size:40px;letter-spacing:7px}.tag{letter-spacing:2px;font-size:10px;margin-top:4px}
+.beep{display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff0000;animation:beep .7s steps(1) infinite;vertical-align:middle}
+@keyframes beep{0%,49%{background:#ff0000;box-shadow:0 0 14px #ff0000}50%,100%{background:#fff;box-shadow:0 0 14px #fff}}
+.card{background:rgba(0,0,0,.95);border:1px solid #fff;padding:16px;margin-top:14px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.card h2{font-size:14px;letter-spacing:1px;margin-bottom:8px}.card p{font-size:12px;line-height:1.7}
+label{font-size:11px;letter-spacing:1px;display:block;margin:12px 0 4px}
+input,select{width:100%;padding:12px;border:1px solid #fff;background:#000;color:#fff}
+.row2,.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pwbox{position:relative}.pwbox button{position:absolute;right:8px;top:7px;background:#000;color:#fff;border:1px solid #fff;padding:6px 9px}
+.btn{display:block;width:100%;padding:13px;border:0;font-weight:900;letter-spacing:1px;margin-top:10px;cursor:pointer;text-align:center;text-decoration:none;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.white{background:#fff;color:#000}.black{background:#000;color:#fff;border:1px solid #fff}.off{background:#222;color:#aaa}
+.hide{display:none}.foot{font-size:10px;letter-spacing:2px;text-align:center;margin-top:18px;color:#000;font-weight:900}
+.selfieBox{width:110px;height:110px;border-radius:50%;border:2px dashed #fff;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:8px auto;cursor:pointer;text-align:center;background:#000}
+.selfieBox img{width:100%;height:100%;object-fit:cover}
+.idBox{width:100%;min-height:110px;border:2px dashed #fff;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:8px auto;cursor:pointer;text-align:center;padding:8px;background:#000}
+.idBox img{width:100%;max-height:220px;object-fit:cover}
+.terms{margin-top:14px;border:1px solid #fff;padding:12px;background:#000}
 a{color:#fff;font-weight:900}
-</style></head><body><div class="bg"></div>
-<div class="top"><b>iFIND</b><span>🛰 SAT-LINK ACTIVE</span></div>
-<div class="wrap"><h1>iFIND</h1><div class="tag">REGISTER — ONE AGREEMENT = ALL PERMISSION</div>
-
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="scan"></div>
+<div class="top"><span>⌖ iFIND</span><span><span class="beep"></span> SAT-LINK ACTIVE</span></div>
+<div class="wrap">
+<div class="hud"><h1>iFIND</h1><div class="tag"><span class="beep"></span> REGISTER - ONE AGREEMENT = ALL PERMISSION</div></div>
 <div class="card"><h2>📲 INSTALL CHECK</h2><p id="installState">Checking...</p>
 <button class="btn white" onclick="location.href='index.html?v=2026'">📲 INSTALL iFIND FIRST</button></div>
-
 <div class="card"><h2>CHOOSE YOUR PATH</h2><div class="grid2">
 <button class="btn white" id="btnPersonal" onclick="showForm('PERSONAL')">👤 PERSONAL<br><small>Track Family</small></button>
 <button class="btn black" id="btnAgent" onclick="showForm('AGENT')">🕵️ AGENT<br><small>INDEPENDENT VERIFIED</small></button></div>
-<p style="margin-top:10px">Roles locked — Personal cannot enter Agent Home, Agent cannot enter Personal Home.</p></div>
-
+<p style="margin-top:10px">Roles locked. Personal cannot enter Agent Home, Agent cannot enter Personal Home.</p></div>
 <div class="card hide" id="formCard"><h2 id="formTitle">PERSONAL REGISTRATION</h2><p id="formSub"></p>
 <div class="selfieBox" onclick="selfie.click()"><span id="selfieTxt">📸<br>SELFIE</span><img id="selfieImg" class="hide"></div>
 <input type="file" id="selfie" accept="image/*" capture="user" class="hide" onchange="previewImg(event,'selfie')">
@@ -42,27 +62,50 @@ a{color:#fff;font-weight:900}
 <div class="idBox" onclick="idCard.click()"><span id="idTxt">🪪 TAP TO UPLOAD ID CARD</span><img id="idImg" class="hide"></div>
 <input type="file" id="idCard" accept="image/*" class="hide" onchange="previewImg(event,'id')">
 <label>AGENT AREA</label><input id="area"></div>
-
 <label>SET PASSWORD *</label><div class="row2">
 <div class="pwbox"><input type="password" id="pass1" placeholder="Password"><button type="button" onclick="togglePw('pass1',this)">👁</button></div>
 <div class="pwbox"><input type="password" id="pass2" placeholder="Confirm"><button type="button" onclick="togglePw('pass2',this)">👁</button></div></div>
-
-<div style="margin-top:14px;border:1px solid #fff;border-radius:12px;padding:12px"><b>📜 TERMS & CONDITIONS</b>
-<p>Read Terms, come back, tick I AGREE. Without Agree, Register blocked.</p>
+<div class="terms"><b>📜 TERMS & CONDITIONS</b>
+<p>Read Terms, come back, tick I AGREE. Without Agree, Register blocked. After Agree and tapping Create Account, iFIND requests all Android permissions once during sign-up: Location, Allow all the time, Notifications, and Battery Unrestricted. After that, iFIND ALIVE remains active in the background without repeated asking.</p>
 <a class="btn black" href="legal.html?v=2026">📜 READ TERMS →</a>
-<p style="margin-top:10px"><input type="checkbox" id="agree" style="width:16px"> I AGREE — iFIND may share my Selfie + Phone Type + Name + Location when my iCODE is tracked by authorized Family / Agent. Delete = Revoke.</p></div>
-
+<p style="margin-top:10px"><input type="checkbox" id="agree" style="width:16px"> I AGREE. iFIND may share my Selfie + Phone Type + Name + Location when my iCODE is tracked by authorized Family / Agent. Delete = Revoke.</p></div>
 <button class="btn white" id="regBtn" onclick="doRegister()">CREATE iFIND ACCOUNT →</button>
 <div id="msg" style="margin-top:12px;font-size:12px;line-height:1.6"></div></div>
-
 <div class="card"><p>Already have account? <a href="login.html?v=2026">LOGIN →</a><br>Back to <a href="index.html?v=2026">HOME →</a></p></div>
-<div class="foot">iFIND — BLACK & WHITE</div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<div class="foot">HIGH TECH TRACKING SYSTEM - iFIND</div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
 var supabaseClient=supabase.createClient("https://gxnqphbhscgcmzxbxwoj.supabase.co","sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy");
 var ROLE='PERSONAL',selfieData='',idCardData='';
-function isInstalled(){return window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true||document.referrer.indexOf('android-app://')===0;}
-installState.innerHTML=isInstalled()?'✅ <b>INSTALLED</b> — 100% tracking path. Same result will show on Home.':'⚠️ <b>NOT INSTALLED YET</b> — You can register, marked WEB_ONLY until Install. Same result will show on Home.';
+function isNativeApp(){try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());}catch(e){return false;}}
+function isInstalled(){return isNativeApp()||location.hostname==='localhost'||location.protocol==='capacitor:'||window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true||document.referrer.indexOf('android-app://')===0;}
+installState.innerHTML=isInstalled()?'✅ <b>INSTALLED</b>. 100% tracking path. Same result will show on Home.':'⚠️ <b>NOT INSTALLED YET</b>. You can register, marked WEB_ONLY until Install. Same result will show on Home.';
+function alivePlugin(){try{return window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.IfindAlive;}catch(e){return null;}}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+async function waitForStatus(plugin,check,seconds){for(var i=0;i<seconds;i++){try{var s=await plugin.getAliveStatus();if(check(s))return s;}catch(e){}await sleep(1000);}try{return await plugin.getAliveStatus();}catch(e){return {};}}
+async function ensureAlivePermissions(){
+var plugin=alivePlugin();
+if(!isNativeApp())return true;
+if(!plugin){msg.textContent='⚠️ iFIND ALIVE bridge not found. Install the latest iFIND APK, then register inside the app.';return false;}
+var status=await plugin.getAliveStatus();
+if(!(status.fineLocation&&status.notifications)){
+msg.innerHTML='⌖ <b>PERMISSION 1 OF 3:</b> Allow Location and Notifications.';
+await plugin.requestAlivePermissions({stage:'foreground'});
+status=await waitForStatus(plugin,function(s){return s.fineLocation&&s.notifications;},45);
+if(!(status.fineLocation&&status.notifications)){msg.textContent='⚠️ Location + Notifications must be allowed during sign-up. Tap Create Account again and Allow.';return false;}}
+if(!status.backgroundLocation){
+msg.innerHTML='⌖ <b>PERMISSION 2 OF 3:</b> Choose <b>Allow all the time</b> for iFIND Location.';
+await plugin.requestAlivePermissions({stage:'background'});
+status=await waitForStatus(plugin,function(s){return s.backgroundLocation;},60);
+if(!status.backgroundLocation){msg.innerHTML='⚠️ <b>Allow all the time</b> is required for iFIND ALIVE background protection. Tap Create Account again and select Allow all the time.';return false;}}
+if(!status.batteryUnrestricted){
+msg.innerHTML='⌖ <b>PERMISSION 3 OF 3:</b> Allow iFIND Battery Unrestricted so Android does not kill ALIVE.';
+await plugin.requestBatteryUnrestricted();
+status=await waitForStatus(plugin,function(s){return s.batteryUnrestricted;},45);
+if(!status.batteryUnrestricted){msg.innerHTML='⚠️ Battery permission not confirmed. Registration will continue, but for strongest ALIVE protection allow Battery Unrestricted in Android Settings.';await sleep(2500);}}
+msg.innerHTML='✅ <b>ALL iFIND PERMISSIONS GRANTED.</b> ALIVE will remain active in the background.';
+return true;}
 function showForm(r){ROLE=r;formCard.classList.remove('hide');
-formTitle.textContent=r==='AGENT'?'AGENT REGISTRATION — INDEPENDENT VERIFIED':'PERSONAL REGISTRATION';
+formTitle.textContent=r==='AGENT'?'AGENT REGISTRATION. INDEPENDENT VERIFIED':'PERSONAL REGISTRATION';
 formSub.textContent=r==='AGENT'?'Agent tracks unlimited iCODEs. Valid ID + Tariff + Approval required.':'Selfie + Phone Type required. When tracked, Selfie + Phone Type + Name + Location transmitted.';
 agentExtra.classList.toggle('hide',r!=='AGENT');
 btnPersonal.className='btn '+(r==='PERSONAL'?'white':'off');btnAgent.className='btn '+(r==='AGENT'?'white':'off');
@@ -89,12 +132,17 @@ if(pass1.value.length<6){msg.textContent='⚠️ Password min 6 characters.';ret
 if(pass1.value!==pass2.value){msg.textContent='⚠️ Passwords do not match.';return}
 if(!agree.checked){msg.textContent='⚠️ READ Terms + Tick I AGREE.';return}
 if(ROLE==='AGENT'&&(!idType.value||!idNumber.value.trim()||!idCardData)){msg.textContent='⚠️ Agent: ID Type + ID Number + ID Photo required.';return}
-regBtn.textContent='🛰 TRANSMITTING...';regBtn.disabled=true;
+regBtn.textContent='⌖ GRANTING iFIND PERMISSIONS...';regBtn.disabled=true;
+var permitted=await ensureAlivePermissions();
+if(!permitted){regBtn.textContent='CREATE iFIND ACCOUNT →';regBtn.disabled=false;return}
+regBtn.textContent='🛰 TRANSMITTING...';
 var payload={full_name:name,gender:gender.value,phone:phone,whatsapp:whatsapp,auth_email:email.value.trim().toLowerCase(),phone_type:phoneType.value.trim(),city:city.value.trim(),password_text:pass1.value,role:ROLE,status:'PENDING',install_status:isInstalled()?'INSTALLED':'WEB_ONLY',consent:'GRANTED_PERMANENT',selfie_url:selfieData,nin:ROLE==='AGENT'?idNumber.value.trim():'',id_type:ROLE==='AGENT'?idType.value:'',id_number:ROLE==='AGENT'?idNumber.value.trim():'',id_card_url:ROLE==='AGENT'?idCardData:'',area:area.value.trim()};
 var res=await supabaseClient.from('ifind_users').insert([payload]).select().single(),g=0;
 while(res.error&&g<10){var m=String(res.error.message||'').match(/'([a-zA-Z0-9_]+)' column/);if(!m||!(m[1] in payload))break;delete payload[m[1]];g++;res=await supabaseClient.from('ifind_users').insert([payload]).select().single();}
 if(res.error){msg.textContent='❌ '+res.error.message;regBtn.textContent='CREATE iFIND ACCOUNT →';regBtn.disabled=false;return}
 msg.innerHTML='✅ <b>🛰 iFIND SIGNAL RECEIVED</b><br>Awaiting Management Approval. iCODE after approval + Bronze Key.<br>Redirecting to Login...';
 setTimeout(function(){location.href='login.html?v=2026'},2500);}
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
-</script></body></html>
+if('serviceWorker' in navigator&&!isNativeApp())navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
