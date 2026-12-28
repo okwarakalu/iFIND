@@ -60,7 +60,8 @@ jobs:
               "}\n"
           )
           print("iFIND ALIVE native files injected")
-          PY      - name: Inject iFIND ALIVE permissions and components
+          PY
+      - name: Inject iFIND ALIVE permissions and components
         run: |
           python3 - << 'PY'
           import pathlib
