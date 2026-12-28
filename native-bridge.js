@@ -1,10 +1,10 @@
-const { SetupGuardian } = window.Capacitor.Plugins;
+const { IfindAlive } = window.Capacitor.Plugins;
 
 window.iFindSetup = {
-  check: () => SetupGuardian.check(),
-  location: () => SetupGuardian.requestLocation(),
-  background: () => SetupGuardian.requestBackgroundLocation(),
-  notifications: () => SetupGuardian.requestNotifications(),
-  battery: () => SetupGuardian.requestBattery(),
-  powerPage: () => SetupGuardian.openPowerPage()
+  check: () => IfindAlive.getAliveStatus(),
+  location: () => IfindAlive.requestAlivePermissions({ stage: "foreground" }),
+  background: () => IfindAlive.requestAlivePermissions({ stage: "background" }),
+  notifications: () => IfindAlive.requestAlivePermissions({ stage: "foreground" }),
+  battery: () => IfindAlive.requestBatteryUnrestricted(),
+  powerPage: () => IfindAlive.openPowerPage()
 };
