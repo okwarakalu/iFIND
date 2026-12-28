@@ -18,10 +18,12 @@ jobs:
       - name: Prepare web files
         run: |
           mkdir -p www
-          cp *.html www/ || true
-          cp *.png www/ || true
+          for pattern in "*.html" "*.png" "*.jpg" "*.jpeg" "*.svg" "*.ico" "*.css" "*.js" "*.json"; do
+            cp $pattern www/ 2>/dev/null || true
+          done
           cp manifest.json www/ || true
           cp sw.js www/ || true
+          ls -la www
       - name: Create Android project
         run: npx cap add android
       - name: Add Firebase file
@@ -42,6 +44,7 @@ jobs:
               "android.R.drawable.ic_menu_mylocation",
               "R.drawable.ic_ifind_alive"
           )
+          assert "R.drawable.ic_ifind_alive" in text, "iFIND ALIVE icon injection failed"
           service.write_text(text)
           main = pathlib.Path("android/app/src/main/java/com/ifind/alive/MainActivity.java")
           main.write_text(
@@ -73,7 +76,6 @@ jobs:
               "android.permission.FOREGROUND_SERVICE_LOCATION",
               "android.permission.POST_NOTIFICATIONS",
               "android.permission.RECEIVE_BOOT_COMPLETED",
-              "android.permission.WAKE_LOCK",
               "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
           ]
           insert = ""
@@ -81,27 +83,51 @@ jobs:
               if permission not in t:
                   insert += '    <uses-permission android:name="' + permission + '" />\n'
           if insert:
+              assert "<application" in t, "AndroidManifest application tag not found"
               t = t.replace("<application", insert + "    <application", 1)
           components = (
               '        <service android:name=".IfindAliveService" '
               'android:exported="false" '
+              'android:stopWithTask="false" '
               'android:foregroundServiceType="location" />\n'
               '        <receiver android:name=".IfindBootReceiver" '
               'android:exported="true">\n'
               '            <intent-filter>\n'
               '                <action android:name="android.intent.action.BOOT_COMPLETED" />\n'
               '                <action android:name="android.intent.action.QUICKBOOT_POWERON" />\n'
+              '                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />\n'
               '                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />\n'
+              '                <action android:name="android.intent.action.USER_UNLOCKED" />\n'
               '            </intent-filter>\n'
               '        </receiver>\n'
           )
           if "IfindAliveService" not in t:
+              assert "</application>" in t, "AndroidManifest closing application tag not found"
               t = t.replace("</application>", components + "    </application>", 1)
+          for permission in permissions:
+              assert permission in t, "Missing permission: " + permission
+          for required in [
+              "IfindAliveService",
+              "IfindBootReceiver",
+              "BOOT_COMPLETED",
+              "QUICKBOOT_POWERON",
+              "MY_PACKAGE_REPLACED",
+              "USER_UNLOCKED",
+              'foregroundServiceType="location"'
+          ]:
+              assert required in t, "Missing manifest entry: " + required
           p.write_text(t)
           print(p.read_text())
           PY
       - name: Sync
         run: npx cap sync android
+      - name: Verify manifest after sync
+        run: |
+          grep -q "IfindAliveService" android/app/src/main/AndroidManifest.xml
+          grep -q "IfindBootReceiver" android/app/src/main/AndroidManifest.xml
+          grep -q "ACCESS_BACKGROUND_LOCATION" android/app/src/main/AndroidManifest.xml
+          grep -q "FOREGROUND_SERVICE_LOCATION" android/app/src/main/AndroidManifest.xml
+          echo "iFIND ALIVE manifest verified"
       - name: Build APK
         run: |
           cd android
