@@ -1,6 +1,7 @@
 package com.ifind.alive;
 
 import android.Manifest;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -119,7 +120,9 @@ public class IfindAlivePlugin extends Plugin {
     @ActivityCallback
     private void settingsCallback(PluginCall call, ActivityResult result) {
         if (call != null) call.resolve(status());
-    }    @PluginMethod
+    }
+
+    @PluginMethod
     public void requestBatteryUnrestricted(PluginCall call) {
         PowerManager power = (PowerManager) getContext().getSystemService(Context.POWER_SERVICE);
         boolean unrestricted = power != null && power.isIgnoringBatteryOptimizations(getContext().getPackageName());
@@ -191,5 +194,40 @@ public class IfindAlivePlugin extends Plugin {
             getContext().stopService(new Intent(getContext(), IfindAliveService.class));
         } catch (Exception ignored) {}
         call.resolve(status());
+    }
+
+    @PluginMethod
+    public void openPowerPage(PluginCall call) {
+        String[][] pages = {
+            {"com.transsion.phonemanager",
+             "com.transsion.phonemanager.autoboot.AutoBootActivity"},
+            {"com.transsion.phonemanager",
+             "com.transsion.phonemanager.startupmgr.StartupMgrActivity"},
+            {"com.transsion.phonemanager",
+             "com.transsion.phonemanager.power.PowerActivity"}
+        };
+        for (String[] page : pages) {
+            try {
+                Intent intent = new Intent();
+                intent.setComponent(new ComponentName(page[0], page[1]));
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                getContext().startActivity(intent);
+                JSObject result = status();
+                result.put("opened", true);
+                call.resolve(result);
+                return;
+            } catch (Exception ignored) {}
+        }
+        try {
+            Intent fallback = new Intent(
+                Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            fallback.setData(Uri.parse(
+                "package:" + getContext().getPackageName()));
+            fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(fallback);
+        } catch (Exception ignored) {}
+        JSObject result = status();
+        result.put("opened", false);
+        call.resolve(result);
     }
 }
