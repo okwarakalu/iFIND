@@ -101,8 +101,8 @@ function setStatus(el,txt){document.getElementById(el).innerHTML='<span class="b
 function isNativeApp(){try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());}catch(e){return false;}}
 function isInstalled(){return isNativeApp()||location.hostname==='localhost'||location.protocol==='capacitor:'||window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}
 function alivePlugin(){try{var P=window.Capacitor&&window.Capacitor.Plugins;return P&&(P.IfindAlive||P.IFindAlive||P.Alive)||null;}catch(e){return null;}}
-async function startAlive(){var P=alivePlugin();if(!P||!ME||!ME.icode)return;try{await P.start({icode:ME.icode,phoneType:ME.phone_type||''});}catch(e){}}
-async function stopAlive(){var P=alivePlugin();if(!P)return;try{await P.stop();}catch(e){}}
+async function startAlive(){var P=alivePlugin();if(!P||!ME||!ME.icode)return;try{await P.startAlive({icode:ME.icode,phoneType:ME.phone_type||''});}catch(e){}}
+async function stopAlive(){var P=alivePlugin();if(!P)return;try{await P.stopAlive();}catch(e){}}
 async function insertStrip(table,payload){var p=Object.assign({},payload);var res=await supabaseClient.from(table).insert([p]),g=0;while(res.error&&g<10){var m=String(res.error.message||'').match(/'([a-zA-Z0-9_]+)' column/);if(!m||!(m[1] in p))break;delete p[m[1]];g++;res=await supabaseClient.from(table).insert([p]);}return res;}
 function queueLoc(payload){try{var q=JSON.parse(localStorage.getItem('ifind_queue')||'[]');q.push(payload);localStorage.setItem('ifind_queue',JSON.stringify(q.slice(-20)));}catch(e){}}
 async function flushQueue(){if(!navigator.onLine)return;var q=[];try{q=JSON.parse(localStorage.getItem('ifind_queue')||'[]')}catch(e){}if(!q.length)return;var left=[];for(var i=0;i<q.length;i++){var r=await insertStrip('ifind_locations',q[i]);if(r.error)left.push(q[i]);}try{localStorage.setItem('ifind_queue',JSON.stringify(left))}catch(e){}}
