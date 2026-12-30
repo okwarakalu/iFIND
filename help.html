@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iFIND — Help</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#05070d;color:#fff;font-family:Arial,sans-serif;padding:18px}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
+.top img{width:58px;height:58px;border-radius:15px}
+h1{margin:0;font-size:25px}
+.sub{color:#9fb3d9;font-size:14px;margin-top:3px;line-height:1.5}
+.card{background:#0b1020;border:1px solid #1e2a4a;border-radius:20px;padding:20px;margin-bottom:14px}
+.q{width:100%;text-align:left;padding:16px;border-radius:14px;border:1px solid #26365e;background:#070b16;color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
+.q:first-of-type{margin-top:14px}
+.a{display:none;color:#c7d5f2;font-size:14px;line-height:1.7;padding:12px 4px 4px}
+.btn{display:block;width:100%;margin-top:14px;padding:16px;border:0;border-radius:14px;background:#2f7bff;color:#fff;font-size:16px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer}
+.btn.dark{background:#16213d;border:1px solid #26365e}
+.btn.green{background:#0d9d63}
+.btn.red{background:#c92a2a}
+label{display:block;font-size:13px;color:#9fb3d9;margin:14px 2px 7px}
+textarea{width:100%;min-height:100px;padding:15px;border-radius:14px;border:1px solid #26365e;background:#070b16;color:#fff;font-size:16px;outline:none;font-family:Arial,sans-serif;resize:vertical}
+#msg{min-height:26px;color:#ffd166;font-size:14px;line-height:1.6;margin-top:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <img src="icon-512.png" alt="iFIND">
+    <div>
+      <h1>Help & Support</h1>
+      <div class="sub" id="who">Verifying LIVE...</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <b>Quick Answers</b>
+    <button class="q" type="button">📍 How does iFIND find my phone?</button>
+    <div class="a">Open Setup, allow location, then START ALIVE on your home. iFIND sends your LIVE signal so anyone with your iCODE can find it on the Find page.</div>
+
+    <button class="q" type="button">🔑 What is my iCODE?</button>
+    <div class="a">Your permanent iFIND identity, like IF-0000-0000. See it big on My Profile, copy or share it only with people you trust.</div>
+
+    <button class="q" type="button">🚨 My phone was stolen, what do I do?</button>
+    <div class="a">From another phone, login, open Find with your iCODE to see last LIVE signal, then open Report and send a STOLEN report with place and details.</div>
+
+    <button class="q" type="button">🟡 Find says no signal yet?</button>
+    <div class="a">The owner must open iFIND, complete Setup permission, and START ALIVE at least once. No signal means no location was ever sent.</div>
+
+    <button class="q" type="button">🔐 I forgot my password?</button>
+    <div class="a">Use Forgot Password on the login page. If still stuck, send a support message below with your phone number.</div>
+  </section>
+
+  <section class="card">
+    <b>Message iFIND Support</b>
+    <label for="supportText">Your Message</label>
+    <textarea id="supportText" placeholder="Explain your problem clearly..."></textarea>
+    <button class="btn green" id="sendBtn" type="button">📨 SEND TO SUPPORT LIVE</button>
+    <div id="msg"></div>
+  </section>
+
+  <a class="btn red" href="report.html">🚨 REPORT STOLEN / LOST</a>
+  <a class="btn dark" href="dashboard.html">← BACK TO MY HOME</a>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="native-bridge.js"></script>
+<script>
+var db=supabase.createClient(
+  "https://gxnqphbhscgcmzxbxwoj.supabase.co",
+  "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy"
+);
+var me=null, msg=document.getElementById('msg');
+function show(t,ok){ msg.style.color=ok?'#37e08b':'#ffd166'; msg.textContent=t; }
+function readSession(){
+  try{
+    return JSON.parse(sessionStorage.getItem('ifind_user')||
+                      sessionStorage.getItem('ifind_control_user')||'null');
+  }catch(e){ return null; }
+}
+async function loadMe(){
+  var s=readSession();
+  if(!s||!s.id){ location.href='login.html'; return; }
+  var q=await db.from('ifind_users')
+    .select('id,full_name,role,status,phone,icode')
+    .eq('id',s.id).single();
+  if(q.error||!q.data){ location.href='login.html'; return; }
+  me=q.data;
+  document.getElementById('who').textContent=
+    me.full_name+' • '+me.role+' • '+(me.icode||'No iCODE');
+}
+document.querySelectorAll('.q').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var a=btn.nextElementSibling;
+    var open=a.style.display==='block';
+    document.querySelectorAll('.a').forEach(function(x){ x.style.display='none'; });
+    a.style.display=open?'none':'block';
+  });
+});async function sendSupport(){
+  if(!me){ show('⚠️ Session not ready. Reload.'); return; }
+  var text=document.getElementById('supportText').value.trim();
+  if(text.length<10){ show('⚠️ Write at least 10 characters.'); return; }
+
+  var btn=document.getElementById('sendBtn');
+  btn.disabled=true;
+  show('🛰 Sending to support LIVE...',true);
+  try{
+    var ins=await db.from('ifind_support').insert({
+      user_id:me.id,
+      user_name:me.full_name,
+      user_phone:me.phone,
+      user_icode:me.icode,
+      message:text,
+      status:'OPEN'
+    }).select('id').single();
+    if(ins.error) throw ins.error;
+    document.getElementById('supportText').value='';
+    show('✅ Support message sent LIVE. We will respond.',true);
+  }catch(e){
+    show('⚠️ Support error: '+(e.message||e));
+  }finally{ btn.disabled=false; }
+}
+document.getElementById('sendBtn').addEventListener('click',sendSupport);
+
+loadMe();
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body>
+</html>
