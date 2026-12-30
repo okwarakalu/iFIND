@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iFIND — Report</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#05070d;color:#fff;font-family:Arial,sans-serif;padding:18px}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
+.top img{width:58px;height:58px;border-radius:15px}
+h1{margin:0;font-size:25px}
+.sub{color:#9fb3d9;font-size:14px;margin-top:3px;line-height:1.5}
+.card{background:#0b1020;border:1px solid #1e2a4a;border-radius:20px;padding:20px;margin-bottom:14px}
+label{display:block;font-size:13px;color:#9fb3d9;margin:14px 2px 7px}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;padding:15px;border-radius:14px;border:1px solid #26365e;background:#070b16;color:#fff;font-size:16px;outline:none;font-family:Arial,sans-serif}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:#2f7bff}
+.btn{display:block;width:100%;margin-top:16px;padding:16px;border:0;border-radius:14px;background:#c92a2a;color:#fff;font-size:16px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer}
+.btn.dark{background:#16213d;border:1px solid #26365e}
+.btn.green{background:#0d9d63}
+.btn:disabled{opacity:.5}
+#msg{min-height:26px;color:#ffd166;font-size:14px;line-height:1.6;margin-top:14px;text-align:center}
+.report{border:1px solid #26365e;border-radius:14px;padding:14px;margin-top:12px;font-size:14px;line-height:1.6}
+.report b{font-size:15px}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;background:#3a2405;color:#ffd166;font-size:12px;font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <img src="icon-512.png" alt="iFIND">
+    <div>
+      <h1>Report Incident</h1>
+      <div class="sub" id="who">Verifying LIVE...</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <label for="type">Report Type</label>
+    <select id="type">
+      <option value="STOLEN">🚨 Phone Stolen</option>
+      <option value="LOST">📍 Phone Lost / Missing</option>
+      <option value="PERSON">👤 Missing Person</option>
+      <option value="OTHER">⚠️ Other Emergency</option>
+    </select>
+
+    <label for="target">iCODE or Phone Involved</label>
+    <input id="target" type="text" placeholder="IF-0000-0000 or 0803..." autocomplete="off">
+
+    <label for="place">Last Known Place</label>
+    <input id="place" type="text" placeholder="e.g. Wuse Market, Abuja">
+
+    <label for="details">What Happened?</label>
+    <textarea id="details" placeholder="Describe clearly: when, where, phone model, any suspect/info..."></textarea>
+
+    <button class="btn" id="sendBtn" type="button">🚨 SEND REPORT LIVE</button>
+    <div id="msg"></div>
+  </section>
+
+  <section class="card">
+    <b>My Recent Reports</b>
+    <div id="list"><div class="sub">Loading...</div></div>
+    <button class="btn dark" id="refreshBtn" type="button">↻ REFRESH</button>
+  </section>
+
+  <a class="btn dark" href="dashboard.html">← BACK TO MY HOME</a>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="native-bridge.js"></script>
+<script>
+var db=supabase.createClient(
+  "https://gxnqphbhscgcmzxbxwoj.supabase.co",
+  "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy"
+);
+var me=null, msg=document.getElementById('msg');
+function show(t,ok){ msg.style.color=ok?'#37e08b':'#ffd166'; msg.textContent=t; }
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function readSession(){
+  try{
+    return JSON.parse(sessionStorage.getItem('ifind_user')||
+                      sessionStorage.getItem('ifind_control_user')||'null');
+  }catch(e){ return null; }
+}
+async function loadMe(){
+  var s=readSession();
+  if(!s||!s.id){ location.href='login.html'; return; }
+  var q=await db.from('ifind_users')
+    .select('id,full_name,role,status,phone,icode')
+    .eq('id',s.id).single();
+  if(q.error||!q.data){ location.href='login.html'; return; }
+  me=q.data;
+  document.getElementById('who').textContent=
+    me.full_name+' • '+me.role+' • '+(me.icode||'No iCODE');
+  document.getElementById('target').value=me.icode||me.phone||'';
+  loadReports();
+}
+async function loadReports(){
+  var list=document.getElementById('list');
+  if(!me) return;
+  var q=await db.from('ifind_reports')
+    .select('*').eq('reporter_id',me.id)
+    .order('created_at',{ascending:false}).limit(10);
+  if(q.error){
+    list.innerHTML='<div class="sub">Reports table not ready yet: '+esc(q.error.message)+'</div>';
+    return;
+  }
+  if(!q.data||!q.data.length){
+    list.innerHTML='<div class="sub">No reports yet. Stay safe.</div>';
+    return;
+  }
+  list.innerHTML=q.data.map(function(r){
+    return '<div class="report"><span class="tag">'+esc(r.status||'OPEN')+'</span> '+
+      '<b>'+esc(r.report_type||r.type||'REPORT')+'</b><br>'+
+      esc(r.target||'')+'<br>'+esc(r.place||'')+'<br>'+
+      '<span style="color:#9fb3d9">'+esc(r.details||'')+'<br>'+
+      esc(r.created_at?new Date(r.created_at).toLocaleString():'')+'</span></div>';
+  }).join('');
+}async function sendReport(){
+  if(!me){ show('⚠️ Session not ready. Reload.'); return; }
+  var type=document.getElementById('type').value;
+  var target=document.getElementById('target').value.trim().toUpperCase();
+  var place=document.getElementById('place').value.trim();
+  var details=document.getElementById('details').value.trim();
+  if(!target){ show('⚠️ Enter iCODE or phone involved.'); return; }
+  if(details.length<10){ show('⚠️ Describe what happened, at least 10 characters.'); return; }
+
+  var btn=document.getElementById('sendBtn');
+  btn.disabled=true;
+  show('🛰 Sending report LIVE...',true);
+  try{
+    var ins=await db.from('ifind_reports').insert({
+      reporter_id:me.id,
+      reporter_name:me.full_name,
+      reporter_phone:me.phone,
+      reporter_icode:me.icode,
+      report_type:type,
+      target:target,
+      place:place,
+      details:details,
+      status:'OPEN'
+    }).select('id').single();
+    if(ins.error) throw ins.error;
+    show('✅ Report sent LIVE. iFIND Control will see it. Keep your phone reachable.',true);
+    document.getElementById('details').value='';
+    loadReports();
+  }catch(e){
+    show('⚠️ Report error: '+(e.message||e));
+  }finally{ btn.disabled=false; }
+}
+document.getElementById('sendBtn').addEventListener('click',sendReport);
+document.getElementById('refreshBtn').addEventListener('click',loadReports);
+
+loadMe();
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body>
+</html>
