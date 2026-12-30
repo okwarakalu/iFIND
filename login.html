@@ -1,63 +1,125 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>iFIND - Login</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iFIND — Login</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="icon-192.png">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}html,body{height:100dvh;overflow:hidden}body{background:#000;color:#fff;font-family:Arial,sans-serif}
-.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(600px 320px at 50% -60px,rgba(255,255,255,.28),transparent 65%),linear-gradient(165deg,#000 0 58%,#1a1a1a 58.2%,#f2f2f2 59%,#dcdcdc 100%)}
-.bg:after{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 34px)}
-.scan{position:fixed;left:0;right:0;height:90px;z-index:-1;background:linear-gradient(180deg,transparent,rgba(255,255,255,.14),transparent);animation:scan 5s linear infinite}
-@keyframes scan{0%{top:-90px}100%{top:100%}}
-.top{height:68px;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(0,0,0,.92);border-bottom:2px solid #fff}
-.sym{background:#000;border:1px solid #fff;color:#fff;font-size:20px;cursor:pointer;width:44px;height:44px;flex:none;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
-.wrap{max-width:480px;margin:0 auto;padding:14px 16px 12px;height:calc(100dvh - 68px);display:flex;flex-direction:column}
-.hud{position:relative;text-align:center;padding:16px 10px 10px;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.82);flex:none;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
-.hud:before,.hud:after{content:"⌖";position:absolute;font-size:18px}.hud:before{left:8px;top:4px}.hud:after{right:8px;bottom:4px}
-h1{font-size:38px;letter-spacing:7px}.tag{letter-spacing:3px;font-size:10px;margin-top:4px}
-.beep{display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff0000;animation:beep .7s steps(1) infinite;vertical-align:middle;margin-right:3px}
-@keyframes beep{0%,49%{background:#ff0000;box-shadow:0 0 14px #ff0000}50%,100%{background:#fff;box-shadow:0 0 14px #fff}}
-.card{background:rgba(0,0,0,.94);border:1px solid #fff;padding:18px;margin-top:14px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
-.card h2{font-size:14px;letter-spacing:1px}.card p{font-size:12px;line-height:1.7;color:#eee}
-label{font-size:11px;letter-spacing:1px;display:block;margin:12px 0 4px}
-input{width:100%;padding:13px;border:1px solid #fff;background:#000;color:#fff;font-size:14px;outline:none}
-.pwbox{position:relative}.pwbox button{position:absolute;right:8px;top:8px;background:#fff;color:#000;border:0;padding:6px 9px;cursor:pointer}
-.btn{display:block;width:100%;padding:14px;border:0;font-weight:900;letter-spacing:1px;cursor:pointer;font-size:14px;text-align:center;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
-.white{background:#fff;color:#000}.off{background:#333;color:#aaa}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.foot{font-size:10px;letter-spacing:2px;text-align:center;margin-top:auto;padding-top:12px;color:#fff;font-weight:900;flex:none}
-</style></head><body><div class="bg"></div><div class="scan"></div>
-<div class="top"><button class="sym" onclick="location.href='index.html'">←</button><b style="letter-spacing:4px">⌖ iFIND</b><span style="font-size:10px;letter-spacing:1px"><span class="beep"></span> SATELLITE ACTIVE</span></div>
-<div class="wrap"><div class="hud"><h1>iFIND</h1><div class="tag"><span class="beep"></span> LOGIN — ROLE LOCKED — SYSTEM LIVE</div></div>
-<div class="card"><h2>⌖ CHOOSE YOUR PORTAL</h2>
-<div class="grid2"><button class="btn white" id="btnP" onclick="setRole('PERSONAL')">👤 PERSONAL<br><span style="font-size:11px">PORTAL →</span></button><button class="btn off" id="btnA" onclick="setRole('AGENT')">🕵️ AGENT<br><span style="font-size:11px">INDEPENDENT VERIFIED</span></button></div>
-<p style="margin-top:10px">Personal cannot enter Agent Home. Agent cannot enter Personal Home.</p></div>
-<div class="card"><h2 id="loginTitle">PERSONAL LOGIN</h2>
-<label>PHONE NUMBER *</label><input id="phone" placeholder="Phone used at registration">
-<label>PASSWORD *</label><div class="pwbox"><input type="password" id="pass" placeholder="Password"><button type="button" onclick="togglePw()">👁</button></div>
-<button class="btn white" id="loginBtn" style="margin-top:14px" onclick="doLogin()">ENTER PORTAL →</button>
-<div id="msg" style="margin-top:12px;font-size:12px;line-height:1.6"></div></div>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND</div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-var supabaseClient=supabase.createClient("https://gxnqphbhscgcmzxbxwoj.supabase.co","sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy");
-var ROLE='PERSONAL';
-function setRole(r){ROLE=r;loginTitle.textContent=r==='AGENT'?'AGENT LOGIN — INDEPENDENT VERIFIED':'PERSONAL LOGIN';btnP.className=ROLE==='PERSONAL'?'btn white':'btn off';btnA.className=ROLE==='AGENT'?'btn white':'btn off';}
-function togglePw(){pass.type=pass.type==='password'?'text':'password';}
-function resetBtn(){loginBtn.textContent='ENTER PORTAL →';loginBtn.disabled=false;}
-window.addEventListener('pageshow',resetBtn);
-async function doLogin(){
-var phoneVal=document.getElementById('phone').value.trim().replace(/\s+/g,''),passVal=pass.value;
-if(!phoneVal||!passVal){msg.innerHTML='⚠️ Enter Phone + Password.';return;}
-if(phoneVal.length===10&&/^[789]/.test(phoneVal)){phoneVal='0'+phoneVal;document.getElementById('phone').value=phoneVal;}
-loginBtn.innerHTML='<span class="beep"></span><span class="beep"></span><span class="beep"></span> VERIFYING iFIND SIGNAL...';loginBtn.disabled=true;
-try{
-var q=await supabaseClient.from('ifind_users').select('*').eq('phone',phoneVal).eq('password_text',passVal).single();
-if(q.error||!q.data){msg.innerHTML='❌ <b>ACCESS DENIED</b><br>Phone / Password not found.';resetBtn();return;}
-var u=q.data;
-if(u.role!==ROLE){msg.innerHTML='❌ <b>ROLE LOCK</b><br>You registered as <b>'+u.role+'</b>. You cannot enter '+ROLE+' portal.';resetBtn();return;}
-if(u.status==='PENDING'){msg.innerHTML='⏳ <b>PENDING — AWAITING iFIND MANAGEMENT APPROVAL</b><br>Hello '+u.full_name+'. iCODE after iFIND Management approval.';resetBtn();return;}
-if(u.status==='REJECTED'){msg.innerHTML='❌ <b>ACCOUNT REJECTED</b> — Contact iFIND Management.';resetBtn();return;}
-if(u.status==='SUSPENDED'){msg.innerHTML='⛔ <b>ACCOUNT SUSPENDED</b> — Contact iFIND Management.';resetBtn();return;}
-var sess=JSON.stringify({id:u.id,name:u.full_name,role:u.role,email:u.auth_email,status:u.status,phone:u.phone,icode:u.icode,loginAt:new Date().toISOString()});
-sessionStorage.setItem('ifind_user',sess);sessionStorage.setItem('ifind_control_user',sess);sessionStorage.setItem('userRole',u.role);
-msg.innerHTML='✅ <b><span class="beep"></span> SIGNAL ACCEPTED</b><br>Welcome '+u.full_name+' — Opening '+ROLE+' Home... Status: '+u.status;
-setTimeout(function(){location.replace((ROLE==='AGENT'?'agent-home.html':'home.html')+'?v=2026');},800);
-}catch(e){msg.innerHTML='❌ Connection failed. Check internet and retry.';resetBtn();}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#05070d;color:#fff;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:420px;background:#0b1020;border:1px solid #1e2a4a;border-radius:22px;padding:28px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.logo{width:84px;height:84px;border-radius:20px}
+h1{margin:14px 0 4px;font-size:32px;letter-spacing:2px}
+.sub{color:#9fb3d9;font-size:14px;margin-bottom:22px}
+label{display:block;text-align:left;font-size:13px;color:#9fb3d9;margin:14px 2px 6px}
+input{width:100%;padding:15px;border-radius:14px;border:1px solid #26365e;background:#070b16;color:#fff;font-size:17px;outline:none}
+input:focus{border-color:#2f7bff}
+.btn{width:100%;margin-top:20px;padding:16px;border:0;border-radius:14px;background:#2f7bff;color:#fff;font-size:17px;font-weight:800;letter-spacing:1px}
+.btn:disabled{opacity:.55}
+#msg{min-height:24px;margin-top:16px;font-size:14px;line-height:1.5;color:#ffd166}
+.links{margin-top:14px;font-size:14px;color:#9fb3d9}
+.links a{color:#5ea0ff;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="logo" src="icon-512.png" alt="iFIND">
+  <h1>iFIND</h1>
+  <div class="sub">Find Your Phone. Find Your People. Find Peace.</div>
+
+  <label for="phone">Phone Number</label>
+  <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0803 000 0000">
+
+  <label for="pass">Password</label>
+  <input id="pass" type="password" autocomplete="current-password" placeholder="Your password">
+
+  <button class="btn" id="loginBtn" type="button">LOGIN — LIVE</button>
+  <div id="msg"></div>
+
+  <div class="links">
+    New here? <a href="register.html">Register</a><br><br>
+    <a href="forgot.html">Forgot password?</a> ·
+    <a href="control-login.html">Control Login</a>
+  </div>
+</main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="native-bridge.js"></script>
+<script>
+var db = supabase.createClient(
+  "https://gxnqphbhscgcmzxbxwoj.supabase.co",
+  "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy"
+);
+var phoneEl = document.getElementById('phone');
+var passEl = document.getElementById('pass');
+var btn = document.getElementById('loginBtn');
+var msg = document.getElementById('msg');
+
+function show(t, ok){
+  msg.style.color = ok ? '#37e08b' : '#ffd166';
+  msg.textContent = t;
 }
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
-</script></body></html>
+function phoneVariants(raw){
+  var d = String(raw || '').replace(/\D/g, '');
+  if(d.indexOf('234') === 0) d = '0' + d.slice(3);
+  if(d.length === 10) d = '0' + d;
+  var intl = d.indexOf('0') === 0 ? '234' + d.slice(1) : d;
+  return [d, intl, '+' + intl];
+}
+async function findUser(phone){
+  var v = phoneVariants(phone);
+  for(var i=0;i<v.length;i++){
+    var q = await db.from('ifind_users')
+      .select('id,full_name,role,status,phone,icode,password')
+      .eq('phone', v[i])
+      .maybeSingle();
+    if(q.data) return q.data;
+    if(q.error) throw q.error;
+  }
+  return null;
+}async function login(){
+  var phone = phoneEl.value.trim();
+  var pass = passEl.value;
+  if(!phone || !pass){ show('⚠️ Enter phone number and password.'); return; }
+
+  btn.disabled = true;
+  show('🛰 Verifying LIVE...', true);
+  try{
+    var u = await findUser(phone);
+    if(!u){ show('❌ Phone number not found. Register first.'); return; }
+    if(String(u.password || '') !== pass){ show('❌ Wrong password. Try again.'); return; }
+    if(u.status === 'SUSPENDED' || u.status === 'BLOCKED'){
+      show('⛔ Account ' + u.status + '. Contact iFIND.'); return;
+    }
+
+    var s = {
+      id:u.id, full_name:u.full_name, role:u.role,
+      status:u.status, phone:u.phone, icode:u.icode
+    };
+    if(u.role === 'PERSONAL' || u.role === 'AGENT'){
+      sessionStorage.setItem('ifind_user', JSON.stringify(s));
+      sessionStorage.removeItem('ifind_control_user');
+    } else {
+      sessionStorage.setItem('ifind_control_user', JSON.stringify(s));
+      sessionStorage.removeItem('ifind_user');
+    }
+
+    show('✅ Welcome ' + u.full_name + '. Routing...', true);
+    setTimeout(function(){ location.href = 'dashboard.html'; }, 600);
+  }catch(e){
+    show('⚠️ Network/LIVE error: ' + (e.message || e));
+  }finally{
+    btn.disabled = false;
+  }
+}
+btn.addEventListener('click', login);
+passEl.addEventListener('keydown', function(e){ if(e.key === 'Enter') login(); });
+phoneEl.addEventListener('keydown', function(e){ if(e.key === 'Enter') passEl.focus(); });
+
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body>
+</html>
