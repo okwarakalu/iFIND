@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iFIND — Find</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#05070d;color:#fff;font-family:Arial,sans-serif;padding:18px}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
+.top img{width:58px;height:58px;border-radius:15px}
+h1{margin:0;font-size:25px}
+.sub{color:#9fb3d9;font-size:14px;margin-top:3px;line-height:1.5}
+.card{background:#0b1020;border:1px solid #1e2a4a;border-radius:20px;padding:20px;margin-bottom:14px}
+label{display:block;font-size:13px;color:#9fb3d9;margin:0 2px 7px}
+input{width:100%;padding:15px;border-radius:14px;border:1px solid #26365e;background:#070b16;color:#fff;font-size:17px;outline:none;text-transform:uppercase}
+input:focus{border-color:#2f7bff}
+.btn{display:block;width:100%;margin-top:14px;padding:16px;border:0;border-radius:14px;background:#2f7bff;color:#fff;font-size:16px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer}
+.btn.dark{background:#16213d;border:1px solid #26365e}
+.btn.green{background:#0d9d63}
+.btn:disabled{opacity:.5}
+#msg{min-height:26px;color:#ffd166;font-size:14px;line-height:1.6;margin-top:14px;text-align:center}
+#result{display:none}
+.row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #1a2542;font-size:15px}
+.row span{color:#9fb3d9}
+.row b{text-align:right;word-break:break-word}
+.signal{font-size:20px;font-weight:800;line-height:1.5;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <img src="icon-512.png" alt="iFIND">
+    <div>
+      <h1>Find Signal</h1>
+      <div class="sub" id="who">Verifying LIVE...</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <label for="q">Enter iCODE or Phone Number</label>
+    <input id="q" type="text" placeholder="IF-0000-0000 or 0803..." autocomplete="off">
+    <button class="btn" id="findBtn" type="button">📍 FIND LIVE</button>
+    <button class="btn dark" id="mineBtn" type="button">FIND MY OWN PHONE</button>
+    <div id="msg"></div>
+  </section>
+
+  <section class="card" id="result">
+    <div class="signal" id="signal">—</div>
+    <div class="row"><span>Name</span><b id="rName">—</b></div>
+    <div class="row"><span>iCODE</span><b id="rCode">—</b></div>
+    <div class="row"><span>Phone</span><b id="rPhone">—</b></div>
+    <div class="row"><span>Status</span><b id="rStatus">—</b></div>
+    <div class="row"><span>Last Seen</span><b id="rSeen">—</b></div>
+    <div class="row"><span>Coordinates</span><b id="rCoord">—</b></div>
+    <div class="row"><span>Battery</span><b id="rBatt">—</b></div>
+    <a class="btn green" id="mapBtn" href="#" target="_blank" rel="noopener">OPEN IN GOOGLE MAPS</a>
+    <button class="btn dark" id="refreshBtn" type="button">↻ REFRESH LIVE</button>
+  </section>
+
+  <a class="btn dark" href="dashboard.html">← BACK TO MY HOME</a>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="native-bridge.js"></script>
+<script>
+var db=supabase.createClient(
+  "https://gxnqphbhscgcmzxbxwoj.supabase.co",
+  "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy"
+);
+var me=null, lastQuery='';
+var msg=document.getElementById('msg'), qEl=document.getElementById('q');
+function show(t,ok){ msg.style.color=ok?'#37e08b':'#ffd166'; msg.textContent=t; }
+function readSession(){
+  try{
+    return JSON.parse(sessionStorage.getItem('ifind_user')||
+                      sessionStorage.getItem('ifind_control_user')||'null');
+  }catch(e){ return null; }
+}
+async function loadMe(){
+  var s=readSession();
+  if(!s||!s.id){ location.href='login.html'; return; }
+  var q=await db.from('ifind_users')
+    .select('id,full_name,role,status,phone,icode')
+    .eq('id',s.id).single();
+  if(q.error||!q.data){ location.href='login.html'; return; }
+  me=q.data;
+  document.getElementById('who').textContent=
+    me.full_name+' • '+me.role+' • '+(me.icode||'No iCODE');
+}
+function phoneVariants(raw){
+  var d=String(raw||'').replace(/\D/g,'');
+  if(d.indexOf('234')===0) d='0'+d.slice(3);
+  if(d.length===10) d='0'+d;
+  var intl=d.indexOf('0')===0?'234'+d.slice(1):d;
+  return [d,intl,'+'+intl];
+}
+async function findUser(raw){
+  var v=String(raw||'').trim().toUpperCase();
+  var byCode=await db.from('ifind_users')
+    .select('id,full_name,role,status,phone,icode')
+    .eq('icode',v).maybeSingle();
+  if(byCode.data) return byCode.data;
+  var phones=phoneVariants(v);
+  for(var i=0;i<phones.length;i++){
+    var byPhone=await db.from('ifind_users')
+      .select('id,full_name,role,status,phone,icode')
+      .eq('phone',phones[i]).maybeSingle();
+    if(byPhone.data) return byPhone.data;
+  }
+  return null;
+}
+async function latestSignal(icode){
+  if(!icode) return null;
+  var q=await db.from('ifind_locations')
+    .select('*').eq('icode',icode)
+    .order('created_at',{ascending:false}).limit(1);
+  if(q.error||!q.data||!q.data.length) return null;
+  return q.data[0];
+}function ago(t){
+  if(!t) return 'Never';
+  var s=Math.max(0,Math.floor((Date.now()-new Date(t).getTime())/1000));
+  if(s<60) return s+' sec ago';
+  if(s<3600) return Math.floor(s/60)+' min ago';
+  if(s<86400) return Math.floor(s/3600)+' hr ago';
+  return Math.floor(s/86400)+' day(s) ago';
+}
+async function doFind(raw){
+  var v=String(raw||'').trim();
+  if(!v){ show('⚠️ Enter iCODE or phone number.'); return; }
+  lastQuery=v;
+  var btn=document.getElementById('findBtn');
+  btn.disabled=true;
+  show('🛰 Searching LIVE signal...',true);
+  try{
+    var u=await findUser(v);
+    if(!u){ show('❌ No iFIND account found for that iCODE/phone.'); return; }
+    var sig=await latestSignal(u.icode);
+    var lat=sig&&(sig.latitude!=null?sig.latitude:sig.lat);
+    var lng=sig&&(sig.longitude!=null?sig.longitude:sig.lng);
+    var seen=sig&&(sig.created_at||sig.updated_at||sig.seen_at);
+    var batt=sig&&(sig.battery!=null?sig.battery:sig.battery_level);
+
+    document.getElementById('result').style.display='block';
+    document.getElementById('signal').textContent=
+      (lat!=null&&lng!=null)?'🟢 SIGNAL FOUND':'🟡 Account found, no location signal yet';
+    document.getElementById('rName').textContent=u.full_name||'—';
+    document.getElementById('rCode').textContent=u.icode||'—';
+    document.getElementById('rPhone').textContent=u.phone||'—';
+    document.getElementById('rStatus').textContent=(u.role||'')+' • '+(u.status||'');
+    document.getElementById('rSeen').textContent=seen?(ago(seen)+' • '+new Date(seen).toLocaleString()):'Never';
+    document.getElementById('rCoord').textContent=
+      (lat!=null&&lng!=null)?(Number(lat).toFixed(6)+', '+Number(lng).toFixed(6)):'—';
+    document.getElementById('rBatt').textContent=batt!=null?batt+'%':'—';
+
+    var map=document.getElementById('mapBtn');
+    if(lat!=null&&lng!=null){
+      map.href='https://www.google.com/maps?q='+lat+','+lng;
+      map.style.display='block';
+      show('✅ LIVE signal loaded.',true);
+    }else{
+      map.style.display='none';
+      show('🟡 Tell owner to open iFIND app, complete Setup, START ALIVE.');
+    }
+  }catch(e){
+    show('⚠️ Find error: '+(e.message||e));
+  }finally{ btn.disabled=false; }
+}
+document.getElementById('findBtn').addEventListener('click',function(){ doFind(qEl.value); });
+qEl.addEventListener('keydown',function(e){ if(e.key==='Enter') doFind(qEl.value); });
+document.getElementById('mineBtn').addEventListener('click',function(){
+  if(me&&me.icode){ qEl.value=me.icode; doFind(me.icode); }
+  else show('⚠️ Your account has no iCODE yet.');
+});
+document.getElementById('refreshBtn').addEventListener('click',function(){
+  if(lastQuery) doFind(lastQuery);
+});
+
+loadMe();
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body>
+</html>
