@@ -5,50 +5,116 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>iFIND - Dashboard</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#010614">
+<meta name="theme-color" content="#000000">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center}
-.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 300px at 15% 10%, rgba(0,212,255,.25), transparent 60%),radial-gradient(600px 300px at 85% 10%, rgba(255,215,0,.18), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),repeating-linear-gradient(90deg, rgba(0,212,255,.05) 0 1px, transparent 1px 40px),#010614}
-.wrap{max-width:420px;padding:18px;text-align:center}
-h1{font-size:42px;letter-spacing:4px;text-shadow:0 0 30px #00D4FF}
-h1 i{color:#FFD700;font-style:normal}
-.tag{color:#CDE8FF;letter-spacing:2px;margin:6px 0 14px;font-size:11px}
-.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;margin-top:14px}
-.card p{font-size:12px;color:#CDE8FF;line-height:1.7}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px;text-decoration:none;text-align:center}
-.btn-go{background:#00D4FF;color:#001}
-.btn-gold{background:#FFD700;color:#001}
-.btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
-.pulse{width:70px;height:70px;border-radius:50%;background:#00D4FF;margin:16px auto;box-shadow:0 0 0 0 rgba(0,212,255,.6);animation:pulse 2s infinite;display:flex;align-items:center;justify-content:center;font-size:30px}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,212,255,.6)}70%{box-shadow:0 0 0 22px rgba(0,212,255,0)}100%{box-shadow:0 0 0 0 rgba(0,212,255,0)}}
+body{background:#000;color:#fff;font-family:Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 42px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 42px)}
+.wrap{max-width:420px;width:100%;padding:18px;text-align:center}
+.top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:1px;color:#ccc;margin-bottom:14px}
+.live{display:inline-block;width:7px;height:7px;background:#ff2b2b;border-radius:50%;margin-right:6px}
+h1{font-size:42px;letter-spacing:4px}
+.tag{letter-spacing:2px;margin:6px 0 14px;font-size:11px;color:#ccc;line-height:1.7}
+.card{background:#000;border:1px solid #fff;padding:18px;margin-top:14px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.card p{font-size:12px;line-height:1.7;color:#eee}
+.pulse{width:70px;height:70px;border-radius:50%;background:#fff;color:#000;margin:16px auto;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}70%{box-shadow:0 0 0 22px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.btn{display:block;width:100%;padding:14px;border:2px solid #fff;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px;text-decoration:none;text-align:center;background:#fff;color:#000}
+.foot{font-size:10px;letter-spacing:2px;color:#888;margin-top:16px;line-height:1.7}
 </style>
 </head>
 <body>
-<div class="bg"></div>
 <div class="wrap">
-<h1><i>i</i>FIND</h1>
-<div class="tag">DASHBOARD — SMART DOOR — LIVE SUPABASE</div>
+<div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div><span class="live"></span>🛰 SAT-LINK ACTIVE</div></div>
+<h1>iFIND</h1>
+<div class="tag">DASHBOARD — SMART DOOR<br>LIVE SUPABASE</div>
 <div class="pulse">🛰</div>
-<div class="card"><p id="status">🛰 Checking LIVE session in Supabase...<br>Routing you to your correct Home.</p><div id="btns"></div></div>
+<div class="card"><p id="status">🛰 Checking LIVE session...</p><div id="btns"></div></div>
 <div class="card"><p>Personal → Personal Home<br>Agent → Agent Home<br>Management → Control Room<br>No session → Login</p></div>
+<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var SUPABASE_URL="https://gxnqphbhscgmzxbxwoj.supabase.co";
-var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
-var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var db = supabase.createClient(
+  "https://gxnqphbhscgcmzxbxwoj.supabase.co",
+  "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy"
+);
+var statusEl = document.getElementById('status');
+var btnsEl = document.getElementById('btns');
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function goLogin(msg){
+  statusEl.innerHTML = esc(msg || '⚠️ No live session found.');
+  btnsEl.innerHTML = '<a class="btn" href="login.html">GO TO LOGIN</a>';
+  setTimeout(function(){ location.href = 'login.html'; }, 900);
+}
+function readSession(){
+  var raw = sessionStorage.getItem('ifind_user') || sessionStorage.getItem('ifind_control_user');
+  if(!raw) return null;
+  try { return JSON.parse(raw); } catch(e){ return null; }
+}
 async function route(){
-  var s=await supabaseClient.auth.getUser();
-  if(!s.data||!s.data.user){document.getElementById('status').innerHTML='⚠️ No LIVE session. Redirecting to Login...';setTimeout(function(){location.href='login.html';},1200);return;}
-  var q=await supabaseClient.from('ifind_users').select('*').eq('auth_email',s.data.user.email||'').single();
-  if(q.error||!q.data){document.getElementById('status').innerHTML='⚠️ Account not found LIVE. Redirecting to Login...';setTimeout(function(){location.href='login.html';},1200);return;}
-  var u=q.data;
-  document.getElementById('status').innerHTML='✅ <b>🛰 SIGNAL ACCEPTED</b><br>Hello <b>'+u.full_name+'</b> — Role: <b>'+u.role+'</b><br>Routing to your Home...';
-  var dest=u.role==='PERSONAL'?'home.html':u.role==='AGENT'?'agent-home.html':u.role==='CHAIRMAN'?'chairman.html':u.role==='GM'?'gm.html':u.role==='SUBADMIN'?'subadmin.html':'login.html';
-  setTimeout(function(){location.href=dest;},1000);
+  var s = readSession();
+  if(!s || !s.id){ goLogin('⚠️ No live session. Redirecting to Login...'); return; }
+
+  statusEl.textContent = '🛰 Verifying account LIVE from Supabase...';
+  var q = await db.from('ifind_users')
+    .select('id,full_name,role,status,phone,icode')
+    .eq('id', s.id)
+    .single();
+
+  if(q.error || !q.data){
+    sessionStorage.removeItem('ifind_user');
+    sessionStorage.removeItem('ifind_control_user');
+    goLogin('⚠️ Session not verified LIVE. Login again.');
+    return;
+  }
+  var u = q.data;
+  if(u.status === 'SUSPENDED' || u.status === 'BLOCKED'){
+    sessionStorage.removeItem('ifind_user');
+    sessionStorage.removeItem('ifind_control_user');
+    goLogin('⛔ Account ' + u.status + '. Contact iFIND.');
+    return;
+  }  var liveSession = {
+    id: u.id,
+    full_name: u.full_name,
+    role: u.role,
+    status: u.status,
+    phone: u.phone,
+    icode: u.icode
+  };
+  if(u.role === 'PERSONAL' || u.role === 'AGENT'){
+    sessionStorage.setItem('ifind_user', JSON.stringify(liveSession));
+    sessionStorage.removeItem('ifind_control_user');
+  } else {
+    sessionStorage.setItem('ifind_control_user', JSON.stringify(liveSession));
+    sessionStorage.removeItem('ifind_user');
+  }
+
+  statusEl.innerHTML =
+    '✅ <b>SIGNAL ACCEPTED — LIVE</b><br>' +
+    'Hello <b>' + esc(u.full_name) + '</b><br>' +
+    'Role: <b>' + esc(u.role) + '</b>' +
+    (u.icode ? '<br>iCODE: <b>' + esc(u.icode) + '</b>' : '') +
+    '<br>Routing...';
+
+  var dest = {
+    PERSONAL: 'home.html',
+    AGENT: 'agent-home.html',
+    CHAIRMAN: 'chairman.html',
+    GM: 'gm.html',
+    SUBADMIN: 'subadmin.html'
+  }[u.role];
+
+  if(!dest){ goLogin('⚠️ Unknown role: ' + u.role); return; }
+  setTimeout(function(){ location.href = dest; }, 700);
 }
 route();
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
 </script>
 </body>
 </html>
