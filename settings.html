@@ -2,99 +2,194 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iFIND - Settings</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iFIND — Settings</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#010614">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="icon-192.png">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#010614;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(500px 260px at 50% 0%, rgba(0,212,255,.28), transparent 60%),radial-gradient(400px 200px at 85% 20%, rgba(255,215,0,.16), transparent 60%),repeating-linear-gradient(0deg, rgba(0,212,255,.04) 0 1px, transparent 1px 42px),repeating-linear-gradient(90deg, rgba(0,212,255,.04) 0 1px, transparent 1px 42px),#010614}
-.ring{position:fixed;left:50%;top:110px;width:280px;height:280px;margin-left:-140px;border:1px solid rgba(0,212,255,.18);border-radius:50%;z-index:-1}
-.ring2{position:fixed;left:50%;top:130px;width:200px;height:200px;margin-left:-100px;border:1px dashed rgba(255,215,0,.22);border-radius:50%;z-index:-1}
-.top{display:flex;justify-content:space-between;padding:14px 16px;font-size:11px;letter-spacing:1px;color:#9FB6D8}
-.wrap{max-width:520px;margin:0 auto;padding:10px 18px 30px}
-h1{font-size:32px;letter-spacing:4px;text-align:center;text-shadow:0 0 30px #00D4FF}
-h1 i{color:#FFD700;font-style:normal}
-.tag{color:#CDE8FF;letter-spacing:2px;text-align:center;margin:6px 0 14px;font-size:11px}
-.card{background:#0A1528DD;border:1px solid #1E2F4D;border-radius:16px;padding:18px;margin-top:14px}
-.card h2{font-size:14px;letter-spacing:1px;color:#FFD700;margin-bottom:8px}
-.card p{font-size:12px;color:#CDE8FF;line-height:1.7}
-label{font-size:11px;letter-spacing:1px;color:#9FB6D8;display:block;margin:12px 0 4px}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid #1E2F4D;background:#010614;color:#fff;font-size:14px;outline:none}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;letter-spacing:1px;margin-top:12px;cursor:pointer;font-size:14px;text-decoration:none;text-align:center}
-.btn-go{background:#00D4FF;color:#001}
-.btn-gold{background:#FFD700;color:#001}
-.btn-ghost{background:transparent;color:#FFD700;border:2px solid #FFD700}
-.btn-red{background:#FF3B30;color:#fff}
-.btn-off{background:#1E2F4D;color:#9FB6D8}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.grid2 .btn{margin-top:0}
-.pwbox{position:relative}
-.pwbox button{position:absolute;right:8px;top:8px;background:#0A1528;color:#FFD700;border:1px solid #1E2F4D;border-radius:8px;padding:6px 9px;cursor:pointer;font-size:12px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.foot{font-size:10px;letter-spacing:1px;color:#7D93B0;text-align:center;margin-top:18px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#05070d;color:#fff;font-family:Arial,sans-serif;padding:18px}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
+.top img{width:58px;height:58px;border-radius:15px}
+h1{margin:0;font-size:25px}
+.sub{color:#9fb3d9;font-size:14px;margin-top:3px;line-height:1.5}
+.card{background:#0b1020;border:1px solid #1e2a4a;border-radius:20px;padding:20px;margin-bottom:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 2px;border-bottom:1px solid #1e2a4a}
+.row:last-child{border-bottom:0}
+.row b{font-size:15px}
+.row p{margin:3px 0 0;color:#9fb3d9;font-size:13px;line-height:1.5}
+.toggle{flex:0 0 auto;width:58px;height:32px;border-radius:999px;border:1px solid #26365e;background:#16213d;position:relative;cursor:pointer}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#9fb3d9;transition:.2s}
+.toggle.on{background:#0d9d63;border-color:#0d9d63}
+.toggle.on::after{left:29px;background:#fff}
+label{display:block;font-size:13px;color:#9fb3d9;margin:14px 2px 7px}
+input,select{width:100%;padding:15px;border-radius:14px;border:1px solid #26365e;background:#070b16;color:#fff;font-size:16px;outline:none}
+.btn{display:block;width:100%;margin-top:14px;padding:16px;border:0;border-radius:14px;background:#2f7bff;color:#fff;font-size:16px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer}
+.btn.green{background:#0d9d63}
+.btn.dark{background:#16213d;border:1px solid #26365e}
+.btn.red{background:#c92a2a}
+.btn:disabled{opacity:.5}
+#msg{min-height:26px;color:#ffd166;font-size:14px;line-height:1.6;margin-top:14px;text-align:center}
 </style>
 </head>
 <body>
-<div class="bg"></div><div class="ring"></div><div class="ring2"></div>
-<div class="top"><div>📍 <b style="color:#fff">iFIND</b></div><div>🛰 SAT-LINK ACTIVE</div></div>
 <div class="wrap">
-<h1><i>i</i>FIND</h1>
-<div class="tag">SETTINGS — LIVE SUPABASE — NO LOCAL STORAGE</div>
-<div class="card"><h2>👤 MY PROFILE — LIVE</h2><p id="me">🛰 Connecting LIVE...</p><p id="icodeBox" style="font-size:16px;color:#FFD700;font-weight:900;margin-top:8px"></p></div>
-<div class="card"><h2>📱 UPDATE PHONE TYPE</h2><p>If you changed phone, update Phone Name / Type here. New type transmits on next track.</p><label>PHONE NAME / PHONE TYPE</label><input id="phoneType" placeholder="e.g. Tecno Spark 10 / iPhone 13"><button class="btn btn-go" onclick="savePhoneType()">💾 SAVE PHONE TYPE →</button><div id="ptMsg" style="font-size:12px;margin-top:10px"></div></div><div class="card"><h2>🔐 CHANGE PASSWORD</h2><p>Password in two columns. One touch = Visible, another touch = Invisible.</p><label>NEW PASSWORD — TWO COLUMNS</label><div class="row2"><div class="pwbox"><input type="password" id="pass1" placeholder="New Password"><button type="button" onclick="togglePw('pass1',this)">👁</button></div><div class="pwbox"><input type="password" id="pass2" placeholder="Confirm Password"><button type="button" onclick="togglePw('pass2',this)">👁</button></div></div><button class="btn btn-gold" onclick="changePass()">🔐 CHANGE PASSWORD →</button><div id="pwMsg" style="font-size:12px;margin-top:10px"></div></div>
-<div class="card"><h2>🛰 MY CONSENT</h2><p>Install + Register + Agree = One Agreement = All Permission.<br>iFIND works in background. No permission asked again when tracked.<br>Delete = FREE. Delete = Revoke.</p><p id="consentBox" style="margin-top:8px;color:#00FF88;font-weight:900"></p></div>
-<div class="card"><h2>⛔ DELETE iFIND — REVOKE PERMISSION</h2><p>Delete is FREE. Delete stops all tracking. Your iCODE stops transmitting. You can re-register later.</p><button class="btn btn-red" onclick="deleteAccount()">⛔ DELETE MY iFIND ACCOUNT</button><div id="delMsg" style="font-size:12px;margin-top:10px"></div></div>
-<div class="card"><div class="grid2"><button class="btn btn-ghost" id="backBtn" onclick="goBack()">← BACK TO HOME</button><button class="btn btn-off" onclick="logout()">🚪 LOGOUT</button></div></div>
-<div class="foot">HIGH TECH TRACKING SYSTEM — iFIND V5.9.3 — LIVE SUPABASE ONLY</div>
+  <div class="top">
+    <img src="icon-512.png" alt="iFIND">
+    <div>
+      <h1>Settings</h1>
+      <div class="sub" id="who">Verifying LIVE...</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <b>Protection</b>
+    <div class="row">
+      <div><b>ALIVE Signal</b><p>Send my LIVE location while app is open</p></div>
+      <button class="toggle" id="tAlive" type="button" aria-label="ALIVE"></button>
+    </div>
+    <div class="row">
+      <div><b>Findable by iCODE</b><p>Allow others to find me with my iCODE</p></div>
+      <button class="toggle" id="tFindable" type="button" aria-label="Findable"></button>
+    </div>
+    <div class="row">
+      <div><b>Notifications</b><p>Alerts for reports and support replies</p></div>
+      <button class="toggle" id="tNotify" type="button" aria-label="Notifications"></button>
+    </div>
+
+    <label for="interval">Signal Interval</label>
+    <select id="interval">
+      <option value="15">Every 15 seconds</option>
+      <option value="30">Every 30 seconds</option>
+      <option value="60">Every 1 minute</option>
+      <option value="300">Every 5 minutes</option>
+    </select>
+  </section>
+
+  <section class="card">
+    <b>Change Password</b>
+    <label for="oldPass">Current Password</label>
+    <input id="oldPass" type="password" autocomplete="current-password">
+    <label for="newPass">New Password</label>
+    <input id="newPass" type="password" autocomplete="new-password">
+    <button class="btn" id="passBtn" type="button">🔐 UPDATE PASSWORD</button>
+  </section>
+
+  <button class="btn green" id="saveBtn" type="button">💾 SAVE SETTINGS LIVE</button>
+  <div id="msg"></div>
+
+  <a class="btn dark" href="dashboard.html">← BACK TO MY HOME</a>
+  <button class="btn red" id="logoutBtn" type="button">LOG OUT</button>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>var SUPABASE_URL="https://gxnqphbhscgcmzxbxwoj.supabase.co";var SUPABASE_KEY="sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy";
-var supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-var ME=null;
+<script src="native-bridge.js"></script>
+<script>
+var db=supabase.createClient(
+  "https://gxnqphbhscgcmzxbxwoj.supabase.co",
+  "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy"
+);
+var me=null, msg=document.getElementById('msg');
+var state={alive:true,findable:true,notify:true};
+function show(t,ok){ msg.style.color=ok?'#37e08b':'#ffd166'; msg.textContent=t; }
+function readSession(){
+  try{
+    return JSON.parse(sessionStorage.getItem('ifind_user')||
+                      sessionStorage.getItem('ifind_control_user')||'null');
+  }catch(e){ return null; }
+}
+function paint(){
+  document.getElementById('tAlive').classList.toggle('on',!!state.alive);
+  document.getElementById('tFindable').classList.toggle('on',!!state.findable);
+  document.getElementById('tNotify').classList.toggle('on',!!state.notify);
+}
+function bindToggle(id,key){
+  document.getElementById(id).addEventListener('click',function(){
+    state[key]=!state[key];
+    paint();
+    show('Tap SAVE SETTINGS LIVE to apply.',true);
+  });
+}
+bindToggle('tAlive','alive');
+bindToggle('tFindable','findable');
+bindToggle('tNotify','notify');
+
 async function loadMe(){
-  var raw=sessionStorage.getItem('ifind_user')||sessionStorage.getItem('ifind_control_user');
-  if(!raw){location.href='login.html?v=2026';return;}
-  var sess=null; try{sess=JSON.parse(raw);}catch(e){location.href='login.html?v=2026';return;}
-  if(!sess||!sess.id){location.href='login.html?v=2026';return;}
-  var q=await supabaseClient.from('ifind_users').select('*').eq('id',sess.id).single();
-  if(q.error||!q.data){location.href='login.html?v=2026';return;}
-  if(q.data.status==='SUSPENDED'){alert('ACCOUNT SUSPENDED');location.href='login.html?v=2026';return;}
-  ME=q.data;
-  document.getElementById('me').innerHTML='Hello <b>'+ME.full_name+'</b><br>Role: <b>'+ME.role+'</b> | Phone: '+ME.phone+'<br>Phone Type: '+(ME.phone_type||'—');
-  document.getElementById('icodeBox').textContent='My iCODE: '+(ME.icode||'PENDING');
-  document.getElementById('phoneType').value=ME.phone_type||'';
-  document.getElementById('consentBox').textContent='Consent: '+(ME.consent||'GRANTED_PERMANENT');
-  document.getElementById('backBtn').textContent=ME.role==='AGENT'?'← BACK TO AGENT HOME':ME.role==='PERSONAL'?'← BACK TO PERSONAL HOME':'← BACK TO CONTROL ROOM';
+  var s=readSession();
+  if(!s||!s.id){ location.href='login.html'; return; }
+  var q=await db.from('ifind_users')
+    .select('id,full_name,role,status,phone,icode,settings')
+    .eq('id',s.id).single();
+  if(q.error||!q.data){ location.href='login.html'; return; }
+  me=q.data;
+  document.getElementById('who').textContent=
+    me.full_name+' • '+me.role+' • '+(me.icode||'No iCODE');
+  var saved=me.settings||{};
+  try{
+    var local=JSON.parse(localStorage.getItem('ifind_settings')||'null');
+    if(local) saved=Object.assign({},saved,local);
+  }catch(e){}
+  state.alive=saved.alive!==false;
+  state.findable=saved.findable!==false;
+  state.notify=saved.notify!==false;
+  document.getElementById('interval').value=String(saved.interval||30);
+  paint();
+}async function saveSettings(){
+  if(!me) return;
+  var data={
+    alive:state.alive,
+    findable:state.findable,
+    notify:state.notify,
+    interval:Number(document.getElementById('interval').value)
+  };
+  var btn=document.getElementById('saveBtn');
+  btn.disabled=true;
+  show('🛰 Saving LIVE...',true);
+  localStorage.setItem('ifind_settings',JSON.stringify(data));
+  try{
+    var q=await db.from('ifind_users')
+      .update({settings:data}).eq('id',me.id);
+    if(q.error) throw q.error;
+    show('✅ Settings saved LIVE + on this phone.',true);
+  }catch(e){
+    show('✅ Saved on this phone. LIVE sync pending: '+(e.message||e));
+  }finally{ btn.disabled=false; }
 }
-function goBack(){if(!ME)return;location.href=ME.role==='AGENT'?'agent-home.html?v=2026':ME.role==='PERSONAL'?'home.html?v=2026':'login.html?v=2026';}
-function togglePw(id,btn){var el=document.getElementById(id);el.type=el.type==='password'?'text':'password';btn.textContent=el.type==='password'?'👁':'🙈';}
-async function savePhoneType(){
-  var v=document.getElementById('phoneType').value.trim();
-  if(!v){document.getElementById('ptMsg').innerHTML='⚠️ Enter Phone Type.';return;}
-  var r=await supabaseClient.from('ifind_users').update({phone_type:v}).eq('id',ME.id);
-  if(r.error){document.getElementById('ptMsg').innerHTML='❌ '+r.error.message;return;}
-  document.getElementById('ptMsg').innerHTML='✅ <b>Phone Type saved LIVE.</b> Next track will transmit new type.';
+async function changePassword(){
+  if(!me) return;
+  var oldP=document.getElementById('oldPass').value;
+  var newP=document.getElementById('newPass').value;
+  if(!oldP||newP.length<6){ show('⚠️ Enter current password, new one 6+ characters.'); return; }
+
+  var btn=document.getElementById('passBtn');
+  btn.disabled=true;
+  show('🛰 Verifying...',true);
+  try{
+    var chk=await db.from('ifind_users')
+      .select('id').eq('id',me.id).eq('password',oldP).single();
+    if(chk.error||!chk.data){ show('❌ Current password is wrong.'); return; }
+    var q=await db.from('ifind_users')
+      .update({password:newP}).eq('id',me.id);
+    if(q.error) throw q.error;
+    document.getElementById('oldPass').value='';
+    document.getElementById('newPass').value='';
+    show('✅ Password updated LIVE.',true);
+  }catch(e){
+    show('⚠️ Password error: '+(e.message||e));
+  }finally{ btn.disabled=false; }
 }
-async function changePass(){
-  var p1=document.getElementById('pass1').value;var p2=document.getElementById('pass2').value;
-  if(p1.length<6){document.getElementById('pwMsg').innerHTML='⚠️ Password min 6 characters.';return;}
-  if(p1!==p2){document.getElementById('pwMsg').innerHTML='⚠️ Passwords do not match.';return;}
-  var r=await supabaseClient.from('ifind_users').update({password_text:p1}).eq('id',ME.id);
-  if(r.error){document.getElementById('pwMsg').innerHTML='❌ '+r.error.message;return;}
-  document.getElementById('pwMsg').innerHTML='✅ <b>🛰 PASSWORD CHANGED LIVE.</b> Use new password next login.';
-}
-async function deleteAccount(){
-  if(!confirm('DELETE iFIND? This revokes permission. Your iCODE stops transmitting. Continue?'))return;
-  var r=await supabaseClient.from('ifind_users').update({status:'DELETED',consent:'REVOKED',icode:null}).eq('id',ME.id);
-  if(r.error){document.getElementById('delMsg').innerHTML='❌ '+r.error.message;return;}
-  sessionStorage.clear();
-  alert('✅ iFIND DELETED — Permission Revoked. You are FREE.');
-  location.href='index.html?v=2026';
-}
-async function logout(){ sessionStorage.clear(); try{await supabaseClient.auth.signOut();}catch(e){} location.href='login.html?v=2026'; }
+document.getElementById('saveBtn').addEventListener('click',saveSettings);
+document.getElementById('passBtn').addEventListener('click',changePassword);
+document.getElementById('logoutBtn').addEventListener('click',function(){
+  sessionStorage.removeItem('ifind_user');
+  sessionStorage.removeItem('ifind_control_user');
+  location.href='login.html';
+});
+
 loadMe();
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
 </script>
 </body>
 </html>
