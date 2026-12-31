@@ -26,7 +26,7 @@ body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif;padding:12
 .icodeRow small{letter-spacing:2px}
 #icode{font-size:18px;letter-spacing:1px}
 .keys{margin-top:9px;background:#000;color:#fff;padding:10px 12px;font-weight:900;display:flex;justify-content:space-between;cursor:pointer;font-size:14px}
-.aliveBtn{background:#fff;color:#000;border:2px solid #fff;padding:14px 18px;flex:1;min-height:104px;max-height:150px;display:flex;flex-direction:column;justify-content:center;clip-path:polygon(0 0,94% 0,100% 14%,100% 100%,6% 100%,0 86%)}
+.aliveBtn{background:#fff;color:#000;border:2px solid #fff;padding:14px 18px;flex:1;min-height:104px;max-height:150px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;clip-path:polygon(0 0,94% 0,100% 14%,100% 100%,6% 100%,0 86%)}
 .label{font-size:11px;letter-spacing:3px;font-weight:900;opacity:.75}
 .big{font-size:27px;font-weight:900;margin:3px 0}
 #aliveState{font-size:15px;font-weight:900;line-height:1.4}
@@ -58,56 +58,36 @@ body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif;padding:12
 <button class="bell" id="bellBtn">🔔<span class="dot" id="bellDot"></span></button>
 </div>
 </div>
-
 <section class="hero">
 <h1>iFIND</h1>
 <div class="command"><span>●</span> PERSONAL COMMAND</div>
 <div class="sub" id="hello">Verifying LIVE...</div>
-<div class="icodeRow" id="icodeRow">
-<small>MY iCODE</small><span id="icode">LOADING</span><span id="eye">👁</span>
-</div>
+<div class="icodeRow" id="icodeRow"><small>MY iCODE</small><span id="icode">LOADING</span><span id="eye">👁</span></div>
 <div class="keys" id="keysStrip"><span>🔑 KEYS BALANCE</span><span id="keysBalance">LOADING...</span></div>
 </section>
-
-<section class="aliveBtn">
+<section class="aliveBtn" id="aliveBtn">
 <div class="label">📍 MY LOCATION</div>
 <div class="big">iFIND ALIVE</div>
 <div class="sub" id="sub">Checking account...</div>
 <div id="aliveState">Checking ALIVE...</div>
 <div id="msg"></div>
 </section>
-
 <div class="grid">
-<a class="square dark" href="contacts.html">
-<div class="squareIcon">👥</div>
-<div class="squareTitle">MY CONTACT<span class="badge" id="contactCount">0</span></div>
-<div class="squareSub">SAVED iCODES</div>
-</a>
-<a class="square light" href="confirm-agent.html">
-<div class="squareIcon">🛡️</div>
-<div class="squareTitle">CONFIRM AGENT</div>
-<div class="squareSub">VERIFY AGENT ID</div>
-</a>
+<a class="square dark" href="contacts.html"><div class="squareIcon">👥</div><div class="squareTitle">MY CONTACT<span class="badge" id="contactCount">0</span></div><div class="squareSub">SAVED iCODES</div></a>
+<a class="square light" href="confirm-agent.html"><div class="squareIcon">🛡️</div><div class="squareTitle">CONFIRM AGENT</div><div class="squareSub">VERIFY AGENT ID</div></a>
 </div>
-
 <div class="footer">HIGH TECH TRACKING SYSTEM - iFIND</div>
 </div>
-
 <div class="drawer" id="drawer"><div class="drawerBox">
 <h2 style="margin:0 0 8px">COMMAND</h2>
 <a class="menuItem" href="profile.html">👤 MY PROFILE</a>
 <a class="menuItem" href="keyshop.html">🔑 KEY SHOP</a>
 <a class="menuItem" href="change-password.html">🔑 CHANGE PASSWORD</a>
 <button class="menuItem" id="feedbackBtn">💬 FEEDBACK ▾</button>
-<div class="feedbackList" id="feedbackList">
-<a id="fbTelegram" href="#" target="_blank">Telegram</a>
-<a id="fbGoogle" href="#" target="_blank">Google Chat</a>
-<a id="fbEmail" href="#">Email</a>
-</div>
+<div class="feedbackList" id="feedbackList"><a id="fbTelegram" href="#" target="_blank">Telegram</a><a id="fbGoogle" href="#" target="_blank">Google Chat</a><a id="fbEmail" href="#">Email</a></div>
 <button class="menuItem" id="logoutBtn">LOGOUT</button>
 <button class="menuItem" id="closeDrawer" style="background:#e11">CLOSE</button>
 </div></div>
-
 <div class="drawer" id="announceDrawer"><div class="drawerBox">
 <h2 style="margin:0">🔔 ANNOUNCEMENTS</h2>
 <div id="announceList"><p>Loading from iFIND Management...</p></div>
@@ -119,15 +99,8 @@ var db=supabase.createClient("https://gxnqphbhscgcmzxbxwoj.supabase.co","sb_publ
 var me=null,icodeShown=false,msg=document.getElementById('msg');
 function esc(t){return String(t||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function readSession(){try{return JSON.parse(sessionStorage.getItem('ifind_user')||'null')}catch(e){return null}}
-function maskIcode(v){
-  v=String(v||'');
-  if(v.length<6)return v||'No iCODE yet';
-  return v.slice(0,4)+'****'+v.slice(-2);
-}
-function renderIcode(){
-  document.getElementById('icode').textContent=icodeShown?(me.icode||'No iCODE yet'):maskIcode(me.icode);
-  document.getElementById('eye').textContent=icodeShown?'🙈':'👁';
-}
+function maskIcode(v){v=String(v||'');if(v.length<6)return v||'No iCODE yet';return v.slice(0,4)+'****'+v.slice(-2)}
+function renderIcode(){document.getElementById('icode').textContent=icodeShown?(me.icode||'No iCODE yet'):maskIcode(me.icode);document.getElementById('eye').textContent=icodeShown?'🙈':'👁'}
 async function loadMe(){
   var s=readSession();if(!s||!s.id){location.href='login.html';return}
   var q=await db.from('ifind_users').select('*').eq('id',s.id).single();
@@ -139,28 +112,44 @@ async function loadMe(){
   document.getElementById('hello').textContent='Hello, '+me.full_name;
   document.getElementById('sub').textContent='PERSONAL • '+me.status+' • LIVE';
   document.getElementById('keysBalance').textContent=(me.key_balance||0)+' KEYS LEFT ›';
-  renderIcode();
-  loadContactCount();loadFeedbackLinks();loadAnnouncements(false);autoAlive();
+  renderIcode();loadContactCount();loadFeedbackLinks();loadAnnouncements(false);autoAlive();checkUpdate();
 }
 async function autoAlive(){
   var el=document.getElementById('aliveState');
-  if(!window.iFindAlive){
-    el.textContent='🌐 Web mode: open installed iFIND app for background ALIVE';
-    return;
-  }
+  if(!window.iFindAlive){el.textContent='🌐 Web mode: open installed iFIND app for background ALIVE';return}
   try{
     var r=await window.iFindAlive.status();
-    if(r&&r.running){el.textContent='🟢 ALIVE is transmitting';return}
-    if(me&&me.icode){
-      el.textContent='🛰 Starting ALIVE automatically...';
-      var started=await window.iFindAlive.start(me.icode,'PERSONAL');
-      el.textContent=(started&&started.ok===false)
-        ?'🟡 ALIVE permission needed. Allow location permission for iFIND.'
-        :'🟢 ALIVE is transmitting';
-    }else el.textContent='🟡 No iCODE on this account yet';
-  }catch(e){
-    el.textContent='🟡 ALIVE check failed. Reopen installed iFIND app.';
-  }
+    if(!r.fineLocation&&!r.coarseLocation){
+      el.textContent='📍 Allow location so iFIND ALIVE can protect this phone...';
+      r=await window.iFindSetup.location();
+    }
+    if(!r.fineLocation&&!r.coarseLocation){el.textContent='🟡 Location denied. Tap iFIND ALIVE box to try again.';return}
+    if(!me||!me.icode){el.textContent='🟡 No iCODE on this account yet';return}
+    el.textContent='🛰 Starting ALIVE automatically...';
+    var started=await window.iFindAlive.start(me.icode,'PERSONAL');
+    if(started&&started.ok===false){el.textContent='🟡 '+started.error+' Tap iFIND ALIVE box to retry.';return}
+    if(!started.backgroundLocation)el.textContent='🟢 ALIVE transmitting. Tap box: allow Location “All the time”.';
+    else if(!started.batteryUnrestricted)el.textContent='🟢 ALIVE transmitting. Tap box: allow unrestricted battery.';
+    else el.textContent='🟢 ALIVE is transmitting in background';
+  }catch(e){el.textContent='🟡 ALIVE check failed. Tap iFIND ALIVE box to retry.'}
+}
+async function aliveTap(){
+  if(!window.iFindAlive||!me)return;
+  var r=await window.iFindAlive.status();
+  if(!r.fineLocation&&!r.coarseLocation){autoAlive();return}
+  if(!r.backgroundLocation){await window.iFindSetup.background();autoAlive();return}
+  if(!r.batteryUnrestricted){await window.iFindSetup.battery();autoAlive();return}
+  autoAlive();
+}
+async function checkUpdate(){
+  try{
+    var local=await fetch('version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null});
+    if(local&&local.versionName)msg.textContent='Build '+local.versionName;
+    if(window.iFindCheckUpdate&&local){
+      var u=await window.iFindCheckUpdate(local.versionCode);
+      if(u&&u.update)msg.textContent='⬆ Update '+u.version+' available. '+(u.notes||'');
+    }
+  }catch(e){}
 }
 async function loadContactCount(){
   var c=await db.from('family_list').select('id',{count:'exact',head:true}).eq('owner_name',me.full_name);
@@ -186,6 +175,7 @@ async function loadAnnouncements(openIt){
   }
   if(openIt)document.getElementById('announceDrawer').classList.add('open');
 }
+document.getElementById('aliveBtn').onclick=aliveTap;
 document.getElementById('icodeRow').onclick=function(){if(me){icodeShown=!icodeShown;renderIcode()}};
 document.getElementById('menuBtn').onclick=function(){document.getElementById('drawer').classList.add('open')};
 document.getElementById('closeDrawer').onclick=function(){document.getElementById('drawer').classList.remove('open')};
@@ -200,7 +190,6 @@ document.getElementById('logoutBtn').onclick=function(){sessionStorage.removeIte
   });
 });
 loadMe();
-if(window.iFindCheckUpdate){window.iFindCheckUpdate('1.0.1').then(function(u){if(u&&u.update)msg.textContent='⬆ Update '+u.version+' available. '+(u.notes||'')})}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
 </script>
 </body>
