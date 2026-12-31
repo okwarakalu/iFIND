@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>iFIND — Login</title>
+<title>iFIND - Login</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="icon-192.png">
@@ -29,16 +29,12 @@ input:focus{border-color:#2f7bff}
   <img class="logo" src="icon-512.png" alt="iFIND">
   <h1>iFIND</h1>
   <div class="sub">Find Your Phone. Find Your People. Find Peace.</div>
-
   <label for="phone">Phone Number</label>
   <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0803 000 0000">
-
   <label for="pass">Password</label>
   <input id="pass" type="password" autocomplete="current-password" placeholder="Your password">
-
-  <button class="btn" id="loginBtn" type="button">LOGIN — LIVE</button>
+  <button class="btn" id="loginBtn" type="button">LOGIN - LIVE</button>
   <div id="msg"></div>
-
   <div class="links">
     New here? <a href="register.html">Register</a><br><br>
     <a href="forgot.html">Forgot password?</a> ·
@@ -71,44 +67,46 @@ async function findUser(phone){
   var v = phoneVariants(phone);
   for(var i=0;i<v.length;i++){
     var q = await db.from('ifind_users')
-      .select('id,full_name,role,status,phone,icode,password')
+      .select('id,full_name,role,status,phone,icode,password_text')
       .eq('phone', v[i])
       .maybeSingle();
-    if(q.data) return q.data;
     if(q.error) throw q.error;
+    if(q.data) return q.data;
   }
   return null;
 }async function login(){
   var phone = phoneEl.value.trim();
   var pass = passEl.value;
-  if(!phone || !pass){ show('⚠️ Enter phone number and password.'); return; }
-
+  if(!phone || !pass){ show('Enter phone number and password.'); return; }
   btn.disabled = true;
-  show('🛰 Verifying LIVE...', true);
+  show('Verifying LIVE...', true);
   try{
     var u = await findUser(phone);
-    if(!u){ show('❌ Phone number not found. Register first.'); return; }
-    if(String(u.password || '') !== pass){ show('❌ Wrong password. Try again.'); return; }
+    if(!u){ show('Phone number not found. Register first.'); return; }
+    if(String(u.password_text || '') !== pass){ show('Wrong password. Try again.'); return; }
     if(u.status === 'SUSPENDED' || u.status === 'BLOCKED'){
-      show('⛔ Account ' + u.status + '. Contact iFIND.'); return;
+      show('Account ' + u.status + '. Contact iFIND.'); return;
     }
-
     var s = {
       id:u.id, full_name:u.full_name, role:u.role,
       status:u.status, phone:u.phone, icode:u.icode
     };
-    if(u.role === 'PERSONAL' || u.role === 'AGENT'){
-      sessionStorage.setItem('ifind_user', JSON.stringify(s));
-      sessionStorage.removeItem('ifind_control_user');
-    } else {
-      sessionStorage.setItem('ifind_control_user', JSON.stringify(s));
-      sessionStorage.removeItem('ifind_user');
-    }
+    var isControl = !(u.role === 'PERSONAL' || u.role === 'AGENT');
+    var key = isControl ? 'ifind_control_user' : 'ifind_user';
+    var other = isControl ? 'ifind_user' : 'ifind_control_user';
+    localStorage.setItem(key, JSON.stringify(s));
+    sessionStorage.setItem(key, JSON.stringify(s));
+    localStorage.removeItem(other);
+    sessionStorage.removeItem(other);
 
-    show('✅ Welcome ' + u.full_name + '. Routing...', true);
-    setTimeout(function(){ location.href = 'dashboard.html'; }, 600);
+    show('Welcome ' + u.full_name + '. Routing...', true);
+    var dest = 'dashboard.html';
+    if(u.role === 'CHAIRMAN') dest = 'chairman.html';
+    else if(u.role === 'GM') dest = 'gm.html';
+    else if(u.role === 'SUBADMIN') dest = 'subadmin.html';
+    setTimeout(function(){ location.href = dest; }, 600);
   }catch(e){
-    show('⚠️ Network/LIVE error: ' + (e.message || e));
+    show('Network/LIVE error: ' + (e.message || e));
   }finally{
     btn.disabled = false;
   }
@@ -116,7 +114,6 @@ async function findUser(phone){
 btn.addEventListener('click', login);
 passEl.addEventListener('keydown', function(e){ if(e.key === 'Enter') login(); });
 phoneEl.addEventListener('keydown', function(e){ if(e.key === 'Enter') passEl.focus(); });
-
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').catch(function(){});
 }
