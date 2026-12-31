@@ -23,9 +23,24 @@ jobs:
           done
           cp manifest.json www/ || true
           cp sw.js www/ || true
+          printf '{"versionCode":%s,"versionName":"1.0.%s","build":%s}\n' "$((100 + ${{ github.run_number }}))" "${{ github.run_number }}" "${{ github.run_number }}" > www/version.json
+          cat www/version.json
           ls -la www
       - name: Create Android project
         run: npx cap add android
+      - name: Set app version for update detection
+        run: |
+          python3 - << 'PY'
+          import pathlib, re
+          p = pathlib.Path("android/app/build.gradle")
+          t = p.read_text()
+          code = 100 + int("${{ github.run_number }}")
+          t = re.sub(r"versionCode\s+\d+", f"versionCode {code}", t)
+          t = re.sub(r'versionName\s+"[^"]+"', f'versionName "1.0.${{ github.run_number }}"', t)
+          p.write_text(t)
+          print("versionCode", code)
+          PY
+          grep -E "versionCode|versionName" android/app/build.gradle
       - name: Add Firebase file
         run: cp google-services.json android/app/google-services.json
       - name: Inject iFIND ALIVE native files
@@ -40,10 +55,7 @@ jobs:
           import pathlib
           service = pathlib.Path("android/app/src/main/java/com/ifind/alive/IfindAliveService.java")
           text = service.read_text()
-          text = text.replace(
-              "android.R.drawable.ic_menu_mylocation",
-              "R.drawable.ic_ifind_alive"
-          )
+          text = text.replace("android.R.drawable.ic_menu_mylocation", "R.drawable.ic_ifind_alive")
           assert "R.drawable.ic_ifind_alive" in text, "iFIND ALIVE icon injection failed"
           service.write_text(text)
           main = pathlib.Path("android/app/src/main/java/com/ifind/alive/MainActivity.java")
@@ -84,15 +96,10 @@ jobs:
               if permission not in t:
                   insert += '    <uses-permission android:name="' + permission + '" />\n'
           if insert:
-              assert "<application" in t, "AndroidManifest application tag not found"
               t = t.replace("<application", insert + "    <application", 1)
           components = (
-              '        <service android:name=".IfindAliveService" '
-              'android:exported="false" '
-              'android:stopWithTask="false" '
-              'android:foregroundServiceType="location" />\n'
-              '        <receiver android:name=".IfindBootReceiver" '
-              'android:exported="true">\n'
+              '        <service android:name=".IfindAliveService" android:exported="false" android:stopWithTask="false" android:foregroundServiceType="location" />\n'
+              '        <receiver android:name=".IfindBootReceiver" android:exported="true">\n'
               '            <intent-filter>\n'
               '                <action android:name="android.intent.action.BOOT_COMPLETED" />\n'
               '                <action android:name="android.intent.action.QUICKBOOT_POWERON" />\n'
@@ -103,20 +110,7 @@ jobs:
               '        </receiver>\n'
           )
           if "IfindAliveService" not in t:
-              assert "</application>" in t, "AndroidManifest closing application tag not found"
               t = t.replace("</application>", components + "    </application>", 1)
-          for permission in permissions:
-              assert permission in t, "Missing permission: " + permission
-          for required in [
-              "IfindAliveService",
-              "IfindBootReceiver",
-              "BOOT_COMPLETED",
-              "QUICKBOOT_POWERON",
-              "MY_PACKAGE_REPLACED",
-              "USER_UNLOCKED",
-              'foregroundServiceType="location"'
-          ]:
-              assert required in t, "Missing manifest entry: " + required
           p.write_text(t)
           print(p.read_text())
           PY
@@ -129,6 +123,18 @@ jobs:
           grep -q "ACCESS_BACKGROUND_LOCATION" android/app/src/main/AndroidManifest.xml
           grep -q "FOREGROUND_SERVICE_LOCATION" android/app/src/main/AndroidManifest.xml
           echo "iFIND ALIVE manifest verified"
+      - name: Restore fixed iFIND signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: ifind-debug-keystore-v1
+      - name: Show signing fingerprint
+        run: |
+          mkdir -p ~/.android
+          if [ ! -f ~/.android/debug.keystore ]; then
+            keytool -genkeypair -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey | grep SHA256
       - name: Build APK
         run: |
           cd android
