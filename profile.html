@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>iFIND — My Profile</title>
+<title>iFIND - My Profile</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="icon-192.png">
@@ -37,39 +37,31 @@ input{width:100%;padding:15px;border-radius:14px;border:1px solid #26365e;backgr
 <div class="wrap">
   <div class="top">
     <img src="icon-512.png" alt="iFIND">
-    <div>
-      <h1>My Profile</h1>
-      <div class="sub" id="who">Verifying LIVE...</div>
-    </div>
+    <div><h1>My Profile</h1><div class="sub" id="who">Verifying LIVE...</div></div>
   </div>
-
   <section class="card">
     <img id="avatar" src="icon-512.png" alt="Profile">
     <div id="name">Loading...</div>
-    <div id="icode">—</div>
-    <div class="sub" id="roleLine">—</div>
-    <button class="btn green" id="copyBtn" type="button">📋 COPY MY iCODE</button>
-    <button class="btn" id="shareBtn" type="button">📤 SHARE MY iCODE</button>
+    <div id="icode">-</div>
+    <div class="sub" id="roleLine">-</div>
+    <button class="btn green" id="copyBtn" type="button">COPY MY iCODE</button>
+    <button class="btn" id="shareBtn" type="button">SHARE MY iCODE</button>
   </section>
-
   <section class="card">
-    <div class="row"><span>Phone</span><b id="rPhone">—</b></div>
-    <div class="row"><span>Email</span><b id="rEmail">—</b></div>
-    <div class="row"><span>Status</span><b id="rStatus">—</b></div>
-    <div class="row"><span>Member Since</span><b id="rSince">—</b></div>
+    <div class="row"><span>Phone</span><b id="rPhone">-</b></div>
+    <div class="row"><span>Status</span><b id="rStatus">-</b></div>
+    <div class="row"><span>Member Since</span><b id="rSince">-</b></div>
   </section>
-
   <section class="card">
     <b>Edit My Details</b>
     <label for="editName">Full Name</label>
     <input id="editName" type="text" autocomplete="name">
     <label for="editPhoto">Photo URL (optional)</label>
     <input id="editPhoto" type="url" placeholder="https://...">
-    <button class="btn green" id="saveBtn" type="button">💾 SAVE LIVE</button>
+    <button class="btn green" id="saveBtn" type="button">SAVE LIVE</button>
     <div id="msg"></div>
   </section>
-
-  <a class="btn dark" href="dashboard.html">← BACK TO MY HOME</a>
+  <a class="btn dark" id="backBtn" href="dashboard.html">BACK TO MY HOME</a>
   <button class="btn red" id="logoutBtn" type="button">LOG OUT</button>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="native-bridge.js"></script>
@@ -79,85 +71,91 @@ var db=supabase.createClient(
   "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy"
 );
 var me=null, msg=document.getElementById('msg');
+var COLS='id,full_name,role,status,phone,icode,photo_url,created_at';
 function show(t,ok){ msg.style.color=ok?'#37e08b':'#ffd166'; msg.textContent=t; }
 function readSession(){
   try{
-    return JSON.parse(sessionStorage.getItem('ifind_user')||
-                      sessionStorage.getItem('ifind_control_user')||'null');
+    return JSON.parse(localStorage.getItem('ifind_user')||
+      sessionStorage.getItem('ifind_user')||
+      localStorage.getItem('ifind_control_user')||
+      sessionStorage.getItem('ifind_control_user')||'null');
   }catch(e){ return null; }
+}
+function saveSession(s){
+  var key=(s.role==='PERSONAL'||s.role==='AGENT')?'ifind_user':'ifind_control_user';
+  localStorage.setItem(key,JSON.stringify(s));
+  sessionStorage.setItem(key,JSON.stringify(s));
 }
 function render(){
   document.getElementById('who').textContent=
-    me.full_name+' • '+me.role+' • '+(me.icode||'No iCODE');
-  document.getElementById('name').textContent=me.full_name||'—';
+    me.full_name+' - '+me.role+' - '+(me.icode||'No iCODE');
+  document.getElementById('name').textContent=me.full_name||'-';
   document.getElementById('icode').textContent=me.icode||'NO iCODE YET';
-  document.getElementById('roleLine').textContent=
-    (me.role||'')+' • '+(me.status||'');
-  document.getElementById('rPhone').textContent=me.phone||'—';
-  document.getElementById('rEmail').textContent=me.email||'—';
-  document.getElementById('rStatus').textContent=me.status||'—';
+  document.getElementById('roleLine').textContent=(me.role||'')+' - '+(me.status||'');
+  document.getElementById('rPhone').textContent=me.phone||'-';
+  document.getElementById('rStatus').textContent=me.status||'-';
   document.getElementById('rSince').textContent=
-    me.created_at?new Date(me.created_at).toLocaleDateString():'—';
+    me.created_at?new Date(me.created_at).toLocaleDateString():'-';
   document.getElementById('editName').value=me.full_name||'';
   document.getElementById('editPhoto').value=me.photo_url||'';
   if(me.photo_url) document.getElementById('avatar').src=me.photo_url;
+  document.getElementById('backBtn').href=
+    me.role==='AGENT'?'agent-home.html':'dashboard.html';
 }
 async function loadMe(){
   var s=readSession();
   if(!s||!s.id){ location.href='login.html'; return; }
-  var q=await db.from('ifind_users')
-    .select('id,full_name,role,status,phone,email,icode,photo_url,created_at')
-    .eq('id',s.id).single();
-  if(q.error||!q.data){ location.href='login.html'; return; }
+  var q=await db.from('ifind_users').select(COLS).eq('id',s.id).single();
+  if(q.error||!q.data){
+    document.getElementById('who').textContent='Profile load error';
+    show('Load error: '+((q.error&&q.error.message)||'No record'));
+    return;
+  }
   me=q.data;
   render();
 }async function saveProfile(){
   if(!me) return;
   var name=document.getElementById('editName').value.trim();
   var photo=document.getElementById('editPhoto').value.trim();
-  if(name.length<3){ show('⚠️ Full name too short.'); return; }
-  if(photo && !/^https:\/\//i.test(photo)){ show('⚠️ Photo URL must start with https://'); return; }
-
+  if(name.length<3){ show('Full name too short.'); return; }
+  if(photo && !/^https:\/\//i.test(photo)){ show('Photo URL must start with https://'); return; }
   var btn=document.getElementById('saveBtn');
-  btn.disabled=true;
-  show('🛰 Saving LIVE...',true);
+  btn.disabled=true; show('Saving LIVE...',true);
   try{
     var q=await db.from('ifind_users')
       .update({full_name:name,photo_url:photo||null})
-      .eq('id',me.id)
-      .select('id,full_name,role,status,phone,email,icode,photo_url,created_at')
-      .single();
+      .eq('id',me.id).select(COLS).single();
     if(q.error) throw q.error;
-    me=q.data;
-    render();
+    me=q.data; render();
     var s=readSession()||{};
-    s.full_name=me.full_name; s.icode=me.icode;
-    sessionStorage.setItem('ifind_user',JSON.stringify(s));
-    show('✅ Profile saved LIVE.',true);
-  }catch(e){
-    show('⚠️ Save error: '+(e.message||e));
-  }finally{ btn.disabled=false; }
+    s.id=me.id; s.full_name=me.full_name; s.role=me.role;
+    s.status=me.status; s.phone=me.phone; s.icode=me.icode;
+    saveSession(s);
+    show('Profile saved LIVE.',true);
+  }catch(e){ show('Save error: '+(e.message||e)); }
+  finally{ btn.disabled=false; }
 }
 document.getElementById('saveBtn').addEventListener('click',saveProfile);
 document.getElementById('copyBtn').addEventListener('click',async function(){
-  if(!me||!me.icode){ show('⚠️ No iCODE yet.'); return; }
-  try{ await navigator.clipboard.writeText(me.icode); show('✅ iCODE copied: '+me.icode,true); }
+  if(!me||!me.icode){ show('No iCODE yet.'); return; }
+  try{ await navigator.clipboard.writeText(me.icode); show('iCODE copied: '+me.icode,true); }
   catch(e){ show('Your iCODE: '+me.icode,true); }
 });
 document.getElementById('shareBtn').addEventListener('click',async function(){
-  if(!me||!me.icode){ show('⚠️ No iCODE yet.'); return; }
+  if(!me||!me.icode){ show('No iCODE yet.'); return; }
   var text='Find me on iFIND. My iCODE: '+me.icode;
   try{
     if(navigator.share) await navigator.share({title:'My iFIND iCODE',text:text});
-    else{ await navigator.clipboard.writeText(text); show('✅ Share text copied.',true); }
+    else{ await navigator.clipboard.writeText(text); show('Share text copied.',true); }
   }catch(e){}
 });
 document.getElementById('logoutBtn').addEventListener('click',function(){
+  localStorage.removeItem('ifind_user');
+  localStorage.removeItem('ifind_control_user');
   sessionStorage.removeItem('ifind_user');
   sessionStorage.removeItem('ifind_control_user');
   location.href='login.html';
 });
-
 loadMe();
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').catch(function(){});
