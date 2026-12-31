@@ -1,187 +1,234 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>iFIND — Find</title>
+<title>iFIND - Find</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#05070d">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#05070d;color:#fff;font-family:Arial,sans-serif;padding:18px}
+body{margin:0;min-height:100vh;background:#000;color:#fff;font-family:Arial,sans-serif;padding:14px}
 .wrap{max-width:560px;margin:0 auto}
-.top{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
-.top img{width:58px;height:58px;border-radius:15px}
-h1{margin:0;font-size:25px}
-.sub{color:#9fb3d9;font-size:14px;margin-top:3px;line-height:1.5}
-.card{background:#0b1020;border:1px solid #1e2a4a;border-radius:20px;padding:20px;margin-bottom:14px}
-label{display:block;font-size:13px;color:#9fb3d9;margin:0 2px 7px}
-input{width:100%;padding:15px;border-radius:14px;border:1px solid #26365e;background:#070b16;color:#fff;font-size:17px;outline:none;text-transform:uppercase}
-input:focus{border-color:#2f7bff}
-.btn{display:block;width:100%;margin-top:14px;padding:16px;border:0;border-radius:14px;background:#2f7bff;color:#fff;font-size:16px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer}
-.btn.dark{background:#16213d;border:1px solid #26365e}
-.btn.green{background:#0d9d63}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 0 12px}
+.iconBtn{width:48px;height:48px;border:2px solid #fff;background:#000;color:#fff;font-size:23px;display:grid;place-items:center;text-decoration:none;clip-path:polygon(0 0,82% 0,100% 22%,100% 100%,18% 100%,0 78%)}
+.brand{font-size:21px;font-weight:900;letter-spacing:2px}
+.hero{background:#fff;color:#000;padding:19px 20px;margin-bottom:11px;clip-path:polygon(0 0,92% 0,100% 18%,100% 100%,8% 100%,0 82%)}
+.hero h1{margin:0;font-size:42px;font-style:italic;line-height:1}
+.command{font-weight:900;letter-spacing:2px;margin-top:5px}.command span{color:#e11}
+.sub{font-size:14px;opacity:.85;line-height:1.45}
+.keys{margin-top:11px;background:#000;color:#fff;padding:11px 13px;font-weight:900;display:flex;justify-content:space-between;cursor:pointer}
+.card{background:#0a0a0a;border:2px solid #fff;padding:19px;margin-bottom:11px;clip-path:polygon(0 0,94% 0,100% 8%,100% 100%,6% 100%,0 92%)}
+.white{background:#fff;color:#000}
+label{display:block;font-size:12px;letter-spacing:2px;font-weight:900;margin:12px 0 7px}
+label:first-child{margin-top:0}
+input{width:100%;padding:15px;border:2px solid #000;background:#fff;color:#000;font-size:17px;font-weight:800;outline:none}
+.btn{display:block;width:100%;margin-top:13px;padding:16px;border:2px solid #fff;background:#fff;color:#000;font-size:16px;font-weight:900;text-align:center;text-decoration:none;cursor:pointer;clip-path:polygon(0 0,94% 0,100% 30%,100% 100%,6% 100%,0 70%)}
+.btn.dark{background:#000;color:#fff}
 .btn:disabled{opacity:.5}
-#msg{min-height:26px;color:#ffd166;font-size:14px;line-height:1.6;margin-top:14px;text-align:center}
-#result{display:none}
-.row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #1a2542;font-size:15px}
-.row span{color:#9fb3d9}
+#msg{min-height:24px;font-size:14px;line-height:1.6;margin-top:12px;font-weight:800;text-align:center}
+.hide{display:none}
+.selfie{width:128px;height:128px;object-fit:cover;border:3px solid #000;display:block;margin:0 auto 12px;background:#ddd}
+.row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #bbb;font-size:15px}
+.row span{opacity:.7;font-weight:700}
 .row b{text-align:right;word-break:break-word}
-.signal{font-size:20px;font-weight:800;line-height:1.5;margin-bottom:8px}
-</style>
-</head>
+.signal{font-size:21px;font-weight:900;line-height:1.45;margin-bottom:8px;text-align:center}
+.footer{text-align:center;letter-spacing:3px;font-size:10px;font-weight:900;opacity:.8;padding:10px 0}
+</style></head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <img src="icon-512.png" alt="iFIND">
-    <div>
-      <h1>Find Signal</h1>
-      <div class="sub" id="who">Verifying LIVE...</div>
-    </div>
-  </div>
+<div class="top">
+<a class="iconBtn" href="home.html">←</a>
+<div class="brand">+ iFIND</div>
+<div class="iconBtn">📍</div>
+</div>
 
-  <section class="card">
-    <label for="q">Enter iCODE or Phone Number</label>
-    <input id="q" type="text" placeholder="IF-0000-0000 or 0803..." autocomplete="off">
-    <button class="btn" id="findBtn" type="button">📍 FIND LIVE</button>
-    <button class="btn dark" id="mineBtn" type="button">FIND MY OWN PHONE</button>
-    <div id="msg"></div>
-  </section>
+<section class="hero">
+<h1>FIND</h1>
+<div class="command"><span>●</span> PERSONAL COMMAND</div>
+<div class="sub" id="who">Verifying LIVE...</div>
+<div class="keys" id="keysStrip"><span>🔑 KEYS BALANCE</span><span id="keysBalance">LOADING...</span></div>
+</section>
 
-  <section class="card" id="result">
-    <div class="signal" id="signal">—</div>
-    <div class="row"><span>Name</span><b id="rName">—</b></div>
-    <div class="row"><span>iCODE</span><b id="rCode">—</b></div>
-    <div class="row"><span>Phone</span><b id="rPhone">—</b></div>
-    <div class="row"><span>Status</span><b id="rStatus">—</b></div>
-    <div class="row"><span>Last Seen</span><b id="rSeen">—</b></div>
-    <div class="row"><span>Coordinates</span><b id="rCoord">—</b></div>
-    <div class="row"><span>Battery</span><b id="rBatt">—</b></div>
-    <a class="btn green" id="mapBtn" href="#" target="_blank" rel="noopener">OPEN IN GOOGLE MAPS</a>
-    <button class="btn dark" id="refreshBtn" type="button">↻ REFRESH LIVE</button>
-  </section>
+<section class="card white">
+<label for="icodeInput">ENTER iCODE</label>
+<input id="icodeInput" type="text" placeholder="Enter iCODE" autocomplete="off">
+<label for="nameInput">REGISTERED NAME</label>
+<input id="nameInput" type="text" placeholder="Enter registered name" autocomplete="off">
+<button class="btn dark" id="identifyBtn">IDENTIFY DEVICE</button>
+<div id="msg"></div>
+</section>
 
-  <a class="btn dark" href="dashboard.html">← BACK TO MY HOME</a>
+<section class="card white hide" id="identifyCard">
+<div class="signal">DEVICE IDENTIFIED</div>
+<img class="selfie" id="rSelfie" alt="Registered selfie">
+<div class="row"><span>Registered Name</span><b id="rName">-</b></div>
+<div class="row"><span>iCODE</span><b id="rCode">-</b></div>
+<div class="row"><span>Phone Type</span><b id="rPhoneType">-</b></div>
+<div class="row"><span>Device</span><b id="rDevice">-</b></div>
+<div class="row"><span>Status</span><b id="rStatus">-</b></div>
+<p class="sub" id="chargeNote" style="text-align:center;font-weight:800"></p>
+<button class="btn dark" id="confirmBtn">CONFIRM TRACK</button>
+</section>
+
+<section class="card white hide" id="resultCard">
+<div class="signal" id="signal">-</div>
+<div class="row"><span>Last Seen</span><b id="rSeen">-</b></div>
+<div class="row"><span>Address</span><b id="rAddress">-</b></div>
+<div class="row"><span>Coordinates</span><b id="rCoord">-</b></div>
+<div class="row"><span>Battery</span><b id="rBatt">-</b></div>
+<a class="btn dark hide" id="mapBtn" href="#" target="_blank" rel="noopener">OPEN IN GOOGLE MAPS</a>
+<button class="btn" id="refreshBtn" style="border-color:#000">↻ REFRESH LIVE</button>
+</section>
+
+<a class="btn dark" href="home.html">← BACK TO MY HOME</a>
+<div class="footer">HIGH TECH TRACKING SYSTEM - iFIND</div>
 </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="native-bridge.js"></script>
 <script>
-var db=supabase.createClient(
-  "https://gxnqphbhscgcmzxbxwoj.supabase.co",
-  "sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy"
-);
-var me=null, lastQuery='';
-var msg=document.getElementById('msg'), qEl=document.getElementById('q');
-function show(t,ok){ msg.style.color=ok?'#37e08b':'#ffd166'; msg.textContent=t; }
-function readSession(){
-  try{
-    return JSON.parse(sessionStorage.getItem('ifind_user')||
-                      sessionStorage.getItem('ifind_control_user')||'null');
-  }catch(e){ return null; }
-}
+var db=supabase.createClient("https://gxnqphbhscgcmzxbxwoj.supabase.co","sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy");
+var me=null,target=null,alreadyChargedToday=false,msg=document.getElementById('msg');
+function show(t,ok){msg.style.color=ok?'#0a7a42':'#b00020';msg.textContent=t}
+function readSession(){try{return JSON.parse(sessionStorage.getItem('ifind_user')||'null')}catch(e){return null}}
+function norm(v){return String(v||'').trim().toLowerCase().replace(/\s+/g,' ')}
+function mask(v){v=String(v||'');return v.length<6?v:v.slice(0,4)+'****'+v.slice(-2)}
+function todayStart(){var d=new Date();d.setHours(0,0,0,0);return d.toISOString()}
 async function loadMe(){
-  var s=readSession();
-  if(!s||!s.id){ location.href='login.html'; return; }
-  var q=await db.from('ifind_users')
-    .select('id,full_name,role,status,phone,icode')
-    .eq('id',s.id).single();
-  if(q.error||!q.data){ location.href='login.html'; return; }
+  var s=readSession();if(!s||!s.id){location.href='login.html';return}
+  var q=await db.from('ifind_users').select('*').eq('id',s.id).single();
+  if(q.error||!q.data){location.href='login.html';return}
   me=q.data;
-  document.getElementById('who').textContent=
-    me.full_name+' • '+me.role+' • '+(me.icode||'No iCODE');
+  if(me.role!=='PERSONAL'){location.href='dashboard.html';return}
+  if(me.status==='SUSPENDED'||me.status==='BLOCKED'){location.href='login.html';return}
+  sessionStorage.setItem('ifind_user',JSON.stringify(me));
+  document.getElementById('who').textContent=me.full_name+' • PERSONAL • LIVE';
+  renderKeys();
+  var p=new URLSearchParams(location.search);
+  if(p.get('icode'))document.getElementById('icodeInput').value=p.get('icode');
+  if(p.get('name'))document.getElementById('nameInput').value=p.get('name');
 }
-function phoneVariants(raw){
-  var d=String(raw||'').replace(/\D/g,'');
-  if(d.indexOf('234')===0) d='0'+d.slice(3);
-  if(d.length===10) d='0'+d;
-  var intl=d.indexOf('0')===0?'234'+d.slice(1):d;
-  return [d,intl,'+'+intl];
+function renderKeys(){
+  document.getElementById('keysBalance').textContent=(me.key_balance||0)+' KEYS LEFT ›';
 }
-async function findUser(raw){
-  var v=String(raw||'').trim().toUpperCase();
-  var byCode=await db.from('ifind_users')
-    .select('id,full_name,role,status,phone,icode')
-    .eq('icode',v).maybeSingle();
-  if(byCode.data) return byCode.data;
-  var phones=phoneVariants(v);
-  for(var i=0;i<phones.length;i++){
-    var byPhone=await db.from('ifind_users')
-      .select('id,full_name,role,status,phone,icode')
-      .eq('phone',phones[i]).maybeSingle();
-    if(byPhone.data) return byPhone.data;
+async function checkChargedToday(){
+  var q=await db.from('ifind_track_logs').select('id')
+    .eq('tracker_id',me.id)
+    .eq('target_icode',target.icode)
+    .gte('created_at',todayStart())
+    .limit(1);
+  alreadyChargedToday=!!(q.data&&q.data.length);
+  document.getElementById('chargeNote').textContent=alreadyChargedToday
+    ?'✅ Already tracked today. Re-track free until 12:00 AM.'
+    :(me.free_track_used?'1 key will be deducted for today. Re-track same iCODE free until 12:00 AM.':'Free track available. No key deduction for this first track.');
+}
+async function identify(){
+  var code=document.getElementById('icodeInput').value.trim();
+  var name=document.getElementById('nameInput').value.trim();
+  if(!code||!name){show('⚠️ Enter iCODE and Registered Name.');return}
+  var btn=document.getElementById('identifyBtn');btn.disabled=true;
+  show('🛰 Identifying device...',true);
+  try{
+    var q=await db.from('ifind_users').select('*').eq('icode',code).maybeSingle();
+    if(q.error||!q.data){show('❌ No iFIND account found for that iCODE.');return}
+    if(norm(q.data.full_name)!==norm(name)){show('❌ Registered Name does not match this iCODE.');return}
+    target=q.data;
+    var dev=await db.from('ifind_devices').select('*').eq('icode',target.icode)
+      .order('last_seen',{ascending:false}).limit(1);
+    var d=(dev.data&&dev.data[0])||{};
+    var loc=await db.from('ifind_locations').select('phone_type,selfie_url,registered_name')
+      .eq('icode',target.icode).order('created_at',{ascending:false}).limit(1);
+    var l=(loc.data&&loc.data[0])||{};
+    document.getElementById('rSelfie').src=target.selfie_url||target.photo_url||l.selfie_url||'icon-512.png';
+    document.getElementById('rName').textContent=target.full_name||'-';
+    document.getElementById('rCode').textContent=mask(target.icode);
+    document.getElementById('rPhoneType').textContent=d.phone_type||l.phone_type||target.phone_type||'-';
+    document.getElementById('rDevice').textContent=[d.brand,d.model,d.os].filter(Boolean).join(' ')||'-';
+    document.getElementById('rStatus').textContent=(target.role||'')+' • '+(target.status||'');
+    document.getElementById('identifyCard').classList.remove('hide');
+    document.getElementById('resultCard').classList.add('hide');
+    await checkChargedToday();
+    show('✅ Device identified. Confirm before tracking.',true);
+  }catch(e){show('⚠️ Identify error: '+(e.message||e))}
+  finally{btn.disabled=false}
+}
+async function chargeIfNeeded(){
+  if(alreadyChargedToday)return true;
+  var chargeType='';
+  if(!me.free_track_used){
+    var u=await db.from('ifind_users').update({free_track_used:true}).eq('id',me.id);
+    if(u.error){show('❌ '+u.error.message);return false}
+    me.free_track_used=true;chargeType='FREE';
+  }else if((me.key_balance||0)>0){
+    var newBal=Number(me.key_balance)-1;
+    var u2=await db.from('ifind_users').update({key_balance:newBal}).eq('id',me.id);
+    if(u2.error){show('❌ '+u2.error.message);return false}
+    me.key_balance=newBal;chargeType='KEY';
+    renderKeys();
+  }else{
+    show('⚠️ No keys left. Opening Key Shop...');
+    setTimeout(function(){location.href='keyshop.html'},900);
+    return false;
   }
-  return null;
+  var log=await db.from('ifind_track_logs').insert([{
+    tracker_id:me.id,
+    target_user_id:target.id,
+    target_icode:target.icode,
+    charge_type:chargeType
+  }]);
+  if(log.error){show('❌ Track record failed: '+log.error.message);return false}
+  alreadyChargedToday=true;
+  sessionStorage.setItem('ifind_user',JSON.stringify(me));
+  return true;
 }
-async function latestSignal(icode){
-  if(!icode) return null;
-  var q=await db.from('ifind_locations')
-    .select('*').eq('icode',icode)
-    .order('created_at',{ascending:false}).limit(1);
-  if(q.error||!q.data||!q.data.length) return null;
-  return q.data[0];
-}function ago(t){
-  if(!t) return 'Never';
+function ago(t){
+  if(!t)return 'Never';
   var s=Math.max(0,Math.floor((Date.now()-new Date(t).getTime())/1000));
-  if(s<60) return s+' sec ago';
-  if(s<3600) return Math.floor(s/60)+' min ago';
-  if(s<86400) return Math.floor(s/3600)+' hr ago';
+  if(s<60)return s+' sec ago';
+  if(s<3600)return Math.floor(s/60)+' min ago';
+  if(s<86400)return Math.floor(s/3600)+' hr ago';
   return Math.floor(s/86400)+' day(s) ago';
 }
-async function doFind(raw){
-  var v=String(raw||'').trim();
-  if(!v){ show('⚠️ Enter iCODE or phone number.'); return; }
-  lastQuery=v;
-  var btn=document.getElementById('findBtn');
-  btn.disabled=true;
-  show('🛰 Searching LIVE signal...',true);
+async function showLocation(){
+  var q=await db.from('ifind_locations').select('*').eq('icode',target.icode)
+    .order('created_at',{ascending:false}).limit(1);
+  var sig=(q.data&&q.data[0])||null;
+  var lat=sig&&(sig.latitude!=null?sig.latitude:sig.lat);
+  var lng=sig&&(sig.longitude!=null?sig.longitude:sig.lng);
+  var seen=sig&&(sig.captured_at||sig.created_at||sig.updated_at);
+  var batt=sig&&(sig.battery_pct!=null?sig.battery_pct:(sig.battery_level!=null?sig.battery_level:sig.battery));
+  var address=sig?[sig.street,sig.town,sig.state,sig.address].filter(Boolean).join(', '):'';
+  document.getElementById('resultCard').classList.remove('hide');
+  document.getElementById('signal').textContent=(lat!=null&&lng!=null)?'🟢 SIGNAL FOUND':'🟡 Account found, no location signal yet';
+  document.getElementById('rSeen').textContent=seen?(ago(seen)+' • '+new Date(seen).toLocaleString()):'Never';
+  document.getElementById('rAddress').textContent=address||'-';
+  document.getElementById('rCoord').textContent=(lat!=null&&lng!=null)?Number(lat).toFixed(6)+', '+Number(lng).toFixed(6):'-';
+  document.getElementById('rBatt').textContent=batt!=null?batt+'%':'-';
+  var map=document.getElementById('mapBtn');
+  if(lat!=null&&lng!=null){
+    map.href='https://www.google.com/maps?q='+lat+','+lng;
+    map.classList.remove('hide');
+    show('✅ LIVE signal loaded.',true);
+  }else{
+    map.classList.add('hide');
+    show('🟡 Tell owner to open installed iFIND app so ALIVE can transmit.');
+  }
+  document.getElementById('chargeNote').textContent='✅ Tracked today. Re-track same iCODE free until 12:00 AM.';
+}
+async function confirmTrack(){
+  if(!target){show('⚠️ Identify device first.');return}
+  var btn=document.getElementById('confirmBtn');btn.disabled=true;
   try{
-    var u=await findUser(v);
-    if(!u){ show('❌ No iFIND account found for that iCODE/phone.'); return; }
-    var sig=await latestSignal(u.icode);
-    var lat=sig&&(sig.latitude!=null?sig.latitude:sig.lat);
-    var lng=sig&&(sig.longitude!=null?sig.longitude:sig.lng);
-    var seen=sig&&(sig.created_at||sig.updated_at||sig.seen_at);
-    var batt=sig&&(sig.battery!=null?sig.battery:sig.battery_level);
-
-    document.getElementById('result').style.display='block';
-    document.getElementById('signal').textContent=
-      (lat!=null&&lng!=null)?'🟢 SIGNAL FOUND':'🟡 Account found, no location signal yet';
-    document.getElementById('rName').textContent=u.full_name||'—';
-    document.getElementById('rCode').textContent=u.icode||'—';
-    document.getElementById('rPhone').textContent=u.phone||'—';
-    document.getElementById('rStatus').textContent=(u.role||'')+' • '+(u.status||'');
-    document.getElementById('rSeen').textContent=seen?(ago(seen)+' • '+new Date(seen).toLocaleString()):'Never';
-    document.getElementById('rCoord').textContent=
-      (lat!=null&&lng!=null)?(Number(lat).toFixed(6)+', '+Number(lng).toFixed(6)):'—';
-    document.getElementById('rBatt').textContent=batt!=null?batt+'%':'—';
-
-    var map=document.getElementById('mapBtn');
-    if(lat!=null&&lng!=null){
-      map.href='https://www.google.com/maps?q='+lat+','+lng;
-      map.style.display='block';
-      show('✅ LIVE signal loaded.',true);
-    }else{
-      map.style.display='none';
-      show('🟡 Tell owner to open iFIND app, complete Setup, START ALIVE.');
-    }
-  }catch(e){
-    show('⚠️ Find error: '+(e.message||e));
-  }finally{ btn.disabled=false; }
+    await checkChargedToday();
+    if(await chargeIfNeeded())await showLocation();
+  }finally{btn.disabled=false}
 }
-document.getElementById('findBtn').addEventListener('click',function(){ doFind(qEl.value); });
-qEl.addEventListener('keydown',function(e){ if(e.key==='Enter') doFind(qEl.value); });
-document.getElementById('mineBtn').addEventListener('click',function(){
-  if(me&&me.icode){ qEl.value=me.icode; doFind(me.icode); }
-  else show('⚠️ Your account has no iCODE yet.');
-});
-document.getElementById('refreshBtn').addEventListener('click',function(){
-  if(lastQuery) doFind(lastQuery);
-});
-
+document.getElementById('identifyBtn').onclick=identify;
+document.getElementById('confirmBtn').onclick=confirmTrack;
+document.getElementById('refreshBtn').onclick=function(){if(target)showLocation()};
+document.getElementById('keysStrip').onclick=function(){location.href='keyshop.html'};
+document.getElementById('nameInput').addEventListener('keydown',function(e){if(e.key==='Enter')identify()});
 loadMe();
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js').catch(function(){});
-}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
 </script>
 </body>
 </html>
