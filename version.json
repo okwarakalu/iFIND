@@ -1,6 +1,1 @@
-{
-  "version": "1.0.1",
-  "force": false,
-  "notes": "iFIND LIVE update: dashboard routing, native bridge, auto-update guardian.",
-  "url": "dashboard.html"
-}
+{"versionCode":127,"versionName":"1.0.27","build":27,"force":false,"notes":"ALIVE permission and update detection fixed","url":"https://ifind-rust.vercel.app/install.html"}
