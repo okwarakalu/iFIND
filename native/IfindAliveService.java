@@ -7,22 +7,27 @@ import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.ServiceInfo;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
+import android.os.BatteryManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
-import android.os.SystemClock;
 
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import java.util.TimeZone;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -89,13 +94,10 @@ public class IfindAliveService extends Service implements LocationListener {
         if (locationManager == null || updatesStarted || !isEnabled()) return;
         boolean started = false;
         if (Build.VERSION.SDK_INT >= 31) {
-            started = requestProvider(LocationManager.FUSED_PROVIDER);
+            started = requestProvider(LocationManager.FUSED_PROVIDER) || started;
         }
-        if (!started) {
-            boolean gps = requestProvider(LocationManager.GPS_PROVIDER);
-            boolean network = requestProvider(LocationManager.NETWORK_PROVIDER);
-            started = gps || network;
-        }
+        started = requestProvider(LocationManager.GPS_PROVIDER) || started;
+        started = requestProvider(LocationManager.NETWORK_PROVIDER) || started;
         updatesStarted = started;
     }
 
@@ -108,7 +110,9 @@ public class IfindAliveService extends Service implements LocationListener {
         } catch (Exception ignored) {
             return false;
         }
-    }    @Override public synchronized void onLocationChanged(Location location) {
+    }
+
+    @Override public synchronized void onLocationChanged(Location location) {
         if (location == null || !isEnabled()) return;
         long age = System.currentTimeMillis() - location.getTime();
         if (location.getTime() <= 0 || age > MAX_LOCATION_AGE_MS || age < -30000) return;
@@ -120,6 +124,18 @@ public class IfindAliveService extends Service implements LocationListener {
         }
         lastAccepted = new Location(location);
         queueLocation(location, false);
+    }
+
+    private int batteryPct() {
+        try {
+            Intent bi = registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+            if (bi != null) {
+                int level = bi.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
+                int scale = bi.getIntExtra(BatteryManager.EXTRA_SCALE, -1);
+                if (level >= 0 && scale > 0) return Math.round(level * 100f / scale);
+            }
+        } catch (Exception ignored) {}
+        return -1;
     }
 
     private synchronized void queueLocation(Location location, boolean heartbeat) {
@@ -134,12 +150,19 @@ public class IfindAliveService extends Service implements LocationListener {
         String icode = prefs.getString("icode", "");
         if (icode == null || icode.isEmpty()) return;
         String phoneType = prefs.getString("phone_type", "");
+        int battery = batteryPct();
+        SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
+        fmt.setTimeZone(TimeZone.getTimeZone("UTC"));
+        String capturedAt = fmt.format(new Date(location.getTime()));
         String json = "{"
             + "\"icode\":\"" + esc(icode) + "\","
+            + "\"lat\":" + location.getLatitude() + ","
+            + "\"lng\":" + location.getLongitude() + ","
             + "\"latitude\":" + location.getLatitude() + ","
             + "\"longitude\":" + location.getLongitude() + ","
             + "\"accuracy\":" + Math.round(location.getAccuracy()) + ","
-            + "\"address\":\"\","
+            + (battery >= 0 ? "\"battery_pct\":" + battery + "," : "")
+            + "\"captured_at\":\"" + capturedAt + "\","
             + "\"phone_type\":\"" + esc(phoneType) + "\""
             + "}";
         lastSentLat = location.getLatitude();
@@ -163,7 +186,7 @@ public class IfindAliveService extends Service implements LocationListener {
                 HttpURLConnection conn = null;
                 boolean success = false;
                 try {
-                    URL url = new URL(SUPABASE_URL + "/rest/v1/ifind_locations");
+                    URL url = new URL(SUPABASE_URL + "/rest/v1/ifind_locations?on_conflict=icode");
                     conn = (HttpURLConnection) url.openConnection();
                     conn.setRequestMethod("POST");
                     conn.setConnectTimeout(15000);
@@ -172,7 +195,7 @@ public class IfindAliveService extends Service implements LocationListener {
                     conn.setRequestProperty("apikey", SUPABASE_KEY);
                     conn.setRequestProperty("Authorization", "Bearer " + SUPABASE_KEY);
                     conn.setRequestProperty("Content-Type", "application/json");
-                    conn.setRequestProperty("Prefer", "return=minimal");
+                    conn.setRequestProperty("Prefer", "resolution=merge-duplicates,return=minimal");
                     OutputStream out = conn.getOutputStream();
                     out.write(json.getBytes(StandardCharsets.UTF_8));
                     out.close();
@@ -201,7 +224,9 @@ public class IfindAliveService extends Service implements LocationListener {
                 .replace("\n", "\\n")
                 .replace("\r", "\\r")
                 .replace("\t", "\\t");
-    }    private void createChannel() {
+    }
+
+    private void createChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel channel = new NotificationChannel(
                 "ifind_alive",
