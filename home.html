@@ -88,7 +88,7 @@ body{margin:0;min-height:100vh;background:#000;color:#fff;font-family:Arial,sans
 <div class="drawer" id="drawer"><div class="drawerBox">
 <h2 style="margin:0 0 8px">COMMAND</h2>
 <a class="menuItem" href="profile.html">👤 MY PROFILE</a>
-<a class="menuItem" href="keys.html">🔑 KEY SHOP</a>
+<a class="menuItem" href="keyshop.html">🔑 KEY SHOP</a>
 <a class="menuItem" href="change-password.html">🔑 CHANGE PASSWORD</a>
 <button class="menuItem" id="feedbackBtn">💬 FEEDBACK ▾</button>
 <div class="feedbackList" id="feedbackList">
@@ -106,18 +106,13 @@ body{margin:0;min-height:100vh;background:#000;color:#fff;font-family:Arial,sans
 </div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="native-bridge.js"></script>
 <script>
-var db=supabase.createClient(
-"https://gxnqphbhscgcmzxbxwoj.supabase.co",
-"sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy"
-);
+var db=supabase.createClient("https://gxnqphbhscgcmzxbxwoj.supabase.co","sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy");
 var me=null,msg=document.getElementById('msg');
 function show(t,ok){msg.style.color=ok?'#0a7a42':'#b00020';msg.textContent=t}
 function esc(t){return String(t||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function readSession(){try{return JSON.parse(sessionStorage.getItem('ifind_user')||'null')}catch(e){return null}}
-
 async function loadMe(){
-  var s=readSession();
-  if(!s||!s.id){location.href='login.html';return}
+  var s=readSession();if(!s||!s.id){location.href='login.html';return}
   var q=await db.from('ifind_users').select('*').eq('id',s.id).single();
   if(q.error||!q.data){location.href='login.html';return}
   me=q.data;
@@ -131,12 +126,10 @@ async function loadMe(){
   document.getElementById('keysBalance').textContent=(me.key_balance||0)+' KEYS LEFT ›';
   loadContactCount();loadFeedbackLinks();loadAnnouncements(false);checkAlive();
 }
-
 async function loadContactCount(){
   var c=await db.from('family_list').select('id',{count:'exact',head:true}).eq('owner_name',me.full_name);
   if(!c.error)document.getElementById('contactCount').textContent=c.count||0;
 }
-
 async function loadFeedbackLinks(){
   var f=await db.from('ifind_settings').select('feedback_telegram,feedback_google,feedback_email').limit(1).maybeSingle();
   if(f.error||!f.data)return;
@@ -144,45 +137,30 @@ async function loadFeedbackLinks(){
   if(f.data.feedback_google)document.getElementById('fbGoogle').href=f.data.feedback_google;
   if(f.data.feedback_email)document.getElementById('fbEmail').href='mailto:'+f.data.feedback_email;
 }
-
 async function loadAnnouncements(openIt){
   var a=await db.from('ifind_announcements').select('*').eq('is_active',true).order('created_at',{ascending:false}).limit(20);
   var list=document.getElementById('announceList');
-  var rows=(a.data||[]).filter(function(x){
-    var t=String(x.target||'ALL').toUpperCase();
-    return t==='ALL'||t==='PERSONAL';
-  });
-  if(a.error||!rows.length){
-    list.innerHTML='<p>No announcement from iFIND Management yet.</p>';
-  }else{
+  var rows=(a.data||[]).filter(function(x){var t=String(x.target||'ALL').toUpperCase();return t==='ALL'||t==='PERSONAL'});
+  if(a.error||!rows.length){list.innerHTML='<p>No announcement from iFIND Management yet.</p>'}
+  else{
     var lastSeen=localStorage.getItem('ifind_announce_seen')||'';
     if(rows[0].created_at>lastSeen)document.getElementById('bellDot').style.display='block';
-    list.innerHTML=rows.map(function(x){
-      return '<div class="announce"><b>'+esc(x.title||'iFIND Announcement')+'</b><p>'+esc(x.message||'')+'</p><small>'+esc(new Date(x.created_at).toLocaleString())+'</small></div>';
-    }).join('');
-    if(openIt){
-      localStorage.setItem('ifind_announce_seen',rows[0].created_at);
-      document.getElementById('bellDot').style.display='none';
-    }
+    list.innerHTML=rows.map(function(x){return '<div class="announce"><b>'+esc(x.title||'iFIND Announcement')+'</b><p>'+esc(x.message||'')+'</p><small>'+esc(new Date(x.created_at).toLocaleString())+'</small></div>'}).join('');
+    if(openIt){localStorage.setItem('ifind_announce_seen',rows[0].created_at);document.getElementById('bellDot').style.display='none'}
   }
   if(openIt)document.getElementById('announceDrawer').classList.add('open');
 }
-
 async function checkAlive(){
   var el=document.getElementById('aliveState');
-  if(window.iFindAlive){
-    var r=await window.iFindAlive.status();
-    el.textContent=(r&&r.running)?'🟢 ALIVE is transmitting':'🟡 ALIVE installed, not started';
-  }else el.textContent='🌐 Web mode: open installed iFIND app for background ALIVE';
+  if(window.iFindAlive){var r=await window.iFindAlive.status();el.textContent=(r&&r.running)?'🟢 ALIVE is transmitting':'🟡 ALIVE installed, not started'}
+  else el.textContent='🌐 Web mode: open installed iFIND app for background ALIVE';
 }
-
 document.getElementById('startBtn').onclick=async function(){
   if(!me||!me.icode){show('⚠️ No iCODE on this account yet.');return}
   if(!window.iFindAlive){show('🌐 Background ALIVE needs installed app. Install iFIND first.');return}
   show('🛰 Starting ALIVE...',true);
   var r=await window.iFindAlive.start(me.icode,'PERSONAL');
-  if(r&&r.ok===false)show('⚠️ '+(r.error||'ALIVE failed to start'));
-  else show('✅ ALIVE started for '+me.icode,true);
+  if(r&&r.ok===false)show('⚠️ '+(r.error||'ALIVE failed to start'));else show('✅ ALIVE started for '+me.icode,true);
   checkAlive();
 };
 document.getElementById('stopBtn').onclick=async function(){
@@ -194,23 +172,15 @@ document.getElementById('closeDrawer').onclick=function(){document.getElementByI
 document.getElementById('feedbackBtn').onclick=function(){document.getElementById('feedbackList').classList.toggle('open')};
 document.getElementById('bellBtn').onclick=function(){loadAnnouncements(true)};
 document.getElementById('closeAnnounce').onclick=function(){document.getElementById('announceDrawer').classList.remove('open')};
-document.getElementById('keysStrip').onclick=function(){location.href='keys.html'};
-document.getElementById('logoutBtn').onclick=function(){
-  sessionStorage.removeItem('ifind_user');
-  sessionStorage.removeItem('ifind_control_user');
-  location.href='login.html';
-};
+document.getElementById('keysStrip').onclick=function(){location.href='keyshop.html'};
+document.getElementById('logoutBtn').onclick=function(){sessionStorage.removeItem('ifind_user');sessionStorage.removeItem('ifind_control_user');location.href='login.html'};
 ['fbTelegram','fbGoogle','fbEmail'].forEach(function(id){
   document.getElementById(id).addEventListener('click',function(e){
     if(this.getAttribute('href')==='#'){e.preventDefault();alert('Feedback link not set by iFIND Management yet.')}
   });
 });
 loadMe();
-if(window.iFindCheckUpdate){
-  window.iFindCheckUpdate('1.0.1').then(function(u){
-    if(u&&u.update)show('⬆ Update '+u.version+' available. '+(u.notes||''));
-  });
-}
+if(window.iFindCheckUpdate){window.iFindCheckUpdate('1.0.1').then(function(u){if(u&&u.update)show('⬆ Update '+u.version+' available. '+(u.notes||''))})}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
 </script>
 </body>
