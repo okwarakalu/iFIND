@@ -29,7 +29,9 @@ body{margin:0;min-height:100vh;background:#000;color:#fff;font-family:Arial,sans
 .badge{background:#e11;color:#fff;border-radius:50%;min-width:30px;height:30px;display:grid;place-items:center;font-weight:900}
 .btn{display:block;width:100%;padding:17px 12px;border:2px solid #fff;background:#fff;color:#000;font-size:16px;font-weight:900;text-align:center;text-decoration:none;cursor:pointer;clip-path:polygon(0 0,94% 0,100% 30%,100% 100%,6% 100%,0 70%)}
 .btn.dark{background:#000;color:#fff}
+.btn.sos{background:#c92a2a;border-color:#c92a2a;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.full{grid-column:1/-1}
 #msg{min-height:24px;font-size:14px;line-height:1.6;margin-top:10px;font-weight:700}
 #aliveState{font-size:18px;font-weight:900;line-height:1.5}
 .drawer{position:fixed;inset:0;background:#000000e8;z-index:20;display:none;padding:18px;overflow:auto}
@@ -65,8 +67,7 @@ body{margin:0;min-height:100vh;background:#000;color:#fff;font-family:Arial,sans
 <div class="grid" style="margin-top:14px">
 <button class="btn dark" id="startBtn">▶ START ALIVE</button>
 <a class="btn" href="find.html" style="border-color:#000">SEARCH NOW</a>
-<button class="btn" id="stopBtn" style="border-color:#000">■ STOP</button>
-<a class="btn" href="setup.html" style="border-color:#000">⚙ SETUP</a>
+<button class="btn full" id="stopBtn" style="border-color:#000">■ STOP ALIVE</button>
 </div>
 </section>
 
@@ -83,7 +84,7 @@ body{margin:0;min-height:100vh;background:#000;color:#fff;font-family:Arial,sans
 <div class="big" id="icode">-</div>
 <div class="sub" id="phoneLine">Phone: -</div>
 <div class="grid" style="margin-top:14px">
-<a class="btn dark" href="report.html">🚨 REPORT</a>
+<a class="btn sos" href="report.html">🆘 SOS</a>
 <a class="btn dark" href="profile.html">👤 PROFILE</a>
 </div>
 </section>
@@ -94,7 +95,6 @@ body{margin:0;min-height:100vh;background:#000;color:#fff;font-family:Arial,sans
 <h2 style="margin:0 0 8px">COMMAND</h2>
 <a class="menuItem" href="profile.html">👤 MY PROFILE</a>
 <a class="menuItem" href="keys.html">🔑 KEY SHOP</a>
-<a class="menuItem" href="setup.html">⚙ SETTINGS</a>
 <a class="menuItem" href="change-password.html">🔑 CHANGE PASSWORD</a>
 <button class="menuItem" id="feedbackBtn">💬 FEEDBACK ▾</button>
 <div class="feedbackList" id="feedbackList">
@@ -126,25 +126,17 @@ function readSession(){try{return JSON.parse(sessionStorage.getItem('ifind_user'
 async function loadMe(){
   var s=readSession();
   if(!s||!s.id){location.href='login.html';return}
-
   var q=await db.from('ifind_users').select('*').eq('id',s.id).single();
   if(q.error||!q.data){location.href='login.html';return}
   me=q.data;
-
   if(me.role!=='PERSONAL'){location.href='dashboard.html';return}
   if(me.status==='SUSPENDED'||me.status==='BLOCKED'){location.href='login.html';return}
-
   sessionStorage.setItem('ifind_user',JSON.stringify(me));
   document.getElementById('hello').textContent='Hello, '+me.full_name;
   document.getElementById('sub').textContent='PERSONAL • '+me.status+' • LIVE';
   document.getElementById('icode').textContent=me.icode||'No iCODE yet';
   document.getElementById('phoneLine').textContent='Phone: '+(me.phone||'-');
-
-  loadKeysBalance();
-  loadContactCount();
-  loadFeedbackLinks();
-  loadAnnouncements(false);
-  checkAlive();
+  loadKeysBalance();loadContactCount();loadFeedbackLinks();loadAnnouncements(false);checkAlive();
 }
 
 function loadKeysBalance(){
@@ -152,14 +144,12 @@ function loadKeysBalance(){
   if(bal===undefined||bal===null)bal=me.key_balance;
   if(bal===undefined||bal===null)bal=me.tracks_left;
   if(bal===undefined||bal===null)bal=me.keys_left;
-  document.getElementById('keysBalance').textContent=
-    (bal===undefined||bal===null)?'OPEN KEY SHOP':bal+' TRACKS LEFT';
+  if(bal===undefined||bal===null)bal=0;
+  document.getElementById('keysBalance').textContent=bal+' KEYS LEFT ›';
 }
 
 async function loadContactCount(){
-  var c=await db.from('ifind_contacts')
-    .select('id',{count:'exact',head:true})
-    .eq('owner_id',me.id);
+  var c=await db.from('ifind_contacts').select('id',{count:'exact',head:true}).eq('owner_id',me.id);
   if(!c.error)document.getElementById('contactCount').textContent=c.count||0;
 }
 
@@ -172,37 +162,20 @@ async function loadFeedbackLinks(){
 }
 
 async function loadAnnouncements(openIt){
-  var a=await db.from('ifind_announcements')
-    .select('*')
-    .order('created_at',{ascending:false})
-    .limit(20);
-
+  var a=await db.from('ifind_announcements').select('*').order('created_at',{ascending:false}).limit(20);
   var list=document.getElementById('announceList');
-  if(a.error||!a.data||!a.data.length){
-    list.innerHTML='<p>No announcement from iFIND Management yet.</p>';
-    return;
-  }
-
+  if(a.error||!a.data||!a.data.length){list.innerHTML='<p>No announcement from iFIND Management yet.</p>';if(openIt)document.getElementById('announceDrawer').classList.add('open');return}
   var rows=a.data.filter(function(x){
     var aud=String(x.audience||x.target||'ALL').toUpperCase();
     var st=String(x.status||'ACTIVE').toUpperCase();
     return st==='ACTIVE'&&(aud==='ALL'||aud==='PERSONAL');
   });
-
-  if(!rows.length){
-    list.innerHTML='<p>No announcement for Personal users yet.</p>';
-    return;
-  }
-
+  if(!rows.length){list.innerHTML='<p>No announcement for Personal users yet.</p>';if(openIt)document.getElementById('announceDrawer').classList.add('open');return}
   var lastSeen=localStorage.getItem('ifind_announce_seen')||'';
   if(rows[0].created_at>lastSeen)document.getElementById('bellDot').style.display='block';
-
   list.innerHTML=rows.map(function(x){
-    return '<div class="announce"><b>'+esc(x.title||'iFIND Announcement')+'</b>'+
-      '<p>'+esc(x.message||x.body||x.content||'')+'</p>'+
-      '<small>'+esc(new Date(x.created_at).toLocaleString())+'</small></div>';
+    return '<div class="announce"><b>'+esc(x.title||'iFIND Announcement')+'</b><p>'+esc(x.message||x.body||x.content||'')+'</p><small>'+esc(new Date(x.created_at).toLocaleString())+'</small></div>';
   }).join('');
-
   if(openIt){
     document.getElementById('announceDrawer').classList.add('open');
     localStorage.setItem('ifind_announce_seen',rows[0].created_at);
@@ -215,14 +188,12 @@ async function checkAlive(){
   if(window.iFindAlive){
     var r=await window.iFindAlive.status();
     el.textContent=(r&&r.running)?'🟢 ALIVE is transmitting':'🟡 ALIVE installed, not started';
-  }else{
-    el.textContent='🌐 Web mode: open installed iFIND app for background ALIVE';
-  }
+  }else el.textContent='🌐 Web mode: open installed iFIND app for background ALIVE';
 }
 
 document.getElementById('startBtn').onclick=async function(){
   if(!me||!me.icode){show('⚠️ No iCODE on this account yet.');return}
-  if(!window.iFindAlive){show('🌐 Background ALIVE needs installed app. Use SETUP / install iFIND.');return}
+  if(!window.iFindAlive){show('🌐 Background ALIVE needs installed app. Install iFIND first.');return}
   show('🛰 Starting ALIVE...',true);
   var r=await window.iFindAlive.start(me.icode,'PERSONAL');
   if(r&&r.ok===false)show('⚠️ '+(r.error||'ALIVE failed to start'));
@@ -232,9 +203,7 @@ document.getElementById('startBtn').onclick=async function(){
 
 document.getElementById('stopBtn').onclick=async function(){
   if(!window.iFindAlive){show('🌐 Nothing to stop in web mode.');return}
-  await window.iFindAlive.stop();
-  show('■ ALIVE stopped.');
-  checkAlive();
+  await window.iFindAlive.stop();show('■ ALIVE stopped.');checkAlive();
 };
 
 document.getElementById('menuBtn').onclick=function(){document.getElementById('drawer').classList.add('open')};
@@ -243,23 +212,28 @@ document.getElementById('feedbackBtn').onclick=function(){document.getElementByI
 document.getElementById('bellBtn').onclick=function(){loadAnnouncements(true)};
 document.getElementById('closeAnnounce').onclick=function(){document.getElementById('announceDrawer').classList.remove('open')};
 document.getElementById('keysStrip').onclick=function(){location.href='keys.html'};
-
 document.getElementById('logoutBtn').onclick=function(){
   sessionStorage.removeItem('ifind_user');
   sessionStorage.removeItem('ifind_control_user');
   location.href='login.html';
 };
 
-loadMe();
+['fbTelegram','fbGoogle','fbEmail'].forEach(function(id){
+  document.getElementById(id).addEventListener('click',function(e){
+    if(this.getAttribute('href')==='#'){
+      e.preventDefault();
+      alert('Feedback link not set by iFIND Management yet.');
+    }
+  });
+});
 
+loadMe();
 if(window.iFindCheckUpdate){
   window.iFindCheckUpdate('1.0.1').then(function(u){
     if(u&&u.update)show('⬆ Update '+u.version+' available. '+(u.notes||''));
   });
 }
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js').catch(function(){});
-}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
 </script>
 </body>
 </html>
