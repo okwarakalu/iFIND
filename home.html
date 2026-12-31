@@ -8,32 +8,37 @@
 <link rel="icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#000;color:#fff;font-family:Arial,sans-serif;padding:16px;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:34px 34px}
-.wrap{max-width:560px;margin:0 auto}
-.top{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px}
-.iconBtn{width:52px;height:52px;border:2px solid #fff;background:#000;color:#fff;font-size:24px;cursor:pointer;position:relative;clip-path:polygon(0 0,82% 0,100% 22%,100% 100%,18% 100%,0 78%)}
-.brand{font-size:22px;font-weight:900;letter-spacing:2px}
-.dot{position:absolute;top:6px;right:8px;width:10px;height:10px;background:#e11;border-radius:50%;display:none}
-.hero{background:#fff;color:#000;padding:22px;margin-bottom:12px;clip-path:polygon(0 0,92% 0,100% 18%,100% 100%,8% 100%,0 82%)}
-.hero h1{margin:0;font-size:52px;font-style:italic}
-.command{font-weight:900;letter-spacing:2px;margin-top:6px}.command span{color:#e11}
-.keys{margin-top:14px;background:#000;color:#fff;padding:13px 16px;font-weight:900;display:flex;justify-content:space-between;cursor:pointer}
-.panel{background:#0a0a0a;border:2px solid #fff;padding:20px;margin-bottom:12px;clip-path:polygon(0 0,94% 0,100% 14%,100% 100%,6% 100%,0 86%)}
+html,body{height:100%;overflow:hidden}
+body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif;padding:12px}
+.wrap{max-width:560px;height:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.iconBtn{width:48px;height:48px;border:2px solid #fff;background:#000;color:#fff;font-size:23px;cursor:pointer;clip-path:polygon(0 0,82% 0,100% 22%,100% 100%,18% 100%,0 78%)}
+.brand{font-size:21px;font-weight:900;letter-spacing:2px}
+.topRight{display:flex;align-items:center;gap:10px}
+.sos{width:46px;height:46px;border-radius:50%;background:#c92a2a;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:900;text-decoration:none;border:2px solid #fff}
+.bell{background:none;border:0;color:#fff;font-size:30px;cursor:pointer;position:relative;padding:2px}
+.dot{position:absolute;top:0;right:0;width:10px;height:10px;background:#e11;border-radius:50%;display:none}
+.hero{background:#fff;color:#000;padding:18px 20px;clip-path:polygon(0 0,92% 0,100% 18%,100% 100%,8% 100%,0 82%)}
+.hero h1{margin:0;font-size:44px;font-style:italic;line-height:1}
+.command{font-weight:900;letter-spacing:2px;margin-top:5px}.command span{color:#e11}
+.sub{font-size:14px;opacity:.85;line-height:1.45}
+.icodeRow{margin-top:10px;background:#eee;border:2px solid #000;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-weight:900;cursor:pointer}
+.icodeRow small{letter-spacing:2px}
+#icode{font-size:19px;letter-spacing:1px}
+.keys{margin-top:10px;background:#000;color:#fff;padding:12px 14px;font-weight:900;display:flex;justify-content:space-between;cursor:pointer}
+.panel{background:#0a0a0a;border:2px solid #fff;padding:17px 19px;clip-path:polygon(0 0,94% 0,100% 14%,100% 100%,6% 100%,0 86%)}
 .white{background:#fff;color:#000}
 .label{font-size:12px;letter-spacing:3px;font-weight:900;opacity:.75}
-.big{font-size:30px;font-weight:900;margin:6px 0}
-.sub{font-size:14px;opacity:.85;line-height:1.5}
-.tile{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff}
-.tileIcon{font-size:38px}.tileTitle{font-size:26px;font-weight:900}
-.arrow{margin-left:auto;font-size:34px;font-weight:900}
-.badge{background:#e11;color:#fff;border-radius:50%;min-width:30px;height:30px;display:grid;place-items:center;font-weight:900}
-.btn{display:block;width:100%;padding:17px 12px;border:2px solid #fff;background:#fff;color:#000;font-size:16px;font-weight:900;text-align:center;text-decoration:none;cursor:pointer;clip-path:polygon(0 0,94% 0,100% 30%,100% 100%,6% 100%,0 70%)}
-.btn.dark{background:#000;color:#fff}
-.btn.sos{background:#c92a2a;border-color:#c92a2a;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.full{grid-column:1/-1}
-#msg{min-height:24px;font-size:14px;line-height:1.6;margin-top:10px;font-weight:700}
-#aliveState{font-size:18px;font-weight:900;line-height:1.5}
+.big{font-size:28px;font-weight:900;margin:4px 0}
+#aliveState{font-size:16px;font-weight:900;line-height:1.45}
+#msg{min-height:20px;font-size:13px;font-weight:700}
+.tile{display:flex;align-items:center;gap:15px;text-decoration:none;color:#fff}
+.tileIcon{font-size:34px}.tileTitle{font-size:25px;font-weight:900}
+.arrow{margin-left:auto;font-size:32px;font-weight:900}
+.badge{background:#e11;color:#fff;border-radius:50%;min-width:29px;height:29px;display:grid;place-items:center;font-weight:900}
+.btn{display:block;width:100%;padding:19px 12px;border:2px solid #fff;background:#fff;color:#000;font-size:24px;font-weight:900;text-align:center;text-decoration:none;clip-path:polygon(0 0,94% 0,100% 30%,100% 100%,6% 100%,0 70%)}
+.btn small{font-size:11px;letter-spacing:2px}
+.footer{text-align:center;letter-spacing:3px;font-size:10px;font-weight:900;opacity:.8;margin-top:auto;padding-bottom:2px}
 .drawer{position:fixed;inset:0;background:#000000e8;z-index:20;display:none;padding:18px;overflow:auto}
 .drawer.open{display:block}
 .drawerBox{max-width:460px;margin:0 auto;background:#fff;color:#000;padding:22px;clip-path:polygon(0 0,92% 0,100% 8%,100% 100%,8% 100%,0 92%)}
@@ -41,50 +46,47 @@ body{margin:0;min-height:100vh;background:#000;color:#fff;font-family:Arial,sans
 .feedbackList{display:none;margin:0 0 10px 18px}.feedbackList.open{display:block}
 .feedbackList a{display:block;padding:13px;background:#eee;color:#000;font-weight:900;text-decoration:none;margin:6px 0}
 .announce{border:2px solid #000;padding:14px;margin:10px 0;background:#f4f4f4}
-.footer{text-align:center;letter-spacing:3px;font-size:11px;font-weight:900;padding:16px 0;opacity:.85}
 </style></head>
 <body>
 <div class="wrap">
 <div class="top">
 <button class="iconBtn" id="menuBtn">☰</button>
 <div class="brand">+ iFIND</div>
-<button class="iconBtn" id="bellBtn">🔔<span class="dot" id="bellDot"></span></button>
+<div class="topRight">
+<a class="sos" href="report.html">SOS</a>
+<button class="bell" id="bellBtn">🔔<span class="dot" id="bellDot"></span></button>
 </div>
+</div>
+
 <section class="hero">
 <h1>iFIND</h1>
 <div class="command"><span>●</span> PERSONAL COMMAND</div>
 <div class="sub" id="hello">Verifying LIVE...</div>
+<div class="icodeRow" id="icodeRow">
+<small>MY iCODE</small><span id="icode">LOADING</span><span id="eye">👁</span>
+</div>
 <div class="keys" id="keysStrip"><span>🔑 KEYS BALANCE</span><span id="keysBalance">LOADING...</span></div>
 </section>
+
 <section class="panel white">
 <div class="label">📍 MY LOCATION</div>
 <div class="big">iFIND ALIVE</div>
 <div class="sub" id="sub">Checking account...</div>
 <div id="aliveState">Checking ALIVE...</div>
 <div id="msg"></div>
-<div class="grid" style="margin-top:14px">
-<button class="btn dark" id="startBtn">▶ START ALIVE</button>
-<a class="btn" href="find.html" style="border-color:#000">SEARCH NOW</a>
-<button class="btn full" id="stopBtn" style="border-color:#000">■ STOP ALIVE</button>
-</div>
 </section>
+
 <a class="panel tile" href="contacts.html">
 <div class="tileIcon">👥</div>
 <div><div class="tileTitle">MY CONTACT</div><div class="sub">SAVED iCODES</div></div>
 <div class="badge" id="contactCount">0</div><div class="arrow">›</div>
 </a>
-<a class="btn" href="confirm-agent.html" style="padding:22px;font-size:24px">CONFIRM AGENT<br><small style="font-size:12px;letter-spacing:2px">VERIFY AGENT ID</small></a>
-<section class="panel" style="margin-top:12px">
-<div class="label">MY iCODE</div>
-<div class="big" id="icode">-</div>
-<div class="sub" id="phoneLine">Phone: -</div>
-<div class="grid" style="margin-top:14px">
-<a class="btn sos" href="report.html">🆘 SOS</a>
-<a class="btn dark" href="profile.html">👤 PROFILE</a>
-</div>
-</section>
+
+<a class="btn" href="confirm-agent.html">CONFIRM AGENT<br><small>VERIFY AGENT ID</small></a>
+
 <div class="footer">HIGH TECH TRACKING SYSTEM - iFIND</div>
 </div>
+
 <div class="drawer" id="drawer"><div class="drawerBox">
 <h2 style="margin:0 0 8px">COMMAND</h2>
 <a class="menuItem" href="profile.html">👤 MY PROFILE</a>
@@ -99,6 +101,7 @@ body{margin:0;min-height:100vh;background:#000;color:#fff;font-family:Arial,sans
 <button class="menuItem" id="logoutBtn">LOGOUT</button>
 <button class="menuItem" id="closeDrawer" style="background:#e11">CLOSE</button>
 </div></div>
+
 <div class="drawer" id="announceDrawer"><div class="drawerBox">
 <h2 style="margin:0">🔔 ANNOUNCEMENTS</h2>
 <div id="announceList"><p>Loading from iFIND Management...</p></div>
@@ -107,10 +110,18 @@ body{margin:0;min-height:100vh;background:#000;color:#fff;font-family:Arial,sans
 <script src="native-bridge.js"></script>
 <script>
 var db=supabase.createClient("https://gxnqphbhscgcmzxbxwoj.supabase.co","sb_publishable_vibzQT_z8qhrj8lhxKP_DQ_c8C7fEMy");
-var me=null,msg=document.getElementById('msg');
-function show(t,ok){msg.style.color=ok?'#0a7a42':'#b00020';msg.textContent=t}
+var me=null,icodeShown=false,msg=document.getElementById('msg');
 function esc(t){return String(t||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function readSession(){try{return JSON.parse(sessionStorage.getItem('ifind_user')||'null')}catch(e){return null}}
+function maskIcode(v){
+  v=String(v||'');
+  if(v.length<6)return v||'No iCODE yet';
+  return v.slice(0,4)+'****'+v.slice(-2);
+}
+function renderIcode(){
+  document.getElementById('icode').textContent=icodeShown?(me.icode||'No iCODE yet'):maskIcode(me.icode);
+  document.getElementById('eye').textContent=icodeShown?'🙈':'👁';
+}
 async function loadMe(){
   var s=readSession();if(!s||!s.id){location.href='login.html';return}
   var q=await db.from('ifind_users').select('*').eq('id',s.id).single();
@@ -121,10 +132,29 @@ async function loadMe(){
   sessionStorage.setItem('ifind_user',JSON.stringify(me));
   document.getElementById('hello').textContent='Hello, '+me.full_name;
   document.getElementById('sub').textContent='PERSONAL • '+me.status+' • LIVE';
-  document.getElementById('icode').textContent=me.icode||'No iCODE yet';
-  document.getElementById('phoneLine').textContent='Phone: '+(me.phone||'-');
   document.getElementById('keysBalance').textContent=(me.key_balance||0)+' KEYS LEFT ›';
-  loadContactCount();loadFeedbackLinks();loadAnnouncements(false);checkAlive();
+  renderIcode();
+  loadContactCount();loadFeedbackLinks();loadAnnouncements(false);autoAlive();
+}
+async function autoAlive(){
+  var el=document.getElementById('aliveState');
+  if(!window.iFindAlive){
+    el.textContent='🌐 Web mode: open installed iFIND app for background ALIVE';
+    return;
+  }
+  try{
+    var r=await window.iFindAlive.status();
+    if(r&&r.running){el.textContent='🟢 ALIVE is transmitting';return}
+    if(me&&me.icode){
+      el.textContent='🛰 Starting ALIVE automatically...';
+      var started=await window.iFindAlive.start(me.icode,'PERSONAL');
+      el.textContent=(started&&started.ok===false)
+        ?'🟡 ALIVE permission needed. Allow location permission for iFIND.'
+        :'🟢 ALIVE is transmitting';
+    }else el.textContent='🟡 No iCODE on this account yet';
+  }catch(e){
+    el.textContent='🟡 ALIVE check failed. Reopen installed iFIND app.';
+  }
 }
 async function loadContactCount(){
   var c=await db.from('family_list').select('id',{count:'exact',head:true}).eq('owner_name',me.full_name);
@@ -150,23 +180,7 @@ async function loadAnnouncements(openIt){
   }
   if(openIt)document.getElementById('announceDrawer').classList.add('open');
 }
-async function checkAlive(){
-  var el=document.getElementById('aliveState');
-  if(window.iFindAlive){var r=await window.iFindAlive.status();el.textContent=(r&&r.running)?'🟢 ALIVE is transmitting':'🟡 ALIVE installed, not started'}
-  else el.textContent='🌐 Web mode: open installed iFIND app for background ALIVE';
-}
-document.getElementById('startBtn').onclick=async function(){
-  if(!me||!me.icode){show('⚠️ No iCODE on this account yet.');return}
-  if(!window.iFindAlive){show('🌐 Background ALIVE needs installed app. Install iFIND first.');return}
-  show('🛰 Starting ALIVE...',true);
-  var r=await window.iFindAlive.start(me.icode,'PERSONAL');
-  if(r&&r.ok===false)show('⚠️ '+(r.error||'ALIVE failed to start'));else show('✅ ALIVE started for '+me.icode,true);
-  checkAlive();
-};
-document.getElementById('stopBtn').onclick=async function(){
-  if(!window.iFindAlive){show('🌐 Nothing to stop in web mode.');return}
-  await window.iFindAlive.stop();show('■ ALIVE stopped.');checkAlive();
-};
+document.getElementById('icodeRow').onclick=function(){if(me){icodeShown=!icodeShown;renderIcode()}};
 document.getElementById('menuBtn').onclick=function(){document.getElementById('drawer').classList.add('open')};
 document.getElementById('closeDrawer').onclick=function(){document.getElementById('drawer').classList.remove('open')};
 document.getElementById('feedbackBtn').onclick=function(){document.getElementById('feedbackList').classList.toggle('open')};
@@ -180,7 +194,7 @@ document.getElementById('logoutBtn').onclick=function(){sessionStorage.removeIte
   });
 });
 loadMe();
-if(window.iFindCheckUpdate){window.iFindCheckUpdate('1.0.1').then(function(u){if(u&&u.update)show('⬆ Update '+u.version+' available. '+(u.notes||''))})}
+if(window.iFindCheckUpdate){window.iFindCheckUpdate('1.0.1').then(function(u){if(u&&u.update)msg.textContent='⬆ Update '+u.version+' available. '+(u.notes||'')})}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
 </script>
 </body>
